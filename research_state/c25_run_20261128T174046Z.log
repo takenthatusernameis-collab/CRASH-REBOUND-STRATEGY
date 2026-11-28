@@ -73,3 +73,8 @@
 [run] cost_stress binance_um 2024
 [census] Binance UM: events=312 signal_pass=140 trades=55 matched=55 unexplained=67
 [episode] cost_stress binance_um 2024: trades=55 pnl=-2644707.39 perm_p=0.9544242668142261
+[placebo] cost_stress binance_um 2024: pool=140 choose=55 runs=2000 p_ge=0.996
+[battery] Binance UM: total=-2644707.39 trades=55 legs=['buy'] episodes=8
+[done] cost_stress binance_um 2024 pnl=-2644707.39
+[run] cost_stress binance_um 2025
+[census] Binance UM: events=324 signal_pass=115 trades=55 matched=55 unexplained=53
