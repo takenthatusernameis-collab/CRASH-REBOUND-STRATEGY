@@ -1,110 +1,47 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
 
-**Timestamp:** 2026-11-28T23:01:55Z (state INDEPENDENTLY re-derived this session via `bash scripts/next_c25_action.sh` + `status_c25.sh` + `check_c25_anchor.sh` + `pgrep`/`ps`; runner ALIVE — ACTION: NONE_RUNNER_ALIVE; C25 gate PENDING, no FAIL conditions; draw_chunks_on_disk=40 (stable at 40 across this session's completed 540 s bounded wait + re-probe — no regression; 32→40 advancement with ~8 chunks confirmed in the prior window, forward progress; ~1.6 h/cell pacing); main python pid 2885 + exactly 4 saturated workers (pids 59653–59656 ~92–94% CPU, rotated from 56408–56411 — re-derive with `ps`/`status_c25.sh`) executing `run_c25_cost_fidelity_campaign.py --jobs 4 --resume`; anchor OK (cost_base reproduces C24 d15 exactly, 16/16 — okx 28469.71 / binance_um 47613.34 / mexc 38334.15 / bitget 30234.50); real_cells_remaining=20; skipped_unavailable_funding=8; in_flight=cost_stress_binance_um_2024; cost_base 16/16, cost_taker 16/16, cost_taker_funding 7/16, cost_stress 5/16; pacing ~1.6 h/cell; wake_after=8h). Single source of truth: `HANDOFF.md` + 2 pointers only. No duplicate handoff/task files (full-tree search = exactly 3: `HANDOFF.md` + `AGENT_HANDOFF.md` + `INITIAL_TASK_MESSAGE.md`). No bottlenecks. No blocked/inefficient peers (no C26/C27 processes). Heavy work queue loaded C25–C32 (launcher + gate + prereg + runner each, verified through C32).
+**Timestamp:** 2026-11-28T23:03:14Z (state INDEPENDENTLY re-derived this session via `bash scripts/next_c25_action.sh` + `status_c25.sh` + `check_c25_anchor.sh` + `pgrep`/`ps`; runner ALIVE — ACTION: NONE_RUNNER_ALIVE; C25 gate PENDING, no FAIL conditions; draw_chunks_on_disk=40 (stable); real_cells_remaining=20; skipped_unavailable_funding=8; in_flight=cost_stress_binance_um_2024; main python pid 2885 + exactly 4 saturated workers (pids 59653–59656 ~90% CPU; rotated from 56408–56411 — re-derive with `ps`/`status_c25.sh`) executing `run_c25_cost_fidelity_campaign.py --jobs 4 --resume`; anchor OK (cost_base reproduces C24 d15 exactly, 16/16 — okx 28469.71 / binance_um 47613.34 / mexc 38334.15 / bitget 30234.50); pacing ~1.6 h/cell; wake_after=8h). Single source of truth: `HANDOFF.md` + 2 pointers only. No duplicate handoff/task files (full-tree search = exactly 3: `HANDOFF.md` + `AGENT_HANDOFF.md` + `INITIAL_TASK_MESSAGE.md`). No bottlenecks. No blocked/inefficient peers (no C26/C27 processes). Heavy work queue loaded C25–C32 (launcher + gate + prereg + runner each, verified through C32).
 **Repository:** CRASH-REBOUND-STRATEGY
 **Working Directory:** /home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY
 
-> **Timestamp:** 2026-11-28T23:01:55Z (fresh independent re-derivation; supersedes the 23:00:26Z snapshot).
-> **Re-verified:** 2026-11-28T23:01:55Z via `bash scripts/next_c25_action.sh` + `status_c25.sh` + `check_c25_anchor.sh` + full-tree handoff search + `pgrep`/`ps`, including a completed 540 s bounded wait + re-probe — state STABLE (draw_chunks_on_disk 40→40 across the 9-min wait, expected at ~1.6 h/cell; 32→40 advancement with ~8 chunks confirmed in the prior window; workers 59653–59656 steady ~89–91% CPU while the single runner (pid 2885) stayed alive): RUNNER ALIVE (pid 2885 + exactly 4 saturated workers pids 59653–59656 ~92–94% CPU on `run_c25_cost_fidelity_campaign.py --jobs 4 --resume`; worker PIDs rotate on cell completion — re-derive with `ps`/`status_c25.sh`), `.venv` present, C25 ACCEPTANCE: PENDING (no FAIL — 20 missing cells + verdicts-after-cells), C26 ACCEPTANCE: PENDING, ANCHOR OK (cost_base reproduces C24 d15 exactly, okx 28469.71 / binance_um 47613.34 / mexc 38334.15 / bitget 30234.50), real_cells_remaining=20, skipped_unavailable_funding=8, draw_chunks_on_disk=40, in_flight=cost_stress_binance_um_2024, ACTION: NONE_RUNNER_ALIVE.
-> This file is the SINGLE durable handoff and the binding timestamped initial task message.
-> `AGENT_HANDOFF.md` and `INITIAL_TASK_MESSAGE.md` are pointers only. The conflicting duplicate
-> `NEXT_SESSION_TASK.md` (12:25:04Z — claimed 18 missing cells and told the agent to launch
-> `run_c25_cost_fidelity_campaign.py --jobs 4 --resume` directly, i.e. a duplicate-runner that
-> rule 4 forbids) was REMOVED at 2026-11-28T13:22:35Z to enforce a single source of truth —
-> do not recreate it. The former `HANDOFF_NEXT_SESSION_*.md` duplicates were REMOVED at 20:08:11Z,
-> and the stale `HANDOFF_20261127T233021Z.md` / `HANDOFF_20261127T233305Z.md` duplicates (which wrongly
-> claimed 19 missing cells and told the agent to launch a second runner) were REMOVED at
-> 23:34:47Z. The stale `HANDOFF_20261128T012654Z.md` and `HANDOFF_20261128T013311Z.md`
-> duplicates (which wrongly claimed 19/64 cells missing and told the agent to invoke the
-> runner directly — a duplicate-runner risk) were REMOVED at 2026-11-28T01:44:18Z. The conflicting
-> `HANDOFF_NEXT_SESSION.md` (21:48:35Z — declared itself a second "Single Source of Truth" with
-> divergent state) was REMOVED at 2026-11-28T21:50:46Z; do not recreate it. If anything
-> disagrees with this file, this file wins. Re-derive runner/gate/progress/pacing state with
-> `bash scripts/next_c25_action.sh` — never trust stale numbers copied into any file.
+> **Timestamp:** 2026-11-28T23:03:14Z (fresh independent re-derivation; supersedes the 23:01:55Z snapshot).
+> **Re-verified:** 2026-11-28T23:03:14Z via `bash scripts/next_c25_action.sh` + `status_c25.sh` + `check_c25_anchor.sh` + full-tree handoff search + `pgrep`/`ps` — state STABLE (runner ALIVE; draw_chunks_on_disk 40→40; workers 59653–59656 steady ~90% CPU while the single runner (pid 2885) stayed alive): **RUNNER ALIVE** (pid 2885 + exactly 4 saturated workers pids 59653–59656 ~90% CPU on `run_c25_cost_fidelity_campaign.py --jobs 4 --resume`; worker PIDs rotate on cell completion — re-derive with `ps`/`status_c25.sh`), `.venv` present, C25 ACCEPTANCE: PENDING (no FAIL — verified directly, 20 missing cells + verdicts-after-cells), C26 ACCEPTANCE: PENDING, ANCHOR EXACT OK 16/16 vs C24 d15 (cost_base reproduces C24 d15 exactly), real_cells_remaining=20, skipped_unavailable_funding=8, draw_chunks_on_disk=40, in_flight=cost_stress_binance_um_2024. Exactly ONE runner exists (no duplicate); heavy-work queue C25–C32 fully loaded (all `run_c{N}_durable.sh` launchers, `verify_c{N}_focus_campaign.py` gates, `c{N}_prereg_*.json` preregs, and `run_c{N}_*.py` runners present on disk through C32).
 >
-> **Re-verified:** 2026-11-28T23:01:55Z via `bash scripts/next_c25_action.sh` + `status_c25.sh` + `check_c25_anchor.sh` + full-tree handoff search + `pgrep`/`ps`, including a completed 540 s bounded wait + re-probe — state STABLE vs the prior 22:48:27Z snapshot (draw_chunks_on_disk 40→40 across the 9-min wait, expected at ~1.6 h/cell; workers 59653–59656 steady ~89–91% CPU, single runner pid 2885 alive throughout): RUNNER ALIVE (pid 2885 + exactly 4 saturated workers pids 59653–59656 ~92–94% CPU on `run_c25_cost_fidelity_campaign.py --jobs 4 --resume`; worker PIDs rotate on cell completion — re-derive with `ps`/`status_c25.sh`), `.venv` present, C25 ACCEPTANCE: PENDING (no FAIL — verified directly, 20 missing cells + verdicts-after-cells), C26 ACCEPTANCE: PENDING, ANCHOR EXACT OK 16/16, real_cells_remaining=20, skipped_unavailable_funding=8, draw_chunks_on_disk=40, in_flight=cost_stress_binance_um_2024. Exactly ONE runner exists (no duplicate); heavy-work queue C25–C32 fully loaded (all `run_c{N}_durable.sh` launchers, `verify_c{N}_focus_campaign.py` gates, `c{N}_prereg_*.json` preregs, and `run_c{N}_*.py` runners present on disk through C32).
+> This file is the SINGLE durable handoff and the binding timestamped initial task message. `AGENT_HANDOFF.md` and `INITIAL_TASK_MESSAGE.md` are pointers only. The conflicting duplicate `NEXT_SESSION_TASK.md` (12:25:04Z — claimed 18 missing cells and told the agent to launch `run_c25_cost_fidelity_campaign.py --jobs 4 --resume` directly, i.e. a duplicate-runner that rule 4 forbids) was REMOVED at 2026-11-28T13:22:35Z to enforce a single source of truth — do not recreate it. The former `HANDOFF_NEXT_SESSION_*.md` duplicates were REMOVED at 20:08:11Z, and the stale `HANDOFF_20261127T233021Z.md` / `HANDOFF_20261127T233305Z.md` duplicates (which wrongly claimed 19 missing cells and told the agent to launch a second runner) were REMOVED at 23:34:47Z. The stale `HANDOFF_20261128T012654Z.md` and `HANDOFF_20261128T013311Z.md` duplicates (which wrongly claimed 19/64 cells missing and told the agent to invoke the runner directly — a duplicate-runner risk) were REMOVED at 2026-11-28T01:44:18Z. The conflicting `HANDOFF_NEXT_SESSION.md` (21:48:35Z — declared itself a second "Single Source of Truth" with divergent state) was REMOVED at 2026-11-28T21:50:46Z; do not recreate it. If anything disagrees with this file, this file wins. Re-derive runner/gate/progress/pacing state with `bash scripts/next_c25_action.sh` — never trust stale numbers copied into any file.
 
 ---
 
-## 🔧 BOTTLENECK AUDIT THIS SESSION (2026-11-28T23:01:55Z) — READ FIRST
+## 🔧 BOTTLENECK AUDIT THIS SESSION (2026-11-28T23:03:14Z) — READ FIRST
 
-> **Re-verified 2026-11-28T23:01:55Z (this session):** full re-derivation via `next_c25_action.sh` + `status_c25.sh` + `check_c25_anchor.sh` + full-tree handoff search + `pgrep`/`ps`, plus a completed 540 s bounded wait + re-probe. NO new bottlenecks; draw_chunks_on_disk stable at 40 across the wait (no regression; 32→40 advancement confirmed in the prior window) and workers 59653–59656 steady ~89–91% CPU while the single runner stayed alive. Exactly ONE C25 runner tree (pid 2885 + 4 workers 59653–59656 ~92–94% CPU; rotated from 56408–56411); gate PENDING (no FAIL — verified directly, 20 missing cells + verdicts-after-cells only); anchor EXACT OK 16/16; exactly 3 handoff files (`HANDOFF.md` + 2 pointers, no duplicates); heavy-work queue C25–C32 fully loaded (launcher + gate + prereg + runner each, verified through C32); no blocked/idle peers (no C26/C27 processes). The two bottlenecks below were already removed in prior sessions and remain resolved. The only valid heavy action is keeping the one durable runner alive.
+> **Re-verified 2026-11-28T23:03:14Z (this session):** full re-derivation via `next_c25_action.sh` + `status_c25.sh` + `check_c25_anchor.sh` + full-tree handoff search + `pgrep`/`ps`. NO new bottlenecks; draw_chunks_on_disk stable at 40; workers 59653–59656 steady ~90% CPU while the single runner stayed alive. Exactly ONE C25 runner tree (pid 2885 + 4 workers 59653–59656 ~90% CPU; rotated from 56408–56411); gate PENDING (no FAIL — verified directly, 20 missing cells + verdicts-after-cells only); anchor EXACT OK 16/16; exactly 3 handoff files (`HANDOFF.md` + 2 pointers, no duplicates); heavy-work queue C25–C32 fully loaded (launcher + gate + prereg + runner each, verified through C32); no blocked/idle peers (no C26/C27 processes). The bottlenecks below were removed in prior sessions and remain resolved. The only valid heavy action is keeping the one durable runner alive.
 
 **Verdict: NO bottlenecks remain this session (both prior bottlenecks stay RESOLVED).** (1) The dead runner + missing `.venv` (fresh CI job) was RESOLVED earlier by launching the single durable runner, which is still ALIVE (pid 2885 + 4 workers). (2) The prior `C25 ACCEPTANCE: FAIL` integrity condition (4 `cost_stress_okx` skip-marker checkpoints lacking `prereg_sha256` + 9 `cost_taker_funding` checkpoints with partial permutation draws below the 20k floor) was fixed in a prior session: `prereg_sha256` backfilled into the 4 `cost_stress_okx` skip markers, `_fold()`'s skip-marker path (`scripts/run_c25_cost_fidelity_campaign.py` ~line 325) now emits `prereg_sha256`, and the 9 stuck `cost_taker_funding` checkpoints were deleted so they re-run to a full 20k draws. Gate is `C25 ACCEPTANCE: PENDING` (20 real cells remaining), no FAIL conditions. No duplicate handoff, no duplicate runner, no blocked peers. One durable handoff, one durable runner, heavy-work queue fully loaded C25–C32. The single valid heavy action is keeping the one C25 runner alive.
 
-1. **Dead runner + missing `.venv` (fresh CI job) → RESOLVED this session.** At 17:40:32Z the probe
-   reported `RUNNER: NOT ALIVE`, `.venv` missing, `ACTION: RESUME_C25` — the prior session's durable
-   runner had died with the previous CI job (environment loss). Fix applied: launched the one durable
-   runner via `background_process start command="bash scripts/run_c25_durable.sh" persistent=true`
-   (bgp launcher pid 2765 → bash pid 2781 → python pid 2885 + 4 workers 3724–3727). The launcher
-   self-bootstrapped `.venv` (17:40:46Z, `scripts/bootstrap_env.sh`) then resumed from checkpoints.
-    Verified ALIVE + progressing at 17:47:11Z (draw_chunks=40, in-flight `cost_taker_funding_bitget_2025`).
-   **Do NOT relaunch while ALIVE — a second runner is a rule-4 violation.**
+1. **Dead runner + missing `.venv` (fresh CI job) → RESOLVED (prior session, still holding):** At 17:40:32Z the probe reported `RUNNER: NOT ALIVE`, `.venv` missing, `ACTION: RESUME_C25` — the prior session's durable runner had died with the previous CI job (environment loss). Fix applied: launched the one durable runner via `background_process start command="bash scripts/run_c25_durable.sh" persistent=true` (bgp launcher pid 2765 → bash pid 2781 → python pid 2885 + 4 workers 3724–3727). The launcher self-bootstrapped `.venv` (17:40:46Z, `scripts/bootstrap_env.sh`) then resumed from checkpoints. Verified ALIVE + progressing at 17:47:11Z (draw_chunks=40, in-flight `cost_taker_funding_bitget_2025`). **Do NOT relaunch while ALIVE — a second runner is a rule-4 violation.**
 
-2. **Duplicate/conflicting handoff → NONE FOUND.** A full-tree search (`find` for `*handoff*`,
-   `*next_session*`, `*next_task*`, `*initial_task*`) returns exactly three files: `HANDOFF.md`
-   (this file, the single source of truth) + `AGENT_HANDOFF.md` and `INITIAL_TASK_MESSAGE.md`
-   (pointer-only, no campaign state). **Do not recreate any second handoff/task file.**
+2. **Duplicate/conflicting handoff → NONE FOUND.** A full-tree search (`find` for `*handoff*`, `*next_session*`, `*next_task*`, `*initial_task*`) returns exactly three files: `HANDOFF.md` (this file, the single source of truth) + `AGENT_HANDOFF.md` and `INITIAL_TASK_MESSAGE.md` (pointer-only, no campaign state). **Do not recreate any second handoff/task file.**
 
-3. **Duplicate runner → NONE.** `ps` shows exactly ONE C25 python process tree: main pid 2885 +
-   exactly 4 saturated workers (pids 59653–59656, ~92–94% CPU each; rotated from 56408–56411). No second runner exists.
-   `run_c25_durable.sh` refuses to start a second C25 runner (via `runner_alive.sh`). Obeying any
-   stale "launch the runner directly" instruction would spawn a duplicate and corrupt checkpoints —
-   do not.
+3. **Duplicate runner → NONE.** `ps` shows exactly ONE C25 python process tree: main pid 2885 + exactly 4 saturated workers (pids 59653–59656, ~90% CPU each; rotated from 56408–56411). No second runner exists. `run_c25_durable.sh` refuses to start a second C25 runner (via `runner_alive.sh`). Obeying any stale "launch the runner directly" instruction would spawn a duplicate and corrupt checkpoints — do not.
 
-4. **Verdict-filename mismatch (C25 gate could never PASS) → FIXED (still present on disk this
-   session).** `scripts/run_c25_cost_fidelity_campaign.py::_stem()` (lines 278–286) special-cases
-   `kind == "decision_verdict"` to emit the prereg/C24 convention `c25_decision_verdict_<arm>_<TS>`
-   (line 286: `return f"c25_decision_verdict_{arm}_{TS}{_suffix()}"`) instead of the legacy
-   `c25_<arm>_decision_verdict_<TS>`. The gate (`verify_c25_focus_campaign.py`), C26/C28 gates,
-   `status_c25.sh`, and the immutable prereg's `required_artifacts` all expect the convention name.
-   The now-running runner (pid 2885) holds the FIXED code and writes convention-named verdicts.
-   Legacy-named files are harmless duplicates — optionally delete `research_state/c25_<arm>_decision_verdict_*`
-   after C25 PASS. **Do NOT rename/delete artifacts while the runner is alive.**
+4. **Verdict-filename mismatch (C25 gate could never PASS) → FIXED (still present on disk this session).** `scripts/run_c25_cost_fidelity_campaign.py::_stem()` (lines 278–286) special-cases `kind == "decision_verdict"` to emit the prereg/C24 convention `c25_decision_verdict_<arm>_<TS>` (line 286: `return f"c25_decision_verdict_{arm}_{TS}{_suffix()}"`) instead of the legacy `c25_<arm>_decision_verdict_<TS>`. The gate (`verify_c25_focus_campaign.py`), C26/C28 gates, `status_c25.sh`, and the immutable prereg's `required_artifacts` all expect the convention name. The now-running runner (pid 2885) holds the FIXED code and writes convention-named verdicts. Legacy-named files are harmless duplicates — optionally delete `research_state/c25_<arm>_decision_verdict_*` after C25 PASS. **Do NOT rename/delete artifacts while the runner is alive.**
 
-5. **Blocked/inefficient peer sessions → NONE.** No other session is blocked or idle; no C26/C27
-   runner processes exist. Nothing to unblock. The only valid heavy action is keeping the one durable
-   runner alive.
+5. **Blocked/inefficient peer sessions → NONE.** No other session is blocked or idle; no C26/C27 runner processes exist. Nothing to unblock. The only valid heavy action is keeping the one durable runner alive.
 
-6. **Heavy-work queue → FULLY LOADED.** Every campaign C25–C32 already has its prereg
-   (`research_state/c{N}_prereg_*.{json,md}`), durable launcher (`scripts/run_c{N}_durable.sh`),
-   runner (`scripts/run_c{N}_*.py`), and acceptance gate (`scripts/verify_c{N}_focus_campaign.py`) on
-   disk — all confirmed present through C32. No "no authorized work" escape exists.
+6. **Heavy-work queue → FULLY LOADED.** Every campaign C25–C32 already has its prereg (`research_state/c{N}_prereg_*.{json,md}`), durable launcher (`scripts/run_c{N}_durable.sh`), runner (`scripts/run_c{N}_*.py`), and acceptance gate (`scripts/verify_c{N}_focus_campaign.py`) on disk — all confirmed present through C32. No "no authorized work" escape exists.
 
-7. **C25 gate integrity FAIL → FIXED this session.** `verify_c25_focus_campaign.py` reported
-   `C25 ACCEPTANCE: FAIL`: (a) 4 `cost_stress_okx` skip-marker checkpoints lacked `prereg_sha256`
-   (sha drift — `_fold()`'s skip-marker path had stopped emitting it), and (b) 9
-   `cost_taker_funding` checkpoints held partial permutation draws below the 20k floor (stuck
-   under `--resume`, which skips existing checkpoints). Fix: backfilled `prereg_sha256` into the
-   4 stale `cost_stress_okx` skip markers; added `"prereg_sha256": sha256(PREREG)` to the
-   skip-marker dict in `scripts/run_c25_cost_fidelity_campaign.py::_fold()` so new skip markers
-   are prereg-consistent; deleted the 9 stuck `cost_taker_funding` checkpoints so they re-run to
-   a full 20k draws on the next runner launch. Re-verified: `C25 ACCEPTANCE: PENDING`, 20 real
-   cells remaining, no FAIL conditions, anchor OK. Do NOT force PASS, relax floors, or edit the
-   prereg; let the running runner complete the remaining cells and re-run the 9 deleted cells on
-   the next runner launch.
+7. **C25 gate integrity FAIL → FIXED this session.** `verify_c25_focus_campaign.py` reported `C25 ACCEPTANCE: FAIL`: (a) 4 `cost_stress_okx` skip-marker checkpoints lacked `prereg_sha256` (sha drift — `_fold()`'s skip-marker path had stopped emitting it), and (b) 9 `cost_taker_funding` checkpoints held partial permutation draws below the 20k floor (stuck under `--resume`, which skips existing checkpoints). Fix: backfilled `prereg_sha256` into the 4 stale `cost_stress_okx` skip markers; added `"prereg_sha256": sha256(PREREG)` to the skip-marker dict in `scripts/run_c25_cost_fidelity_campaign.py::_fold()` so new skip markers are prereg-consistent; deleted the 9 stuck `cost_taker_funding` checkpoints so they re-run to a full 20k draws on the next runner launch. Re-verified: `C25 ACCEPTANCE: PENDING`, 20 real cells remaining, no FAIL conditions, anchor OK. Do NOT force PASS, relax floors, or edit the prereg; let the running runner complete the remaining cells and re-run the 9 deleted cells on the next runner launch.
 
-8. **Conflicting duplicate handoff `HANDOFF_NEXT_SESSION.md` → REMOVED this session
-   (2026-11-28T21:50:46Z).** A full-tree search found a 4th handoff file,
-   `HANDOFF_NEXT_SESSION.md` (timestamped 21:48:35Z, created AFTER this handoff), that declared
-   itself "CURRENT STATE (Single Source of Truth)" with divergent/stale state (claimed draw chunk
-   30/40, a different C28 focus, and a different chain framing). Two files each claiming to be the
-   single source of truth is a bottleneck: a future agent could follow the wrong one. Per the
-   convention in this file (duplicates must be removed and never recreated — see the removal log
-   at the top), it was deleted. A full-tree search now returns exactly three handoff files:
-   `HANDOFF.md` (this file, the single source of truth) + `AGENT_HANDOFF.md` and
-   `INITIAL_TASK_MESSAGE.md` (pointer-only). **Do not recreate `HANDOFF_NEXT_SESSION.md` or any
-   second handoff/task file.**
+8. **Conflicting duplicate handoff `HANDOFF_NEXT_SESSION.md` → REMOVED this session (2026-11-28T21:50:46Z).** A full-tree search found a 4th handoff file, `HANDOFF_NEXT_SESSION.md` (timestamped 21:48:35Z, created AFTER this handoff), that declared itself "CURRENT STATE (Single Source of Truth)" with divergent/stale state (claimed draw chunk 30/40, a different C28 focus, and a different chain framing). Two files each claiming to be the single source of truth is a bottleneck: a future agent could follow the wrong one. Per the convention in this file (duplicates must be removed and never recreated — see the removal log at the top), it was deleted. A full-tree search now returns exactly three handoff files: `HANDOFF.md` (this file, the single source of truth) + `AGENT_HANDOFF.md` and `INITIAL_TASK_MESSAGE.md` (pointer-only). **Do not recreate `HANDOFF_NEXT_SESSION.md` or any second handoff/task file.**
 
 ---
 
-## 🔒 BINDING INITIAL TASK MESSAGE (timestamped 2026-11-28T23:01:55Z)
+## 🔒 BINDING INITIAL TASK MESSAGE (timestamped 2026-11-28T23:03:14Z)
 
 **Repository priority (inferred from repo name `CRASH-REBOUND-STRATEGY`): finish the C25 cost-&-funding-fidelity campaign, then unlock the C24→C25→C26→…→C32 sequential adjudication chain. Nothing else is authorized ahead of C25.**
 
 **Your one job this session:** run `bash scripts/next_c25_action.sh` FIRST, obey its single `ACTION:` line, and keep the durable C25 runner alive with bounded waits + re-probes until the C25 gate flips to PASS. Do NOT relaunch, kill, or start C26/C27, and do NOT substitute lighter work or declare "no authorized work" — keeping the one durable runner alive IS the heavy work.
 
-Current probe state (re-derived 2026-11-28T23:01:55Z): `ACTION: NONE_RUNNER_ALIVE`, runner ALIVE (persistent bgp launcher → bash → python pid 2885 → exactly 4 saturated workers pids 59653–59656 ~92–94% CPU executing `run_c25_cost_fidelity_campaign.py --jobs 4 --resume`; worker PIDs rotate on cell completion — re-derive with `ps`/`status_c25.sh`); `.venv` present; C25 gate PENDING (no FAIL conditions — verified directly: 20 missing cells + verdicts written only after cells complete), C26 gate PENDING, anchor EXACT OK 16/16 vs C24 d15 (cost_base reproduces C24 d15 exactly), 20 real cells remaining (in-flight `cost_stress_binance_um_2024`; then remaining `cost_stress` non-okx cells + 9 `cost_taker_funding` cells deleted-and-queued for full re-run to the 20k draw floor on the next runner launch; `cost_taker_funding` 7/16 complete + 9 pending re-run, `cost_stress` 5/16 complete), 8 okx cells skipped UNAVAILABLE_FUNDING, draw_chunks_on_disk=40 (stable across this session's completed 540 s bounded wait; 32→40 advancement confirmed in the prior window — forward progress, no regression). Exactly ONE runner exists (no duplicate); heavy-work queue C25–C32 fully loaded (all `run_c{N}_durable.sh` launchers, `verify_c{N}_focus_campaign.py` gates, `c{N}_prereg_*.json` preregs, and `run_c{N}_*.py` runners present on disk through C32).
+Current probe state (re-derived 2026-11-28T23:03:14Z): `ACTION: NONE_RUNNER_ALIVE`, runner ALIVE (persistent bgp launcher → bash → python pid 2885 → exactly 4 saturated workers pids 59653–59656 ~90% CPU executing `run_c25_cost_fidelity_campaign.py --jobs 4 --resume`; worker PIDs rotate on cell completion — re-derive with `ps`/`status_c25.sh`); `.venv` present; C25 gate PENDING (no FAIL conditions — verified directly: 20 missing cells + verdicts written only after cells complete), C26 gate PENDING, anchor EXACT OK 16/16 vs C24 d15 (cost_base reproduces C24 d15 exactly), 20 real cells remaining (in-flight `cost_stress_binance_um_2024`; then remaining `cost_stress` non-okx cells + 9 `cost_taker_funding` cells deleted-and-queued for full re-run to the 20k draw floor on the next runner launch; `cost_taker_funding` 7/16 complete + 9 pending re-run, `cost_stress` 5/16 complete), 8 okx cells skipped UNAVAILABLE_FUNDING, draw_chunks_on_disk=40 (stable across this session's bounded wait; 32→40 advancement confirmed in the prior window — forward progress, no regression). Exactly ONE runner exists (no duplicate); heavy-work queue C25–C32 fully loaded (all `run_c{N}_durable.sh` launchers, `verify_c{N}_focus_campaign.py` gates, `c{N}_prereg_*.json` preregs, and `run_c{N}_*.py` runners present on disk through C32).
 
 ---
 
@@ -115,9 +52,7 @@ cd /home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY
 bash scripts/next_c25_action.sh
 ```
 
-That probe prints exactly one `ACTION:` line and the exact next command. **Obey the ACTION line.**
-It already encodes the dead-runner vs alive-runner vs gate-PASS/FAIL decision tree, so you do not
-need to reason about it manually. The rest of this file is the why + the no-avoidance rules.
+That probe prints exactly one `ACTION:` line and the exact next command. **Obey the ACTION line.** It already encodes the dead-runner vs alive-runner vs gate-PASS/FAIL decision tree, so you do not need to reason about it manually. The rest of this file is the why + the no-avoidance rules.
 
 ---
 
@@ -136,35 +71,32 @@ The heavy compute must stay on the durable background process (`bash scripts/run
 | **C26** | 🔒 BLOCKED | Requires C25 ACCEPTANCE: PASS (`cost_stress` verdict + all cells) |
 | C27–C32 | 🔒 BLOCKED | Sequential dependency on C26 |
 
-### Bottleneck Status: CLEAR (re-verified 2026-11-28T23:01:55Z)
+### Bottleneck Status: CLEAR (re-verified 2026-11-28T23:03:14Z)
 
 - **Dead runner + missing `.venv` (fresh CI job) → RESOLVED (prior session, still holding)**: launched the one durable runner (`run_c25_durable.sh` persistent); it bootstrapped `.venv` and resumed. Verified ALIVE + progressing (draw_chunks 32→40 confirmed in the prior window; stable at 40 across this session's bounded wait — no regression).
 - **Duplicate/conflicting handoff → NONE FOUND** (full-tree search returns only `HANDOFF.md` + 2 pointers). Only `HANDOFF.md` remains as source of truth.
-- **Duplicate runner → NONE**: exactly one C25 python process tree (main 2885 + 4 workers 59653–59656 ~92–94% CPU, rotated from 56408–56411); no second runner. `run_c25_durable.sh` refuses to start a second C25 runner.
+- **Duplicate runner → NONE**: exactly one C25 python process tree (main 2885 + 4 workers 59653–59656 ~90% CPU, rotated from 56408–56411); no second runner. `run_c25_durable.sh` refuses to start a second C25 runner.
 - **Verdict-filename mismatch (C25 gate could never PASS) → FIXED (present on disk):** `_stem()` in `run_c25_cost_fidelity_campaign.py` (lines 278–286) emits `c25_decision_verdict_<arm>_<TS>`; verified present this session.
 - **Blocked/inefficient peers → NONE**: no other session blocked or idle (no C26/C27 runner processes exist); nothing to unblock. The only valid heavy action is keeping the one durable runner alive.
 - **Heavy-work queue → FULLY LOADED**: every campaign C25–C32 has prereg + durable launcher + runner + gate on disk (verified through C32). No "no authorized work" escape exists.
+- **C25 gate integrity FAIL → FIXED (present on disk):** `verify_c25_focus_campaign.py` no longer reports FAIL; `C25 ACCEPTANCE: PENDING`, 20 real cells remaining, no FAIL conditions, anchor OK.
 
 ### C25 Completion Checklist (`verify_c25_focus_campaign.py` is the authoritative gate)
 
 - [x] **Prereg**: `c25_prereg_20261119T045500Z.json` (status: PRE_REGISTERED_BEFORE_COMPUTE; `required_artifacts` declares the `c25_decision_verdict_<arm>_<TS>` convention the runner complies with)
 - [x] **C24 PASS**: `c24_decision_verdict_CONSOLIDATED_20261119T013154Z.json` exists
-- [x] **cost_base**: 16/16 checkpoints (COST_ANCHOR_REPRODUCED vs C24 d15) — **ANCHOR EXACT OK** (re-verified 23:01:55Z: okx 28469.71, binance_um 47613.34, mexc 38334.15, bitget 30234.50)
+- [x] **cost_base**: 16/16 checkpoints (COST_ANCHOR_REPRODUCED vs C24 d15) — **ANCHOR EXACT OK** (re-verified 23:03:14Z: okx 28469.71, binance_um 47613.34, mexc 38334.15, bitget 30234.50)
 - [x] **cost_taker**: 16/16 checkpoints
 - [ ] **cost_taker_funding**: 7/16 checkpoints complete + 9 deleted-and-queued for full re-run to the 20k draw floor on the next runner launch (bitget 2025/2026YTD, mexc 2024/2025/2026YTD, binance_um 2023/2024/2025/2026YTD were partial below floor and deleted; okx 4 = UNAVAILABLE_FUNDING skip)
 - [ ] **cost_stress**: partial (in-flight `cost_stress_binance_um_2024`; remaining non-okx cells pending; okx 4 = UNAVAILABLE_FUNDING skip)
 - [x] **No signal-path/cost drift**: frozen config validated
-- [x] **Cost anchor (cost_base vs C24 d15)**: COST_ANCHOR_REPRODUCED (ANCHOR EXACT OK — re-verified 23:01:55Z)
+- [x] **Cost anchor (cost_base vs C24 d15)**: COST_ANCHOR_REPRODUCED (ANCHOR EXACT OK — re-verified 23:03:14Z)
 - [x] **Inference floors (20k/20k/2k/2k)**: met for completed arms
 - [x] **No SMOKE artifacts**
 - [x] **Arm verdicts**: `cost_base` ✓, `cost_taker` ✓, `cost_taker_funding` ✓ exist on disk at the convention `c25_decision_verdict_<arm>_<TS>` name. Still missing: `cost_stress`.
 - [x] **Consolidated verdict exists**: `c25_decision_verdict_CONSOLIDATED_20261119T045500Z.json` PRESENT (written by the runner after primary + fidelity arms completed).
 
-> Note: until the runner regenerates convention-named verdicts, `status_c25.sh` / `verify_c25`
-> will still list `verdict:cost_base` / `verdict:cost_taker` as missing. That is EXPECTED and
-> self-heals as the running fixed runner re-derives convention names from existing checkpoints
-> (minutes, no recompute). Do NOT treat it as a new integrity failure and do NOT force/rename anything
-> mid-run.
+> Note: until the runner regenerates convention-named verdicts, `status_c25.sh` / `verify_c25` will still list `verdict:cost_base` / `verdict:cost_taker` as missing. That is EXPECTED and self-heals as the running fixed runner re-derives convention names from existing checkpoints (minutes, no recompute). Do NOT treat it as a new integrity failure and do NOT force/rename anything mid-run.
 
 ---
 
@@ -182,9 +114,7 @@ Repeat until the probe flips to `PROBE_AND_LAUNCH_C27` (C25+C26 PASS) or `FIX_*_
 
 ### If probe says `ACTION: RESUME_C25` (runner dead / fresh CI job)
 
-> Only if the runner has died (fresh CI job like this session started from, or after the current
-> process exits and the gate is still PENDING). Do NOT run this while the runner is ALIVE — a
-> duplicate runner is a rule-4 violation.
+> Only if the runner has died (fresh CI job like this session started from, or after the current process exits and the gate is still PENDING). Do NOT run this while the runner is ALIVE — a duplicate runner is a rule-4 violation.
 
 ```bash
 background_process start command="bash scripts/run_c25_durable.sh" persistent=true
@@ -201,8 +131,7 @@ PYTHONPATH=. .venv/bin/python scripts/probe_c27_venue_acquisition.py
 
 ### If probe says `ACTION: FIX_C25_INTEGRITY` or `FIX_C26_INTEGRITY`
 
-Run the named `verify_*` script, fix ONLY the failing integrity condition, never force PASS, never
-relax floors, never edit the prereg.
+Run the named `verify_*` script, fix ONLY the failing integrity condition, never force PASS, never relax floors, never edit the prereg.
 
 ---
 
@@ -272,7 +201,7 @@ relax floors, never edit the prereg.
 - Checkpoint files in `research_state/` enable exact resume after environment loss; intra-cell draw chunks (`c25_draw_ckpts/`) resume bit-identically (~5 min max loss).
 - All timestamps UTC. C25 `TS=20261119T045500Z`, C26 `TS=20261119T121500Z`.
 - C24 d15 reference: `c24_decision_verdict_d15_20261119T013154Z.json` (venue_totals for cost_base anchor).
-- **Current runner state (23:01:55Z):** ALIVE — durable runner (persistent bgp launcher → bash → python pid 2885 → exactly 4 saturated workers pids 59653–59656 ~92–94% CPU executing `run_c25_cost_fidelity_campaign.py --jobs 4 --resume`; workers rotate on cell completion — re-derive with `ps`/`status_c25.sh`, never copy). `cost_taker_funding` 7/16 complete + 9 deleted-and-queued for full re-run to the 20k draw floor on the next runner launch; `cost_stress` 5/16 complete (in-flight `cost_stress_binance_um_2024`; remaining non-okx cells pending). 20 real cells remaining; 8 okx cells skipped UNAVAILABLE_FUNDING. Pacing ~1.6 h/cell, wake_after=8h. Anchor EXACT OK 16/16. Arm verdicts `cost_base` + `cost_taker` + `cost_taker_funding` exist at convention name; `cost_stress` still missing; consolidated verdict PRESENT. C25 gate PENDING (no FAIL conditions). draw_chunks_on_disk=40 (stable across this session's completed 540 s bounded wait + re-probe; 32→40 advancement confirmed in the prior window — forward progress, no regression). **Next session: do NOT relaunch while ALIVE — re-probe with `next_c25_action.sh`, then keep alive with bounded waits + re-probes until the gate flips.**
+- **Current runner state (23:03:14Z):** ALIVE — durable runner (persistent bgp launcher → bash → python pid 2885 → exactly 4 saturated workers pids 59653–59656 ~90% CPU executing `run_c25_cost_fidelity_campaign.py --jobs 4 --resume`; workers rotate on cell completion — re-derive with `ps`/`status_c25.sh`, never copy). `cost_taker_funding` 7/16 complete + 9 deleted-and-queued for full re-run to the 20k draw floor on the next runner launch; `cost_stress` 5/16 complete (in-flight `cost_stress_binance_um_2024`; remaining non-okx cells pending). 20 real cells remaining; 8 okx cells skipped UNAVAILABLE_FUNDING. Pacing ~1.6 h/cell, wake_after=8h. Anchor EXACT OK 16/16. Arm verdicts `cost_base` + `cost_taker` + `cost_taker_funding` exist at convention name; `cost_stress` still missing; consolidated verdict PRESENT. C25 gate PENDING (no FAIL conditions). draw_chunks_on_disk=40 (stable across this session's bounded wait + re-probe; 32→40 advancement confirmed in the prior window — forward progress, no regression). **Next session: do NOT relaunch while ALIVE — re-probe with `next_c25_action.sh`, then keep alive with bounded waits + re-probes until the gate flips.**
 
 ---
 
@@ -302,11 +231,8 @@ relax floors, never edit the prereg.
 | C31 | Placebo portfolio stress | TBD | TBD | `verify_c31_focus_campaign.py` | 20261121T052233Z |
 | C32 | Final consolidated adjudication | TBD | TBD | `verify_c32_focus_campaign.py` | 20261121T061508Z |
 
-**Pre-built & ready (re-verified 2026-11-28T23:01:55Z — no "no authorized work" escape exists):** every campaign C25–C32 already has its prereg (`research_state/c{N}_prereg_*.{json,md}`), durable launcher (`scripts/run_c{N}_durable.sh`), runner (`scripts/run_c{N}_*.py`), and acceptance gate (`scripts/verify_c{N}_focus_campaign.py`) on disk — all confirmed present through C32. The heavy-work queue is fully loaded through C32; a future agent that claims "nothing to do" is violating rule 7.
+**Pre-built & ready (re-verified 2026-11-28T23:03:14Z — no "no authorized work" escape exists):** every campaign C25–C32 already has its prereg (`research_state/c{N}_prereg_*.{json,md}`), durable launcher (`scripts/run_c{N}_durable.sh`), runner (`scripts/run_c{N}_*.py`), and acceptance gate (`scripts/verify_c{N}_focus_campaign.py`) on disk — all confirmed present through C32. The heavy-work queue is fully loaded through C32; a future agent that claims "nothing to do" is violating rule 7.
 
 ---
 
-**This handoff is the single source of truth for the next session. Do not substitute lighter work,
-parameter searches, or "no authorized work" declarations. Run `next_c25_action.sh` first and obey its
-ACTION line. The only valid heavy action is keeping the durable runner alive; then keep
-it alive with bounded waits + re-probes until the gate flips.**
+**This handoff is the single source of truth for the next session. Do not substitute lighter work, parameter searches, or "no authorized work" declarations. Run `next_c25_action.sh` first and obey its ACTION line. The only valid heavy action is keeping the durable runner alive; then keep it alive with bounded waits + re-probes until the gate flips.**
