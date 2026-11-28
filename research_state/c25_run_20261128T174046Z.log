@@ -72,3 +72,4 @@
 [done] cost_stress binance_um 2023 pnl=-3865484.84
 [run] cost_stress binance_um 2024
 [census] Binance UM: events=312 signal_pass=140 trades=55 matched=55 unexplained=67
+[episode] cost_stress binance_um 2024: trades=55 pnl=-2644707.39 perm_p=0.9544242668142261
