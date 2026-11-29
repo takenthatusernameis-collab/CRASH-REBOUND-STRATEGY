@@ -1,4 +1,4 @@
-# Agent Handoff — POINTER ONLY (2026-11-29T01:58:39Z)
+# Agent Handoff — POINTER ONLY (2026-11-29T02:01:30Z)
 
 This file is not a source of truth and intentionally contains no campaign state.
 
