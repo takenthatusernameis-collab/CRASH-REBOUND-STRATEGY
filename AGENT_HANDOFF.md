@@ -1,4 +1,4 @@
-# AGENT HANDOFF — POINTER ONLY (refreshed 2026-11-29T14:44:21Z)
+# AGENT HANDOFF — POINTER ONLY (refreshed 2026-11-29T15:16:17Z)
 
 The single durable handoff and binding initial task message is `HANDOFF.md`. Read Section 1 there first.
 
