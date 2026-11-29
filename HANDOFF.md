@@ -2,14 +2,14 @@
 
 **Repository:** CRASH-REBOUND-STRATEGY
 **Working Directory:** /home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY
-**Handoff timestamp:** 2026-11-29T06:27:36Z — state independently re-derived this session at 2026-11-29T08:37:50Z via `bash scripts/next_c25_action.sh` (run twice, 540s bounded wait between) + `bash scripts/check_c25_anchor.sh` + `ps`/`pgrep` + `bash scripts/status_c25.sh` + C25–C32 queue check + `.venv` check.
+**Handoff timestamp:** 2026-11-29T06:27:36Z — state independently re-derived this session at 2026-11-29T08:42:04Z via `bash scripts/next_c25_action.sh` + `bash scripts/check_c25_anchor.sh` + `ps`/`pgrep` + `bash scripts/status_c25.sh` + C25–C32 queue check + `.venv` check.
 
 This file is the SINGLE durable handoff and the binding timestamped initial task message.
 `AGENT_HANDOFF.md` and `INITIAL_TASK_MESSAGE.md` are pointers only. If anything disagrees with this file, this file wins. Re-derive all runner/gate/progress/pacing state with `bash scripts/next_c25_action.sh` — never trust numbers copied into any file.
 
 ---
 
-## 1. BINDING INITIAL TASK MESSAGE (timestamped 2026-11-29T07:39:09Z)
+## 1. BINDING INITIAL TASK MESSAGE (timestamped 2026-11-29T08:42:04Z)
 
 **Repository priority (inferred from repo name `CRASH-REBOUND-STRATEGY`): finish the C25 cost-&-funding-fidelity campaign, then walk the C24→C25→C26→…→C32 sequential adjudication chain. Nothing is authorized ahead of C25.**
 
