@@ -2,14 +2,14 @@
 
 **Repository:** CRASH-REBOUND-STRATEGY
 **Working Directory:** /home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY
-**Handoff timestamp:** 2026-11-29T16:56:37Z — state independently re-verified this session at 2026-11-29T16:56:16Z via `bash scripts/next_c25_action.sh` → `ACTION: NONE_RUNNER_ALIVE` (runner ALIVE, gate PENDING, anchor OK, 15 cells remaining, 21 draw chunks on disk, actively writing `cost_taker_funding/mexc/2024` perm chunk 16 @16:52; pacing `wake_after=8h`). Exactly ONE runner tree (launcher pid 16111 → python 16118 → 4 workers 45064-45067 saturating nproc=4; `pgrep -af run_c25` clean, no duplicate). `check_queue_readiness.sh` prints `QUEUE READY` (C25–C32 fully loaded). No duplicate/stray handoff files — `HANDOFF.md` is the only source of truth; `AGENT_HANDOFF.md` and `INITIAL_TASK_MESSAGE.md` are pointers only. Working tree clean.
+**Handoff timestamp:** 2026-11-29T17:03:11Z — state independently re-verified this session at 2026-11-29T17:03:11Z via `bash scripts/next_c25_action.sh` → `ACTION: NONE_RUNNER_ALIVE` (runner ALIVE, gate PENDING, anchor OK, 15 cells remaining, 23 draw chunks on disk, in-flight `cost_stress_binance_um_2025`; pacing `wake_after=8h`). Exactly ONE runner tree saturating nproc=4. `check_queue_readiness.sh` prints `QUEUE READY` (C25–C32 fully loaded). No duplicate/stray handoff files — `HANDOFF.md` is the only source of truth; `AGENT_HANDOFF.md` and `INITIAL_TASK_MESSAGE.md` are pointers only. Working tree clean.
 
 This file is the SINGLE durable handoff and the binding timestamped initial task message.
 `AGENT_HANDOFF.md` and `INITIAL_TASK_MESSAGE.md` are pointers only. If anything disagrees with this file, this file wins. Re-derive all runner/gate/progress/pacing state with `bash scripts/next_c25_action.sh` — never trust numbers copied into any file.
 
 ---
 
-## 1. BINDING INITIAL TASK MESSAGE (timestamped 2026-11-29T16:56:37Z)
+## 1. BINDING INITIAL TASK MESSAGE (timestamped 2026-11-29T17:03:11Z)
 
 **Repository priority (inferred from repo name `CRASH-REBOUND-STRATEGY`): finish the C25 cost-&-funding-fidelity campaign, then walk the C24→C25→C26→…→C32 sequential adjudication chain. Nothing is authorized ahead of C25.**
 
