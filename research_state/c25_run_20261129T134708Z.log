@@ -45,3 +45,9 @@
 [run] cost_taker_funding binance_um 2026YTD
 [census] Binance UM: events=226 signal_pass=86 trades=32 matched=32 unexplained=37
 [episode] cost_taker_funding binance_um 2026YTD: trades=32 pnl=-1710551.07 perm_p=1.0
+[placebo] cost_taker_funding binance_um 2026YTD: pool=86 choose=32 runs=2000 p_ge=1.0
+[battery] Binance UM: total=-1710551.07 trades=32 legs=['buy'] episodes=10
+[done] cost_taker_funding binance_um 2026YTD pnl=-1710551.07
+[resume] cost_taker_funding mexc 2023
+[run] cost_taker_funding mexc 2024
+[census] MEXC: events=314 signal_pass=124 trades=50 matched=50 unexplained=58
