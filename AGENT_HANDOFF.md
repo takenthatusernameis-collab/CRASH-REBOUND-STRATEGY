@@ -1,5 +1,5 @@
-# Agent Handoff — POINTER ONLY (refreshed 2026-11-29T12:39:36Z)
+# AGENT HANDOFF — POINTER ONLY (refreshed 2026-11-29T13:54:22Z)
 
-This file is not a source of truth and intentionally contains no campaign state.
+The single durable handoff and binding initial task message is `HANDOFF.md`. Read Section 1 there first.
 
-Read `HANDOFF.md` first. It is the single durable handoff and the binding timestamped initial task message for the next agentic session. `INITIAL_TASK_MESSAGE.md` is also a pointer only. Re-derive all runner, gate, progress, and pacing state with `bash scripts/next_c25_action.sh`; do not use stale values from any pointer file.
+This file intentionally contains no campaign state. If anything disagrees with `HANDOFF.md`, that file wins. Re-derive runner, gate, progress, and pacing state with `bash scripts/next_c25_action.sh`.
