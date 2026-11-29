@@ -37,3 +37,5 @@
 [run] cost_taker_funding binance_um 2023
 [census] Binance UM: events=342 signal_pass=143 trades=61 matched=61 unexplained=77
 [episode] cost_taker_funding binance_um 2023: trades=61 pnl=-3857078.41 perm_p=1.0
+[placebo] cost_taker_funding binance_um 2023: pool=143 choose=61 runs=2000 p_ge=1.0
+refusing to overwrite existing artifact /home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY/research_state/c25_cost_taker_funding_binance_um_2023_fold_battery_20261119T045500Z.json
