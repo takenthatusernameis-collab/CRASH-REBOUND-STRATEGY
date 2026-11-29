@@ -2,14 +2,14 @@
 
 **Repository:** CRASH-REBOUND-STRATEGY
 **Working Directory:** /home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY
-**Handoff timestamp:** 2026-11-29T17:47:20Z — state independently re-verified this session at 2026-11-29T17:47:12Z via `bash scripts/next_c25_action.sh` → `ACTION: NONE_RUNNER_ALIVE` (runner ALIVE, gate PENDING, anchor OK, 15 cells remaining, 31 draw chunks on disk and growing, in-flight `cost_stress_binance_um_2025`; pacing `wake_after=8h`). Exactly ONE runner tree saturating nproc=4 (launcher 16104 → 16111 → main 16118 → workers 55078-55081). `check_queue_readiness.sh` prints `QUEUE READY` (C25–C32 fully loaded). No duplicate/stray handoff files — `HANDOFF.md` is the only source of truth; `AGENT_HANDOFF.md` and `INITIAL_TASK_MESSAGE.md` are pointers only. Working tree clean; last commit is a live C25 draw-chunk checkpoint.
+**Handoff timestamp:** 2026-11-29T17:48:30Z — state independently re-verified this session at 2026-11-29T17:48:30Z via `bash scripts/next_c25_action.sh` → `ACTION: NONE_RUNNER_ALIVE` (runner ALIVE, gate PENDING, anchor OK, 15 cells remaining, 31 draw chunks on disk and growing, in-flight `cost_stress_binance_um_2025`; pacing `wake_after=8h`). Exactly ONE runner tree saturating nproc=4 (launcher 16104 → 16111 → main 16118 → workers 55078-55081). `check_queue_readiness.sh` prints `QUEUE READY` (C25–C32 fully loaded). No duplicate/stray handoff files — `HANDOFF.md` is the only source of truth; `AGENT_HANDOFF.md` and `INITIAL_TASK_MESSAGE.md` are pointers only. Working tree clean; last commit is a live C25 draw-chunk checkpoint.
 
 This file is the SINGLE durable handoff and the binding timestamped initial task message.
 `AGENT_HANDOFF.md` and `INITIAL_TASK_MESSAGE.md` are pointers only. If anything disagrees with this file, this file wins. Re-derive all runner/gate/progress/pacing state with `bash scripts/next_c25_action.sh` — never trust numbers copied into any file.
 
 ---
 
-## 1. BINDING INITIAL TASK MESSAGE (timestamped 2026-11-29T17:47:20Z)
+## 1. BINDING INITIAL TASK MESSAGE (timestamped 2026-11-29T17:48:30Z)
 
 **Repository priority (inferred from repo name `CRASH-REBOUND-STRATEGY`): finish the C25 cost-&-funding-fidelity campaign, then walk the C24→C25→C26→…→C32 sequential adjudication chain. Nothing is authorized ahead of C25.**
 
@@ -165,7 +165,7 @@ Every campaign C25–C32 already has its prereg (`research_state/c{N}_prereg_*.{
 - All timestamps UTC. C25 `TS=20261119T045500Z`, C26 `TS=20261119T121500Z`.
 - C24 d15 reference: `c24_decision_verdict_d15_20261119T013154Z.json` (venue_totals for cost_base anchor).
 - Do NOT recreate any second full handoff (e.g. `HANDOFF_NEXT_SESSION.md`, `NEXT_SESSION_TASK.md`, `HANDOFF_2026*.md`) — a second source of truth is a bottleneck. Only `HANDOFF.md` + the two pointers may exist.
-- **Next session entry (2026-11-29T17:47:20Z):** run `bash scripts/next_c25_action.sh` first. It will print `ACTION: NONE_RUNNER_ALIVE` (runner ALIVE, gate PENDING). Obey: `bash scripts/check_c25_anchor.sh`, then bounded wait `bash -c 'sleep 540; bash scripts/next_c25_action.sh'` (540s < 900s idle timeout). Repeat until probe flips to `PROBE_AND_LAUNCH_C27` (C25+C26 PASS) or `FIX_*_INTEGRITY`. Do not end session before bounded wait completes. Do not relaunch, kill, start C26/C27, or add CPU work.
+- **Next session entry (2026-11-29T17:48:30Z):** run `bash scripts/next_c25_action.sh` first. It will print `ACTION: NONE_RUNNER_ALIVE` (runner ALIVE, gate PENDING). Obey: `bash scripts/check_c25_anchor.sh`, then bounded wait `bash -c 'sleep 540; bash scripts/next_c25_action.sh'` (540s < 900s idle timeout). Repeat until probe flips to `PROBE_AND_LAUNCH_C27` (C25+C26 PASS) or `FIX_*_INTEGRITY`. Do not end session before bounded wait completes. Do not relaunch, kill, start C26/C27, or add CPU work.
 
 **This handoff is the single source of truth. Run `next_c25_action.sh` first and obey its ACTION line. The only valid heavy action is keeping the durable runner alive with bounded waits + re-probes until the gate flips.**
 
