@@ -2,14 +2,14 @@
 
 **Repository:** CRASH-REBOUND-STRATEGY
 **Working Directory:** /home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY
-**Handoff timestamp:** 2026-11-29T06:27:36Z — state independently re-derived this session at 2026-11-29T06:29:02Z via `bash scripts/next_c25_action.sh` + `ps`/`pgrep` + `bash scripts/check_c25_anchor.sh` + C25–C32 queue check + runner-log tail + `.venv` check.
+**Handoff timestamp:** 2026-11-29T06:27:36Z — state independently re-derived this session at 2026-11-29T07:37:54Z via `bash scripts/next_c25_action.sh` + `ps`/`pgrep` + `bash scripts/check_c25_anchor.sh` + C25–C32 queue check + runner-log tail + `.venv` check.
 
 This file is the SINGLE durable handoff and the binding timestamped initial task message.
 `AGENT_HANDOFF.md` and `INITIAL_TASK_MESSAGE.md` are pointers only. If anything disagrees with this file, this file wins. Re-derive all runner/gate/progress/pacing state with `bash scripts/next_c25_action.sh` — never trust numbers copied into any file.
 
 ---
 
-## 1. BINDING INITIAL TASK MESSAGE (timestamped 2026-11-29T06:29:02Z)
+## 1. BINDING INITIAL TASK MESSAGE (timestamped 2026-11-29T07:37:54Z)
 
 **Repository priority (inferred from repo name `CRASH-REBOUND-STRATEGY`): finish the C25 cost-&-funding-fidelity campaign, then walk the C24→C25→C26→…→C32 sequential adjudication chain. Nothing is authorized ahead of C25.**
 
@@ -19,8 +19,8 @@ This file is the SINGLE durable handoff and the binding timestamped initial task
 - `ACTION: NONE_RUNNER_ALIVE` — runner ALIVE: `run_c25_durable.sh` wrapper + exactly 4 saturated workers (PIDs rotate on cell completion; re-derive with `ps`/`status_c25.sh`) executing `run_c25_cost_fidelity_campaign.py --jobs 4 --resume` at ~96% CPU. One runner tree only (no duplicate).
 - C25 ACCEPTANCE: **PENDING** (no FAIL conditions). C26 ACCEPTANCE: **PENDING**.
 - Anchor **OK** — `cost_base` reproduces C24 d15 exactly across okx/binance_um/mexc/bitget (16/16 cells EXACT); C25 safe to continue.
-- Progress: `real_cells_remaining=18`, `skipped_unavailable_funding=8`, `draw_chunks_on_disk=34` (rising — forward progress proven live). In-flight cell: `cost_stress_binance_um_2025` (trust the runner log / gate for the live value).
-- Exactly ONE runner process tree (no duplicate). Heavy-work queue C25–C32 fully loaded (launcher+gate+prereg+runner present for every campaign). No blocked/inefficient peers; C26–C32 are blocked only by the sequential C25 gate (by design, not a session bottleneck).
+- Progress: `real_cells_remaining=18`, `skipped_unavailable_funding=8`, `draw_chunks_on_disk=40` (rising — forward progress proven live; 39→40 across this session's re-probe). In-flight cell: `cost_stress_binance_um_2025` (trust the runner log / gate for the live value).
+- Exactly ONE runner process tree (no duplicate). Heavy-work queue C25–C32 fully loaded (launcher+gate+prereg+runner present for every campaign). No blocked/inefficient peers; C26–C32 are blocked only by the sequential C25 gate (by design, not a session bottleneck). No bottleneck removal needed — the single sequential gate is the only dependency and it is working as designed.
 - The C25 resume deadlock (stale `fold_battery` vs deleted checkpoint) is **FIXED** in `_fold()` and present on disk (`scripts/run_c25_cost_fidelity_campaign.py:401-409`, `battery_path.unlink()` before regeneration). If the runner ever dies with `refusing to overwrite … fold_battery`, just relaunch `bash scripts/run_c25_durable.sh` — do NOT delete checkpoints or edit the prereg.
 
 ---
