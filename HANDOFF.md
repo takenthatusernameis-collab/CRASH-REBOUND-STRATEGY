@@ -2,21 +2,21 @@
 
 **Repository:** CRASH-REBOUND-STRATEGY
 **Working Directory:** /home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY
-**Handoff timestamp:** 2026-11-29T09:43:15Z — state independently re-derived this session at 2026-11-29T09:43:15Z (post probe + anchor) via `bash scripts/next_c25_action.sh` → `ACTION: NONE_RUNNER_ALIVE` + `bash scripts/check_c25_anchor.sh` → ANCHOR OK + `bash scripts/status_c25.sh` + `bash scripts/check_queue_readiness.sh` + `.venv/bin/python scripts/verify_c25_focus_campaign.py` + `ps`/`nproc`/`uptime` (single runner tree master PID 3430 + exactly 4 saturated workers PIDs 35561–35564 at ~95% CPU on a 4-core box, load ~6.6; runner ALIVE with forward progress — cost_taker_funding 9/16, cost_stress 6/16, draw_chunks 8/40 on disk for in-flight `cost_stress_binance_um_2025` — durability re-proven) + C25–C32 prereg/launcher/gate/test presence check (`QUEUE READY`) + `.venv` check + stray-handoff check (only `HANDOFF.md` + 2 pointers exist; no duplicate runner).
+**Handoff timestamp:** 2026-11-29T09:45:25Z — state independently re-derived this session at 2026-11-29T09:45:25Z (post probe + anchor) via `bash scripts/next_c25_action.sh` → `ACTION: NONE_RUNNER_ALIVE` + `bash scripts/check_c25_anchor.sh` → ANCHOR OK + `bash scripts/status_c25.sh` + `bash scripts/check_queue_readiness.sh` + `.venv/bin/python scripts/verify_c25_focus_campaign.py` + `ps`/`nproc`/`uptime` (single runner tree master PID 3430 + exactly 4 saturated workers PIDs 35561–35564 at ~92% CPU on a 4-core box, load ~6.2; runner ALIVE with forward progress — cost_taker_funding 9/16, cost_stress 6/16, draw_chunks 8/40 on disk for in-flight `cost_stress_binance_um_2025` — durability re-proven) + C25–C32 prereg/launcher/gate/test presence check (`QUEUE READY`) + `.venv` check + stray-handoff check (only `HANDOFF.md` + 2 pointers exist; no duplicate runner).
 
 This file is the SINGLE durable handoff and the binding timestamped initial task message.
 `AGENT_HANDOFF.md` and `INITIAL_TASK_MESSAGE.md` are pointers only. If anything disagrees with this file, this file wins. Re-derive all runner/gate/progress/pacing state with `bash scripts/next_c25_action.sh` — never trust numbers copied into any file.
 
 ---
 
-## 1. BINDING INITIAL TASK MESSAGE (timestamped 2026-11-29T09:41:38Z)
+## 1. BINDING INITIAL TASK MESSAGE (timestamped 2026-11-29T09:45:25Z)
 
 **Repository priority (inferred from repo name `CRASH-REBOUND-STRATEGY`): finish the C25 cost-&-funding-fidelity campaign, then walk the C24→C25→C26→…→C32 sequential adjudication chain. Nothing is authorized ahead of C25.**
 
 **Your one job this session:** run `bash scripts/next_c25_action.sh` FIRST, obey its single `ACTION:` line, and keep the one durable C25 runner alive with bounded waits + re-probes until the C25 gate flips to `PASS`. Do NOT relaunch/kill the runner, do NOT start C26/C27, and do NOT substitute lighter work or declare "no authorized work" — keeping the one durable runner alive IS the heavy work.
 
 **Verified state at handoff time (re-derive, do not copy):**
-- `ACTION: NONE_RUNNER_ALIVE` — runner ALIVE: `run_c25_durable.sh` wrapper + exactly 4 saturated workers (PIDs 35561–35564 this session; master PID 3430; PIDs rotate on cell completion; re-derive with `ps`/`status_c25.sh`) executing `run_c25_cost_fidelity_campaign.py --jobs 4 --resume` at ~95% CPU. One runner tree only (no duplicate).
+- `ACTION: NONE_RUNNER_ALIVE` — runner ALIVE: `run_c25_durable.sh` wrapper + exactly 4 saturated workers (PIDs 35561–35564 this session; master PID 3430; PIDs rotate on cell completion; re-derive with `ps`/`status_c25.sh`) executing `run_c25_cost_fidelity_campaign.py --jobs 4 --resume` at ~92% CPU. One runner tree only (no duplicate).
 - C25 ACCEPTANCE: **PENDING** (no FAIL conditions). C26 ACCEPTANCE: **PENDING**.
 - Anchor **OK** — `cost_base` reproduces C24 d15 exactly across okx/binance_um/mexc/bitget (16/16 cells EXACT); C25 safe to continue.
 - Progress: `real_cells_remaining=17`, `skipped_unavailable_funding=8`, `draw_chunks_on_disk=8` (8/40 in-flight for `cost_stress_binance_um_2025`; `cost_taker_funding` 9/16 — advanced 8→9/16 over the prior interval and 4 workers held at ~95% CPU this interval, so forward progress is live), in-flight cell `cost_stress_binance_um_2025` (trust the runner log / gate for the live value). Completed arms: cost_base 16/16, cost_taker 16/16; cost_taker_funding 9/16 (tail pending); cost_stress 6/16 (tail pending). Arm verdicts present for cost_base/cost_taker/cost_taker_funding; `cost_stress` verdict still missing (written only after its cells complete). Consolidated verdict PRESENT. Pacing `wake_after=8h` (>6 cells left; 4 saturated cores at ~1.6 h/cell).
@@ -165,6 +165,6 @@ Every campaign C25–C32 already has its prereg (`research_state/c{N}_prereg_*.{
 - All timestamps UTC. C25 `TS=20261119T045500Z`, C26 `TS=20261119T121500Z`.
 - C24 d15 reference: `c24_decision_verdict_d15_20261119T013154Z.json` (venue_totals for cost_base anchor).
 - Do NOT recreate any second full handoff (e.g. `HANDOFF_NEXT_SESSION.md`, `NEXT_SESSION_TASK.md`, `HANDOFF_2026*.md`) — a second source of truth is a bottleneck. Only `HANDOFF.md` + the two pointers may exist.
-- **Next session entry:** run `bash scripts/next_c25_action.sh` first. It will print `ACTION: NONE_RUNNER_ALIVE` (runner still alive). Obey: run `bash scripts/check_c25_anchor.sh`, then bounded wait `bash -c 'sleep 540; bash scripts/next_c25_action.sh'` (540s < 900s idle timeout). Repeat until probe flips to `PROBE_AND_LAUNCH_C27` (C25+C26 PASS) or `FIX_*_INTEGRITY`. Do not end session before bounded wait completes. Do not relaunch, kill, start C26/C27, or add CPU work.
+- **Next session entry (2026-11-29T09:45:25Z):** run `bash scripts/next_c25_action.sh` first. It will print `ACTION: NONE_RUNNER_ALIVE` (runner still alive). Obey: run `bash scripts/check_c25_anchor.sh`, then bounded wait `bash -c 'sleep 540; bash scripts/next_c25_action.sh'` (540s < 900s idle timeout). Repeat until probe flips to `PROBE_AND_LAUNCH_C27` (C25+C26 PASS) or `FIX_*_INTEGRITY`. Do not end session before bounded wait completes. Do not relaunch, kill, start C26/C27, or add CPU work.
 
 **This handoff is the single source of truth. Run `next_c25_action.sh` first and obey its ACTION line. The only valid heavy action is keeping the durable runner alive; then keep it alive with bounded waits + re-probes until the gate flips.**
