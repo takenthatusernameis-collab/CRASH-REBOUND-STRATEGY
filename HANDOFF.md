@@ -2,14 +2,14 @@
 
 **Repository:** CRASH-REBOUND-STRATEGY
 **Working Directory:** /home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY
-**Handoff timestamp:** 2026-11-29T13:42:58Z — state independently re-derived this session at 2026-11-29T13:42:58Z via `bash scripts/next_c25_action.sh` → `ACTION: RESUME_C25` (runner NOT ALIVE; `.venv` missing = fresh CI job) + `bash scripts/status_c25.sh` → RUNNER NOT ALIVE, real_cells_remaining=17, draw_chunks_on_disk=17, cost_base 16/16, cost_taker 16/16, cost_taker_funding 9/16, cost_stress 6/16, in-flight cell `cost_stress_binance_um_2025`; anchor OK (cost_base reproduces C24 d15 exactly); gate C25 PENDING (no venv) + `bash scripts/check_queue_readiness.sh` → `QUEUE READY` (C25–C32 all built). No duplicate runner (pgrep clean); board empty; nproc=4.
+**Handoff timestamp:** 2026-11-29T13:47:00Z — state independently re-derived this session at 2026-11-29T13:47:00Z via `bash scripts/next_c25_action.sh` → `ACTION: RESUME_C25` (runner NOT ALIVE; `.venv` missing = fresh CI job) + `bash scripts/status_c25.sh` → RUNNER NOT ALIVE, real_cells_remaining=17, draw_chunks_on_disk=17, cost_base 16/16, cost_taker 16/16, cost_taker_funding 9/16, cost_stress 6/16, in-flight cell `cost_stress_binance_um_2025`; anchor OK (cost_base reproduces C24 d15 exactly); gate C25 PENDING (no venv) + `bash scripts/check_queue_readiness.sh` → `QUEUE READY` (C25–C32 all built). No duplicate runner (pgrep clean); board empty; nproc=4.
 
 This file is the SINGLE durable handoff and the binding timestamped initial task message.
 `AGENT_HANDOFF.md` and `INITIAL_TASK_MESSAGE.md` are pointers only. If anything disagrees with this file, this file wins. Re-derive all runner/gate/progress/pacing state with `bash scripts/next_c25_action.sh` — never trust numbers copied into any file.
 
 ---
 
-## 1. BINDING INITIAL TASK MESSAGE (timestamped 2026-11-29T13:42:58Z)
+## 1. BINDING INITIAL TASK MESSAGE (timestamped 2026-11-29T13:47:00Z)
 
 **Repository priority (inferred from repo name `CRASH-REBOUND-STRATEGY`): finish the C25 cost-&-funding-fidelity campaign, then walk the C24→C25→C26→…→C32 sequential adjudication chain. Nothing is authorized ahead of C25.**
 
@@ -165,6 +165,6 @@ Every campaign C25–C32 already has its prereg (`research_state/c{N}_prereg_*.{
 - All timestamps UTC. C25 `TS=20261119T045500Z`, C26 `TS=20261119T121500Z`.
 - C24 d15 reference: `c24_decision_verdict_d15_20261119T013154Z.json` (venue_totals for cost_base anchor).
 - Do NOT recreate any second full handoff (e.g. `HANDOFF_NEXT_SESSION.md`, `NEXT_SESSION_TASK.md`, `HANDOFF_2026*.md`) — a second source of truth is a bottleneck. Only `HANDOFF.md` + the two pointers may exist.
-- **Next session entry (2026-11-29T13:42:58Z):** run `bash scripts/next_c25_action.sh` first. It will print `ACTION: RESUME_C25` (runner dead, `.venv` missing). Obey: `background_process start command="bash scripts/run_c25_durable.sh" persistent=true`, then `bash scripts/status_c25.sh`. Once the runner is alive, bounded wait `bash -c 'sleep 540; bash scripts/next_c25_action.sh'` (540s < 900s idle timeout). Repeat until probe flips to `PROBE_AND_LAUNCH_C27` (C25+C26 PASS) or `FIX_*_INTEGRITY`. Do not end session before bounded wait completes. Do not relaunch, kill, start C26/C27, or add CPU work.
+- **Next session entry (2026-11-29T13:47:00Z):** run `bash scripts/next_c25_action.sh` first. It will print `ACTION: RESUME_C25` (runner dead, `.venv` missing). Obey: `background_process start command="bash scripts/run_c25_durable.sh" persistent=true`, then `bash scripts/status_c25.sh`. Once the runner is alive, bounded wait `bash -c 'sleep 540; bash scripts/next_c25_action.sh'` (540s < 900s idle timeout). Repeat until probe flips to `PROBE_AND_LAUNCH_C27` (C25+C26 PASS) or `FIX_*_INTEGRITY`. Do not end session before bounded wait completes. Do not relaunch, kill, start C26/C27, or add CPU work.
 
 **This handoff is the single source of truth. Run `next_c25_action.sh` first and obey its ACTION line. The only valid heavy action is keeping the durable runner alive; then keep it alive with bounded waits + re-probes until the gate flips.**
