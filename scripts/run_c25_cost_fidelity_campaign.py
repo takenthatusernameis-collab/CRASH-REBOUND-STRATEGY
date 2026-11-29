@@ -396,9 +396,20 @@ def _fold(venue: str, arm: str, fid: str, jobs: int) -> Dict[str, Any]:
 
     episode = _episode(sv, census, cfg, arm, venue, fid, jobs)
     placebo = _placebo(sv, census, cfg, arm, venue, fid, jobs)
+    # A cell reaches here only when its checkpoint is absent (see the __main__ resume
+    # guard), i.e. it is being (re)computed from scratch. c20.run_battery refuses to
+    # overwrite an existing fold_battery artifact, so a stale battery left behind by a
+    # deleted/partial checkpoint would SystemExit-crash the entire runner (the C25
+    # resume deadlock). The battery is a deterministic function of the same frozen-
+    # config trades, so regenerating it is exact; drop the stale file first so
+    # --resume can complete the cell instead of dying on the overwrite guard.
+    battery_stem = _stem(f"{arm}_{venue}_{fid}", "fold_battery")
+    battery_path = STATE / f"{battery_stem}.json"
+    if battery_path.exists():
+        battery_path.unlink()
     battery = c20.run_battery(
         sv, campaign, episode or {"episode_block_bootstrap": {}},
-        _stem(f"{arm}_{venue}_{fid}", "fold_battery"))
+        battery_stem)
 
     ckpt = {
         "campaign": "C25",
