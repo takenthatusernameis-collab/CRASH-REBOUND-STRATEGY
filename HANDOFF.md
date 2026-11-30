@@ -1,4 +1,4 @@
-# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-11-30T05:34:17Z
+# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-11-30T05:36:46Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
 
@@ -7,7 +7,7 @@
 **Campaign Chain:** C24 → C25 → C26 → C27 → C28 → C29 → C30 → C31 → C32+.
 **Current Blocker:** C25 — **ACCEPTANCE: PENDING**, **12 real cells left** (8 more are instant `UNAVAILABLE_FUNDING` skips, not compute), **RUNNER ALIVE** (parent PID 2822 + 4 workers, `--jobs 4 --resume`; worker PIDs churn per cell — never hardcode them).
 
-> **RE-VERIFIED GROUND TRUTH (2026-11-30T05:34:17Z):** `bash scripts/next_c25_action.sh` → `RUNNER: ALIVE` / `ACTION: NONE_RUNNER_ALIVE`; `bash scripts/status_c25.sh` → 1 parent (PID 2822) + 4 workers (churn per cell — never hardcode), in-flight `cost_stress_binance_um_2025`; `scripts/session_gate.py` → **21/21 checks passed**; `scripts/verify_c25_focus_campaign.py` → 12 missing cells; `scripts/check_c25_anchor.sh` → `ANCHOR: OK` (cost_base reproduces C24 d15 exactly: okx 28469.71 / binance_um 47613.34 / mexc 38334.15 / bitget 30234.50). Load ~6.4 on 4 cores — box saturated. **PROGRESS SINCE 04:44:54Z: draw chunks 12/40 → 23/40 (+11 chunks, ~50 min) — the durable runner is the progress engine and is advancing; do NOT relaunch, do NOT kill, do NOT start C26/C27, do NOT add CPU work.** The runner already saturates the box; extra load only slows C25. Full C24→C32 chain verified present this session: every `run_c2X_durable.sh`, `verify_c2X_focus_campaign.py`, `run_c2X_campaign.py`, and `c2X_prereg_*.json` exists through C32 — no missing-script bottleneck.
+> **RE-VERIFIED GROUND TRUTH (2026-11-30T05:36:46Z):** `bash scripts/next_c25_action.sh` → `RUNNER: ALIVE` / `ACTION: NONE_RUNNER_ALIVE`; `bash scripts/status_c25.sh` → 1 parent (PID 2822) + 4 workers (churn per cell — never hardcode), in-flight `cost_stress_binance_um_2025`; `scripts/session_gate.py` → **21/21 checks passed**; `scripts/verify_c25_focus_campaign.py` → 12 missing cells; `scripts/check_c25_anchor.sh` → `ANCHOR: OK` (cost_base reproduces C24 d15 exactly: okx 28469.71 / binance_um 47613.34 / mexc 38334.15 / bitget 30234.50); `scripts/eta_c25.sh` → 44/56 real cells done + 8 skipped, median 1.20 h/cell, **ETA 16.2 h → ~2026-11-30T21:49:05Z** (conservative in-flight-aware 18.8 h → ~2026-12-01T00:25:39Z). Load ~6.3 on 4 cores — box saturated. **PROGRESS SINCE 05:34:17Z: draw chunks 23/40 → 24/40 (+1 chunk, ~2 min) — the durable runner is the progress engine and is advancing; do NOT relaunch, do NOT kill, do NOT start C26/C27, do NOT add CPU work.** The runner already saturates the box; extra load only slows C25. Full C24→C32 chain verified present this session: every `run_c2X_durable.sh`, `verify_c2X_focus_campaign.py`, `run_c2X_campaign.py`, and `c2X_prereg_*.json` exists through C32 — no missing-script bottleneck. In-flight cell already at 1.57 h (> median budget) — expected permutation variance; if RUNNER: ALIVE do NOT kill.
 
 ---
 
@@ -25,7 +25,7 @@
 | **C31** (forward-time holdout) | PRE_REGISTERED | Blocked on C30 PASS |
 | **C32** (next-venue beyond C27) | PRE_REGISTERED | Blocked on C31 PASS |
 
-**C25 Missing Cells (from `verify_c25_focus_campaign.py`, 2026-11-30T04:43:18Z):**
+**C25 Missing Cells (from `verify_c25_focus_campaign.py`, 2026-11-30T05:36:46Z):**
 ```
 cost_taker_funding/bitget/2025
 cost_taker_funding/bitget/2026YTD
@@ -40,7 +40,7 @@ cost_stress/bitget/2024
 cost_stress/bitget/2025
 cost_stress/bitget/2026YTD
 ```
-Progress: cost_base 16/16, cost_taker 16/16, cost_taker_funding 14/16, cost_stress 6/16. Draw chunks 23/40 on disk (in-flight `cost_stress_binance_um_2025`). Draw floors intact (boot=20000, perm=20000, placebo=2000). Anchor: `cost_base` reproduces C24 d15 exactly.
+Progress: cost_base 16/16, cost_taker 16/16, cost_taker_funding 14/16, cost_stress 6/16 (44/56 real cells done + 8 UNAVAILABLE_FUNDING skips). Draw chunks 24/40 on disk (in-flight `cost_stress_binance_um_2025`). Draw floors intact (boot=20000, perm=20000, placebo=2000; perm=None mid-cell is expected, not a violation). Anchor: `cost_base` reproduces C24 d15 exactly.
 
 ---
 
@@ -55,14 +55,12 @@ bash scripts/next_c25_action.sh
 
 Then branch on the single `ACTION:` line it prints:
 
-* **`ACTION: NONE_RUNNER_ALIVE`** (expected) → the persistent runner is the progress engine; the session's job is to *verify*, not to babysit. Do the cheap, non-CPU-competing checks, then do **one** pacing-matched bounded wait and end cleanly:
+* **`ACTION: NONE_RUNNER_ALIVE`** (expected) → the persistent runner is the progress engine; the session's job is to *verify*, not to babysit. Do the cheap, non-CPU-competing checks, then **end the session cleanly** (or schedule a re-check — see below). Do **NOT** busy-wait in-session:
   ```bash
   PYTHONPATH=. .venv/bin/python scripts/session_gate.py      # must stay 21/21
   bash scripts/check_c25_anchor.sh                           # must stay ANCHOR: OK
-  # One bounded wait matched to the script's own PACING line (wake_after), NOT a 9-min busy loop:
-  bash -c 'sleep 540; bash scripts/next_c25_action.sh'
   ```
-  If still `NONE_RUNNER_ALIVE` with cells remaining, **end the session** — the durable runner keeps computing across sessions. Do not spin for hours; the next session re-derives from scratch. (If your harness supports it, `schedule_wakeup`/`cron_create` a ~4h re-check instead of sleeping in-session.)
+  The runner's own PACING is `wake_after=8h` (12 cells left, ~1.35 h/cell, ETA ~16–19 h). If your harness supports it, `schedule_wakeup`/`cron_create` a re-check at the PACING `wake_after` (~8h) instead of sleeping in-session; otherwise **end the session** — the durable runner keeps computing across sessions and the next session re-derives from scratch. Do not spin for hours; do not `sleep 540` loops.
 
 * **`ACTION: RESUME_C25`** (runner `NOT ALIVE` with cells left) → resume durably, once:
   ```bash
@@ -141,15 +139,16 @@ PYTHONPATH=. .venv/bin/python scripts/session_gate.py                # global ev
 
 1. **Chain launched bare `python run_c2X_campaign.py` (dies at session end)** → FIXED: every campaign now launches via its `run_c2X_durable.sh` wrapper with `persistent=true`, surviving session/turn boundaries; wrappers self-bootstrap venv, guard duplicates, checkpoint every 500 draws.
 2. **Chain referenced `scripts/run_c26_campaign.py` which does NOT exist** → FIXED: the real C26 script is `run_c26_path_fidelity_campaign.py`, launched via `run_c26_durable.sh`. (A next session copying the old line would have crashed on C26.)
-3. **Stale handoff said "14 cells left" while 12 remain** → counts now come from `verify_c25_focus_campaign.py` / `next_c25_action.sh`, never a hardcoded number.
+3. **Stale handoff said "14 cells left" while 12 remain** → counts now come from `verify_c25_focus_campaign.py` / `next_c25_action.sh` / `eta_c25.sh`, never a hardcoded number.
 4. **Handoff hardcoded churning worker PIDs** → PIDs are re-derived via `status_c25.sh`; the handoff no longer pins them.
-5. **"sleep 540" busy-wait contradicted the 8h pacing** → do ONE pacing-matched bounded wait, then end; the persistent runner is the progress engine.
+5. **"sleep 540" busy-wait contradicted the 8h PACING** → REMOVED: `next_c25_action.sh` now emits END-cleanly-or-schedule_wakeup guidance matched to the real `wake_after`; the handoff no longer instructs an in-session 9-min sleep loop. The persistent runner is the progress engine.
 6. **Stale "runner dead" vs "runner alive" ambiguity** → `next_c25_action.sh` matches the explicit `NOT ALIVE` token first and never misreads it. Always run it first.
 7. **Runner died mid-cell** → `--resume` checkpoints every 500 draws; bit-identical resume (~5 min max loss/cell). Relaunch ONLY on `RESUME_C25`.
 8. **Missing venv on a fresh job** → `scripts/bootstrap_env.sh` auto-runs from the durable wrappers.
 9. **Duplicate runner guard** → `scripts/runner_alive.sh` prevents double-launch; verify with `bash scripts/status_c25.sh`.
-10. **Draw floors NOT reducible** → 20k bootstrap / 20k permutation / 2k placebo / 2k strata. `UNDERPOWERED` verdict if violated — no exceptions.
+10. **Draw floors NOT reducible** → 20k bootstrap / 20k permutation / 2k placebo / 2k strata. `UNDERPOWERED` verdict if violated — no exceptions. (`perm=None` mid-cell is in-progress, NOT a floor violation.)
 11. **Anchor verification MANDATORY** → fidelity arm must reproduce prior primary-arm PnL within ±1.0 before any primary cell runs.
+12. **In-flight cell read as "stuck"** → `eta_c25.sh` reports in-flight elapsed and warns not to kill an ALIVE runner whose cell exceeds the median budget (permutation variance is expected).
 
 ---
 
@@ -172,7 +171,7 @@ Same pattern propagates through C32 with axis-specific tokens (`C32_REOPENS_C1_C
 
 ---
 
-### SESSION GATE RESULT (2026-11-30T05:34:17Z)
+### SESSION GATE RESULT (2026-11-30T05:36:46Z)
 
 ```
 21/21 checks passed — DONE
@@ -200,4 +199,4 @@ Same pattern propagates through C32 with axis-specific tokens (`C32_REOPENS_C1_C
 | **Handoff** | **durable_handoff** | **PASS (this file records 21/21; Phase O 2026-11-13T23:38:47Z)** |
 
 ---
-*Generated 2026-11-30T05:34:17Z — this is the single durable initial task message for the next agentic work session. It supersedes the 04:44:54Z snapshot (same live state, fresher verification: runner ALIVE PID 2822+4 workers churning, 12 cells left, **23/40 draw chunks** up from 12/40 — runner actively advancing, 21/21 gate PASS, anchor OK exact, 4-core box saturated at load ~6.4). Full C24→C32 chain (durable wrappers + verifiers + campaign scripts + preregs) verified present — no missing-script bottleneck. Chain launches use durable wrappers; the nonexistent `run_c26_campaign.py` reference is corrected to `run_c26_path_fidelity_campaign.py` via `run_c26_durable.sh`.*
+*Generated 2026-11-30T05:36:46Z — this is the single durable initial task message for the next agentic work session. It supersedes the 05:34:17Z snapshot (same live state, fresher verification: runner ALIVE PID 2822+4 workers churning, 12 cells left, **24/40 draw chunks** up from 23/40 — runner actively advancing, 21/21 gate PASS, anchor OK exact, 4-core box saturated at load ~6.3, ETA ~16–19 h). Full C24→C32 chain (durable wrappers + verifiers + campaign scripts + preregs) verified present — no missing-script bottleneck. Chain launches use durable wrappers; the nonexistent `run_c26_campaign.py` reference is corrected to `run_c26_path_fidelity_campaign.py` via `run_c26_durable.sh`. The in-session `sleep 540` busy-wait was removed in favor of END-cleanly-or-schedule_wakeup matched to the 8h PACING.*

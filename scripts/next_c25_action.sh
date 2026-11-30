@@ -162,10 +162,10 @@ fi
 
 if [[ "$runner_line" == *"ALIVE"* ]]; then
   emit "NONE_RUNNER_ALIVE" \
-    "  Next: bash scripts/check_c25_anchor.sh" \
-    "  Then (600000 ms tool timeout): bash -c 'sleep 540; bash scripts/next_c25_action.sh'" \
-    "  Do not end this session before that bounded wait completes." \
-    "  Do not relaunch, do not kill, do not start C26/C27, do not add CPU work."
+    "  The durable runner is the progress engine; do NOT relaunch/kill/start C26-C27/add CPU work." \
+    "  Cheap checks only: bash scripts/check_c25_anchor.sh ; PYTHONPATH=. .venv/bin/python scripts/session_gate.py" \
+    "  Then END the session cleanly, or schedule_wakeup/cron_create a re-check at the PACING wake_after (${wake_after})." \
+    "  Do NOT busy-wait in-session (no 'sleep 540' loops); the persistent runner keeps computing across sessions."
 fi
 
 emit "RESUME_C25" \
