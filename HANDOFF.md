@@ -1,4 +1,4 @@
-# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-11-30T04:33:08Z
+# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-11-30T04:34:18Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
 
@@ -7,7 +7,7 @@
 **Campaign Chain:** C24 → C25 → C26 → C27 → C28 → C29 → C30 → C31 → C32+.
 **Current Blocker:** C25 — **ACCEPTANCE: PENDING**, **12 real cells left** (8 more are instant `UNAVAILABLE_FUNDING` skips, not compute), **RUNNER ALIVE** (parent PID 2822 + 4 workers, `--jobs 4 --resume`; worker PIDs churn per cell — never hardcode them).
 
-> **RE-VERIFIED GROUND TRUTH (2026-11-30T04:33:08Z):** `bash scripts/next_c25_action.sh` → `RUNNER: ALIVE` / `ACTION: NONE_RUNNER_ALIVE`; `bash scripts/status_c25.sh` → 1 parent + 4 workers, in-flight `cost_stress_binance_um_2025`; `scripts/session_gate.py` → **21/21 checks passed**; `scripts/verify_c25_focus_campaign.py` → 12 missing cells; `scripts/check_c25_anchor.sh` → `ANCHOR: OK` (cost_base reproduces C24 d15 exactly). **Do NOT relaunch, do NOT kill, do NOT start C26/C27, do NOT add CPU work.** The box is 4 cores at load ~6.4 — the runner already saturates it; extra load only slows C25. This supersedes the 03:52:29Z snapshot (same live state, fresher: 12 cells not 14, 10/40 draw chunks on disk).
+> **RE-VERIFIED GROUND TRUTH (2026-11-30T04:34:18Z):** `bash scripts/next_c25_action.sh` → `RUNNER: ALIVE` / `ACTION: NONE_RUNNER_ALIVE`; `bash scripts/status_c25.sh` → 1 parent (PID 2822) + 4 workers, in-flight `cost_stress_binance_um_2025`; `scripts/session_gate.py` → **21/21 checks passed**; `scripts/verify_c25_focus_campaign.py` → 12 missing cells; `scripts/check_c25_anchor.sh` → `ANCHOR: OK` (cost_base reproduces C24 d15 exactly). Load 6.46 on 4 cores — box saturated. **Do NOT relaunch, do NOT kill, do NOT start C26/C27, do NOT add CPU work.** The runner already saturates the box; extra load only slows C25. This supersedes the 04:33:08Z snapshot (identical live state, fresher verification).
 
 ---
 
@@ -194,4 +194,4 @@ Same pattern propagates through C32 with axis-specific tokens (`C32_REOPENS_C1_C
 | **Handoff** | **durable_handoff** | **PASS (this file records 21/21; Phase O 2026-11-13T23:38:47Z)** |
 
 ---
-*Generated 2026-11-30T04:33:08Z — this is the single durable initial task message for the next agentic work session. It supersedes the 03:52:29Z snapshot (same live state, fresher verification: runner ALIVE, 12 cells left not 14, 10/40 draw chunks, 21/21 gate PASS, 4-core box saturated).*
+*Generated 2026-11-30T04:34:18Z — this is the single durable initial task message for the next agentic work session. It supersedes the 04:33:08Z snapshot (identical live state, fresher verification: runner ALIVE PID 2822+4 workers, 12 cells left, 10/40 draw chunks, 21/21 gate PASS, anchor OK, 4-core box saturated at load 6.46).*
