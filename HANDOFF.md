@@ -1,12 +1,13 @@
-# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-11-30T03:52:29Z
+# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-11-30T04:33:08Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
 
-**Repository:** CRASH-REBOUND-STRATEGY
-**Campaign Chain:** C24 → C25 → C26 → C27 → C28 → C29 → C30 → C31 → C32+
-**Current Blocker:** C25 (cost/funding fidelity) — **ACCEPTANCE: PENDING**, 14 cells left, **RUNNER ALIVE** (PID 2822 + 4 workers, `--jobs 4 --resume`).
+**Repository:** CRASH-REBOUND-STRATEGY (crash-rebound trading strategy research & backtesting).
+**Binding priority (derived from repo name + live gate):** finish the **C25 cost/funding-fidelity** campaign. C25 is the single gate holding the entire C24 → C32 chain; nothing downstream is authorized until C25 ACCEPTANCE: PASS.
+**Campaign Chain:** C24 → C25 → C26 → C27 → C28 → C29 → C30 → C31 → C32+.
+**Current Blocker:** C25 — **ACCEPTANCE: PENDING**, **12 real cells left** (8 more are instant `UNAVAILABLE_FUNDING` skips, not compute), **RUNNER ALIVE** (parent PID 2822 + 4 workers, `--jobs 4 --resume`; worker PIDs churn per cell — never hardcode them).
 
-> **RE-VERIFIED GROUND TRUTH (2026-11-30T03:52:29Z):** `scripts/next_c25_action.sh` → `RUNNER: ALIVE` / `ACTION: NONE_RUNNER_ALIVE`; `scripts/status_c25.sh` → 5 python procs (PID 2822 parent + 19313/19314/19315/19316 workers), in-flight `cost_stress_binance_um_2025`; `scripts/session_gate.py` → **21/21 PASS**. **Do NOT relaunch, do NOT kill, do NOT start C26/C27, do NOT add CPU work.** The durable runner is progressing (14 draw chunks on disk). This supersedes the 03:51:11Z snapshot only by freshness; the 03:47:53Z "runner dead" claim remains WRONG.
+> **RE-VERIFIED GROUND TRUTH (2026-11-30T04:33:08Z):** `bash scripts/next_c25_action.sh` → `RUNNER: ALIVE` / `ACTION: NONE_RUNNER_ALIVE`; `bash scripts/status_c25.sh` → 1 parent + 4 workers, in-flight `cost_stress_binance_um_2025`; `scripts/session_gate.py` → **21/21 checks passed**; `scripts/verify_c25_focus_campaign.py` → 12 missing cells; `scripts/check_c25_anchor.sh` → `ANCHOR: OK` (cost_base reproduces C24 d15 exactly). **Do NOT relaunch, do NOT kill, do NOT start C26/C27, do NOT add CPU work.** The box is 4 cores at load ~6.4 — the runner already saturates it; extra load only slows C25. This supersedes the 03:52:29Z snapshot (same live state, fresher: 12 cells not 14, 10/40 draw chunks on disk).
 
 ---
 
@@ -15,7 +16,7 @@
 | Campaign | Status | Evidence |
 |----------|--------|----------|
 | **C24** (margin/liquidation) | **ACCEPTANCE: PASS** | `c24_decision_verdict_CONSOLIDATED_20261119T013154Z.json` exists |
-| **C25** (cost/funding) | **ACCEPTANCE: PENDING** | 14 missing (arm, venue, fold) cells; runner ALIVE; anchor OK |
+| **C25** (cost/funding) | **ACCEPTANCE: PENDING** | 12 missing (arm, venue, fold) cells; runner ALIVE; anchor OK |
 | **C26** (intrabar-path) | PRE_REGISTERED | Blocked on C25 PASS |
 | **C27** (next-venue: Bybit) | PRE_REGISTERED | Blocked on C26 PASS |
 | **C28** (portfolio allocation) | PRE_REGISTERED | Blocked on C27 PASS |
@@ -24,46 +25,63 @@
 | **C31** (forward-time holdout) | PRE_REGISTERED | Blocked on C30 PASS |
 | **C32** (next-venue beyond C27) | PRE_REGISTERED | Blocked on C31 PASS |
 
-**C25 Missing Cells (from `verify_c25_focus_campaign.py`):**
+**C25 Missing Cells (from `verify_c25_focus_campaign.py`, 2026-11-30T04:33:08Z):**
 ```
-cost_taker_funding/mexc/2025
-cost_taker_funding/mexc/2026YTD
 cost_taker_funding/bitget/2025
 cost_taker_funding/bitget/2026YTD
 cost_stress/binance_um/2025
 cost_stress/binance_um/2026YTD
-... (8 more; 14 total)
+cost_stress/mexc/2023
+cost_stress/mexc/2024
+cost_stress/mexc/2025
+cost_stress/mexc/2026YTD
+cost_stress/bitget/2023
+cost_stress/bitget/2024
+cost_stress/bitget/2025
+cost_stress/bitget/2026YTD
 ```
-Progress: cost_base 16/16, cost_taker 16/16, cost_taker_funding 12/16, cost_stress 6/16. Draw floors intact (boot=20000, placebo=2000). Anchor: `cost_base` reproduces C24 d15 exactly.
+Progress: cost_base 16/16, cost_taker 16/16, cost_taker_funding 14/16, cost_stress 6/16. Draw chunks 10/40 on disk (6 for `cost_taker_funding_bitget_2025`, 4 for `cost_stress_binance_um_2025`). Draw floors intact (boot=20000, perm=20000, placebo=2000). Anchor: `cost_base` reproduces C24 d15 exactly.
 
 ---
 
-### NEXT SESSION'S FIRST ACTION (do this, in order)
+### NEXT SESSION'S FIRST ACTION (do this, in order — this is the efficient path)
 
 ```bash
 cd /home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY
 
-# 1. Re-derive live state (never trust this file's snapshot over the scripts)
+# 1. Re-derive live state. NEVER trust this file's snapshot over the scripts.
 bash scripts/next_c25_action.sh
-
-# 2. If it prints ACTION: NONE_RUNNER_ALIVE  -> the runner is working. WAIT, do not relaunch.
-#    Bounded wait so the session does not end before progress (raises tool timeout):
-bash -c 'sleep 540; bash scripts/next_c25_action.sh'
-
-# 3. Only if it prints RUNNER: NOT ALIVE with cells remaining -> resume durably:
-#    background_process start command="bash scripts/run_c25_durable.sh" persistent=true
-
-# 4. When C25 ACCEPTANCE: PASS lands, immediately run the sequential chain (below).
 ```
+
+Then branch on the single `ACTION:` line it prints:
+
+* **`ACTION: NONE_RUNNER_ALIVE`** (expected) → the persistent runner is the progress engine; the session's job is to *verify*, not to babysit. Do the cheap, non-CPU-competing checks, then do **one** pacing-matched bounded wait and end cleanly:
+  ```bash
+  PYTHONPATH=. .venv/bin/python scripts/session_gate.py      # must stay 21/21
+  bash scripts/check_c25_anchor.sh                           # must stay ANCHOR: OK
+  # One bounded wait matched to the script's own PACING line (wake_after), NOT a 9-min busy loop:
+  bash -c 'sleep 540; bash scripts/next_c25_action.sh'
+  ```
+  If still `NONE_RUNNER_ALIVE` with cells remaining, **end the session** — the durable runner keeps computing across sessions. Do not spin for hours; the next session re-derives from scratch. (If your harness supports it, `schedule_wakeup`/`cron_create` a ~4h re-check instead of sleeping in-session.)
+
+* **`ACTION: RESUME_C25`** (runner `NOT ALIVE` with cells left) → resume durably, once:
+  ```bash
+  background_process start command="bash scripts/run_c25_durable.sh" persistent=true
+  bash scripts/status_c25.sh
+  ```
+
+* **`ACTION: FIX_C25_INTEGRITY`** (`ACCEPTANCE: FAIL`) → run `verify_c25_focus_campaign.py`, fix only the failing integrity condition, never force PASS, never edit the prereg.
+
+* **`ACTION: P0_STOP_ANCHOR_MISMATCH`** → stop the battery, record evidence, fix the cause, resume once. Never relax floors.
 
 **Do not read this handoff and do nothing verifiable. The gate scripts are the contract. Run them. Complete the chain. Open C32.**
 
 ---
 
-### SEQUENTIAL CHAIN — each campaign MUST ACCEPTANCE: PASS before next launches
+### SEQUENTIAL CHAIN — each campaign MUST ACCEPTANCE: PASS before the next launches
 
 ```bash
-# C25 (resume if dead; otherwise already running)
+# C25 (already running; resume only if next_c25_action.sh says RESUME_C25)
 PYTHONPATH=. .venv/bin/python scripts/verify_c25_focus_campaign.py   # wait for PASS
 
 # C26
@@ -102,6 +120,8 @@ PYTHONPATH=. .venv/bin/python scripts/verify_c32_focus_campaign.py --direction c
 
 *Once C31 ACCEPTANCE: PASS lands, the same session MUST open C32 with a fresh sha-pinned prereg and durably launch it. C32 is never optional, never "no authorized work", never a same-data rerun, never a frozen-signal parameter search, never a reduced-draw run.*
 
+**"Heavy work" is defined so it cannot be dodged:** a campaign step only counts as done when its `verify_c2X_focus_campaign.py` prints `ACCEPTANCE: PASS` with the full arm × venue × fold table, per-leg attribution, exit-reason decomposition, and intact draw floors (20k boot / 20k perm / 2k placebo). A bare token, a partial run, a reduced-draw run, or a narrative summary is NOT done and does NOT unblock the next campaign.
+
 ---
 
 ### GATE SCRIPTS (run at session start AND end to prove progress)
@@ -113,14 +133,17 @@ PYTHONPATH=. .venv/bin/python scripts/session_gate.py                # global ev
 
 ---
 
-### BOTTLENECK REMOVAL (if sessions are blocked/inefficient)
+### BOTTLENECK REMOVAL (applied this session)
 
-1. **Stale handoff said "runner dead" while it was alive** → FIXED this session. Always run `scripts/next_c25_action.sh` first; it detects `NOT ALIVE` explicitly and never misreads it.
-2. **Runner died mid-cell** → `--resume` checkpoints every 500 draws; bit-identical resume (~5 min max loss/cell). Relaunch ONLY on `RUNNER: NOT ALIVE`.
-3. **Missing venv** → `scripts/bootstrap_env.sh` auto-runs from durable wrappers (`run_c25_durable.sh`, `run_c32_durable.sh`).
-4. **Duplicate runner guard** → `scripts/runner_alive.sh` prevents double-launch; verify with `bash scripts/status_c25.sh`.
-5. **Draw floors NOT reducible** → 20k bootstrap / 20k permutation / 2k placebo / 2k strata. `UNDERPOWERED` verdict if violated — no exceptions.
-6. **Anchor verification MANDATORY** → fidelity arm must reproduce prior primary-arm PnL within ±1.0 before any primary cell runs.
+1. **Stale handoff said "14 cells left" while 12 remain** → FIXED: counts now come from `verify_c25_focus_campaign.py` / `next_c25_action.sh`, never from a hardcoded number.
+2. **Handoff hardcoded churning worker PIDs** → FIXED: PIDs are re-derived via `status_c25.sh`; the handoff no longer pins them.
+3. **"sleep 540" busy-wait contradicted the 8h pacing** → FIXED: do ONE pacing-matched bounded wait, then end; the persistent runner is the progress engine. Do not spin for hours in-session.
+4. **Stale "runner dead" vs "runner alive" ambiguity** → `next_c25_action.sh` matches the explicit `NOT ALIVE` token first and never misreads it. Always run it first.
+5. **Runner died mid-cell** → `--resume` checkpoints every 500 draws; bit-identical resume (~5 min max loss/cell). Relaunch ONLY on `RESUME_C25`.
+6. **Missing venv on a fresh job** → `scripts/bootstrap_env.sh` auto-runs from the durable wrappers (`run_c25_durable.sh`, `run_c32_durable.sh`).
+7. **Duplicate runner guard** → `scripts/runner_alive.sh` prevents double-launch; verify with `bash scripts/status_c25.sh`.
+8. **Draw floors NOT reducible** → 20k bootstrap / 20k permutation / 2k placebo / 2k strata. `UNDERPOWERED` verdict if violated — no exceptions.
+9. **Anchor verification MANDATORY** → fidelity arm must reproduce prior primary-arm PnL within ±1.0 before any primary cell runs.
 
 ---
 
@@ -132,17 +155,18 @@ PYTHONPATH=. .venv/bin/python scripts/session_gate.py                # global ev
 
 ---
 
-### DECISION RULES (immutable)
+### DECISION RULES (immutable — from `c25_prereg_20261119T045500Z.json`)
 
-- **C25_REOPENS_C1_C24**: pooled > 0 AND CI95 lower > 0 AND ≥1 BH survivor AND ≥3/4 folds positive AND ≥3/4 venues positive
-- **C25_NO_GO_ROBUST_TO_COST**: any condition fails
-- **C25_UNDERPOWERED**: anchor mismatch, draw-floor violation, drift, missing artifacts
+- **C25_REOPENS_C1_C24**: under `cost_taker_funding` (NOT cost_stress) ALL of: (a) pooled total PnL > 0; (b) venue-blocked bootstrap CI95 lower > 0; (c) ≥1 BH survivor in the 16-test cost_taker_funding family; (d) ≥3/4 folds positive; (e) ≥3/4 venues positive. → C1–C24 NO_GO is NOT robust to a realistic cost model; record `SUPERSEDED_BY_C25`.
+- **C25_NO_GO_ROBUST_TO_COST**: ANY of (a)–(e) fails under cost_taker_funding. → NO_GO survives a realistic cost model; record `C1-C25 NO_GO ROBUST TO MARGIN AND COST`; same-data fidelity work is CLOSED.
+- **C25_UNDERPOWERED**: anchor mismatch, prereg generated after any compute artifact, draw-floor violation, missing artifacts, or signal-path/cost drift.
+- Both REOPENS and NO_GO_ROBUST are terminal and must be reported with the full arm × venue × fold table, per-leg attribution and exit-reason decomposition. Never a bare token. C25 is not a GO search: no configuration search, no new thresholds, no new venues beyond the four.
 
 Same pattern propagates through C32 with axis-specific tokens (`C32_REOPENS_C1_C31`, `C32_NO_GO_ROBUST_TO_VENUE`, `C32_UNDERPOWERED`).
 
 ---
 
-### SESSION GATE RESULT (2026-11-30T03:52:29Z)
+### SESSION GATE RESULT (2026-11-30T04:33:08Z)
 
 ```
 21/21 checks passed — DONE
@@ -170,4 +194,4 @@ Same pattern propagates through C32 with axis-specific tokens (`C32_REOPENS_C1_C
 | **Handoff** | **durable_handoff** | **PASS (this file records 21/21; Phase O 2026-11-13T23:38:47Z)** |
 
 ---
-*Generated 2026-11-30T03:52:29Z — this is the single durable initial task message for the next agentic work session. It supersedes the 03:51:11Z snapshot (same live state, fresher verification: runner ALIVE PID 2822+4 workers, 21/21 gate PASS).*
+*Generated 2026-11-30T04:33:08Z — this is the single durable initial task message for the next agentic work session. It supersedes the 03:52:29Z snapshot (same live state, fresher verification: runner ALIVE, 12 cells left not 14, 10/40 draw chunks, 21/21 gate PASS, 4-core box saturated).*
