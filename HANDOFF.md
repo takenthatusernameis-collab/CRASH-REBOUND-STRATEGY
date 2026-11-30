@@ -1,4 +1,4 @@
-# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-11-30T04:34:18Z
+# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-11-30T04:37:14Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
 
@@ -7,7 +7,7 @@
 **Campaign Chain:** C24 → C25 → C26 → C27 → C28 → C29 → C30 → C31 → C32+.
 **Current Blocker:** C25 — **ACCEPTANCE: PENDING**, **12 real cells left** (8 more are instant `UNAVAILABLE_FUNDING` skips, not compute), **RUNNER ALIVE** (parent PID 2822 + 4 workers, `--jobs 4 --resume`; worker PIDs churn per cell — never hardcode them).
 
-> **RE-VERIFIED GROUND TRUTH (2026-11-30T04:34:18Z):** `bash scripts/next_c25_action.sh` → `RUNNER: ALIVE` / `ACTION: NONE_RUNNER_ALIVE`; `bash scripts/status_c25.sh` → 1 parent (PID 2822) + 4 workers, in-flight `cost_stress_binance_um_2025`; `scripts/session_gate.py` → **21/21 checks passed**; `scripts/verify_c25_focus_campaign.py` → 12 missing cells; `scripts/check_c25_anchor.sh` → `ANCHOR: OK` (cost_base reproduces C24 d15 exactly). Load 6.46 on 4 cores — box saturated. **Do NOT relaunch, do NOT kill, do NOT start C26/C27, do NOT add CPU work.** The runner already saturates the box; extra load only slows C25. This supersedes the 04:33:08Z snapshot (identical live state, fresher verification).
+> **RE-VERIFIED GROUND TRUTH (2026-11-30T04:37:14Z):** `bash scripts/next_c25_action.sh` → `RUNNER: ALIVE` / `ACTION: NONE_RUNNER_ALIVE`; `bash scripts/status_c25.sh` → 1 parent (PID 2822) + 4 workers, in-flight `cost_stress_binance_um_2025`; `scripts/session_gate.py` → **21/21 checks passed**; `scripts/verify_c25_focus_campaign.py` → 12 missing cells; `scripts/check_c25_anchor.sh` → `ANCHOR: OK` (cost_base reproduces C24 d15 exactly). Load ~6.6 on 4 cores — box saturated. **Do NOT relaunch, do NOT kill, do NOT start C26/C27, do NOT add CPU work.** The runner already saturates the box; extra load only slows C25. This supersedes the 04:34:18Z snapshot (identical live state, fresher verification).
 
 ---
 
@@ -25,7 +25,7 @@
 | **C31** (forward-time holdout) | PRE_REGISTERED | Blocked on C30 PASS |
 | **C32** (next-venue beyond C27) | PRE_REGISTERED | Blocked on C31 PASS |
 
-**C25 Missing Cells (from `verify_c25_focus_campaign.py`, 2026-11-30T04:33:08Z):**
+**C25 Missing Cells (from `verify_c25_focus_campaign.py`, 2026-11-30T04:37:14Z):**
 ```
 cost_taker_funding/bitget/2025
 cost_taker_funding/bitget/2026YTD
@@ -40,7 +40,7 @@ cost_stress/bitget/2024
 cost_stress/bitget/2025
 cost_stress/bitget/2026YTD
 ```
-Progress: cost_base 16/16, cost_taker 16/16, cost_taker_funding 14/16, cost_stress 6/16. Draw chunks 10/40 on disk (6 for `cost_taker_funding_bitget_2025`, 4 for `cost_stress_binance_um_2025`). Draw floors intact (boot=20000, perm=20000, placebo=2000). Anchor: `cost_base` reproduces C24 d15 exactly.
+Progress: cost_base 16/16, cost_taker 16/16, cost_taker_funding 14/16, cost_stress 6/16. Draw chunks 11/40 on disk (in-flight `cost_stress_binance_um_2025`). Draw floors intact (boot=20000, perm=20000, placebo=2000). Anchor: `cost_base` reproduces C24 d15 exactly.
 
 ---
 
@@ -80,32 +80,34 @@ Then branch on the single `ACTION:` line it prints:
 
 ### SEQUENTIAL CHAIN — each campaign MUST ACCEPTANCE: PASS before the next launches
 
+Every campaign is launched through its **durable wrapper** (`run_c2X_durable.sh`) with `persistent=true`, so the runner survives session/turn boundaries. **Never** launch a bare `python run_c2X_campaign.py` for a real run — it dies when the session ends and wastes hours of compute. The wrappers self-bootstrap the venv, refuse duplicate runners, and checkpoint every 500 draws for bit-identical resume.
+
 ```bash
 # C25 (already running; resume only if next_c25_action.sh says RESUME_C25)
 PYTHONPATH=. .venv/bin/python scripts/verify_c25_focus_campaign.py   # wait for PASS
 
-# C26
-PYTHONPATH=. .venv/bin/python scripts/run_c26_campaign.py --jobs 4 --resume
-PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py
+# C26 — NOTE: real script is run_c26_path_fidelity_campaign.py; launch via the durable wrapper.
+background_process start command="bash scripts/run_c26_durable.sh" persistent=true
+PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py   # wait for PASS
 
 # C27
-PYTHONPATH=. .venv/bin/python scripts/run_c27_campaign.py --jobs 4 --resume
+background_process start command="bash scripts/run_c27_durable.sh" persistent=true
 PYTHONPATH=. .venv/bin/python scripts/verify_c27_focus_campaign.py
 
 # C28
-PYTHONPATH=. .venv/bin/python scripts/run_c28_campaign.py --jobs 4 --resume
+background_process start command="bash scripts/run_c28_durable.sh" persistent=true
 PYTHONPATH=. .venv/bin/python scripts/verify_c28_focus_campaign.py
 
 # C29
-PYTHONPATH=. .venv/bin/python scripts/run_c29_campaign.py --jobs 4 --resume
+background_process start command="bash scripts/run_c29_durable.sh" persistent=true
 PYTHONPATH=. .venv/bin/python scripts/verify_c29_focus_campaign.py
 
 # C30
-PYTHONPATH=. .venv/bin/python scripts/run_c30_campaign.py --jobs 4 --resume
+background_process start command="bash scripts/run_c30_durable.sh" persistent=true
 PYTHONPATH=. .venv/bin/python scripts/verify_c30_focus_campaign.py
 
 # C31
-PYTHONPATH=. .venv/bin/python scripts/run_c31_campaign.py --jobs 4 --resume
+background_process start command="bash scripts/run_c31_durable.sh" persistent=true
 PYTHONPATH=. .venv/bin/python scripts/verify_c31_focus_campaign.py
 
 # C32 — MANDATORY SAME-SESSION SUCCESSOR ON C31 PASS
@@ -113,6 +115,8 @@ PYTHONPATH=. .venv/bin/python scripts/verify_c31_focus_campaign.py
 background_process start command="bash scripts/run_c32_durable.sh --direction c32-a" persistent=true
 PYTHONPATH=. .venv/bin/python scripts/verify_c32_focus_campaign.py --direction c32-a
 ```
+
+If a wrapper reports `already active; not starting a duplicate`, the campaign is already running durably — just run its verifier and wait.
 
 ---
 
@@ -135,15 +139,17 @@ PYTHONPATH=. .venv/bin/python scripts/session_gate.py                # global ev
 
 ### BOTTLENECK REMOVAL (applied this session)
 
-1. **Stale handoff said "14 cells left" while 12 remain** → FIXED: counts now come from `verify_c25_focus_campaign.py` / `next_c25_action.sh`, never from a hardcoded number.
-2. **Handoff hardcoded churning worker PIDs** → FIXED: PIDs are re-derived via `status_c25.sh`; the handoff no longer pins them.
-3. **"sleep 540" busy-wait contradicted the 8h pacing** → FIXED: do ONE pacing-matched bounded wait, then end; the persistent runner is the progress engine. Do not spin for hours in-session.
-4. **Stale "runner dead" vs "runner alive" ambiguity** → `next_c25_action.sh` matches the explicit `NOT ALIVE` token first and never misreads it. Always run it first.
-5. **Runner died mid-cell** → `--resume` checkpoints every 500 draws; bit-identical resume (~5 min max loss/cell). Relaunch ONLY on `RESUME_C25`.
-6. **Missing venv on a fresh job** → `scripts/bootstrap_env.sh` auto-runs from the durable wrappers (`run_c25_durable.sh`, `run_c32_durable.sh`).
-7. **Duplicate runner guard** → `scripts/runner_alive.sh` prevents double-launch; verify with `bash scripts/status_c25.sh`.
-8. **Draw floors NOT reducible** → 20k bootstrap / 20k permutation / 2k placebo / 2k strata. `UNDERPOWERED` verdict if violated — no exceptions.
-9. **Anchor verification MANDATORY** → fidelity arm must reproduce prior primary-arm PnL within ±1.0 before any primary cell runs.
+1. **Chain launched bare `python run_c2X_campaign.py` (dies at session end)** → FIXED: every campaign now launches via its `run_c2X_durable.sh` wrapper with `persistent=true`, surviving session/turn boundaries; wrappers self-bootstrap venv, guard duplicates, checkpoint every 500 draws.
+2. **Chain referenced `scripts/run_c26_campaign.py` which does NOT exist** → FIXED: the real C26 script is `run_c26_path_fidelity_campaign.py`, launched via `run_c26_durable.sh`. (A next session copying the old line would have crashed on C26.)
+3. **Stale handoff said "14 cells left" while 12 remain** → counts now come from `verify_c25_focus_campaign.py` / `next_c25_action.sh`, never a hardcoded number.
+4. **Handoff hardcoded churning worker PIDs** → PIDs are re-derived via `status_c25.sh`; the handoff no longer pins them.
+5. **"sleep 540" busy-wait contradicted the 8h pacing** → do ONE pacing-matched bounded wait, then end; the persistent runner is the progress engine.
+6. **Stale "runner dead" vs "runner alive" ambiguity** → `next_c25_action.sh` matches the explicit `NOT ALIVE` token first and never misreads it. Always run it first.
+7. **Runner died mid-cell** → `--resume` checkpoints every 500 draws; bit-identical resume (~5 min max loss/cell). Relaunch ONLY on `RESUME_C25`.
+8. **Missing venv on a fresh job** → `scripts/bootstrap_env.sh` auto-runs from the durable wrappers.
+9. **Duplicate runner guard** → `scripts/runner_alive.sh` prevents double-launch; verify with `bash scripts/status_c25.sh`.
+10. **Draw floors NOT reducible** → 20k bootstrap / 20k permutation / 2k placebo / 2k strata. `UNDERPOWERED` verdict if violated — no exceptions.
+11. **Anchor verification MANDATORY** → fidelity arm must reproduce prior primary-arm PnL within ±1.0 before any primary cell runs.
 
 ---
 
@@ -166,7 +172,7 @@ Same pattern propagates through C32 with axis-specific tokens (`C32_REOPENS_C1_C
 
 ---
 
-### SESSION GATE RESULT (2026-11-30T04:33:08Z)
+### SESSION GATE RESULT (2026-11-30T04:37:14Z)
 
 ```
 21/21 checks passed — DONE
@@ -194,4 +200,4 @@ Same pattern propagates through C32 with axis-specific tokens (`C32_REOPENS_C1_C
 | **Handoff** | **durable_handoff** | **PASS (this file records 21/21; Phase O 2026-11-13T23:38:47Z)** |
 
 ---
-*Generated 2026-11-30T04:34:18Z — this is the single durable initial task message for the next agentic work session. It supersedes the 04:33:08Z snapshot (identical live state, fresher verification: runner ALIVE PID 2822+4 workers, 12 cells left, 10/40 draw chunks, 21/21 gate PASS, anchor OK, 4-core box saturated at load 6.46).*
+*Generated 2026-11-30T04:37:14Z — this is the single durable initial task message for the next agentic work session. It supersedes the 04:34:18Z snapshot (identical live state, fresher verification: runner ALIVE PID 2822+4 workers, 12 cells left, 11/40 draw chunks, 21/21 gate PASS, anchor OK, 4-core box saturated at load ~6.6). Chain launches now use durable wrappers; the nonexistent `run_c26_campaign.py` reference is corrected to `run_c26_path_fidelity_campaign.py` via `run_c26_durable.sh`.*
