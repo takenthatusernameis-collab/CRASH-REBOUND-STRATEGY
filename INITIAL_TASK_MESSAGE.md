@@ -1,4 +1,4 @@
-# INITIAL TASK MESSAGE — POINTER ONLY (refreshed 2026-11-30T14:16:47Z)
+# INITIAL TASK MESSAGE — POINTER ONLY (refreshed 2026-11-30T14:20:26Z)
 
 The single durable initial task message for the next agentic work session is in **`HANDOFF.md`** (Section: "INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION"). That file is the source of truth and wins on any disagreement.
 
