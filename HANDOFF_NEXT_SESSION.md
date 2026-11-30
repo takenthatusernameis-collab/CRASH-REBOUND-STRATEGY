@@ -1,4 +1,4 @@
-# HANDOFF NEXT SESSION — POINTER ONLY (refreshed 2026-11-30T07:50:28Z)
+# HANDOFF NEXT SESSION — POINTER ONLY (refreshed 2026-11-30T07:52:23Z)
 
 The single durable handoff for the next agentic session is **`HANDOFF.md`**. It contains the binding initial task message, the live C25 state, the sequential C25→C32 chain, guardrails, and bottleneck log. That file wins on any disagreement.
 
