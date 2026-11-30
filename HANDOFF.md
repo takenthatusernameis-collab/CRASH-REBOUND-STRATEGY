@@ -1,4 +1,4 @@
-# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-11-30T04:43:18Z
+# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-11-30T04:44:54Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
 
@@ -7,7 +7,7 @@
 **Campaign Chain:** C24 → C25 → C26 → C27 → C28 → C29 → C30 → C31 → C32+.
 **Current Blocker:** C25 — **ACCEPTANCE: PENDING**, **12 real cells left** (8 more are instant `UNAVAILABLE_FUNDING` skips, not compute), **RUNNER ALIVE** (parent PID 2822 + 4 workers, `--jobs 4 --resume`; worker PIDs churn per cell — never hardcode them).
 
-> **RE-VERIFIED GROUND TRUTH (2026-11-30T04:43:18Z):** `bash scripts/next_c25_action.sh` → `RUNNER: ALIVE` / `ACTION: NONE_RUNNER_ALIVE`; `bash scripts/status_c25.sh` → 1 parent (PID 2822) + 4 workers (churn per cell — never hardcode), in-flight `cost_stress_binance_um_2025`; `scripts/session_gate.py` → **21/21 checks passed**; `scripts/verify_c25_focus_campaign.py` → 12 missing cells; `scripts/check_c25_anchor.sh` → `ANCHOR: OK` (cost_base reproduces C24 d15 exactly: okx 28469.71 / binance_um 47613.34 / mexc 38334.15 / bitget 30234.50). Load ~6.3 on 4 cores — box saturated. **Do NOT relaunch, do NOT kill, do NOT start C26/C27, do NOT add CPU work.** The runner already saturates the box; extra load only slows C25. Full C24→C32 chain verified present this session: every `run_c2X_durable.sh`, `verify_c2X_focus_campaign.py`, `run_c2X_campaign.py`, and `c2X_prereg_*.json` exists through C32 — no missing-script bottleneck.
+> **RE-VERIFIED GROUND TRUTH (2026-11-30T04:44:54Z):** `bash scripts/next_c25_action.sh` → `RUNNER: ALIVE` / `ACTION: NONE_RUNNER_ALIVE`; `bash scripts/status_c25.sh` → 1 parent (PID 2822) + 4 workers (churn per cell — never hardcode), in-flight `cost_stress_binance_um_2025`; `scripts/session_gate.py` → **21/21 checks passed**; `scripts/verify_c25_focus_campaign.py` → 12 missing cells; `scripts/check_c25_anchor.sh` → `ANCHOR: OK` (cost_base reproduces C24 d15 exactly: okx 28469.71 / binance_um 47613.34 / mexc 38334.15 / bitget 30234.50). Load ~6.3 on 4 cores — box saturated. **Do NOT relaunch, do NOT kill, do NOT start C26/C27, do NOT add CPU work.** The runner already saturates the box; extra load only slows C25. Full C24→C32 chain verified present this session: every `run_c2X_durable.sh`, `verify_c2X_focus_campaign.py`, `run_c2X_campaign.py`, and `c2X_prereg_*.json` exists through C32 — no missing-script bottleneck.
 
 ---
 
@@ -40,7 +40,7 @@ cost_stress/bitget/2024
 cost_stress/bitget/2025
 cost_stress/bitget/2026YTD
 ```
-Progress: cost_base 16/16, cost_taker 16/16, cost_taker_funding 14/16, cost_stress 6/16. Draw chunks 11/40 on disk (in-flight `cost_stress_binance_um_2025`). Draw floors intact (boot=20000, perm=20000, placebo=2000). Anchor: `cost_base` reproduces C24 d15 exactly.
+Progress: cost_base 16/16, cost_taker 16/16, cost_taker_funding 14/16, cost_stress 6/16. Draw chunks 13/40 on disk (in-flight `cost_stress_binance_um_2025`). Draw floors intact (boot=20000, perm=20000, placebo=2000). Anchor: `cost_base` reproduces C24 d15 exactly.
 
 ---
 
