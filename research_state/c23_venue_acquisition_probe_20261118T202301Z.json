@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-11-18T20:23:14.803857+00:00",
+  "generated_at_utc": "2026-11-30T02:55:24.174492+00:00",
   "campaign": "C23",
   "probe": "venue_acquisition_feasibility",
   "purpose": "Confirm a second never-used USDT-perp venue can serve MULTI-YEAR 1H history for the frozen spec-literal C23 replication (new data, not a rerun).",
@@ -43,7 +43,7 @@
     "bitget_usdt_m": {
       "reachable": true,
       "http_status": 200,
-      "n_usdt_m_contracts": 890,
+      "n_usdt_m_contracts": 902,
       "contracts_probe": [
         "XRPUSDT",
         "BCHUSDT",
@@ -109,7 +109,7 @@
     "kraken_futures": {
       "reachable": true,
       "http_status": 200,
-      "n_pf_instruments": 208,
+      "n_pf_instruments": 195,
       "multiyear_2023": false,
       "note": "documented fallback only; depth/coverage unprobed in this run \u2014 requires its own viability probe before use",
       "already_have_multiyear_cache": false

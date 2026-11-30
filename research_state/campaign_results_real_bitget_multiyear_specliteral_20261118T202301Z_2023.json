@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "timestamp": "2026-11-18T22:22:02Z",
-  "generated_at_utc": "2026-11-18T22:22:02Z",
+  "timestamp": "2026-11-30T03:01:14Z",
+  "generated_at_utc": "2026-11-30T03:01:14Z",
   "run_type": "c23_real_market_campaign_spec_literal_fold",
   "research_status": "CROSS_VENUE_TEMPORAL_STABILITY_NOT_HYPERLIQUID",
   "campaign": "C23",
@@ -1011,8 +1011,8 @@
     "vault_hwm_final": 128297.91158601198,
     "fee_hours_per_step": 1.0,
     "fee_time_base_hours_per_year": 8760.0,
-    "timestamp": "2026-11-18T22:22:02.475271"
+    "timestamp": "2026-11-30T03:01:14.202441"
   },
-  "wall_seconds": 5.5,
+  "wall_seconds": 17.5,
   "provenance_path": "research_state/campaign_results_real_bitget_multiyear_specliteral_20261118T202301Z_2023.json"
 }

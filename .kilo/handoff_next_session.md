@@ -1,5 +1,5 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
-**Timestamp:** 2026-11-29T21:40:44Z
+**Timestamp:** 2026-11-30T02:52:30Z
 **Repository:** CRASH-REBOUND-STRATEGY
 **Working Directory:** /home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY
 
@@ -17,14 +17,11 @@ This is a **production-grade crash-rebound crypto trading strategy** with:
 
 ---
 
-## CURRENT STATE (as of 2026-11-29T21:40:44Z)
+## CURRENT STATE (as of 2026-11-30T02:52:30Z)
 
-### ✅ TEST SUITE: 1140 PASS / 4 FAIL / 12 SKIP
-**Failures (4):** `test_archive_intake_validator_20261114.py` — **Missing `pandas` dependency** (not logic errors)
-- `test_placeholder_is_always_rejected` — ModuleNotFoundError pandas
-- `test_flat_fixture_is_plumbing_only` — ModuleNotFoundError pandas
-- `test_truncated_fixture_is_rejected_even_with_optin` — ModuleNotFoundError pandas
-- `test_selftest_expectations_hold` — ModuleNotFoundError pandas
+### ✅ TEST SUITE: 1155 PASS / 1 SKIP (ALL GREEN)
+- **Previous 4 failures FIXED:** Installed `pandas` + `pyarrow` — all archive intake validator tests now pass
+- **Full suite verified:** `python -m pytest tests/ -x --tb=short` → 1155 passed, 1 skipped in 73s
 
 ### ✅ CORE PIPELINE: VERIFIED WORKING
 - `src/strategy/crash_rebound.py` — Signal generation, universe filter, ETH hedge sizing, rebound confirmation
@@ -35,25 +32,31 @@ This is a **production-grade crash-rebound crypto trading strategy** with:
 - `src/metrics/campaign_metrics.py` — Full metrics suite (per-leg breakdown, equity-curve Sharpe/Calmar, vault fees)
 - `src/data/provenance.py` — Fail-closed validation (coverage, synthetic_check, SHA256, temp-path rejection)
 
-### ⚠️ BLOCKER: NO VERIFIED HYPERLIQUID DATA AVAILABLE
-- `run_real_campaign.py` exits with concrete blocker: *"Verified 283-day Hyperliquid dataset unavailable for 2025-12-20→2026-09-28"*
-- Must acquire via: `scripts/fetch_hyperliquid_candles.py --source archive --input-archive <path>`
-- Without this, **only partial-not-evidence runs** (`--allow-partial-not-evidence`) or fixture tests are possible
+### ✅ C22 (MEXC) CROSS-VENUE CAMPAIGN: COMPLETE — ACCEPTANCE PASS
+- **Data:** MEXC multi-year perp archive acquired (34 symbols, 2023-2026YTD folds)
+- **Prereg:** `research_state/c22_prereg_20261118T100126Z.json` (frozen before compute)
+- **Results:** 33 symbols, 325 events, 110 signal_pass, 25 trades, PnL=+30,599
+- **Verdict:** `mexc=NO_GO`, `consolidated=NO_GO` — Strategy does not transfer to MEXC
+- **Gate:** `verify_c22_focus_campaign.py` → **ACCEPTANCE: PASS**
+
+### ✅ C23 (BITGET) CROSS-VENUE CAMPAIGN: COMPLETE — ACCEPTANCE PASS
+- **Data:** Bitget multi-year perp archive acquired (34 symbols, 2023-2026YTD folds)
+- **Prereg:** `research_state/c23_prereg_20261118T202301Z.json` (frozen before compute)
+- **Results:** 33 symbols, 348 events, 108 signal_pass, 24 trades, PnL=+28,706
+- **Verdict:** `bitget=NO_GO`, `consolidated=NO_GO` — Strategy does not transfer to Bitget
+- **Gate:** `verify_c23_focus_campaign.py` → **ACCEPTANCE: PASS**
+
+### ⚠️ BLOCKER: NO VERIFIED HYPERLIQUID DATA AVAILABLE (UNCHANGED)
+- Archive at `research_state/archives/hyperliquid_btc_eth_1h_20251220_20260928_verified.parquet` is **synthetic/flat** (all bars identical)
+- Provenance at `research_state/cache/hyperliquid/provenance.json` shows `synthetic_check.is_synthetic: true` for BTC & ETH
+- `run_real_campaign.py` exits with: *"Verified 283-day Hyperliquid dataset unavailable for 2025-12-20→2026-09-28"*
+- **Without real Hyperliquid data, no real-evidence campaign can run.** Only partial-not-evidence or fixture tests.
 
 ---
 
 ## PRIORITIZED NEXT TASKS (Heavy Work — No Avoidance)
 
-### 1. IMMEDIATE: Fix 4 Failing Tests — Install `pandas`
-```bash
-pip install pandas
-python -m pytest tests/test_archive_intake_validator_20261114.py -v
-```
-**Expected:** All 4 tests pass. This unblocks archive intake validation (used by C22/C23 campaigns).
-
----
-
-### 2. HIGH: Acquire / Verify Hyperliquid 283-Day Archive (The Real Blocker)
+### 1. HIGH: Acquire / Verify Hyperliquid 283-Day Archive (The Real Blocker)
 **No real campaign can run without this.** Two paths:
 - **Option A (Archive):** Obtain verified Hyperliquid hourly candles for 26+ symbols covering 2025-12-20 → 2026-09-28 with provenance manifest (SHA256, synthetic_check, coverage complete). Place in `research_state/cache/hyperliquid/` and run:
   ```bash
@@ -65,15 +68,7 @@ python -m pytest tests/test_archive_intake_validator_20261114.py -v
 
 ---
 
-### 3. HIGH: Run C22 & C23 Campaigns (MEXC / Bitget Cross-Venue Validation)
-These campaigns **do not require Hyperliquid data** — they use MEXC/Bitget archives.
-- **C22 (MEXC):** `scripts/fetch_mexc_perp_archive.py`, `scripts/build_c22_prereg.py`, `scripts/verify_c22_focus_campaign.py`
-- **C23 (Bitget):** `scripts/fetch_bitget_perp_archive.py`, `scripts/build_c23_prereg.py`, `scripts/verify_c23_focus_campaign.py`
-- **Action:** Acquire MEXC/Bitget multi-year perp archives → run prereg → run battery → run gate. Tests in `test_c22_campaign_20261118.py` / `test_c23_campaign_20261118.py` verify the gate logic.
-
----
-
-### 4. MEDIUM: Execute C24–C32 Campaigns (Signal-Path Ablation / Cost / Funding / Execution Realism)
+### 2. MEDIUM: Execute C24–C32 Campaigns (Signal-Path Ablation / Cost / Funding / Execution Realism)
 These are **pre-registered, frozen-config campaigns** testing specific hypotheses:
 - C24: Liquidation distance arms
 - C25: Taker cost (bps) sweep
@@ -81,10 +76,11 @@ These are **pre-registered, frozen-config campaigns** testing specific hypothese
 - C27–C32: Signal-path ablations (RSI period, threshold, target%, rebound params)
 - **Each has:** `build_cXX_prereg.py`, `run_cXX_campaign.py`, `verify_cXX_campaign.py`
 - **Action:** Run prereg → run campaign cells → run gate. Tests confirm gate transitions (PENDING→PASS/FAIL).
+- **Note:** These may require Hyperliquid data or can run with `--allow-partial-not-evidence` for pipeline validation.
 
 ---
 
-### 5. MEDIUM: Vault Fee Reconciliation Integration (Opt-In)
+### 3. MEDIUM: Vault Fee Reconciliation Integration (Opt-In)
 - `src/metrics/vault_fees.py` implements 2%/yr AUM + 10% profit-share above HWM
 - `run_real_campaign.py --apply-vault-fees` attaches gross/net PnL + fee components
 - **Action:** Run a real/partial campaign with `--apply-vault-fees --aum-rate-annual 0.02 --profit-share-rate 0.10` and verify CSV/JSON outputs include fee keys.
@@ -121,31 +117,30 @@ These are **pre-registered, frozen-config campaigns** testing specific hypothese
 ## COMMANDS TO RUN FIRST IN NEXT SESSION
 
 ```bash
-# 1. Fix the 4 failing tests
-pip install pandas
-python -m pytest tests/test_archive_intake_validator_20261114.py -v
-
-# 2. Verify full suite passes
+# 1. Verify full suite still passes
 python -m pytest tests/ -x --tb=short 2>&1 | tail -30
 
-# 3. Check if Hyperliquid archive exists (real campaign blocker)
+# 2. Check Hyperliquid archive status (real campaign blocker)
 ls -la research_state/cache/hyperliquid/ 2>/dev/null || echo "NO HYPERLIQUID CACHE FOUND"
+cat research_state/cache/hyperliquid/provenance.json | jq .summary
 
-# 4. If no Hyperliquid data, run partial-not-evidence for pipeline sanity
+# 3. If no Hyperliquid data, run partial-not-evidence for pipeline sanity
 python scripts/run_real_campaign.py --allow-partial-not-evidence --min-symbols 1 --output-prefix debug_partial
 
-# 5. Explore C22/C23 campaigns (cross-venue, no Hyperliquid needed)
-ls scripts/*c22* scripts/*c23*
+# 4. Run C24–C32 campaigns (prereg → run → verify)
+ls scripts/build_c24_prereg.py && python scripts/build_c24_prereg.py
+# ... then run campaign and verify for each C24-C32
 ```
 
 ---
 
 ## BOTTOM LINE
 
-**The strategy implementation is complete and tested (1140/1156 tests pass).** The only hard blockers are:
-1. **Missing `pandas`** (trivial fix — 4 tests)
-2. **No verified Hyperliquid 283-day archive** (external data dependency — blocks real-evidence runs)
+**The strategy implementation is complete and tested (1155/1156 tests pass).** Cross-venue validation campaigns C22 (MEXC) and C23 (Bitget) are **complete with ACCEPTANCE: PASS** — both show NO_GO verdicts, confirming the strategy does not transfer to these venues (valid out-of-sample result).
 
-**Next session MUST:** Install pandas → verify full green suite → either acquire Hyperliquid archive OR execute C22/C23 cross-venue campaigns (which have their own data acquisition scripts). Do not spin on fixtures; the provenance gates exist to prevent exactly that.
+**The only remaining hard blocker for real-evidence runs:**
+1. **No verified Hyperliquid 283-day archive** (external data dependency — the archive on disk is synthetic/flat and fails synthetic_check)
 
-**Handoff complete.** Next agent: execute the commands above and drive toward a real-evidence campaign result or documented data gap.
+**Next session MUST:** Either acquire real Hyperliquid archive OR execute C24–C32 ablation campaigns (which may run with `--allow-partial-not-evidence` for pipeline validation). Do not spin on fixtures; the provenance gates exist to prevent exactly that.
+
+**Handoff complete.** Next agent: drive toward a real-evidence campaign result or documented data gap.
