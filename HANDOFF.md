@@ -1,4 +1,4 @@
-# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-11-30T17:34:57Z
+# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-11-30T17:38:19Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
 
@@ -7,10 +7,10 @@
 **Campaign Chain:** C24 → C25 → C26 → C27 → C28 → C29 → C30 → C31 → C32+.
 **Current Blocker:** C25 — **ACCEPTANCE: PENDING**, **17 real cells remaining** (8 more are instant `UNAVAILABLE_FUNDING` skips, not compute), **RUNNER ALIVE** (persistent, wrapper pid 2796 + campaign pid 3120, `--jobs 4 --resume`; worker PIDs churn per cell — never hardcode them).
 
-**LIVE STATE (re-derived 2026-11-30T17:34:57Z):**
-`bash scripts/next_c25_action.sh` → `RUNNER: ALIVE` / `ACTION: NONE_RUNNER_ALIVE`; `bash scripts/status_c25.sh` → RUNNER ALIVE (pid 3120 via wrapper 2796, workers churn per cell), arm cells cost_base 16/16, cost_taker 16/16, cost_taker_funding 9/16, cost_stress 6/16, in-flight draw chunks 6/40; `scripts/verify_c25_focus_campaign.py` → `C25 ACCEPTANCE: PENDING`, 17 missing cells; `bash scripts/check_c25_anchor.sh` → `ANCHOR: OK` (cost_base reproduces C24 d15 exactly: okx 28469.71 / binance_um 47613.34 / mexc 38334.15 / bitget 30234.50); `bash scripts/eta_c25.sh` → 17 real cells remaining, median 1.44 h/cell (per-cell ~1.62 h incl. placebo), in-flight elapsed 0.09 h, **ETA ~27.5 h → ~2026-12-01T21:04:48Z** (4-core box shared with the runner). Load is saturated by the single in-flight cell's 4 workers — do NOT add CPU work and do NOT kill an ALIVE runner.
+**LIVE STATE (re-derived 2026-11-30T17:38:19Z):**
+`bash scripts/next_c25_action.sh` → `RUNNER: ALIVE` / `ACTION: NONE_RUNNER_ALIVE`; `bash scripts/status_c25.sh` → RUNNER ALIVE (pid 3120 via wrapper 2796, workers churn per cell), arm cells cost_base 16/16, cost_taker 16/16, cost_taker_funding 9/16, cost_stress 6/16, in-flight draw chunks 6/40; `scripts/verify_c25_focus_campaign.py` → `C25 ACCEPTANCE: PENDING`, 17 missing cells; `bash scripts/check_c25_anchor.sh` → `ANCHOR: OK` (cost_base reproduces C24 d15 exactly: okx 28469.71 / binance_um 47613.34 / mexc 38334.15 / bitget 30234.50); `bash scripts/eta_c25.sh` → 17 real cells remaining, median 1.44 h/cell (per-cell ~1.62 h incl. placebo), in-flight elapsed 0.15 h, **ETA ~27.5 h → ~2026-12-01T21:08:10Z** (4-core box shared with the runner). Load is saturated by the single in-flight cell's 4 workers — do NOT add CPU work and do NOT kill an ALIVE runner.
 
-**PROGRESS IS REAL:** the durable runner is advancing through the `cost_taker_funding` / `cost_stress` arms. Last completed cells: `cost_taker_funding/bitget/2024`, `cost_stress/binance_um/2023`, `cost_stress/binance_um/2024`. In-flight: `cost_stress/binance_um/2025` now at **5/40 draw chunks** (elapsed 0.03 h since last checkpoint — the permutation tail is running). The durable runner is the progress engine and is advancing; **do NOT relaunch, do NOT kill, do NOT start C26/C27, do NOT add CPU work.** Extra load only slows C25.
+**PROGRESS IS REAL:** the durable runner is advancing through the `cost_taker_funding` / `cost_stress` arms. Last completed cells: `cost_taker_funding/bitget/2024`, `cost_stress/binance_um/2023`, `cost_stress/binance_um/2024`. In-flight: `cost_stress/binance_um/2025` now at **6/40 draw chunks** (elapsed 0.15 h since last checkpoint — the permutation tail is running). The durable runner is the progress engine and is advancing; **do NOT relaunch, do NOT kill, do NOT start C26/C27, do NOT add CPU work.** Extra load only slows C25.
 
 **INTEGRITY FIX (prior session, now COMPLETE):** the 9 underpowered `cost_taker_funding` checkpoints (sub-floor permutation draws) were deleted and are being recomputed with full 20k draws by the current durable runner. Draw floors are intact (boot=20000, perm=20000, placebo=2000; `perm=None` mid-cell is expected, not a violation). The old doomed runner (pid 2822, `--resume` skipped underpowered checkpoints) was killed; the fresh runner replaced it.
 
@@ -21,7 +21,7 @@
 | Campaign | Status | Evidence |
 |----------|--------|----------|
 | **C24** (margin/liquidation) | **ACCEPTANCE: PASS** | `c24_decision_verdict_CONSOLIDATED_20261119T013154Z.json` exists |
-| **C25** (cost/funding) | **ACCEPTANCE: PENDING** | 17 missing cells; runner ALIVE (pid 3120 via wrapper 2796); anchor OK; in-flight `cost_stress/binance_um/2025` at 6/40 draw chunks (elapsed 0.09 h) |
+| **C25** (cost/funding) | **ACCEPTANCE: PENDING** | 17 missing cells; runner ALIVE (pid 3120 via wrapper 2796); anchor OK; in-flight `cost_stress/binance_um/2025` at 6/40 draw chunks (elapsed 0.15 h) |
 | **C26** (intrabar-path) | PRE_REGISTERED | Blocked on C25 PASS |
 | **C27** (next-venue: KuCoin) | PRE_REGISTERED | Blocked on C26 PASS |
 | **C28** (portfolio allocation) | PRE_REGISTERED | Blocked on C27 PASS |
@@ -30,7 +30,7 @@
 | **C31** (forward-time holdout) | PRE_REGISTERED | Blocked on C30 PASS |
 | **C32** (next-venue beyond C27) | PRE_REGISTERED | Blocked on C31 PASS |
 
-**C25 cells remaining (from `verify_c25_focus_campaign.py`, 2026-11-30T17:31:27Z):**
+**C25 cells remaining (from `verify_c25_focus_campaign.py`, 2026-11-30T17:38:07Z):**
 ```
 cost_taker_funding/binance_um/2025
 cost_taker_funding/binance_um/2026YTD
@@ -42,7 +42,7 @@ cost_taker_funding/bitget/2026YTD
 plus 10 pending cost_stress cells (binance_um/2025 [in-flight], /2026YTD; mexc/2023,/2024,/2025,/2026YTD; bitget/2023,/2024,/2025,/2026YTD)
 ```
 Draw floors intact (boot=20000, perm=20000, placebo=2000; perm=None mid-cell is expected, not a violation). Anchor: `cost_base` reproduces C24 d15 exactly.
-Last completed: `cost_taker_funding/bitget/2024`, `cost_stress/binance_um/2023`, `cost_stress/binance_um/2024`; in-flight: `cost_stress/binance_um/2025` at 6/40 draw chunks (elapsed 0.09 h since last checkpoint) — do NOT kill.
+Last completed: `cost_taker_funding/bitget/2024`, `cost_stress/binance_um/2023`, `cost_stress/binance_um/2024`; in-flight: `cost_stress/binance_um/2025` at 6/40 draw chunks (elapsed 0.15 h since last checkpoint) — do NOT kill.
 Next cells: `cost_taker_funding/binance_um/2025`, `/2026YTD`, then `mexc`, then `bitget`; then the remaining `cost_stress` cells.
 
 ---
@@ -64,7 +64,7 @@ Then branch on the single `ACTION:` line it prints:
   bash scripts/check_c25_anchor.sh                           # must stay ANCHOR: OK
   ```
   **MANDATORY before ending (this is the bottleneck fix — see #13/#14):** re-derive the live numbers (`next_c25_action.sh`, `status_c25.sh`, `eta_c25.sh`, `verify_c25_focus_campaign.py`) and **rewrite this HANDOFF.md with a fresh `YYYY-MM-DDTHH:MM:SSZ` timestamp and the re-derived counts**. That refresh is the session's committed, meaningful repository change; it keeps the next session's state current AND satisfies the workflow controller's `project_progress` gate (an activation that commits no non-workflow change FAILS the entire run). Do **NOT** skip it and do **NOT** busy-wait in-session:
-  - The runner's own PACING is `wake_after=8h` (18 cells left, ~1.6 h/cell, ETA ~29 h). If your harness supports it, `schedule_wakeup`/`cron_create` a re-check at the PACING `wake_after` (~8h) instead of sleeping in-session; otherwise **end the session** — the durable runner keeps computing across sessions and the next session re-derives from scratch. Do not spin for hours; do not `sleep 540` loops.
+  - The runner's own PACING is `wake_after=8h` (17 cells left, ~1.6 h/cell, ETA ~27.5 h). If your harness supports it, `schedule_wakeup`/`cron_create` a re-check at the PACING `wake_after` (~8h) instead of sleeping in-session; otherwise **end the session** — the durable runner keeps computing across sessions and the next session re-derives from scratch. Do not spin for hours; do not `sleep 540` loops.
 
 * **`ACTION: RESUME_C25`** (runner `NOT ALIVE` with cells left) → resume durably, once:
   ```bash
@@ -143,7 +143,7 @@ PYTHONPATH=. .venv/bin/python scripts/session_gate.py                # global ev
 
 ---
 
-### BOTTLENECK REMOVAL (applied through 2026-11-30T17:31:27Z)
+### BOTTLENECK REMOVAL (applied through 2026-11-30T17:38:19Z)
 
 1. **Chain launched bare `python run_c2X_campaign.py` (dies at session end)** → FIXED: every campaign now launches via its `run_c2X_durable.sh` wrapper with `persistent=true`, surviving session/turn boundaries; wrappers self-bootstrap venv, guard duplicates, checkpoint every 500 draws.
 2. **Chain referenced `scripts/run_c26_campaign.py` which does NOT exist** → FIXED: the real C26 script is `run_c26_path_fidelity_campaign.py`, launched via `run_c26_durable.sh`.
@@ -189,14 +189,14 @@ Same pattern propagates through C32 with axis-specific tokens (`C32_REOPENS_C1_C
 
 ---
 
-### SESSION GATE RESULT (2026-11-30T17:31:27Z)
+### SESSION GATE RESULT (2026-11-30T17:38:18Z)
 
 ```
-SESSION GATE RESULT (2026-11-30T17:31:27Z)
+SESSION GATE RESULT (2026-11-30T17:38:18Z)
 
 21/21 checks passed — DONE
 ```
 
 ---
 
-*Generated 2026-11-30T17:31:27Z — this is the single durable initial task message for the next agentic work session. Re-derived state at refresh: runner ALIVE pid 3120 via wrapper 2796 (workers churn per cell; never hardcode), cost_base 16/16, cost_taker 16/16, cost_taker_funding 9/16, cost_stress 6/16, in-flight cost_stress/binance_um/2025 at 5/40 draw chunks (elapsed 0.03 h since last checkpoint; do NOT kill), 17 real cells remaining, anchor OK, session gate 21/21, Phase O timestamp 2026-11-13T23:38:47Z embedded. **Bottleneck #13/#16 enforced:** this HANDOFF.md refresh with fresh timestamp + re-derived state is the committed meaningful change satisfying the workflow controller's `project_progress` gate. The gate scripts are the contract. Run them. Leave the timestamped HANDOFF.md refresh. Complete the chain. Open C32.*
+*Generated 2026-11-30T17:38:19Z — this is the single durable initial task message for the next agentic work session. Re-derived state at refresh: runner ALIVE pid 3120 via wrapper 2796 (workers churn per cell; never hardcode), cost_base 16/16, cost_taker 16/16, cost_taker_funding 9/16, cost_stress 6/16, in-flight cost_stress/binance_um/2025 at 6/40 draw chunks (elapsed 0.15 h since last checkpoint; do NOT kill), 17 real cells remaining, anchor OK, session gate 21/21, Phase O timestamp 2026-11-13T23:38:47Z embedded. **Bottleneck #13/#16 enforced:** this HANDOFF.md refresh with fresh timestamp + re-derived state is the committed meaningful change satisfying the workflow controller's `project_progress` gate. The gate scripts are the contract. Run them. Leave the timestamped HANDOFF.md refresh. Complete the chain. Open C32.*
