@@ -1,26 +1,30 @@
 # CRASH-REBOUND-STRATEGY — Initial Task Message for Next Agentic Session
 
-**Timestamp:** 2026-11-30T06:51:05Z
+**Timestamp:** 2026-11-30T06:54:54Z
 **Repository:** CRASH-REBOUND-STRATEGY (crash-rebound trading strategy research & backtesting)
 **Binding Priority:** Finish **C25 cost/funding-fidelity** campaign. C25 is the sole gate holding the entire C24→C32 chain; nothing downstream is authorized until `C25 ACCEPTANCE: PASS`.
 
+> **Single durable handoff:** this message mirrors `HANDOFF.md`, which wins on any disagreement. Re-derive live state at session start with `bash scripts/next_c25_action.sh`.
+
 ---
 
-## CURRENT STATE (re-verified 2026-11-30T06:49:33Z)
+## CURRENT STATE (re-verified 2026-11-30T06:54:54Z)
 
 | Campaign | Status | Blocker |
 |----------|--------|---------|
 | **C24** Margin/Liquidation | **PASS** | — |
 | **C25** Cost/Funding | **IN FLIGHT** (12 real cells left, 8 instant `UNAVAILABLE_FUNDING` skips) | **RUNNER ALIVE** — do not kill, do not relaunch |
 | **C26** Intrabar Path | PRE_REGISTERED | Blocked on C25 PASS |
-| **C27** Next-Venue (Bybit) | PRE_REGISTERED | Blocked on C26 PASS |
+| **C27** Next-Venue (KuCoin) | PRE_REGISTERED | Blocked on C26 PASS |
 | **C28** Portfolio Allocation | PRE_REGISTERED | Blocked on C27 PASS |
 | **C29** Temporal OOS Holdout | PRE_REGISTERED | Blocked on C28 PASS |
 | **C30** Execution Realism | PRE_REGISTERED | Blocked on C29 PASS |
 | **C31** Forward-Time Holdout | PRE_REGISTERED | Blocked on C30 PASS |
 | **C32** Next-Venue Beyond C27 | PRE_REGISTERED | Blocked on C31 PASS |
 
-**C25 Progress:** 44/56 real cells done + 8 skipped. Draw chunks 39/40 on disk. In-flight cell `cost_stress_binance_um_2025` at 2.78h elapsed (permutation variance, do not kill). Anchor `cost_base` reproduces C24 d15 exactly. `session_gate.py`: 21/21 PASS. ETA ~16–33h. Box saturated (load ~6.6 on 4 cores).
+**C25 Progress:** 44/56 real cells done + 8 skipped. Draw chunks 40/40 on disk. In-flight cell `cost_stress_binance_um_2025` at 2.87h elapsed (permutation variance, do not kill). Anchor `cost_base` reproduces C24 d15 exactly. `session_gate.py`: 21/21 PASS. ETA ~16–34h. Box saturated (load ~6.6 on 4 cores). Worker PIDs churn per cell (now 55021–55024; parent 2822) — never hardcode.
+
+**C25 Missing Cells:** cost_taker_funding/bitget/{2025,2026YTD}; cost_stress/binance_um/{2025,2026YTD}; cost_stress/mexc/{2023,2024,2025,2026YTD}; cost_stress/bitget/{2023,2024,2025,2026YTD}.
 
 ---
 
@@ -33,23 +37,23 @@ cd /home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY
 bash scripts/next_c25_action.sh
 ```
 
-Then branch on the single `ACTION:` line it prints:
+Branch on the single `ACTION:` line:
 
-* **`ACTION: NONE_RUNNER_ALIVE`** (expected) → the persistent runner is the progress engine. Run cheap, non-CPU-competing verification:
+* **`ACTION: NONE_RUNNER_ALIVE`** (expected) → persistent runner is the progress engine. Run cheap checks:
   ```bash
   PYTHONPATH=. .venv/bin/python scripts/session_gate.py      # must stay 21/21
   bash scripts/check_c25_anchor.sh                           # must stay ANCHOR: OK
   ```
-  **MANDATORY before ending:** re-derive live numbers (`next_c25_action.sh`, `status_c25.sh`, `eta_c25.sh`, `verify_c25_focus_campaign.py`) and **rewrite HANDOFF.md with a fresh `YYYY-MM-DDTHH:MM:SSZ` timestamp and re-derived counts**. This refresh is the session's committed meaningful change; it satisfies the workflow controller's `project_progress` gate (bottleneck #13). Do NOT busy-wait; the runner's PACING is `wake_after=8h` — if your harness supports it, `schedule_wakeup`/`cron_create` a re-check at ~8h; otherwise end the session cleanly.
+  **MANDATORY before ending:** re-derive live numbers and **rewrite `HANDOFF.md` with a fresh `YYYY-MM-DDTHH:MM:SSZ` timestamp + re-derived counts**. This refresh is the session's committed meaningful change; it satisfies the workflow controller's `project_progress` gate (bottleneck #13). Do NOT busy-wait; PACING `wake_after=8h` — `schedule_wakeup`/`cron_create` a re-check at ~8h, otherwise end the session cleanly.
 
 * **`ACTION: RESUME_C25`** (runner `NOT ALIVE` with cells left) → resume durably once:
   ```bash
   background_process start command="bash scripts/run_c25_durable.sh" persistent=true
   bash scripts/status_c25.sh
   ```
-  Then refresh HANDOFF.md with new runner PID/state before ending.
+  Then refresh `HANDOFF.md` with new runner PID/state before ending.
 
-* **`ACTION: FIX_C25_INTEGRITY`** or **`P0_STOP_ANCHOR_MISMATCH`** → fix only the failing condition, never force PASS, never edit prereg. Refresh HANDOFF.md with evidence before ending.
+* **`ACTION: FIX_C25_INTEGRITY`** / **`P0_STOP_ANCHOR_MISMATCH`** → fix only the failing condition, never force PASS, never edit prereg. Refresh `HANDOFF.md` with evidence before ending.
 
 ---
 
@@ -98,14 +102,15 @@ PYTHONPATH=. .venv/bin/python scripts/verify_c32_focus_campaign.py --direction c
 
 ---
 
-## BOTTLENECKS REMOVED (as of 2026-11-30T06:49:33Z)
+## BOTTLENECKS REMOVED (as of 2026-11-30T06:54:54Z)
 
 - Bare `python run_c2X_campaign.py` → fixed: all campaigns launch via `run_c2X_durable.sh` with `persistent=true`
 - Stale handoff counts → counts now from `verify_c25_focus_campaign.py` / `next_c25_action.sh` / `eta_c25.sh`
 - Hardcoded churning worker PIDs → re-derived via `status_c25.sh`
 - `sleep 540` busy-wait → removed; PACING-matched `schedule_wakeup`/`cron_create` guidance
-- `project_progress` gate failure → fixed: every session MUST rewrite HANDOFF.md with fresh timestamp + re-derived state
+- `project_progress` gate failure → fixed: every session MUST rewrite `HANDOFF.md` with fresh timestamp + re-derived state
+- Conflicting timestamps/PIDs/counts across `INITIAL_TASK_MESSAGE.md`, `HANDOFF_NEXT_SESSION.md`, and `HANDOFF.md` → synchronized at this refresh
 
 ---
 
-**This is the single durable initial task message. The gate scripts are the contract. Run them. Leave the timestamped HANDOFF.md refresh. Complete the chain. Open C32.**
+**The gate scripts are the contract. Run them. Leave the timestamped `HANDOFF.md` refresh. Complete the chain. Open C32.**

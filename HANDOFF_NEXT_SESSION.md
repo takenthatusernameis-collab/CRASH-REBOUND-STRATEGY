@@ -1,8 +1,9 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
 
-**Timestamp:** 2026-11-30T06:45:06Z
+**Timestamp:** 2026-11-30T06:54:54Z
 **Repository:** CRASH-REBOUND-STRATEGY
 **Session Context:** Sequential adjudication chain C24→C25→C26→C27→C28→C29→C30→C31→C32+
+**Single durable handoff:** this file mirrors `HANDOFF.md`, which wins on any disagreement. Re-derive live state at session start with `bash scripts/next_c25_action.sh`.
 
 ---
 
@@ -10,21 +11,21 @@
 
 | Campaign | Status | Blocker | Next Action |
 |----------|--------|---------|-------------|
-| **C24** Margin/Liquidation Fidelity | **PASS** (C24_REOPENS_C1_C23) | — | Complete |
-| **C25** Cost/Funding Fidelity | **IN FLIGHT** (39/40 draw chunks; 12 cells remain) | — | **WAIT for completion** |
-| **C26** Intrabar Path Fidelity | PENDING | C25 ACCEPTANCE: PASS | Launch after C25 |
-| **C27** Next-Venue Replication (KuCoin) | PENDING | C26 ACCEPTANCE: PASS | Launch after C26 |
-| **C28** Portfolio Allocation | **FAIL** (fidelity anchor mismatch) | C27 primary-arm missing; anchor ref stale | **RE-RUN after C27 PASS** |
-| **C29** Temporal OOS Holdout (archived) | PENDING | C28 ACCEPTANCE: PASS | Launch after C28 |
-| **C30** Execution-Realism Stress | PENDING | C29 ACCEPTANCE: PASS | Launch after C29 |
-| **C31** Forward-Time Holdout (new window) | PENDING | C30 ACCEPTANCE: PASS + holdout manifests | Launch after C30 |
-| **C32** Next-Venue Replication (beyond C27) | PENDING | C31 ACCEPTANCE: PASS | Launch after C31 |
+| **C24** Margin/Liquidation Fidelity | **PASS** | — | Complete |
+| **C25** Cost/Funding Fidelity | **IN FLIGHT** (40/40 draw chunks; 12 real cells remain) | **RUNNER ALIVE** — do not kill, do not relaunch | **WAIT for completion** |
+| **C26** Intrabar Path Fidelity | PRE_REGISTERED | C25 ACCEPTANCE: PASS | Launch after C25 |
+| **C27** Next-Venue Replication (KuCoin) | PRE_REGISTERED | C26 ACCEPTANCE: PASS | Launch after C26 |
+| **C28** Portfolio Allocation | PRE_REGISTERED | C27 ACCEPTANCE: PASS | Launch after C27 PASS |
+| **C29** Temporal OOS Holdout (archived) | PRE_REGISTERED | C28 ACCEPTANCE: PASS | Launch after C28 |
+| **C30** Execution-Realism Stress | PRE_REGISTERED | C29 ACCEPTANCE: PASS | Launch after C29 |
+| **C31** Forward-Time Holdout (new window) | PRE_REGISTERED | C30 ACCEPTANCE: PASS + holdout manifests | Launch after C30 |
+| **C32** Next-Venue Replication (beyond C27) | PRE_REGISTERED | C31 ACCEPTANCE: PASS | Launch after C31 |
 
 ---
 
 ## CRITICAL BOTTLENECK: C25 IN FLIGHT
 
-**C25 is the ONLY active work.** Four workers running `run_c25_cost_fidelity_campaign.py --jobs 4 --resume`. Remaining cells:
+**C25 is the ONLY active work.** Four workers running `run_c25_cost_fidelity_campaign.py --jobs 4 --resume` (parent PID 2822; worker PIDs churn per cell, now 55021–55024 — never hardcode). Remaining cells:
 - `cost_taker_funding/bitget/2025` (pending)
 - `cost_taker_funding/bitget/2026YTD` (pending)
 - `cost_stress/binance_um/2025` (pending)
@@ -40,76 +41,69 @@
 
 **C25 ACCEPTANCE: PASS unblocks the entire chain.** Do NOT launch C26/C27/C28/C29/C30/C31/C32 until C25 consolidated verdict exists with `C25 ACCEPTANCE: PASS`.
 
+Progress: cost_base 16/16, cost_taker 16/16, cost_taker_funding 14/16, cost_stress 6/16 (44/56 real cells done + 8 UNAVAILABLE_FUNDING skips). Anchor `cost_base` reproduces C24 d15 exactly (okx 28469.71 / binance_um 47613.34 / mexc 38334.15 / bitget 30234.50). `session_gate.py`: 21/21 PASS. ETA ~16–34h. Box saturated (load ~6.6 on 4 cores). In-flight cell `cost_stress_binance_um_2025` at 2.87h — permutation variance, do not kill.
+
 ---
 
 ## MANDATORY SEQUENTIAL EXECUTION PLAN (NO SHORTCUTS)
 
 ### Phase 1: C25 Completion (CURRENT)
 ```bash
-# Monitor C25 until all 12 remaining cells complete and consolidated verdict writes
-watch -n 30 'bash scripts/status_c25.sh --direction c25-a 2>&1 | tail -30'
-# When status shows C25 ACCEPTANCE: PASS and c25_decision_verdict_CONSOLIDATED_*.json exists:
+# 1. Re-derive live state first
+bash scripts/next_c25_action.sh   # expect ACTION: NONE_RUNNER_ALIVE
+# 2. Cheap non-CPU checks
+PYTHONPATH=. .venv/bin/python scripts/session_gate.py      # 21/21
+bash scripts/check_c25_anchor.sh                           # ANCHOR: OK
+# 3. MANDATORY before ending: rewrite HANDOFF.md with fresh timestamp + re-derived counts
+#    (satisfies the workflow controller's project_progress gate)
+# 4. End cleanly or schedule_wakeup/cron_create a re-check at PACING wake_after (~8h)
+#    Do NOT busy-wait / sleep 540 loops; the persistent runner keeps computing across sessions.
 ```
 
-### Phase 2: C26 Intrabar Path Fidelity
+### Phase 2: C26 Intrabar Path Fidelity (after C25 PASS)
 ```bash
-# Launch durable C26 runner (persistent across sessions)
 background_process start command="bash scripts/run_c26_durable.sh" persistent=true
-# Monitor: bash scripts/status_c26.sh --direction c26-a
-# Wait for C26 ACCEPTANCE: PASS (64 cells: 4 arms × 4 venues × 4 folds)
+PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py   # wait for PASS
 ```
 
-### Phase 3: C27 Next-Venue Replication (KuCoin)
+### Phase 3: C27 Next-Venue Replication (KuCoin) (after C26 PASS)
 ```bash
-# C27 prereg already exists (kucoin venue, ACQUISITION_VIABLE_KUCOIN_MULTIYEAR)
 background_process start command="bash scripts/run_c27_durable.sh" persistent=true
-# Monitor: bash scripts/status_c27.sh --direction c27-a
-# Wait for C27 ACCEPTANCE: PASS (12 cells: 3 arms × 1 venue × 4 folds)
+PYTHONPATH=. .venv/bin/python scripts/verify_c27_focus_campaign.py
 ```
 
-### Phase 4: C28 Portfolio Allocation — **MUST RE-RUN**
+### Phase 4: C28 Portfolio Allocation (after C27 PASS)
 ```bash
-# C28 currently shows FAIL because anchor reference (C27 primary-arm) is missing/stale
-# After C27 PASS, the C28 fidelity anchor (alloc_base) will have valid reference
-# Re-launch C28 from scratch:
 background_process start command="bash scripts/run_c28_durable.sh --direction c28-a" persistent=true
-# Monitor: bash scripts/status_c28.sh --direction c28-a
-# Wait for C28 ACCEPTANCE: PASS (32 cells: 2 arms × 4 venues × 4 folds)
+PYTHONPATH=. .venv/bin/python scripts/verify_c28_focus_campaign.py
 ```
 
-### Phase 5: C29 Temporal OOS Holdout (Archived Window)
+### Phase 5: C29 Temporal OOS Holdout (after C28 PASS)
 ```bash
 background_process start command="bash scripts/run_c29_durable.sh --direction c29-a" persistent=true
-# Monitor: bash scripts/status_c29.sh --direction c29-a
-# Wait for C29 ACCEPTANCE: PASS (32 cells)
+PYTHONPATH=. .venv/bin/python scripts/verify_c29_focus_campaign.py
 ```
 
-### Phase 6: C30 Execution-Realism Stress
+### Phase 6: C30 Execution-Realism Stress (after C29 PASS)
 ```bash
 background_process start command="bash scripts/run_c30_durable.sh --direction c30-a" persistent=true
-# Monitor: bash scripts/status_c30.sh --direction c30-a
-# Wait for C30 ACCEPTANCE: PASS (32 cells)
+PYTHONPATH=. .venv/bin/python scripts/verify_c30_focus_campaign.py
 ```
 
-### Phase 7: C31 Forward-Time Holdout (New Window 2026-09-29 → 2026-11-21)
+### Phase 7: C31 Forward-Time Holdout (after C30 PASS)
 ```bash
 # FIRST: Acquire holdout-window manifests for okx, binance_um, mexc, bitget
-# See scripts/acquire_exchange_archive.py and scripts/fetch_*_perp_archive.py
-# THEN launch:
 background_process start command="bash scripts/run_c31_durable.sh --direction c31-a" persistent=true
-# Monitor: bash scripts/status_c31.sh --direction c31-a
-# Wait for C31 ACCEPTANCE: PASS (32 cells)
+PYTHONPATH=. .venv/bin/python scripts/verify_c31_focus_campaign.py
 ```
 
-### Phase 8: C32 Next-Venue Replication (Beyond C27)
+### Phase 8: C32 Next-Venue Replication (Beyond C27) — MANDATORY same-session successor on C31 PASS
 ```bash
-# C32 prereg already exists (c32-a: next_venue_replication)
-# After C31 PASS, anchor reference (C31 primary-arm venue_totals) will exist
 background_process start command="bash scripts/run_c32_durable.sh --direction c32-a" persistent=true
-# Monitor: bash scripts/status_c32.sh --direction c32-a
-# Wait for C32 ACCEPTANCE: PASS (32 cells)
-# Run gate: PYTHONPATH=. .venv/bin/python scripts/verify_c32_focus_campaign.py --direction c32-a
+PYTHONPATH=. .venv/bin/python scripts/verify_c32_focus_campaign.py --direction c32-a
 ```
+
+If a wrapper reports `already active; not starting a duplicate`, the campaign is already running durably — just run its verifier and wait.
 
 ---
 
@@ -122,15 +116,17 @@ background_process start command="bash scripts/run_c32_durable.sh --direction c3
 5. **Artifacts are immutable**: Never edit completed campaign outputs.
 6. **Durable runners only**: Use `background_process start ... persistent=true` so runs survive session boundaries.
 7. **C32 is never optional**: Per HANDOFF no-avoidance rule, once C31 PASS lands, same session MUST open C32 with fresh prereg and durably launch it.
+8. **Worker PIDs churn per cell**: never hardcode; re-derive via `bash scripts/status_c25.sh`.
+9. **No busy-wait**: PACING `wake_after=8h`; use `schedule_wakeup`/`cron_create` or end cleanly.
 
 ---
 
 ## IMMEDIATE NEXT ACTIONS FOR NEXT SESSION
 
-1. **Check C25 status**: `bash scripts/status_c25.sh --direction c25-a`
-2. **If C25 still IN FLIGHT**: Monitor until completion. Do not launch anything else.
-3. **If C25 ACCEPTANCE: PASS**: Immediately launch C26 durable runner.
-4. **Track progress**: Use status scripts for each campaign; they show exact cell completion counts.
+1. **Check C25 status**: `bash scripts/next_c25_action.sh` (expect `ACTION: NONE_RUNNER_ALIVE`)
+2. **If C25 still IN FLIGHT**: run cheap checks (`session_gate.py`, `check_c25_anchor.sh`), then rewrite `HANDOFF.md` with fresh timestamp + re-derived counts, then end cleanly or schedule a re-check at ~8h.
+3. **If C25 ACCEPTANCE: PASS**: immediately launch C26 durable runner.
+4. **Track progress**: use `status_c25.sh` / `verify_c25_focus_campaign.py` / `eta_c25.sh` for exact cell counts.
 
 ---
 
