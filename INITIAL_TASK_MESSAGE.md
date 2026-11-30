@@ -1,4 +1,4 @@
-# INITIAL TASK MESSAGE — POINTER ONLY (refreshed 2026-11-30T03:08:48Z)
+# INITIAL TASK MESSAGE — POINTER ONLY (refreshed 2026-11-30T03:09:32Z)
 
 The single durable handoff and binding timestamped initial task message is `HANDOFF.md`. Read Section 1 there first.
 
