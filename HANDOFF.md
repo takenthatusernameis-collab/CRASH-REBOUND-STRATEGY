@@ -1,4 +1,4 @@
-# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-11-30T07:48:43Z
+# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-11-30T07:49:33Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
 
@@ -7,8 +7,8 @@
 **Campaign Chain:** C24 → C25 → C26 → C27 → C28 → C29 → C30 → C31 → C32+.
 **Current Blocker:** C25 — **ACCEPTANCE: PENDING**, **19 real cells remaining** (8 more are instant `UNAVAILABLE_FUNDING` skips, not compute), **RUNNER ALIVE** (persistent, parent pid 61758 + 4 workers, `--jobs 4 --resume`; worker PIDs churn per cell — never hardcode them).
 
-**LIVE STATE (re-derived 2026-11-30T07:47:09Z, do NOT trust this snapshot over the scripts):**
-`bash scripts/next_c25_action.sh` → `RUNNER: ALIVE` / `ACTION: NONE_RUNNER_ALIVE`; `bash scripts/status_c25.sh` → RUNNER ALIVE (parent 61758, workers 62304–62307), arm cells cost_base 16/16, cost_taker 16/16, cost_taker_funding 7/16, cost_stress 6/16, in-flight draw chunks 6/40; `scripts/verify_c25_focus_campaign.py` → `C25 ACCEPTANCE: PENDING`, 19 missing cells; `bash scripts/check_c25_anchor.sh` → `ANCHOR: OK` (cost_base reproduces C24 d15 exactly: okx 28469.71 / binance_um 47613.34 / mexc 38334.15 / bitget 30234.50); `bash scripts/eta_c25.sh` → 19 real cells remaining, median 1.44 h/cell (per-cell ~1.62 h incl. placebo), **ETA ~30.7 h → ~2026-12-01T14:31:05Z** (conservative in-flight-aware ~100.4 h → ~2026-12-04T12:11:48Z). Load ~6.5 on 4 cores — box saturated.
+**LIVE STATE (re-derived 2026-11-30T07:49:33Z, do NOT trust this snapshot over the scripts):**
+`bash scripts/next_c25_action.sh` → `RUNNER: ALIVE` / `ACTION: NONE_RUNNER_ALIVE`; `bash scripts/status_c25.sh` → RUNNER ALIVE (parent 61758, workers 62304–62307), arm cells cost_base 16/16, cost_taker 16/16, cost_taker_funding 7/16, cost_stress 6/16, in-flight draw chunks 6/40; `scripts/verify_c25_focus_campaign.py` → `C25 ACCEPTANCE: PENDING`, 19 missing cells; `bash scripts/check_c25_anchor.sh` → `ANCHOR: OK` (cost_base reproduces C24 d15 exactly: okx 28469.71 / binance_um 47613.34 / mexc 38334.15 / bitget 30234.50); `bash scripts/eta_c25.sh` → 19 real cells remaining, median 1.44 h/cell (per-cell ~1.62 h incl. placebo), **ETA ~30.7 h → ~2026-12-01T14:33:29Z** (conservative in-flight-aware ~101.2 h → ~2026-12-04T12:59:45Z). Load ~6.5 on 4 cores — box saturated.
 
 **PROGRESS IS REAL:** the log `research_state/c25_run_20261130T074138Z.log` shows the runner just completed `cost_taker_funding/binance_um/2024` and `cost_stress/binance_um/2023`/`/2024` (fresh perm chunks written 07:43–07:47) and is advancing through the remaining `cost_taker_funding` cells, then `cost_stress`. The durable runner is the progress engine and is advancing; **do NOT relaunch, do NOT kill, do NOT start C26/C27, do NOT add CPU work.** Extra load only slows C25.
 
