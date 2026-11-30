@@ -1,12 +1,12 @@
-# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-11-30T03:51:11Z
+# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-11-30T03:52:29Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
 
 **Repository:** CRASH-REBOUND-STRATEGY
 **Campaign Chain:** C24 → C25 → C26 → C27 → C28 → C29 → C30 → C31 → C32+
-**Current Blocker:** C25 (cost/funding fidelity) — **ACCEPTANCE: PENDING**, 14 cells left, **RUNNER ALIVE** (PID 2822, `--jobs 4 --resume`).
+**Current Blocker:** C25 (cost/funding fidelity) — **ACCEPTANCE: PENDING**, 14 cells left, **RUNNER ALIVE** (PID 2822 + 4 workers, `--jobs 4 --resume`).
 
-> **CORRECTION vs prior handoff (2026-11-30T03:47:53Z):** that version said "runner NOT alive / launch durable runner." That was **stale**. Ground truth at 2026-11-30T03:51:11Z: `scripts/status_c25.sh` → `RUNNER: ALIVE`; `scripts/next_c25_action.sh` → `ACTION: NONE_RUNNER_ALIVE`. **Do NOT relaunch, do NOT kill, do NOT start C26/C27, do NOT add CPU work.** The durable runner is already progressing (50 checkpoints on disk, in-flight `cost_stress_binance_um_2025`).
+> **RE-VERIFIED GROUND TRUTH (2026-11-30T03:52:29Z):** `scripts/next_c25_action.sh` → `RUNNER: ALIVE` / `ACTION: NONE_RUNNER_ALIVE`; `scripts/status_c25.sh` → 5 python procs (PID 2822 parent + 19313/19314/19315/19316 workers), in-flight `cost_stress_binance_um_2025`; `scripts/session_gate.py` → **21/21 PASS**. **Do NOT relaunch, do NOT kill, do NOT start C26/C27, do NOT add CPU work.** The durable runner is progressing (14 draw chunks on disk). This supersedes the 03:51:11Z snapshot only by freshness; the 03:47:53Z "runner dead" claim remains WRONG.
 
 ---
 
@@ -142,7 +142,7 @@ Same pattern propagates through C32 with axis-specific tokens (`C32_REOPENS_C1_C
 
 ---
 
-### SESSION GATE RESULT (2026-11-30T03:51:11Z)
+### SESSION GATE RESULT (2026-11-30T03:52:29Z)
 
 ```
 21/21 checks passed — DONE
@@ -170,4 +170,4 @@ Same pattern propagates through C32 with axis-specific tokens (`C32_REOPENS_C1_C
 | **Handoff** | **durable_handoff** | **PASS (this file records 21/21; Phase O 2026-11-13T23:38:47Z)** |
 
 ---
-*Generated 2026-11-30T03:51:11Z — this is the single durable initial task message for the next agentic work session. It supersedes the 03:47:53Z snapshot (which wrongly reported the C25 runner dead).*
+*Generated 2026-11-30T03:52:29Z — this is the single durable initial task message for the next agentic work session. It supersedes the 03:51:11Z snapshot (same live state, fresher verification: runner ALIVE PID 2822+4 workers, 21/21 gate PASS).*
