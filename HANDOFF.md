@@ -2,14 +2,14 @@
 
 **Repository:** CRASH-REBOUND-STRATEGY
 **Working Directory:** /home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY
-**Handoff timestamp:** 2026-11-30T03:45:35Z — state independently re-verified this session at 2026-11-30T03:45:35Z via `bash scripts/next_c25_action.sh` → `ACTION: NONE_RUNNER_ALIVE` (runner ALIVE, gate PENDING, anchor OK 16/16 EXACT, 14 cells remaining, 14 draw chunks on disk and climbing, in-flight `cost_stress_binance_um_2025`; pacing `wake_after=8h`). Bottleneck audit: NO bottleneck present this session — exactly ONE healthy runner tree saturates nproc=4 (no duplicate, `pgrep -af run_c25` clean), only `HANDOFF.md` + `AGENT_HANDOFF.md` + `INITIAL_TASK_MESSAGE.md` (pointers) exist so there is a single source of truth, no blocked/inefficient peer sessions (board shows one session, `main`, no messages), `check_queue_readiness.sh` prints `QUEUE READY` (C25–C32 fully loaded), and the git working tree was clean before this refresh (only this handoff refresh + the two pointer timestamp bumps are now modified). The single C25 runner is the only dependency and it is alive and progressing (draw chunks climbing) — keeping it alive IS the heavy work.
+**Handoff timestamp:** 2026-11-30T03:47:15Z — state independently re-verified this session at 2026-11-30T03:47:15Z via `bash scripts/next_c25_action.sh` → `ACTION: NONE_RUNNER_ALIVE` (runner ALIVE, gate PENDING, anchor OK 16/16 EXACT, 14 cells remaining, 14 draw chunks on disk and climbing, in-flight `cost_stress_binance_um_2025`; pacing `wake_after=8h`). Bottleneck audit: NO bottleneck present this session — exactly ONE healthy runner tree saturates nproc=4 (no duplicate, `pgrep -af run_c25` clean), only `HANDOFF.md` + `AGENT_HANDOFF.md` + `INITIAL_TASK_MESSAGE.md` (pointers) exist so there is a single source of truth, no blocked/inefficient peer sessions (board shows one session, `main`, no messages), `check_queue_readiness.sh` prints `QUEUE READY` (C25–C32 fully loaded), and the git working tree was clean before this refresh (only this handoff refresh + the two pointer timestamp bumps are now modified). The single C25 runner is the only dependency and it is alive and progressing (draw chunks climbing) — keeping it alive IS the heavy work.
 
 This file is the SINGLE durable handoff and the binding timestamped initial task message.
 `AGENT_HANDOFF.md` and `INITIAL_TASK_MESSAGE.md` are pointers only. If anything disagrees with this file, this file wins. Re-derive all runner/gate/progress/pacing state with `bash scripts/next_c25_action.sh` — never trust numbers copied into any file.
 
 ---
 
-## 1. BINDING INITIAL TASK MESSAGE (timestamped 2026-11-30T03:45:35Z)
+## 1. BINDING INITIAL TASK MESSAGE (timestamped 2026-11-30T03:47:15Z)
 
 **Repository priority (inferred from repo name `CRASH-REBOUND-STRATEGY`): finish the C25 cost-&-funding-fidelity campaign, then walk the C24→C25→C26→…→C32 sequential adjudication chain. Nothing is authorized ahead of C25.**
 
@@ -165,6 +165,6 @@ Every campaign C25–C32 already has its prereg (`research_state/c{N}_prereg_*.{
 - All timestamps UTC. C25 `TS=20261119T045500Z`, C26 `TS=20261119T121500Z`.
 - C24 d15 reference: `c24_decision_verdict_d15_20261119T013154Z.json` (venue_totals for cost_base anchor).
 - Do NOT recreate any second full handoff (e.g. `HANDOFF_NEXT_SESSION.md`, `NEXT_SESSION_TASK.md`, `HANDOFF_2026*.md`) — a second source of truth is a bottleneck. Only `HANDOFF.md` + the two pointers may exist.
-- **Next session entry (2026-11-30T03:45:35Z):** run `bash scripts/next_c25_action.sh` first. It prints `ACTION: NONE_RUNNER_ALIVE` (runner ALIVE, gate PENDING, anchor OK, 14 cells, 14 draw chunks). Obey: `bash scripts/check_c25_anchor.sh`, then bounded wait `bash -c 'sleep 540; bash scripts/next_c25_action.sh'` (540s < 900s idle timeout). Repeat until probe flips to `PROBE_AND_LAUNCH_C27` (C25+C26 PASS) or `FIX_*_INTEGRITY`. Do not end session before bounded wait completes. Do not relaunch, kill, start C26/C27, or add CPU work.
+- **Next session entry (2026-11-30T03:47:15Z):** run `bash scripts/next_c25_action.sh` first. It prints `ACTION: NONE_RUNNER_ALIVE` (runner ALIVE, gate PENDING, anchor OK, 14 cells, 14 draw chunks). Obey: `bash scripts/check_c25_anchor.sh`, then bounded wait `bash -c 'sleep 540; bash scripts/next_c25_action.sh'` (540s < 900s idle timeout). Repeat until probe flips to `PROBE_AND_LAUNCH_C27` (C25+C26 PASS) or `FIX_*_INTEGRITY`. Do not end session before bounded wait completes. Do not relaunch, kill, start C26/C27, or add CPU work.
 
 **This handoff is the single source of truth. Run `next_c25_action.sh` first and obey its ACTION line. The only valid heavy action is keeping the durable runner alive with bounded waits + re-probes until the gate flips.**
