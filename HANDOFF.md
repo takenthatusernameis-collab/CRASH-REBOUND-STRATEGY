@@ -1,4 +1,4 @@
-# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-12-01T04:28:56Z
+# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-12-01T04:30:08Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
 
@@ -7,7 +7,7 @@
 **Campaign Chain:** C24 → C25 → C26 → C27 → C28 → C29 → C30 → C31 → C32+.
 **Current Blocker:** C25 — **ACCEPTANCE: PENDING**, **17 real cells remaining** (8 more are instant `UNAVAILABLE_FUNDING` skips, not compute), **RUNNER ALIVE** (pid 3914 + 4 workers; `.venv/bin/python` present — venv bootstrapped). The durable runner is the progress engine and is advancing; do NOT relaunch a duplicate, do NOT kill it, do NOT start C26/C27, do NOT add CPU work.
 
-**LIVE STATE (re-derived 2026-12-01T04:28:56Z):**
+**LIVE STATE (re-derived 2026-12-01T04:30:08Z):**
 `bash scripts/next_c25_action.sh` → `RUNNER: ALIVE` / `ACTION: NONE_RUNNER_ALIVE` / `ANCHOR: OK` / `PROGRESS: real_cells_remaining=17 skipped_unavailable_funding=8 draw_chunks_on_disk=33 in_flight=cost_stress_binance_um_2025` / `PACING: wake_after=8h`.
 `bash scripts/status_c25.sh` → RUNNER ALIVE (parent pid 3914, workers 26103/26104/26105/26106), cost_base 16/16, cost_taker 16/16, cost_taker_funding 9/16, cost_stress 6/16, in-flight draw chunks 33/40 (cost_stress/binance_um/2025).
 `bash scripts/check_c25_anchor.sh` → **ANCHOR: OK** — cost_base reproduces C24 d15 EXACTLY (okx 28469.71 / binance_um 47613.34 / mexc 38334.15 / bitget 30234.50), 16/16 cells checked.
