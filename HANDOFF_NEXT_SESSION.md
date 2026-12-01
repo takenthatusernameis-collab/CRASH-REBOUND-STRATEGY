@@ -1,6 +1,6 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
 
-**Timestamp:** 2026-12-01T06:31:49Z
+**Timestamp:** 2026-12-01T06:40:31Z
 **Repository:** CRASH-REBOUND-STRATEGY
 **Pipeline:** C24 → C25 → C26 → C27 → C28 → C29 → C30 → C31 → C32+
 
@@ -12,7 +12,7 @@
 C25 is the last completed campaign (`C25_NO_GO_ROBUST_TO_COST` verdict exists). C26 is the **first incomplete campaign** in the mandatory sequential adjudication chain. Per the project's no-avoidance rule: **PENDING = must execute heavy battery until gate prints PASS**.
 
 ### C26 Campaign: "Intrabar Path & Per-Trade Funding Fidelity Adjudication"
-- **Direction:** c26-a
+- **Direction:** c26 (single direction)
 - **Arms (4):** `path_base` (FIDELITY_ANCHOR), `path_funding_trade`, `path_intrabar_adverse_first`, `path_intrabar_combined` (PRIMARY)
 - **Venues (4):** okx, binance_um, mexc, bitget
 - **Folds (4):** 2023, 2024, 2025, 2026YTD
@@ -22,27 +22,28 @@ C25 is the last completed campaign (`C25_NO_GO_ROBUST_TO_COST` verdict exists). 
 
 ---
 
-## 🔧 BLOCKER TO FIX FIRST: Verify Script Bug
+## 🔧 BLOCKER TO FIX FIRST: Run Script Bug
 
-**File:** `scripts/verify_c26_focus_campaign.py:147`
+**File:** `scripts/run_c26_path_fidelity_campaign.py:242`
+
 ```python
 # CURRENT (BUGGY) - uses C26's PRIMARY_ARM instead of C25's primary arm
-ref_path = STATE / f"c25_decision_verdict_{PRIMARY_ARM}_{_C25_PRIMARY_TS}.json"
+p = STATE / f"c25_decision_verdict_{PRIMARY_ARM}_{_C25_PRIMARY_TS}.json"
 # PRIMARY_ARM = "path_intrabar_combined" (C26's arm) → WRONG
 
 # SHOULD BE - C25's primary arm is "cost_taker_funding"
-ref_path = STATE / f"c25_decision_verdict_cost_taker_funding_{_C25_PRIMARY_TS}.json"
+p = STATE / f"c25_decision_verdict_cost_taker_funding_{_C25_PRIMARY_TS}.json"
 ```
 
-The C25 primary-arm verdict (`c25_decision_verdict_cost_taker_funding_20261119T045500Z.json`) **exists and has `venue_totals`**. Fix this before running verification.
+The C25 primary-arm verdict (`c25_decision_verdict_cost_taker_funding_20261119T045500Z.json`) **exists and has `venue_totals`**. Fix this before running the campaign. The verify script (`verify_c26_focus_campaign.py:147`) already has the correct reference.
 
 ---
 
 ## 🚀 EXECUTION COMMANDS (Run in Order)
 
-### 1. Fix the verify script
+### 1. Fix the run script
 ```bash
-# Edit scripts/verify_c26_focus_campaign.py line 147
+# Edit scripts/run_c26_path_fidelity_campaign.py line 242
 # Change PRIMARY_ARM to "cost_taker_funding" (C25's primary arm)
 ```
 
@@ -62,7 +63,7 @@ background_process start \
 ### 4. Monitor progress
 ```bash
 # Check runner status
-bash scripts/status_c26.sh  # if exists, or check logs in research_state/
+background_process logs <id>  # or check logs in research_state/
 
 # Verify acceptance gate
 PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py
@@ -88,7 +89,7 @@ C26 ACCEPTANCE: PASS
 ## 📦 AFTER C26 PASS: Automatic Chain Unlock
 
 Once C26 ACCEPTANCE: PASS, the next agent **must immediately proceed to C27** (same process):
-1. Fix any verify script bugs
+1. Fix any verify/run script bugs
 2. Launch `run_c27_campaign.py --jobs 4 --resume` durably
 3. Verify `C27 ACCEPTANCE: PASS`
 4. Continue C28 → C29 → C30 → C31 → C32+
@@ -114,8 +115,8 @@ Each campaign is blocked on the previous; no parallel execution allowed.
 
 | File | Purpose |
 |------|---------|
-| `scripts/run_c26_path_fidelity_campaign.py` | C26 heavy compute runner |
-| `scripts/verify_c26_focus_campaign.py` | C26 acceptance gate (FIX LINE 147 FIRST) |
+| `scripts/run_c26_path_fidelity_campaign.py` | C26 heavy compute runner (FIX LINE 242 FIRST) |
+| `scripts/verify_c26_focus_campaign.py` | C26 acceptance gate (already correct) |
 | `scripts/bootstrap_env.sh` | Environment setup |
 | `research_state/c26_prereg_20261119T121500Z.json` | C26 pre-registration |
 | `research_state/c25_decision_verdict_cost_taker_funding_20261119T045500Z.json` | C25 anchor reference (has venue_totals) |
