@@ -144,7 +144,7 @@ def main(argv: List[str] | None = None) -> int:
                        f"{missing_cells[:6]}")
 
     # ---- path anchor (path_base vs C25 primary-arm venue_totals) -------------
-    ref_path = STATE / f"c25_decision_verdict_{PRIMARY_ARM}_{_C25_PRIMARY_TS}.json"
+    ref_path = STATE / f"c25_decision_verdict_cost_taker_funding_{_C25_PRIMARY_TS}.json"
     ref = _load(ref_path).get("venue_totals") if ref_path.exists() else None
     if ref:
         for v, expected in ref.items():
