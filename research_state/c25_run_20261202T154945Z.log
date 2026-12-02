@@ -53,3 +53,14 @@
 [run] cost_taker_funding bitget 2026YTD
 [census] Bitget: events=218 signal_pass=70 trades=23 matched=23 unexplained=31
 [episode] cost_taker_funding bitget 2026YTD: trades=23 pnl=-859233.36 perm_p=1.0
+[placebo] cost_taker_funding bitget 2026YTD: pool=70 choose=23 runs=2000 p_ge=0.987
+[battery] Bitget: total=-859233.36 trades=23 legs=['buy'] episodes=8
+[done] cost_taker_funding bitget 2026YTD pnl=-859233.36
+[resume] cost_stress okx 2023
+[resume] cost_stress okx 2024
+[resume] cost_stress okx 2025
+[resume] cost_stress okx 2026YTD
+[resume] cost_stress binance_um 2023
+[resume] cost_stress binance_um 2024
+[run] cost_stress binance_um 2025
+[census] Binance UM: events=324 signal_pass=115 trades=55 matched=55 unexplained=53
