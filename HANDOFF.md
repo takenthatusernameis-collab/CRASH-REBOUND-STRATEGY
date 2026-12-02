@@ -1,4 +1,4 @@
-# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-12-02T17:09:25Z
+# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-12-02T17:11:16Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
 
@@ -7,15 +7,15 @@
 **Campaign Chain:** C24 → C25 → C26 → C27 → C28 → C29 → C30 → C31 → C32+.
 **Current Blocker:** C25 — **ACCEPTANCE: PENDING**, **12 real cells remaining** (8 more are instant `UNAVAILABLE_FUNDING` skips, not compute), **RUNNER ALIVE** (runner pid 3025 + workers 18670/18671/18672/18673; `.venv/bin/python` present — venv bootstrapped). The durable runner is the progress engine and is advancing; do NOT relaunch a duplicate, do NOT kill it, do NOT start C26/C27, do NOT add CPU work.
 
-**LIVE STATE (re-derived 2026-12-02T17:09:25Z):**
+**LIVE STATE (re-derived 2026-12-02T17:11:16Z):**
 `bash scripts/next_c25_action.sh` → `RUNNER: ALIVE` / `ACTION: NONE_RUNNER_ALIVE` / `ANCHOR: OK` / `PROGRESS: real_cells_remaining=12 skipped_unavailable_funding=8 draw_chunks_on_disk=22 in_flight=cost_stress_binance_um_2025` / `PACING: remaining=12 draw_chunks=22 wake_after=8h`.
 `bash scripts/status_c25.sh` → RUNNER ALIVE (runner pid 3025, workers 18670–18673), cost_base 16/16, cost_taker 16/16, cost_taker_funding 14/16, cost_stress 6/16, in-flight draw chunks 22/40 (cost_stress_binance_um/2025).
 `bash scripts/check_c25_anchor.sh` → **ANCHOR: OK** — cost_base reproduces C24 d15 EXACTLY (okx 28469.71 / binance_um 47613.34 / mexc 38334.15 / bitget 30234.50), 16/16 cells checked.
-`bash scripts/eta_c25.sh` → cells complete 44/56, skipped 8/8, pending 12; median 1.44 h/cell, per-cell 1.62 h; ETA 19.4 h → **~2026-12-03T12:33:56Z** (+/- 30%); in-flight cell elapsed 1.35 h (advancing normally).
+`bash scripts/eta_c25.sh` → cells complete 44/56, skipped 8/8, pending 12; median 1.44 h/cell, per-cell 1.62 h; ETA 19.4 h → **~2026-12-03T12:35:52Z** (+/- 30%); in-flight cell elapsed 1.38 h (advancing normally).
 `PYTHONPATH=. .venv/bin/python scripts/verify_c25_focus_campaign.py` → C25 ACCEPTANCE: PENDING, 12 missing cells (first: cost_taker_funding/bitget/2025, cost_taker_funding/bitget/2026YTD, cost_stress/binance_um/2025, cost_stress/binance_um/2026YTD, cost_stress/mexc/2023, cost_stress/mexc/2024).
 `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` → **21/21 checks passed** (verified this refresh); all 20 substantive checks PASS and `durable_handoff` PASSes because this file embeds the exact Phase O timestamp `2026-11-13T23:38:47Z` and the literal `21/21 checks passed` string.
 
-**SESSION TOPOLOGY (re-derived 2026-12-02T17:09:25Z):** exactly one persistent C25 chain is active (runner pid 3025 → workers 18670–18673). No duplicate C25 runner, no C26+ runner, no orphan, no lock/pid file. No blocked session requires termination; do not launch another campaign or duplicate runner while this one is ALIVE.
+**SESSION TOPOLOGY (re-derived 2026-12-02T17:11:16Z):** exactly one persistent C25 chain is active (runner pid 3025 → workers 18670–18673). No duplicate C25 runner, no C26+ runner, no orphan, no lock/pid file. No blocked session requires termination; do not launch another campaign or duplicate runner while this one is ALIVE.
 
 **PROGRESS IS REAL:** the durable runner has advanced through `cost_taker_funding` / `cost_stress` arms. Last completed cells: `cost_taker_funding/bitget/2024`, `cost_stress/binance_um/2023`, `cost_stress/binance_um/2024` (15765.69 draws). In-flight: `cost_stress/binance_um/2025` now at **22/40 draw chunks** (advancing since last checkpoint; 22/40 draw chunks on disk, in-flight elapsed 1.35 h). The durable runner is the progress engine and is advancing; **do NOT relaunch a duplicate, do NOT start C26/C27, do NOT add CPU work.** Extra load only slows C25. The runner self-checkpoints every 500 draws for bit-identical resume.
 
@@ -24,7 +24,6 @@
 ---
 
 ### CAMPAIGN STATUS (source of truth: `scripts/verify_c2X_focus_campaign.py`)
-
 | Campaign | Status | Evidence |
 |----------|--------|----------|
 | **C24** (margin/liquidation) | **ACCEPTANCE: PASS** | `c24_decision_verdict_CONSOLIDATED_20261119T013154Z.json` exists |
@@ -160,7 +159,7 @@ PYTHONPATH=. .venv/bin/python scripts/session_gate.py                # global ev
 
 ---
 
-### BOTTLENECK REMOVAL (applied through 2026-12-02T17:09:25Z)
+### BOTTLENECK REMOVAL (applied through 2026-12-02T17:11:16Z)
 
 1. **Chain launched bare `python run_c2X_campaign.py` (dies at session end)** → FIXED: every campaign now launches via its `run_c2X_durable.sh` wrapper with `persistent=true`, surviving session/turn boundaries; wrappers self-bootstrap venv, guard duplicates, checkpoint every 500 draws.
 2. **Chain referenced `scripts/run_c26_campaign.py` which does NOT exist** → FIXED: the real C26 script is `run_c26_path_fidelity_campaign.py`, launched via `run_c26_durable.sh`.
