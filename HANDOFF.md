@@ -1,4 +1,4 @@
-# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-12-03T17:47:00Z
+# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-12-03T18:36:34Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
 
@@ -7,10 +7,10 @@
 **Do not relabel this as optional, exploratory, or "no authorized work."** The next session inherits the heavy C25 battery and then the sequential C26–C32 campaign.
 
 **LIVE STATE — re-derived at 2026-12-03T17:46:56Z from the gate scripts, not copied from a stale snapshot:**
-- `bash scripts/next_c25_action.sh` → `RUNNER: ALIVE`, `C25 ACCEPTANCE: PENDING`, `C26 ACCEPTANCE: PENDING`, `ANCHOR: OK`, `real_cells_remaining=19`, `skipped_unavailable_funding=8`, `draw_chunks_on_disk=12`, `in_flight=cost_stress_binance_um_2025`, `wake_after=8h`, `ACTION: NONE_RUNNER_ALIVE`.
-- `bash scripts/status_c25.sh` → runner PID **3130** (wrapper 2844) plus four active workers (7005–7008); `cost_base 16/16`, `cost_taker 16/16`, `cost_taker_funding 7/16` (9 invalidated cells recomputing), `cost_stress 6/16`; in-flight `cost_stress/binance_um/2025` at **12/40** permutation chunks.
+- `bash scripts/next_c25_action.sh` → `RUNNER: ALIVE`, `C25 ACCEPTANCE: PENDING`, `C26 ACCEPTANCE: PENDING`, `ANCHOR: OK`, `real_cells_remaining=19`, `skipped_unavailable_funding=8`, `draw_chunks_on_disk=18`, `in_flight=cost_stress_binance_um_2025`, `wake_after=8h`, `ACTION: NONE_RUNNER_ALIVE`.
+- `bash scripts/status_c25.sh` → runner PID **3130** (wrapper 2844) plus four active workers (13062–13065); `cost_base 16/16`, `cost_taker 16/16`, `cost_taker_funding 7/16` (9 invalidated cells recomputing), `cost_stress 6/16`; in-flight `cost_stress/binance_um/2025` at **18/40** permutation chunks.
 - `bash scripts/check_c25_anchor.sh` → **ANCHOR: OK**; cost_base reproduces C24 d15 exactly: OKX `28469.71`, Binance UM `47613.34`, MEXC `38334.15`, Bitget `30234.50` (16/16 cells).
-- `bash scripts/eta_c25.sh` → 37/56 real cells complete, 8 unavailable-funding skips, 19 pending; median `1.44 h/cell`, planning estimate `1.62 h/cell`; ETA about **2026-12-05T00:30:56Z** (+/- 30%; 4-core shared runner).
+- `bash scripts/eta_c25.sh` → 37/56 real cells complete, 8 unavailable-funding skips, 19 pending; median `1.44 h/cell`, planning estimate `1.62 h/cell`; ETA about **2026-12-05T01:20:32Z** (+/- 30%; 4-core shared runner).
 - `PYTHONPATH=. .venv/bin/python scripts/verify_c25_focus_campaign.py` → **C25 ACCEPTANCE: PENDING** (19 cells missing, verdict artifacts written only after all cells complete; 9 underpowered `cost_taker_funding` checkpoints already invalidated and recomputing at the full 20,000-draw floor).
 - `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` → **21/21 checks passed**. The durable-handoff gate requires this file to retain the literal `21/21 checks passed` and the Phase O timestamp `2026-11-13T23:38:47Z`.
 
@@ -77,7 +77,7 @@ C25's primary arm is `cost_taker_funding`; `cost_base` is only the fidelity anch
 
 > Phase O episode-edge artifact `research_state/episode_edge_okx_full.json` — `generated_at_utc`: **2026-11-13T23:38:47Z**. This exact string MUST remain here or `session_gate.py` drops to 20/21.
 
-### SESSION GATE RESULT — 2026-12-03T17:47:00Z
+### SESSION GATE RESULT — 2026-12-03T18:36:34Z
 
 **21/21 checks passed** (verified with `scripts/session_gate.py`). All 20 substantive evidence checks pass, and `durable_handoff` passes because this file contains the literal `21/21 checks passed` and the exact Phase O timestamp `2026-11-13T23:38:47Z`.
 
