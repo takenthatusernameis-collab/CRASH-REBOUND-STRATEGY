@@ -1,4 +1,4 @@
-# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-12-03T20:41:24Z
+# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-12-03T20:42:40Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
 
@@ -6,15 +6,15 @@
 **Binding priority inferred from the repository name and live gate:** finish the **C25 cost/realized-funding fidelity adjudication** before anything downstream. C25 is the only active blocker in the mandatory chain `C24 → C25 → C26 → C27 → C28 → C29 → C30 → C31 → C32 → C32+`.
 **Do not relabel this as optional, exploratory, or "no authorized work."** The next session inherits the heavy C25 battery and then the sequential C26–C32 campaign.
 
-**LIVE STATE — re-derived at 2026-12-03T20:41:24Z from the gate scripts, not copied from a stale snapshot:**
-- `bash scripts/next_c25_action.sh` → `RUNNER: ALIVE`, `C25 ACCEPTANCE: PENDING`, `C26 ACCEPTANCE: PENDING`, `ANCHOR: OK`, `real_cells_remaining=18`, `skipped_unavailable_funding=8`, `draw_chunks_on_disk=0`, `in_flight=none`, `wake_after=8h`, `ACTION: NONE_RUNNER_ALIVE`. (re-derived 2026-12-03T20:41:24Z)
-- `bash scripts/status_c25.sh` → runner PID **3130** (wrapper 2844) ALIVE; `cost_base 16/16`, `cost_taker 16/16`, `cost_taker_funding 7/16`, `cost_stress 7/16` (note: cost_stress advanced from 6/16 → 7/16 and the previous in-flight `cost_stress/binance_um/2025` cell completed since the prior 20:40:44Z snapshot; there is currently NO in-flight draw chunk, `in_flight=none`, the runner is between cells and will start `cost_taker_funding/binance_um/2023` next). The runner is progressing normally.
+**LIVE STATE — re-derived at 2026-12-03T20:42:40Z from the gate scripts, not copied from a stale snapshot:**
+- `bash scripts/next_c25_action.sh` → `RUNNER: ALIVE`, `C25 ACCEPTANCE: PENDING`, `C26 ACCEPTANCE: PENDING`, `ANCHOR: OK`, `real_cells_remaining=18`, `skipped_unavailable_funding=8`, `draw_chunks_on_disk=1`, `in_flight=cost_stress_binance_um_2026`, `wake_after=8h`, `ACTION: NONE_RUNNER_ALIVE`. (re-derived 2026-12-03T20:42:40Z)
+- `bash scripts/status_c25.sh` → runner PID **3130** (wrapper 2844) ALIVE with 4 workers (PIDs 39680–39683); `cost_base 16/16`, `cost_taker 16/16`, `cost_taker_funding 7/16`, `cost_stress 7/16`. One draw chunk in flight (`cost_stress_binance_um_2026`); runner between cells, about to start `cost_taker_funding/binance_um/2023`. The runner is progressing normally.
 - `bash scripts/check_c25_anchor.sh` → **ANCHOR: OK**; cost_base reproduces C24 d15 exactly: OKX `28469.71`, Binance UM `47613.34`, MEXC `38334.15`, Bitget `30234.50` (16/16 cells).
 - `bash scripts/eta_c25.sh` → 38/56 real cells complete, 8 unavailable-funding skips, 18 pending; median `1.66 h/cell`, per-cell estimate (perm + placebo) `1.87 h`; median-model ETA about **2026-12-05T06:16:53Z** (+/- 30%; 4-core shared runner). Next cells: `cost_taker_funding/binance_um/2023..2026YTD`. **If RUNNER: ALIVE do NOT kill.**
 - `PYTHONPATH=. .venv/bin/python scripts/verify_c25_focus_campaign.py` → **C25 ACCEPTANCE: PENDING** (18 cells missing, verdict artifacts written only after all cells complete).
 - `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` → **21/21 checks passed**. The durable-handoff gate requires this file to retain the literal `21/21 checks passed` and the Phase O timestamp `2026-11-13T23:38:47Z`.
 
-**SESSION TOPOLOGY / BOTTLENECK STATUS:** exactly one C25 durable chain is active: wrapper PID 2844 → runner PID 3130 (4 workers). No duplicate C25/C26+ runner, orphan campaign, lock, or blocked peer session was found (verified via `ps` and `scripts/*status*`; no `run_c26..c32` process is alive). The runner is advancing (cost_stress 7/16, currently between cells with `in_flight=none`, about to start `cost_taker_funding/binance_um/2023`); therefore **do not kill, relaunch, or add competing CPU work**. The historical bottleneck — underpowered primary-arm cells — has already been invalidated and the durable runner is recomputing them from scratch at the full 20,000 permutation floor. No further bottleneck removal is required this session.
+**SESSION TOPOLOGY / BOTTLENECK STATUS:** exactly one C25 durable chain is active: wrapper PID 2844 → runner PID 3130 (4 workers). No duplicate C25/C26+ runner, orphan campaign, lock, or blocked peer session was found (verified via `ps` and `scripts/*status*`; no `run_c26..c32` process is alive). The runner is advancing (cost_stress 7/16, 1 draw chunk in flight `cost_stress_binance_um_2026`, currently between cells and about to start `cost_taker_funding/binance_um/2023`); therefore **do not kill, relaunch, or add competing CPU work**. The historical bottleneck — underpowered primary-arm cells — has already been invalidated and the durable runner is recomputing them from scratch at the full 20,000 permutation floor. No further bottleneck removal is required this session.
 
 ### NEXT SESSION'S FIRST ACTION — DO NOT SKIP
 
@@ -93,7 +93,7 @@ C25's primary arm is `cost_taker_funding`; `cost_base` is only the fidelity anch
 
 > Phase O episode-edge artifact `research_state/episode_edge_okx_full.json` — `generated_at_utc`: **2026-11-13T23:38:47Z**. This exact string MUST remain here or `session_gate.py` drops to 20/21.
 
-### SESSION GATE RESULT — 2026-12-03T20:41:24Z
+### SESSION GATE RESULT — 2026-12-03T20:42:40Z
 
 **21/21 checks passed** (verified with `scripts/session_gate.py`). All 20 substantive evidence checks pass, and `durable_handoff` passes because this file contains the literal `21/21 checks passed` and the exact Phase O timestamp `2026-11-13T23:38:47Z`.
 
