@@ -9,4 +9,4 @@ cd /home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY
 bash scripts/next_c25_action.sh
 ```
 
-Then follow the branch guidance in `HANDOFF.md`. Every session MUST end by rewriting `HANDOFF.md` with a fresh timestamp + re-derived state (bottleneck #13).
+Then follow the branch guidance in `HANDOFF.md`. Every session MUST end by rewriting `HANDOFF.md` with a fresh timestamp + re-derived state (see HANDOFF.md § Completion Contract).
