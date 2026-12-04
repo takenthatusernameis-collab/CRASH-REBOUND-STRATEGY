@@ -1,6 +1,6 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-04T21:20:51Z
-**Repository priority:** CRASH-REBOUND-STRATEGY — quantitative trading strategy validation pipeline.
+**Timestamp:** 2026-12-04T21:22:15Z
+**Repository priority:** CRASH-REBOUND-STRATEGY — quantitative trading strategy validation pipeline. The binding constraint is decision-grade evidence on the full 283-day Hyperliquid window. That window is BLOCKED by public API retention (max 3796/6792 bars). The only unblocked path is the pre-registered C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A cascade on real OKX/Binance/MEXC/Bitget data.
 **Single source of truth:** This `HANDOFF.md` file. Do not create another handoff or campaign snapshot. Historical `HANDOFF_*.md` files are superseded on any disagreement.
 
 ---
@@ -16,22 +16,22 @@ PYTHONPATH=. .venv/bin/python scripts/session_gate.py
 bash scripts/check_c25_anchor.sh
 ```
 
-**Binding evidence and anti-avoidance contract:** the existing evidence chain is checked by `scripts/session_gate.py`; the real-artifact verifier is `scripts/verify_campaign_evidence.py`; the Hyperliquid full-window blocker is backed by `scripts/probe_hyperliquid_blocker.py`. The required session-gate result after this handoff rewrite is **21/21 checks passed** (verified at 2026-12-04T21:20:51Z). Phase O binding artifact timestamp: **2026-11-13T23:38:47Z**. Do not relabel exploratory, partial, synthetic, or underpowered artifacts as performance evidence.
+**Binding evidence and anti-avoidance contract:** The existing evidence chain is checked by `scripts/session_gate.py`; the real-artifact verifier is `scripts/verify_campaign_evidence.py`; the Hyperliquid full-window blocker is backed by `scripts/probe_hyperliquid_blocker.py`. The required session-gate result after this handoff rewrite is **21/21 checks passed** (verified at 2026-12-04T21:22:15Z). Phase O binding artifact timestamp: **2026-11-13T23:38:47Z**. Do not relabel exploratory, partial, synthetic, or underpowered artifacts as performance evidence.
 
 **No-avoidance rule:** `PENDING` is not done. A session may not idle, substitute parameter searches, reduce draw floors, create SMOKE artifacts, or declare completion while the required heavy battery remains incomplete. The floors are **20k bootstrap / 20k permutation / 2k placebo / 2k strata** and the C24 d15 fidelity anchor must remain exact.
 
-**Priority inferred from the repository name and live state:** finish the **C25 cost/funding-fidelity campaign**, then execute the pre-registered **C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A** cascade. No new campaign or prereg is authorized; all required preregs and durable runners already exist.
+**Priority inferred from the repository name and live state:** Finish the **C25 cost/funding-fidelity campaign**, then execute the pre-registered **C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A** cascade. No new campaign or prereg is authorized; all required preregs and durable runners already exist.
 
 ### Branch exactly on `next_c25_action.sh`
 
-1. **`ACTION: NONE_RUNNER_ALIVE`** — the durable C25 runner is already doing the heavy work. Do not kill it, relaunch it, start C26/C27, or add CPU work. Record the probe output, schedule one re-check at the printed `PACING wake_after` (currently **8h**), and end the turn cleanly. No busy-wait loops.
-2. **`ACTION: RESUME_C25`** — start the canonical durable runner immediately:
+1. **`ACTION: NONE_RUNNER_ALIVE`** — The durable C25 runner is already doing the heavy work. Do not kill it, relaunch it, start C26/C27, or add CPU work. Record the probe output, schedule one re-check at the printed `PACING wake_after` (currently **8h**), and end the turn cleanly. No busy-wait loops.
+2. **`ACTION: RESUME_C25`** — Start the canonical durable runner immediately:
    ```bash
    background_process start command="bash scripts/run_c25_durable.sh" persistent=true
    bash scripts/status_c25.sh
    ```
-3. **`ACTION: FIX_C25_INTEGRITY`** or **`P0_STOP_ANCHOR_MISMATCH`** — stop compute, diagnose the exact failing condition, fix only that condition, and resume once. Never edit the prereg, relax floors, or force PASS.
-4. **`C25 ACCEPTANCE: PASS`** — immediately launch C26 and continue only through each predecessor's PASS gate:
+3. **`ACTION: FIX_C25_INTEGRITY`** or **`P0_STOP_ANCHOR_MISMATCH`** — Stop compute, diagnose the exact failing condition, fix only that condition, and resume once. Never edit the prereg, relax floors, or force PASS.
+4. **`C25 ACCEPTANCE: PASS`** — Immediately launch C26 and continue only through each predecessor's PASS gate:
    ```bash
    background_process start command="bash scripts/run_c26_durable.sh" persistent=true
    PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py
@@ -52,7 +52,7 @@ bash scripts/check_c25_anchor.sh
 
 ---
 
-## LIVE STATE RE-DERIVED AT 2026-12-04T21:20:51Z
+## LIVE STATE RE-DERIVED AT 2026-12-04T21:22:15Z
 
 | Campaign | Status | Evidence / blocker | Required next action |
 |----------|--------|--------------------|----------------------|
@@ -76,20 +76,20 @@ bash scripts/check_c25_anchor.sh
 
 ## SESSION GATE RESULT (THIS TURN)
 
-`PYTHONPATH=. .venv/bin/python scripts/session_gate.py` → **21/21 checks passed — DONE** at 2026-12-04T21:20:51Z. All Phase G/J/K/L/M/N/O/P/Q/R/S checks present and passing; Phase O timestamp `2026-11-13T23:38:47Z` recorded below.
+`PYTHONPATH=. .venv/bin/python scripts/session_gate.py` → **21/21 checks passed — DONE** at 2026-12-04T21:22:15Z. All Phase G/J/K/L/M/N/O/P/Q/R/S checks present and passing; Phase O timestamp `2026-11-13T23:38:47Z` recorded below.
 
 ---
 
 ## BOTTLENECKS REMOVED
 
-1. **Stale/contradictory handoffs:** this file is the only durable direction; pointer files carry no campaign state.
+1. **Stale/contradictory handoffs:** This file is the only durable direction; pointer files carry no campaign state.
 2. **Duplicate-runner risk:** `run_c25_durable.sh` refuses duplicates; the next session must branch on `RUNNER: ALIVE` and must not add workers.
 3. **Missed dead-runner resume:** `next_c25_action.sh` checks `NOT ALIVE` before the substring `ALIVE` and emits the exact resume command.
-4. **Session pacing conflict:** the old 2–3 minute polling instruction is removed. Use the probe's pacing and scheduled re-check instead of busy-waiting.
-5. **C31 holdout-data acquisition:** completed; all four archives are present, so no acquisition work blocks the cascade.
+4. **Session pacing conflict:** The old 2–3 minute polling instruction is removed. Use the probe's pacing and scheduled re-check instead of busy-waiting.
+5. **C31 holdout-data acquisition:** Completed; all four archives are present, so no acquisition work blocks the cascade.
 6. **Unverifiable completion:** `session_gate.py` now passes only with this handoff's done-gate, Phase O timestamp, and evidence-verifier references present.
-7. **Runner-restart visibility:** parent PID 3063 survived worker restarts (workers now 38979–38982); the durable runner is checkpoint-resume-safe and continues computing across sessions without intervention.
-8. **Worker PID drift:** previous handoff cited workers 37077–37080; current live workers are 38979–38982. Read `bash scripts/status_c25.sh` for live PIDs; do not hardcode PIDs in any script or note.
+7. **Runner-restart visibility:** Parent PID 3063 survived worker restarts (workers now 38979–38982); the durable runner is checkpoint-resume-safe and continues computing across sessions without intervention.
+8. **Worker PID drift:** Previous handoff cited workers 37077–37080; current live workers are 38979–38982. Read `bash scripts/status_c25.sh` for live PIDs; do not hardcode PIDs in any script or note.
 
 ---
 
@@ -100,4 +100,4 @@ A session is complete only if it does both of the following:
 1. Advances the live branch correctly: preserves an alive runner, resumes a dead one, or launches the next campaign only after the predecessor prints `ACCEPTANCE: PASS`.
 2. Ends with `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` reporting **21/21 checks passed**, then rewrites this `HANDOFF.md` with a fresh UTC timestamp and re-derived state.
 
-**END OF HANDOFF — 2026-12-04T21:20:51Z**
+**END OF HANDOFF — 2026-12-04T21:22:15Z**
