@@ -1,4 +1,4 @@
-# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-12-04T11:33:40Z
+# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-12-04T11:36:14Z
 
 > **SINGLE DURABLE HANDOFF.** This file is the one authoritative initial task message for the next agentic work session. `AGENT_HANDOFF.md`, `INITIAL_TASK_MESSAGE.md`, `HANDOFF_20261201T063842Z.md`, `HANDOFF_20261204T092956Z.md`, and `HANDOFF_NEXT_SESSION.md` are **pointers only**; if any of them disagrees with this file, this file wins. Do NOT create a second full snapshot — refresh THIS file every session.
 
@@ -8,15 +8,15 @@
 **Binding priority inferred from the repository name and live gate:** finish the **C25 cost/realized-funding fidelity adjudication** before anything downstream. C25 is the only active blocker in the mandatory chain `C24 → C25 → C26 → C27 → C28 → C29 → C30 → C31 → C32 → C32+`.
 **Do not relabel this as optional, exploratory, or "no authorized work."** The next session inherits the heavy C25 battery and then the sequential C26–C32 campaign.
 
-**LIVE STATE — re-derived at 2026-12-04T11:33:40Z from the gate scripts, not copied from a stale snapshot:**
+**LIVE STATE — re-derived at 2026-12-04T11:36:14Z from the gate scripts, not copied from a stale snapshot:**
 - `bash scripts/next_c25_action.sh` → `RUNNER: ALIVE` (persistent runner, parent PID 3185 + 4 workers, log `research_state/c25_run_20261204T091859Z.log`, `persistent=true`), `C25 ACCEPTANCE: PENDING`, `C26 ACCEPTANCE: PENDING`, `ANCHOR: OK`, `real_cells_remaining=16`, `skipped_unavailable_funding=8`, `draw_chunks_on_disk=32`, `in_flight=cost_stress_mexc_2023`, `wake_after=8h`, `ACTION: NONE_RUNNER_ALIVE (runner launched once, do not kill/relaunch)`. `.venv` exists (`python3` symlink present); the fresh-CI missing-venv bottleneck stays cleared.
 - `bash scripts/status_c25.sh` → runner ALIVE with 4 workers; `cost_base 16/16`, `cost_taker 16/16`, `cost_taker_funding 8/16`, `cost_stress 8/16`. 32/40 draw chunks on disk; last completed cells were `cost_stress/binance_um/2024,2025,2026YTD`. The runner is progressing normally.
 - `bash scripts/check_c25_anchor.sh` → **ANCHOR: OK**; cost_base reproduces C24 d15 exactly (OKX `28469.71`, Binance UM `47613.34`, MEXC `38334.15`, Bitget `30234.50`, 16/16 cells).
-- `bash scripts/eta_c25.sh` → 40/56 real cells complete, 8 unavailable-funding skips, 16 pending; median `1.44 h/cell`, per-cell estimate (perm + placebo) `1.62 h`; ETA (median model, n=40) ~**2026-12-05T13:26:21Z** (conservative in-flight-aware ~**2026-12-05T16:50:57Z**; +/- 30%; 4-core shared runner). Next cells: `cost_taker_funding/binance_um/2024..2026YTD`. **If RUNNER: ALIVE do NOT kill.**
+- `bash scripts/eta_c25.sh` → 40/56 real cells complete, 8 unavailable-funding skips, 16 pending; median `1.44 h/cell`, per-cell estimate (perm + placebo) `1.62 h`; in-flight cell elapsed `1.87 h` (exceeds median budget — permutation variance expected, do NOT kill). ETA (median model, n=40) ~**2026-12-05T13:28:26Z** (conservative in-flight-aware ~**2026-12-05T17:26:24Z**; +/- 30%; 4-core shared runner). Next cells: `cost_taker_funding/binance_um/2024..2026YTD`. **If RUNNER: ALIVE do NOT kill.**
 - `PYTHONPATH=. .venv/bin/python scripts/verify_c25_focus_campaign.py` → **C25 ACCEPTANCE: PENDING** (16 cells missing; verdict artifacts written only after all cells complete).
 - `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` → **21/21 checks passed**. This file MUST retain the literal `21/21 checks passed` and the Phase O timestamp `2026-11-13T23:38:47Z` or the gate drops to 20/21.
 
-**SESSION TOPOLOGY / BOTTLENECK STATUS:** exactly one C25 durable chain is active — the persistent runner (4 workers). No duplicate C25/C26+ runner, orphan campaign, lock file, or blocked peer session was found (verified via `ps` and `scripts/*status*`; no `run_c26..c32` process is alive). `.venv` is present. **Bottleneck removed this session:** the two competing full handoff snapshots (`HANDOFF_NEXT_SESSION.md` at 11:26:19Z and `HANDOFF_20261204T092956Z.md` at 09:29:56Z) were reduced to pointers, eliminating snapshot ambiguity so there is a single source of truth. The C25 runner is advancing; **do not kill, relaunch, or add competing CPU work** — that is the only path to significant progress, and C26–C32 are correctly blocked on C25 by design (sequential adjudication is enforced in the verifiers). No further bottleneck removal is required.
+**SESSION TOPOLOGY / BOTTLENECK STATUS (re-verified 2026-12-04T11:36:14Z):** exactly one C25 durable chain is active — the persistent runner (parent PID 3185 + 4 workers 31619–31622, all ~91% CPU). No duplicate C25/C26+ runner, orphan campaign, lock/pid file, or blocked peer session was found (verified via `ps` and `scripts/*status*`; no `run_c26..c32` process is alive; `find` for `*.lock`/`*.pid` returned nothing). `.venv` is present. **Bottleneck status:** the earlier snapshot ambiguity (competing full snapshots `HANDOFF_NEXT_SESSION.md` and `HANDOFF_20261204T092956Z.md`) was already collapsed to pointers, so there is a single source of truth; this session re-verified that no new bottleneck exists. The C25 runner is advancing normally (16 cells remaining, 32/40 draw chunks on disk); **do not kill, relaunch, or add competing CPU work** — that is the only path to significant progress, and C26–C32 are correctly blocked on C25 by design (sequential adjudication is enforced in the verifiers). No further bottleneck removal is required.
 
 ### NEXT SESSION'S FIRST ACTION — DO NOT SKIP
 
@@ -97,7 +97,7 @@ C25's primary arm is `cost_taker_funding`; `cost_base` is only the fidelity anch
 
 > Phase O episode-edge artifact `research_state/episode_edge_okx_full.json` — `generated_at_utc`: **2026-11-13T23:38:47Z**. This exact string MUST remain here or `session_gate.py` drops to 20/21.
 
-### SESSION GATE RESULT — 2026-12-04T11:33:40Z
+### SESSION GATE RESULT — 2026-12-04T11:36:14Z
 
 **21/21 checks passed** (verified with `scripts/session_gate.py`). All 20 substantive evidence checks pass, and `durable_handoff` passes because this file contains the literal `21/21 checks passed` and the exact Phase O timestamp `2026-11-13T23:38:47Z`.
 
