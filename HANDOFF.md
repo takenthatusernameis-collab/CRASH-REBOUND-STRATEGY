@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-04T20:35:38Z
+**Timestamp:** 2026-12-04T21:15:43Z
 **Repository priority:** CRASH-REBOUND-STRATEGY — quantitative trading strategy validation pipeline.
 **Single source of truth:** This `HANDOFF.md` file. Do not create another handoff or campaign snapshot. Historical `HANDOFF_*.md` files are superseded on any disagreement.
 
@@ -52,7 +52,7 @@ bash scripts/check_c25_anchor.sh
 
 ---
 
-## LIVE STATE RE-DERIVED AT 2026-12-04T20:35:38Z
+## LIVE STATE RE-DERIVED AT 2026-12-04T21:15:43Z
 
 | Campaign | Status | Evidence / blocker | Required next action |
 |----------|--------|--------------------|----------------------|
@@ -67,7 +67,7 @@ bash scripts/check_c25_anchor.sh
 | C32-A | 🚫 BLOCKED | C31-A not PASS | Launch on C31-A PASS |
 
 **C25 gate:** `C25 ACCEPTANCE: PENDING` — 15 missing cells; first missing: `cost_taker_funding/binance_um/2025`.
-**C25 progress:** 34 draw chunks on disk; in-flight cell `cost_stress_mexc_2023`.
+**C25 progress:** 43 draw chunks on disk; in-flight cell `cost_stress_mexc_2023`.
 **C25 anchor:** `ANCHOR: OK` — all 16 `cost_base` cells reproduce C24 d15 exactly.
 **Missing C25 artifacts:** funding-arm verdict, stress-arm verdict, and `c25_decision_verdict_CONSOLIDATED_20261119T045500Z.json` are written only after all cells complete.
 **Pacing:** 15 cells remain; probe prescribes an 8h re-check. The persistent runner computes across sessions.
@@ -92,4 +92,4 @@ A session is complete only if it does both of the following:
 1. Advances the live branch correctly: preserves an alive runner, resumes a dead one, or launches the next campaign only after the predecessor prints `ACCEPTANCE: PASS`.
 2. Ends with `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` reporting **21/21 checks passed**, then rewrites this `HANDOFF.md` with a fresh UTC timestamp and re-derived state.
 
-**END OF HANDOFF — 2026-12-04T20:35:38Z**
+**END OF HANDOFF — 2026-12-04T21:15:43Z**
