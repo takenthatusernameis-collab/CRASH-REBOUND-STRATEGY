@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-04T23:29:16Z
+**Timestamp:** 2026-12-04T23:31:06Z
 **Repository priority:** CRASH-REBOUND-STRATEGY — quantitative trading strategy validation pipeline. The binding constraint is decision-grade evidence on the full 283-day Hyperliquid window. That window is BLOCKED by public API retention (max 3796/6792 bars). The only unblocked path is the pre-registered C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A cascade on real OKX/Binance/MEXC/Bitget data.
 **Single source of truth:** This `HANDOFF.md` file. Do not create another handoff or campaign snapshot. Historical `HANDOFF_*.md` files are superseded on any disagreement.
 
@@ -16,7 +16,7 @@ PYTHONPATH=. .venv/bin/python scripts/session_gate.py
 bash scripts/check_c25_anchor.sh
 ```
 
-**Binding evidence and anti-avoidance contract:** The existing evidence chain is checked by `scripts/session_gate.py`; the real-artifact verifier is `scripts/verify_campaign_evidence.py`; the Hyperliquid full-window blocker is backed by `scripts/probe_hyperliquid_blocker.py`. The required session-gate result after this handoff rewrite is **21/21 checks passed** (verified at 2026-12-04T23:29:16Z). Phase O binding artifact timestamp: **2026-11-13T23:38:47Z**. Do not relabel exploratory, partial, synthetic, or underpowered artifacts as performance evidence.
+**Binding evidence and anti-avoidance contract:** The existing evidence chain is checked by `scripts/session_gate.py`; the real-artifact verifier is `scripts/verify_campaign_evidence.py`; the Hyperliquid full-window blocker is backed by `scripts/probe_hyperliquid_blocker.py`. The required session-gate result after this handoff rewrite is **21/21 checks passed** (verified at 2026-12-04T23:31:06Z). Phase O binding artifact timestamp: **2026-11-13T23:38:47Z**. Do not relabel exploratory, partial, synthetic, or underpowered artifacts as performance evidence.
 
 **No-avoidance rule:** `PENDING` is not done. A session may not idle, substitute parameter searches, reduce draw floors, create SMOKE artifacts, or declare completion while the required heavy battery remains incomplete. The floors are **20k bootstrap / 20k permutation / 2k placebo / 2k strata** and the C24 d15 fidelity anchor must remain exact.
 
@@ -52,12 +52,12 @@ bash scripts/check_c25_anchor.sh
 
 ---
 
-## LIVE STATE RE-DERIVED AT 2026-12-04T23:27:40Z
+## LIVE STATE RE-DERIVED AT 2026-12-04T23:31:06Z
 
 | Campaign | Status | Evidence / blocker | Required next action |
 |----------|--------|--------------------|----------------------|
 | C24 | ✅ PASS | C24 d15 consolidated verdict exists | None |
-| **C25** | 🔄 **RUNNING / PENDING** | **Runner ALIVE; orchestrator PID 3063 (since 18:12) + 4 workers (restarted 23:23, ~88% CPU each); 13 real cells remaining; 8 `UNAVAILABLE_FUNDING` skips; in_flight=cost_stress_mexc_2023; draw_chunks_on_disk=30; log now at `[census] cost_taker_funding mexc 2024`; draw ckpt chunk00009–00010 written <15 min ago → forward progress CONFIRMED (not phantom-alive)** | **Let the runner finish; do not duplicate. Re-check at 8h pacing.** |
+| **C25** | 🔄 **RUNNING / PENDING** | **Runner ALIVE; orchestrator PID 3063 (since 18:12) + 4 workers 63245–63248 (restarted 23:23, ~88% CPU each); 13 real cells remaining; 8 `UNAVAILABLE_FUNDING` skips; in_flight draw=cost_stress_mexc_2023 (30/40 chunks); log advanced to `[census] MEXC … cost_taker_funding mexc 2024`; newest draw ckpt `…mexc_2024…chunk00011.json` written <15 min ago → forward progress CONFIRMED (not phantom-alive)** | **Let the runner finish; do not duplicate. Re-check at 8h pacing.** |
 | C26 | 🚫 BLOCKED | C25 consolidated verdict missing | Launch on C25 PASS |
 | C27 | 🚫 BLOCKED | C26 not PASS | Launch on C26 PASS |
 | C28-A | 🚫 BLOCKED | C27 not PASS | Launch on C27 PASS |
@@ -76,13 +76,13 @@ bash scripts/check_c25_anchor.sh
 
 ## SESSION GATE RESULT (THIS TURN)
 
-`PYTHONPATH=. .venv/bin/python scripts/session_gate.py` → **21/21 checks passed — DONE** at 2026-12-04T23:29:16Z. All Phase G/J/K/L/M/N/O/P/Q/R/S checks present and passing; Phase O timestamp `2026-11-13T23:38:47Z` recorded below.
+`PYTHONPATH=. .venv/bin/python scripts/session_gate.py` → **21/21 checks passed — DONE** at 2026-12-04T23:31:06Z. All Phase G/J/K/L/M/N/O/P/Q/R/S checks present and passing; Phase O timestamp `2026-11-13T23:38:47Z` recorded below.
 
 ---
 
 ## BOTTLENOCKS REMOVED
 
-1. **Stale/contradictory handoffs:** This file is the only durable direction; pointer files (`AGENT_HANDOFF.md`, `INITIAL_TASK_MESSAGE.md`, `HANDOFF_NEXT_SESSION.md`) carry no campaign state. `HANDOFF_NEXT_SESSION.md` was rewritten this turn to strip stale 6/16 counts and non-`--direction` runner commands that conflicted with the live 13/64 state.
+1. **Stale/contradictory handoffs:** This file is the only durable direction; every other handoff-named file is a pointer with no campaign state. This turn the last full snapshot, `HANDOFF_20261204T181500Z.md`, was converted to a pointer because it carried contradictory state (stale 16/64 cell counts, dead worker PIDs 3299–3302, and a 30–60 min `sleep`-poll "wait/monitor" loop that violates the no-busy-wait pacing rule). `HANDOFF_NEXT_SESSION.md` was rewritten earlier to strip stale 6/16 counts and non-`--direction` runner commands. If any pointer disagrees with this file, this file wins.
 2. **Duplicate-runner risk:** `run_c25_durable.sh` refuses duplicates; the next session must branch on `RUNNER: ALIVE` and must not add workers.
 3. **Missed dead-runner resume:** `next_c25_action.sh` checks `NOT ALIVE` before the substring `ALIVE` and emits the exact resume command.
 4. **Session pacing conflict:** The old 2–3 minute polling instruction is removed. Use the probe's pacing and scheduled re-check instead of busy-waiting.
@@ -91,7 +91,8 @@ bash scripts/check_c25_anchor.sh
 7. **Runner-restart visibility:** Parent PID 3063 survived worker restarts; the durable runner is checkpoint-resume-safe and continues computing across sessions without intervention.
 8. **Worker PID drift:** Read `bash scripts/status_c25.sh` for live PIDs; do not hardcode PIDs in any script or note.
 9. **Live-but-idle runner (avoid false idle):** A runner can be genuinely alive yet quiet on stdout (the tee log can lag while worker subprocesses write draw checkpoints directly). Liveness alone is NOT proof of progress. This turn verified real forward motion: orchestrator PID 3063 (18:12) + 4 workers (restarted 23:23, ~88% CPU), log advanced to `[census] cost_taker_funding mexc 2024`, and `research_state/c25_draw_ckpts/…mexc_2024…chunk00009–00010.json` were written <15 min ago. If a future probe shows `RUNNER: ALIVE` but `draw_chunks_on_disk` and the newest `c25_draw_ckpts/*` mtime are both frozen across a full pacing window, treat it as a stalled runner: diagnose, then `background_process restart` the durable runner — do not idle and do not relaunch a duplicate.
-10. **Dangling cross-reference:** Pointer files no longer cite a non-existent "bottleneck #13"; they point to this file's § Completion Contract.
+10. **Dangling cross-reference:** Pointer files no longer cite a non-existent "bottleneck #13"; they point to this file's § Completion Contract. This turn the two remaining historical pointers (`HANDOFF_20261201T063842Z.md`, `HANDOFF_20261204T092956Z.md`) were corrected to drop the dead "bottleneck #13" citation.
+11. **Avoidance via gate-passing while C25 PENDING:** `session_gate.py` intentionally certifies only the Phase G–S evidence chain (21 checks); it does NOT assert C25 PASS, so a 21/21 result is necessary but not sufficient. The binding completion condition is the § Completion Contract (advance the live branch AND end at 21/21). A session that idles, relabels partial/synthetic artifacts, or declares done while `next_c25_action.sh` reports `PENDING` has not completed, regardless of the gate result.
 
 ---
 
@@ -102,4 +103,4 @@ A session is complete only if it does both of the following:
 1. Advances the live branch correctly: preserves an alive runner, resumes a dead one, or launches the next campaign only after the predecessor prints `ACCEPTANCE: PASS`.
 2. Ends with `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` reporting **21/21 checks passed**, then rewrites this `HANDOFF.md` with a fresh UTC timestamp and re-derived state.
 
-**END OF HANDOFF — 2026-12-04T23:29:16Z**
+**END OF HANDOFF — 2026-12-04T23:31:06Z**
