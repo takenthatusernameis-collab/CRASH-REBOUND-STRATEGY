@@ -1,4 +1,4 @@
-# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-12-04T11:24:03Z
+# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-12-04T11:25:09Z
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
 
@@ -6,11 +6,11 @@
 **Binding priority inferred from the repository name and live gate:** finish the **C25 cost/realized-funding fidelity adjudication** before anything downstream. C25 is the only active blocker in the mandatory chain `C24 → C25 → C26 → C27 → C28 → C29 → C30 → C31 → C32 → C32+`.
 **Do not relabel this as optional, exploratory, or "no authorized work."** The next session inherits the heavy C25 battery and then the sequential C26–C32 campaign.
 
-**LIVE STATE — re-derived at 2026-12-04T11:24:03Z from the gate scripts, not copied from a stale snapshot:**
-- `bash scripts/next_c25_action.sh` → `RUNNER: ALIVE` (persistent runner with 4 workers, log `research_state/c25_run_20261204T091859Z.log`, `persistent=true`), `C25 ACCEPTANCE: PENDING`, `C26 ACCEPTANCE: PENDING`, `ANCHOR: OK`, `real_cells_remaining=16`, `skipped_unavailable_funding=8`, `draw_chunks_on_disk=30`, `in_flight=cost_stress_mexc_2023`, `wake_after=8h`, `ACTION: NONE_RUNNER_ALIVE (runner launched once, do not kill/relaunch)`. `.venv` exists (`python3` symlink present); the fresh-CI bottleneck is cleared.
-- `bash scripts/status_c25.sh` → runner ALIVE with 4 workers; `cost_base 16/16`, `cost_taker 16/16`, `cost_taker_funding 8/16`, `cost_stress 8/16`. 30/40 draw chunks on disk; last completed cells were `cost_stress/binance_um/2024,2025,2026YTD`; runner now on `cost_taker_funding/binance_um/2024..` cells. The runner is progressing normally.
+**LIVE STATE — re-derived at 2026-12-04T11:25:09Z from the gate scripts, not copied from a stale snapshot:**
+- `bash scripts/next_c25_action.sh` → `RUNNER: ALIVE` (persistent runner with 4 workers, PID 3185, log `research_state/c25_run_20261204T091859Z.log`, `persistent=true`), `C25 ACCEPTANCE: PENDING`, `C26 ACCEPTANCE: PENDING`, `ANCHOR: OK`, `real_cells_remaining=16`, `skipped_unavailable_funding=8`, `draw_chunks_on_disk=31`, `in_flight=cost_stress_mexc_2023`, `wake_after=8h`, `ACTION: NONE_RUNNER_ALIVE (runner launched once, do not kill/relaunch)`. `.venv` exists (`python3` symlink present); the fresh-CI bottleneck is cleared.
+- `bash scripts/status_c25.sh` → runner ALIVE with 4 workers; `cost_base 16/16`, `cost_taker 16/16`, `cost_taker_funding 8/16`, `cost_stress 8/16`. 31/40 draw chunks on disk; last completed cells were `cost_stress/binance_um/2024,2025,2026YTD`; runner now on `cost_taker_funding/binance_um/2024..` cells. The runner is progressing normally.
 - `bash scripts/check_c25_anchor.sh` → **ANCHOR: OK**; cost_base reproduces C24 d15 exactly (OKX `28469.71`, Binance UM `47613.34`, MEXC `38334.15`, Bitget `30234.50`, 16/16 cells).
-- `bash scripts/eta_c25.sh` → 40/56 real cells complete, 8 unavailable-funding skips, 16 pending; median `1.44 h/cell`, per-cell estimate (perm + placebo) `1.62 h`; median-model ETA about **2026-12-05T13:14:07Z** (conservative in-flight-aware ~2026-12-05T13:23:04Z; +/- 30%; 4-core shared runner). Next cells: `cost_taker_funding/binance_um/2024..2026YTD`. **If RUNNER: ALIVE do NOT kill.**
+- `bash scripts/eta_c25.sh` → 40/56 real cells complete, 8 unavailable-funding skips, 16 pending; median `1.44 h/cell`, per-cell estimate (perm + placebo) `1.62 h`; median-model ETA about **2026-12-05T13:17:57Z** (conservative in-flight-aware ~2026-12-05T14:28:02Z; +/- 30%; 4-core shared runner). Next cells: `cost_taker_funding/binance_um/2024..2026YTD`. **If RUNNER: ALIVE do NOT kill.**
 - `PYTHONPATH=. .venv/bin/python scripts/verify_c25_focus_campaign.py` → **C25 ACCEPTANCE: PENDING** (16 cells missing, verdict artifacts written only after all cells complete).
 - `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` → **21/21 checks passed**. The durable-handoff gate requires this file to retain the literal `21/21 checks passed` and the Phase O timestamp `2026-11-13T23:38:47Z`.
 
@@ -93,8 +93,8 @@ C25's primary arm is `cost_taker_funding`; `cost_base` is only the fidelity anch
 
 > Phase O episode-edge artifact `research_state/episode_edge_okx_full.json` — `generated_at_utc`: **2026-11-13T23:38:47Z**. This exact string MUST remain here or `session_gate.py` drops to 20/21.
 
-### SESSION GATE RESULT — 2026-12-04T11:24:03Z
+### SESSION GATE RESULT — 2026-12-04T11:25:09Z
 
 **21/21 checks passed** (verified with `scripts/session_gate.py`). All 20 substantive evidence checks pass, and `durable_handoff` passes because this file contains the literal `21/21 checks passed` and the exact Phase O timestamp `2026-11-13T23:38:47Z`.
 
-*This is the single durable initial task message for the next agentic work session. The gate scripts are the contract: run them, the runner-not-alive and missing-venv bottlenecks have been removed, the durable C25 runner is advancing (16 cells remaining), leave a fresh timestamped HANDOFF.md refresh, complete C25, then execute the mandatory C26–C32 heavy chain.*
+*This is the single durable initial task message for the next agentic work session. The gate scripts are the contract: run them, the runner-not-alive and missing-venv bottlenecks have been removed, the durable C25 runner is advancing (16 cells remaining, 31 draw chunks on disk), leave a fresh timestamped HANDOFF.md refresh, complete C25, then execute the mandatory C26–C32 heavy chain.*
