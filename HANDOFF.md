@@ -1,4 +1,4 @@
-# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-12-04T14:39:22Z
+# HANDOFF — CRASH-REBOUND-STRATEGY — 2026-12-04T18:12:30Z
 
 > **SINGLE DURABLE HANDOFF.** This file is the one authoritative initial task message for the next agentic work session. `AGENT_HANDOFF.md`, `INITIAL_TASK_MESSAGE.md`, `HANDOFF_20261201T063842Z.md`, `HANDOFF_20261204T092956Z.md`, and `HANDOFF_NEXT_SESSION.md` are **pointers only**; if any of them disagrees with this file, this file wins. Do NOT create a second full snapshot — refresh THIS file every session.
 
