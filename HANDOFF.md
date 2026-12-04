@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-04T20:31:36Z
+**Timestamp:** 2026-12-04T20:33:12Z
 **Session ID:** crash-rebound-handoff-20261204
 **Priority:** CRITICAL — Unblock the entire C25→C32 validation cascade
 **Source of truth:** This file wins over any historical `HANDOFF_*.md` snapshot.
@@ -15,9 +15,9 @@
 | **C26** | 🚫 **BLOCKED** | C25 | 0/64 | Launch after C25 PASS |
 | **C27** | 🚫 **BLOCKED** | C26 | 0/12 | Launch after C26 PASS |
 | **C28** | 🚫 **BLOCKED** | C27 | 0/32 | Launch after C27 PASS |
-| **C29** | 🚫 **BLOCKED** | C28 | 0/32 | Launch after C28 PASS |
-| **C30** | 🚫 **BLOCKED** | C29 | 0/32 | Launch after C29 PASS |
-| **C31** | 🚫 **BLOCKED** | C30 + Data | 0/32 | **Data acquisition launched in parallel (see below)** |
+| **C29** | 🚫 **BLOCKED** | C28 | 0/32 | Launch after C29 PASS |
+| **C30** | 🚫 **BLOCKED** | C29 | 0/32 | Launch after C30 PASS |
+| **C31** | 🚫 **BLOCKED** | C30 | 0/32 | Data ✅ ACQUIRED (all 4 holdout archives on disk) |
 | **C32** | 🚫 **BLOCKED** | C31 | 0/32 | Launch after C31 PASS |
 
 ---
@@ -51,7 +51,7 @@
 
 ---
 
-## RE-DERIVED LIVE STATE (2026-12-04T20:31:36Z)
+## RE-DERIVED LIVE STATE (2026-12-04T20:33:12Z)
 
 **C25 Runner:** ALIVE — parent PID 3063, 4 workers (PIDs 31190-31193), running since ~18:12 UTC, `--jobs 4 --resume`.
 **In-flight draw chunks:** 34/40 (cost_stress_mexc_2023).
@@ -86,15 +86,18 @@ cost_stress/bitget/2026YTD                pending
 
 ---
 
-## BOTTLENOCK REMOVAL — C31 HOLDOUT DATA ACQUISITION (RUNNING IN PARALLEL)
+## BOTTLENECK REMOVAL — C31 HOLDOUT DATA ACQUISITION (COMPLETED)
 
-C31-A (holdout window 2026-09-29→2026-11-21) requires archives for okx, binance_um, mexc, bitget before C30 can complete. This is independent of C25–C30 compute, so it is being acquired now to remove the C31 data bottleneck:
+C31-A (holdout window 2026-09-29→2026-11-21) requires archives for okx, binance_um, mexc, bitget before C30 can complete. This bottleneck is now **REMOVED**:
 
-- **Persistent background process:** `bgp_242c1f589001eyGVt08Xc6nRqD` (pid 31826)
-- **Command:** `for v in okx binance_um mexc bitget; do PYTHONPATH=. .venv/bin/python scripts/acquire_exchange_archive.py --venue "$v" --start 2026-09-29 --end 2026-11-21; done`
-- **Check:** `background_process status bgp_242c1f589001eyGVt08Xc6nRqD`
+- All four holdout archives are present on disk in `research_state/archives/`:
+  - `okx_holdout_20260929_20261121`
+  - `binance_um_holdout_20260929_20261121`
+  - `mexc_holdout_20260929_20261121`
+  - `bitget_holdout_20260929_20261121`
+- The prior background acquisition process (pid 31826) has completed; no relaunch needed.
 
-Do not wait for C25–C30 to start this; it already runs concurrently.
+No remaining data-acquisition bottleneck blocks C25→C32. The only gate is C25 compute completion.
 
 ---
 
@@ -106,7 +109,7 @@ Once C25 writes `c25_decision_verdict_CONSOLIDATED_20261119T045500Z.json`:
 3. C28-A (Portfolio Allocation, 32 cells) — `run_c28_durable.sh --direction c28-a` — prereg ✅ EXISTS
 4. C29-A (Temporal Holdout, 32 cells) — `run_c29_durable.sh --direction c29-a` — prereg ✅ EXISTS
 5. C30-A (Execution Realism, 32 cells) — `run_c30_durable.sh --direction c30-a` — prereg ✅ EXISTS
-6. C31-A (Holdout Window 2026-09-29→2026-11-21) — requires C31 data above ✅ (in progress) — `run_c31_durable.sh --direction c31-a`
+6. C31-A (Holdout Window 2026-09-29→2026-11-21) — data ✅ on disk — `run_c31_durable.sh --direction c31-a`
 7. C32-A (Next Venue Beyond C27, 32 cells) — launch after C31 PASS — prereg ✅ EXISTS
 
 ---
@@ -132,7 +135,7 @@ PYTHONPATH=. .venv/bin/python scripts/verify_c32_focus_campaign.py --direction c
 2. **NEVER** launch a downstream campaign before its upstream dependency shows `ACCEPTANCE: PASS`
 3. **ALWAYS** use `background_process start ... persistent=true` for durable runners
 4. **ALWAYS** verify with the campaign's `verify_cXX_focus_campaign.py` before declaring PASS
-5. **PARALLELIZE** data acquisition (C31 holdout archives) with compute campaigns (C26-C30)
+5. **PARALLELIZE** data acquisition (C31 holdout archives) with compute campaigns (C26-C30) — data already acquired
 6. **DOCUMENT** every launch and completion in this handoff file (append with timestamp)
 7. **NO-AVOIDANCE:** `PENDING` is NOT done. Execute the heavy battery (20k bootstrap / 20k permutation / 2k placebo / 2k strata floors) until the gate prints `PASS`. No draw-floor reductions. No SMOKE artifacts in `research_state/`.
 
@@ -148,11 +151,11 @@ PYTHONPATH=. .venv/bin/python scripts/verify_c32_focus_campaign.py --direction c
 | C28-A (32 cells, 4 workers) | 1-2 h | T+8h |
 | C29-A (32 cells, 4 workers) | 1-2 h | T+10h |
 | C30-A (32 cells, 4 workers) | 1-2 h | T+12h |
-| C31 data acquisition | 30-60 min (parallel, running now) | overlapped |
+| C31 data acquisition | 0 min (already acquired) | overlapped |
 | C31-A (32 cells, 4 workers) | 1-2 h | T+14h |
 | C32-A (32 cells, 4 workers) | 1-2 h | T+16h |
 
-**Total wall-clock to C32 PASS: ~16-20 hours from now** (with parallel data acquisition)
+**Total wall-clock to C32 PASS: ~16-20 hours from now** (C31 data already on disk)
 
 ---
 
@@ -160,11 +163,10 @@ PYTHONPATH=. .venv/bin/python scripts/verify_c32_focus_campaign.py --direction c
 
 - If C25 runner dies → Restart with `bash scripts/run_c25_durable.sh` immediately
 - If any campaign stalls >2h with 0 progress → Check logs, restart with `--resume`
-- If C31 data acquisition fails → Fall back to `fetch_*_perp_archive.py` scripts for each venue
 - If any verification gate fails → Do NOT proceed; debug the specific arm/venue/fold
 
 ---
 
 **This handoff is DURABLE and ACTIONABLE. The next agent MUST execute the sequence above without deviation. Every session MUST end by rewriting `HANDOFF.md` with a fresh timestamp + re-derived state.**
 
-**END OF HANDOFF — 2026-12-04T20:31:36Z**
+**END OF HANDOFF — 2026-12-04T20:33:12Z**
