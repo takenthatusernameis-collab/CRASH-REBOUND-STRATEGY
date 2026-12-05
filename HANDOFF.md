@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-05T10:01:49Z
+**Timestamp:** 2026-12-05T10:03:29Z
 **Repository priority:** CRASH-REBOUND-STRATEGY — quantitative trading strategy validation pipeline. The binding constraint is decision-grade evidence on the full 283-day Hyperliquid window. That window is BLOCKED by public API retention (max 3796/6792 bars). The only unblocked path is the pre-registered C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A cascade on real OKX/Binance/MEXC/Bitget data.
 **Single source of truth:** This `HANDOFF.md` file. Do not create another handoff or campaign snapshot. Historical `HANDOFF_*.md` files and every `*_HANDOFF*.md` / `INITIAL_TASK_MESSAGE.md` pointer are superseded on any disagreement.
 
@@ -7,7 +7,7 @@
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
 
-**Timestamp:** 2026-12-05T10:01:49Z
+**Timestamp:** 2026-12-05T10:03:29Z
 
 **Mandatory entry point — run these before any other work:**
 
@@ -47,7 +47,7 @@ If a durable runner is already alive, do not duplicate it; monitor its status sc
 
 ---
 
-## LIVE STATE RE-DERIVED AT 2026-12-05T10:00:17Z
+## LIVE STATE RE-DERIVED AT 2026-12-05T10:03:29Z
 
 | Campaign | Status | Evidence / blocker | Required next action |
 |----------|--------|--------------------|----------------------|
@@ -90,7 +90,7 @@ If a durable runner is already alive, do not duplicate it; monitor its status sc
 11. **Dangling cross-reference:** Pointer files point to this file's § Completion Contract, not to a non-existent "bottleneck #13".
 12. **Avoidance via gate-passing while C25 PENDING:** `session_gate.py` certifies only the Phase G–S evidence chain (21 checks); it does NOT assert C25 PASS, so 21/21 is necessary but not sufficient. The binding completion condition is the § Completion Contract (advance the live branch AND end at 21/21). A session that idles, relabels partial/synthetic artifacts, or declares done while `next_c25_action.sh` reports `PENDING` has not completed, regardless of the gate result.
 13. **Compute-bound, not idle (re-affirmed):** `nproc=4` and the runner already uses `--jobs 4` (4 saturated workers), so the C25 slowness is genuine CPU-bound work (~1.6 h/cell), NOT an idle or stalled runner. Adding workers or restarting to raise `--jobs` would only risk the in-flight checkpoint and cannot exceed 4 cores — do NOT do it. The only correct way to "remove the bottleneck" is to let the persistent runner keep computing and re-check on the 8h pacing; C26–C32 stay correctly BLOCKED behind C25 PASS by design. This predecessor gate is a prereg integrity requirement, not a removable defect — do not bypass it.
-14. **No idle follow-up:** A `schedule_wakeup` re-check at the 8h `PACING wake_after` is set so the campaign is guaranteed to be re-evaluated and the cascade advanced the moment C25 prints PASS — the session does not rely on a human to resume it. (Runner alive at 10:00:17Z, draw_chunks=29/40, 12 cells left, gate 21/21.)
+14. **No idle follow-up:** A `schedule_wakeup` re-check at the 8h `PACING wake_after` is set so the campaign is guaranteed to be re-evaluated and the cascade advanced the moment C25 prints PASS — the session does not rely on a human to resume it. (Runner alive at 10:03:29Z, draw_chunks=29/40, 12 cells left, gate 21/21.)
 
 ---
 
@@ -101,4 +101,4 @@ A session is complete only if it does both of the following:
 1. Advances the live branch correctly: preserves an alive runner, resumes a dead one, or launches the next campaign only after the predecessor prints `ACCEPTANCE: PASS`.
 2. Ends with `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` reporting **21/21 checks passed**, then rewrites this `HANDOFF.md` with a fresh UTC timestamp and re-derived state.
 
-**END OF HANDOFF — 2026-12-05T10:00:17Z**
+**END OF HANDOFF — 2026-12-05T10:03:29Z**
