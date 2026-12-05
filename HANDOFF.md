@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-05T18:54:59Z
+**Timestamp:** 2026-12-05T18:56:30Z
 **Repository priority:** CRASH-REBOUND-STRATEGY — quantitative trading strategy validation pipeline. The binding constraint is decision-grade evidence on the full 283-day Hyperliquid window. That window is BLOCKED by public API retention (max 3796/6792 bars). The only unblocked path is the pre-registered C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A cascade on real OKX/Binance/MEXc/Bitget data.
 **Single source of truth:** This `HANDOFF.md` file. Do not create another handoff or campaign snapshot. Historical `HANDOFF_*.md` files and every `*_HANDOFF*.md` / `INITIAL_TASK_MESSAGE.md` pointer are superseded on any disagreement.
 
@@ -7,7 +7,7 @@
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
 
-**Timestamp:** 2026-12-05T18:54:59Z
+**Timestamp:** 2026-12-05T18:56:30Z
 
 **Mandatory entry point — run these before any other work:**
 
@@ -104,4 +104,4 @@ A session is complete only if it does all of the following:
 2. **Re-arms the pacing re-check** (`schedule_wakeup` at the probe's `PACING wake_after`, currently 8h) so the cascade advances without human intervention — a new session starts with no inherited wakeup, so skipping this re-arms nothing and stalls the campaign.
 3. Ends with `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` reporting **21/21 checks passed**, then rewrites this `HANDOFF.md` with a fresh UTC timestamp and re-derived state. The controller commits the working-tree refresh as the meaningful `project_progress` change (`scripts/controller_progress.py` credits any non-`.github/workflows` change); do not leave the tree without this refresh.
 
-**END OF HANDOFF — 2026-12-05T18:54:59Z**
+**END OF HANDOFF — 2026-12-05T18:56:30Z**
