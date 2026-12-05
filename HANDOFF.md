@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-05T13:10:43Z
+**Timestamp:** 2026-12-05T13:12:10Z
 **Repository priority:** CRASH-REBOUND-STRATEGY — quantitative trading strategy validation pipeline. The binding constraint is decision-grade evidence on the full 283-day Hyperliquid window. That window is BLOCKED by public API retention (max 3796/6792 bars). The only unblocked path is the pre-registered C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A cascade on real OKX/Binance/MEXC/Bitget data.
 **Single source of truth:** This `HANDOFF.md` file. Do not create another handoff or campaign snapshot. Historical `HANDOFF_*.md` files and every `*_HANDOFF*.md` / `INITIAL_TASK_MESSAGE.md` pointer are superseded on any disagreement.
 
@@ -7,7 +7,7 @@
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
 
-**Timestamp:** 2026-12-05T13:10:43Z
+**Timestamp:** 2026-12-05T13:12:10Z
 
 **Mandatory entry point — run these before any other work:**
 
@@ -52,7 +52,7 @@ If a durable runner is already alive, do not duplicate it; monitor its status sc
 | Campaign | Status | Evidence / blocker | Required next action |
 |----------|--------|--------------------|----------------------|
 | C24 | ✅ PASS | C24 d15 consolidated verdict exists | None |
-| **C25** | 🔄 **RUNNER ALIVE — COMPUTING** | **Durable runner ALIVE (parent PID 3959 + workers 36445–36448, all `R`, `--jobs 4 --resume`); forward progress confirmed (draw_chunks_on_disk=39/40, actively writing `cost_stress_mexc_2023` chunk; newest c25_draw_ckpts mtime fresh within pacing window); cells: cost_base 16/16, cost_taker 16/16, cost_taker_funding 14/16 (2 pending), cost_stress 7/16 (9 pending — mexc/2023 in flight)** | Preserve the alive runner; do not duplicate or add workers. Re-check via the armed 8h wakeup (`wku_246543e87001Zi1kP6B6KqMfpV`, due 2026-12-05T21:10:55Z); confirm a fresh `c25_draw_ckpts/*` mtime within the window. |
+| **C25** | 🔄 **RUNNER ALIVE — COMPUTING** | **Durable runner ALIVE (parent PID 3959 + workers 36445–36448, all `R`, `--jobs 4 --resume`); forward progress confirmed (draw_chunks_on_disk=40/40, actively writing `cost_stress_mexc_2023` chunk; newest c25_draw_ckpts mtime fresh within pacing window); cells: cost_base 16/16, cost_taker 16/16, cost_taker_funding 14/16 (2 pending), cost_stress 7/16 (9 pending — mexc/2023 in flight)** | Preserve the alive runner; do not duplicate or add workers. Re-check via the armed 8h wakeup (`wku_246543e87001Zi1kP6B6KqMfpV`, due 2026-12-05T21:10:55Z); confirm a fresh `c25_draw_ckpts/*` mtime within the window. |
 | C26 | 🚫 BLOCKED | C25 consolidated verdict missing | Launch on C25 PASS |
 | C27 | 🚫 BLOCKED | C26 not PASS | Launch on C27 PASS |
 | C28-A | 🚫 BLOCKED | C27 not PASS | Launch on C28-A PASS |
