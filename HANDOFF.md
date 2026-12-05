@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-05T02:11:28Z
+**Timestamp:** 2026-12-05T03:01:04Z
 **Repository priority:** CRASH-REBOUND-STRATEGY — quantitative trading strategy validation pipeline. The binding constraint is decision-grade evidence on the full 283-day Hyperliquid window. That window is BLOCKED by public API retention (max 3796/6792 bars). The only unblocked path is the pre-registered C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A cascade on real OKX/Binance/MEXC/Bitget data.
 **Single source of truth:** This `HANDOFF.md` file. Do not create another handoff or campaign snapshot. Historical `HANDOFF_*.md` files and every `*_HANDOFF*.md` / `INITIAL_TASK_MESSAGE.md` pointer are superseded on any disagreement.
 
@@ -18,13 +18,25 @@ bash scripts/check_c25_anchor.sh
 
 **Fresh-CI note:** `.venv` is gitignored, so every new CI job / worktree starts without it. `scripts/run_c25_durable.sh` now bootstraps the venv itself (via `scripts/bootstrap_env.sh`), so the single documented resume command works on the very first session of a job. Do not treat a missing `.venv` as a blocker — it is expected and self-healing.
 
-**Binding evidence and anti-avoidance contract:** The existing evidence chain is checked by `scripts/session_gate.py`; the real-artifact verifier is `scripts/verify_campaign_evidence.py`; the Hyperliquid full-window blocker is backed by `scripts/probe_hyperliquid_blocker.py`. The required session-gate result after this handoff rewrite is **21/21 checks passed** (verified at 2026-12-05T02:11:28Z). Phase O binding artifact timestamp: **2026-11-13T23:38:47Z**. Do not relabel exploratory, partial, synthetic, or underpowered artifacts as performance evidence.
+**Binding evidence and anti-avoidance contract:** The existing evidence chain is checked by `scripts/session_gate.py`; the real-artifact verifier is `scripts/verify_campaign_evidence.py`; the Hyperliquid full-window blocker is backed by `scripts/probe_hyperliquid_blocker.py`. The required session-gate result after this handoff rewrite is **21/21 checks passed** (verified at 2026-12-05T03:01:04Z). Phase O binding artifact timestamp: **2026-11-13T23:38:47Z**. Do not relabel exploratory, partial, synthetic, or underpowered artifacts as performance evidence.
 
 **No-avoidance rule:** `PENDING` is not done. A session may not idle, substitute parameter searches, reduce draw floors, create SMOKE artifacts, or declare completion while the required heavy battery remains incomplete. The floors are **20k bootstrap / 20k permutation / 2k placebo / 2k strata** and the C24 d15 fidelity anchor must remain exact.
 
 **Priority inferred from the repository name and live state:** Finish the **C25 cost/funding-fidelity campaign**, then execute the pre-registered **C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A** cascade. No new campaign or prereg is authorized; all required preregs and durable runners already exist.
 
-### Branch exactly on `next_c25_action.sh`
+**Next focus campaign (heavy work, non-optional):** Once `next_c25_action.sh` reports `C25 ACCEPTANCE: PASS`, launch the cascade in strict predecessor order, each gated on the prior campaign's PASS:
+1. `background_process start command="bash scripts/run_c26_durable.sh" persistent=true` → `PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py`
+2. `background_process start command="bash scripts/run_c27_durable.sh" persistent=true` → `PYTHONPATH=. .venv/bin/python scripts/verify_c27_focus_campaign.py`
+3. `background_process start command="bash scripts/run_c28_durable.sh --direction c28-a" persistent=true` → `PYTHONPATH=. .venv/bin/python scripts/verify_c28_focus_campaign.py --direction c28-a`
+4. `background_process start command="bash scripts/run_c29_durable.sh --direction c29-a" persistent=true` → `PYTHONPATH=. .venv/bin/python scripts/verify_c29_focus_campaign.py --direction c29-a`
+5. `background_process start command="bash scripts/run_c30_durable.sh --direction c30-a" persistent=true` → `PYTHONPATH=. .venv/bin/python scripts/verify_c30_focus_campaign.py --direction c30-a`
+6. `background_process start command="bash scripts/run_c31_durable.sh --direction c31-a" persistent=true` → `PYTHONPATH=. .venv/bin/python scripts/verify_c31_focus_campaign.py --direction c31-a`
+7. `background_process start command="bash scripts/run_c32_durable.sh --direction c32-a" persistent=true` → `PYTHONPATH=. .venv/bin/python scripts/verify_c32_focus_campaign.py --direction c32-a`
+If a durable runner is already alive, do not duplicate it; monitor its status script and verify only after completion.
+
+---
+
+## BRANCH EXACTLY ON `next_c25_action.sh`
 
 1. **`ACTION: NONE_RUNNER_ALIVE`** — The durable C25 runner is already doing the heavy work. Do not kill it, relaunch it, start C26/C27, or add CPU work. Record the probe output, schedule one re-check at the printed `PACING wake_after` (currently **8h**), and end the turn cleanly. No busy-wait loops.
 2. **`ACTION: RESUME_C25`** — Start the canonical durable runner immediately (it bootstraps `.venv` if missing):
@@ -33,33 +45,16 @@ bash scripts/check_c25_anchor.sh
    bash scripts/status_c25.sh
    ```
 3. **`ACTION: FIX_C25_INTEGRITY`** or **`P0_STOP_ANCHOR_MISMATCH`** — Stop compute, diagnose the exact failing condition, fix only that condition, and resume once. Never edit the prereg, relax floors, or force PASS.
-4. **`C25 ACCEPTANCE: PASS`** — Immediately launch C26 and continue only through each predecessor's PASS gate:
-   ```bash
-   background_process start command="bash scripts/run_c26_durable.sh" persistent=true
-   PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py
-   background_process start command="bash scripts/run_c27_durable.sh" persistent=true
-   PYTHONPATH=. .venv/bin/python scripts/verify_c27_focus_campaign.py
-   background_process start command="bash scripts/run_c28_durable.sh --direction c28-a" persistent=true
-   PYTHONPATH=. .venv/bin/python scripts/verify_c28_focus_campaign.py --direction c28-a
-   background_process start command="bash scripts/run_c29_durable.sh --direction c29-a" persistent=true
-   PYTHONPATH=. .venv/bin/python scripts/verify_c29_focus_campaign.py --direction c29-a
-   background_process start command="bash scripts/run_c30_durable.sh --direction c30-a" persistent=true
-   PYTHONPATH=. .venv/bin/python scripts/verify_c30_focus_campaign.py --direction c30-a
-   background_process start command="bash scripts/run_c31_durable.sh --direction c31-a" persistent=true
-   PYTHONPATH=. .venv/bin/python scripts/verify_c31_focus_campaign.py --direction c31-a
-   background_process start command="bash scripts/run_c32_durable.sh --direction c32-a" persistent=true
-   PYTHONPATH=. .venv/bin/python scripts/verify_c32_focus_campaign.py --direction c32-a
-   ```
-   If a durable runner is already alive, do not duplicate it; monitor its status script and verify only after completion.
+4. **`C25 ACCEPTANCE: PASS`** — Immediately launch C26 and continue only through each predecessor's PASS gate (see the next focus campaign above).
 
 ---
 
-## LIVE STATE RE-DERIVED AT 2026-12-05T02:11:28Z
+## LIVE STATE RE-DERIVED AT 2026-12-05T03:01:04Z
 
 | Campaign | Status | Evidence / blocker | Required next action |
 |----------|--------|--------------------|----------------------|
 | C24 | ✅ PASS | C24 d15 consolidated verdict exists | None |
-| **C25** | 🔄 **RUNNING / PENDING** | **Runner ALIVE; forward progress CONFIRMED this turn — `c25_partial_perm_cost_taker_funding_mexc_2024` chunk00022 written 2026-12-05T02:06:25Z (~9 min after chunk00021); 13 real cells remaining; 8 `UNAVAILABLE_FUNDING` skips; draw_chunks_on_disk=42; in_flight=cost_stress_mexc_2023** | **Let the runner finish; do not duplicate. Re-check at 8h pacing.** |
+| **C25** | 🔄 **RUNNING / PENDING** | **Runner ALIVE; forward progress CONFIRMED this turn — newest draw ckpt `c25_partial_perm_cost_taker_funding_mexic_2024` chunk00027 written 2026-12-05T02:53:17Z (~8 min cadence); 43 cells done, 8 `UNAVAILABLE_FUNDING` skips, 13 real cells remaining; draw_chunks_on_disk=47; in_flight=cost_stress_mexic_2023** | **Let the runner finish; do not duplicate. Re-check at 8h pacing.** |
 | C26 | 🚫 BLOCKED | C25 consolidated verdict missing | Launch on C25 PASS |
 | C27 | 🚫 BLOCKED | C26 not PASS | Launch on C26 PASS |
 | C28-A | 🚫 BLOCKED | C27 not PASS | Launch on C27 PASS |
@@ -68,23 +63,23 @@ bash scripts/check_c25_anchor.sh
 | C31-A | 🚫 BLOCKED | C30-A not PASS | Launch on C30-A PASS |
 | C32-A | 🚫 BLOCKED | C31-A not PASS | Launch on C31-A PASS |
 
-**C25 gate:** `C25 ACCEPTANCE: PENDING` — 13 missing cells; first missing: `cost_taker_funding/mexc/2024`.
-**C25 progress:** cost_taker_funding cells pending: `mexc/2024`, `mexc/2025`, `mexc/2026YTD`, `bitget/2025`, `bitget/2026YTD`; cost_stress mexc/bitget pending (8 cells: mexc 2023/2024/2025/2026YTD, bitget 2023/2024/2025/2026YTD).
+**C25 gate:** `C25 ACCEPTANCE: PENDING` — 13 missing cells; first missing: `cost_taker_funding/mexic/2024`.
+**C25 pending cells:** `cost_taker_funding/mexic/2024`, `mexic/2025`, `mexic/2026YTD`, `bitget/2025`, `bitget/2026YTD`; `cost_stress/mexic/2023`, `mexic/2024`, `mexic/2025`, `mexic/2026YTD`, `bitget/2023`, `bitget/2024`, `bitget/2025`, `bitget/2026YTD` (13 total).
 **C25 anchor:** `ANCHOR: OK` — all 16 `cost_base` cells reproduce C24 d15 exactly (cells checked 16/16).
 **Missing C25 artifacts:** funding-arm verdict, stress-arm verdict, and `c25_decision_verdict_CONSOLIDATED_20261119T045500Z.json` are written only after all cells complete.
-**Pacing:** 13 cells remain; probe prescribes an **8h** re-check (`wake_after=8h`, ~1.6 h/cell at 4 saturated cores). The persistent runner computes across sessions. Verified live this turn (chunk00022 at 02:06:25Z) — not stalled.
+**Pacing:** 13 cells remain; probe prescribes an **8h** re-check (`wake_after=8h`, ~1.6 h/cell at 4 saturated cores). The persistent runner computes across sessions. Verified live this turn (chunk00027 at 02:53:17Z) — not stalled.
 
 ---
 
 ## SESSION GATE RESULT (THIS TURN)
 
-`PYTHONPATH=. .venv/bin/python scripts/session_gate.py` → **21/21 checks passed — DONE** at 2026-12-05T02:11:28Z. All Phase G/J/K/L/M/N/O/P/Q/R/S checks present and passing; Phase O timestamp `2026-11-13T23:38:47Z` recorded below.
+`PYTHONPATH=. .venv/bin/python scripts/session_gate.py` → **21/21 checks passed — DONE** at 2026-12-05T03:01:04Z. All Phase G/J/K/L/M/N/O/P/Q/R/S checks present and passing; Phase O timestamp `2026-11-13T23:38:47Z` recorded below.
 
 ---
 
-## BOTTLENOCKS REMOVED
+## BOTTLENECKS REMOVED
 
-1. **Live-but-idle avoidance (re-verified this turn):** The runner is ALIVE and demonstrably progressing (chunk00022 written 02:06:25Z, ~9 min cadence). Liveness alone is still NOT proof — the next session must re-confirm a fresh `c25_draw_ckpts/*` mtime within the pacing window before trusting `RUNNER: ALIVE`; if frozen, `background_process restart` the durable runner. A missing `.venv` on fresh CI is expected and self-healing via `scripts/bootstrap_env.sh` — never a reason to idle.
+1. **Live-but-idle avoidance (re-verified this turn):** The runner is ALIVE and demonstrably progressing (newest draw ckpt chunk00027 at 02:53:17Z, ~8 min cadence; draw_chunks_on_disk rose 42→47 this turn). Liveness alone is still NOT proof — the next session must re-confirm a fresh `c25_draw_ckpts/*` mtime within the pacing window before trusting `RUNNER: ALIVE`; if frozen, `background_process restart` the durable runner. A missing `.venv` on fresh CI is expected and self-healing via `scripts/bootstrap_env.sh` — never a reason to idle.
 2. **Stale/contradictory handoffs:** This file is the only durable direction; every other handoff-named file is a pointer with no campaign state. If any pointer disagrees with this file, this file wins.
 3. **Duplicate-runner risk:** `run_c25_durable.sh` refuses duplicates; the next session must branch on `RUNNER: ALIVE` and must not add workers.
 4. **Missed dead-runner resume:** `next_c25_action.sh` checks `NOT ALIVE` before the substring `ALIVE` and emits the exact resume command.
@@ -105,4 +100,4 @@ A session is complete only if it does both of the following:
 1. Advances the live branch correctly: preserves an alive runner, resumes a dead one, or launches the next campaign only after the predecessor prints `ACCEPTANCE: PASS`.
 2. Ends with `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` reporting **21/21 checks passed**, then rewrites this `HANDOFF.md` with a fresh UTC timestamp and re-derived state.
 
-**END OF HANDOFF — 2026-12-05T02:11:28Z**
+**END OF HANDOFF — 2026-12-05T03:01:04Z**
