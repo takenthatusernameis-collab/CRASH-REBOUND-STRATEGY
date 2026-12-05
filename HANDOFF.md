@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-05T09:01:19Z
+**Timestamp:** 2026-12-05T09:02:31Z
 **Repository priority:** CRASH-REBOUND-STRATEGY — quantitative trading strategy validation pipeline. The binding constraint is decision-grade evidence on the full 283-day Hyperliquid window. That window is BLOCKED by public API retention (max 3796/6792 bars). The only unblocked path is the pre-registered C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A cascade on real OKX/Binance/MEXC/Bitget data.
 **Single source of truth:** This `HANDOFF.md` file. Do not create another handoff or campaign snapshot. Historical `HANDOFF_*.md` files and every `*_HANDOFF*.md` / `INITIAL_TASK_MESSAGE.md` pointer are superseded on any disagreement.
 
@@ -7,7 +7,7 @@
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
 
-**Timestamp:** 2026-12-05T09:01:19Z
+**Timestamp:** 2026-12-05T09:02:31Z
 
 **Mandatory entry point — run these before any other work:**
 
@@ -52,7 +52,7 @@ If a durable runner is already alive, do not duplicate it; monitor its status sc
 | Campaign | Status | Evidence / blocker | Required next action |
 |----------|--------|--------------------|----------------------|
 | C24 | ✅ PASS | C24 d15 consolidated verdict exists | None |
-| **C25** | 🔄 **RUNNER ALIVE — COMPUTING** | **Durable runner resumed (PID 3959 + 4 workers); forward progress confirmed (draw_chunks_on_disk 27→29); cells: cost_base 16/16, cost_taker 16/16, cost_taker_funding 12/16, cost_stress 8/16; in_flight=cost_taker_funding/mexc/2025; newest c25_draw_ckpts mtime 2026-12-05 08:56:59Z** | Preserve the alive runner; do not duplicate or add workers. Re-check on the 8h pacing; confirm a fresh `c25_draw_ckpts/*` mtime within the window. |
+| **C25** | 🔄 **RUNNER ALIVE — COMPUTING** | **Durable runner resumed (PID 3959 + 4 workers); forward progress confirmed (draw_chunks_on_disk 27→29); cells: cost_base 16/16, cost_taker 16/16, cost_taker_funding 12/16, cost_stress 8/16; in_flight=cost_stress/mexc/2023; newest c25_draw_ckpts mtime 2026-12-05 08:56:59Z** | Preserve the alive runner; do not duplicate or add workers. Re-check on the 8h pacing; confirm a fresh `c25_draw_ckpts/*` mtime within the window. |
 | C26 | 🚫 BLOCKED | C25 consolidated verdict missing | Launch on C25 PASS |
 | C27 | 🚫 BLOCKED | C26 not PASS | Launch on C26 PASS |
 | C28-A | 🚫 BLOCKED | C27 not PASS | Launch on C27 PASS |
@@ -101,4 +101,4 @@ A session is complete only if it does both of the following:
 1. Advances the live branch correctly: preserves an alive runner, resumes a dead one, or launches the next campaign only after the predecessor prints `ACCEPTANCE: PASS`.
 2. Ends with `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` reporting **21/21 checks passed**, then rewrites this `HANDOFF.md` with a fresh UTC timestamp and re-derived state.
 
-**END OF HANDOFF — 2026-12-05T09:01:19Z**
+**END OF HANDOFF — 2026-12-05T09:02:31Z**
