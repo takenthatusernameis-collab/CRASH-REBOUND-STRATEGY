@@ -1,7 +1,7 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-04T23:31:06Z
+**Timestamp:** 2026-12-05T01:02:16Z
 **Repository priority:** CRASH-REBOUND-STRATEGY — quantitative trading strategy validation pipeline. The binding constraint is decision-grade evidence on the full 283-day Hyperliquid window. That window is BLOCKED by public API retention (max 3796/6792 bars). The only unblocked path is the pre-registered C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A cascade on real OKX/Binance/MEXC/Bitget data.
-**Single source of truth:** This `HANDOFF.md` file. Do not create another handoff or campaign snapshot. Historical `HANDOFF_*.md` files are superseded on any disagreement.
+**Single source of truth:** This `HANDOFF.md` file. Do not create another handoff or campaign snapshot. Historical `HANDOFF_*.md` files and every `*_HANDOFF*.md` / `INITIAL_TASK_MESSAGE.md` pointer are superseded on any disagreement.
 
 ---
 
@@ -16,7 +16,9 @@ PYTHONPATH=. .venv/bin/python scripts/session_gate.py
 bash scripts/check_c25_anchor.sh
 ```
 
-**Binding evidence and anti-avoidance contract:** The existing evidence chain is checked by `scripts/session_gate.py`; the real-artifact verifier is `scripts/verify_campaign_evidence.py`; the Hyperliquid full-window blocker is backed by `scripts/probe_hyperliquid_blocker.py`. The required session-gate result after this handoff rewrite is **21/21 checks passed** (verified at 2026-12-04T23:31:06Z). Phase O binding artifact timestamp: **2026-11-13T23:38:47Z**. Do not relabel exploratory, partial, synthetic, or underpowered artifacts as performance evidence.
+**Fresh-CI note:** `.venv` is gitignored, so every new CI job / worktree starts without it. `scripts/run_c25_durable.sh` now bootstraps the venv itself (via `scripts/bootstrap_env.sh`), so the single documented resume command works on the very first session of a job. Do not treat a missing `.venv` as a blocker — it is expected and self-healing.
+
+**Binding evidence and anti-avoidance contract:** The existing evidence chain is checked by `scripts/session_gate.py`; the real-artifact verifier is `scripts/verify_campaign_evidence.py`; the Hyperliquid full-window blocker is backed by `scripts/probe_hyperliquid_blocker.py`. The required session-gate result after this handoff rewrite is **21/21 checks passed** (verified at 2026-12-05T01:02:16Z). Phase O binding artifact timestamp: **2026-11-13T23:38:47Z**. Do not relabel exploratory, partial, synthetic, or underpowered artifacts as performance evidence.
 
 **No-avoidance rule:** `PENDING` is not done. A session may not idle, substitute parameter searches, reduce draw floors, create SMOKE artifacts, or declare completion while the required heavy battery remains incomplete. The floors are **20k bootstrap / 20k permutation / 2k placebo / 2k strata** and the C24 d15 fidelity anchor must remain exact.
 
@@ -25,7 +27,7 @@ bash scripts/check_c25_anchor.sh
 ### Branch exactly on `next_c25_action.sh`
 
 1. **`ACTION: NONE_RUNNER_ALIVE`** — The durable C25 runner is already doing the heavy work. Do not kill it, relaunch it, start C26/C27, or add CPU work. Record the probe output, schedule one re-check at the printed `PACING wake_after` (currently **8h**), and end the turn cleanly. No busy-wait loops.
-2. **`ACTION: RESUME_C25`** — Start the canonical durable runner immediately:
+2. **`ACTION: RESUME_C25`** — Start the canonical durable runner immediately (it bootstraps `.venv` if missing):
    ```bash
    background_process start command="bash scripts/run_c25_durable.sh" persistent=true
    bash scripts/status_c25.sh
@@ -52,12 +54,12 @@ bash scripts/check_c25_anchor.sh
 
 ---
 
-## LIVE STATE RE-DERIVED AT 2026-12-04T23:31:06Z
+## LIVE STATE RE-DERIVED AT 2026-12-05T01:02:16Z
 
 | Campaign | Status | Evidence / blocker | Required next action |
 |----------|--------|--------------------|----------------------|
 | C24 | ✅ PASS | C24 d15 consolidated verdict exists | None |
-| **C25** | 🔄 **RUNNING / PENDING** | **Runner ALIVE; orchestrator PID 3063 (since 18:12) + 4 workers 63245–63248 (restarted 23:23, ~88% CPU each); 13 real cells remaining; 8 `UNAVAILABLE_FUNDING` skips; in_flight draw=cost_stress_mexc_2023 (30/40 chunks); log advanced to `[census] MEXC … cost_taker_funding mexc 2024`; newest draw ckpt `…mexc_2024…chunk00011.json` written <15 min ago → forward progress CONFIRMED (not phantom-alive)** | **Let the runner finish; do not duplicate. Re-check at 8h pacing.** |
+| **C25** | 🔄 **RUNNING / PENDING** | **Runner ALIVE this turn: orchestrator PID 2974 + 4 workers 2992–2995 (bootstrapped `.venv` and relaunched from a fresh CI job at 01:00Z); 13 real cells remaining; 8 `UNAVAILABLE_FUNDING` skips; in_flight draw=cost_stress_mexc_2023 (35/40 chunks); cost_base 16/16, cost_taker 16/16, cost_taker_funding 11/16, cost_stress 8/16 → forward progress CONFIRMED** | **Let the runner finish; do not duplicate. Re-check at 8h pacing.** |
 | C26 | 🚫 BLOCKED | C25 consolidated verdict missing | Launch on C25 PASS |
 | C27 | 🚫 BLOCKED | C26 not PASS | Launch on C26 PASS |
 | C28-A | 🚫 BLOCKED | C27 not PASS | Launch on C27 PASS |
@@ -68,7 +70,7 @@ bash scripts/check_c25_anchor.sh
 
 **C25 gate:** `C25 ACCEPTANCE: PENDING` — 13 missing cells; first missing: `cost_taker_funding/mexc/2024`.
 **C25 progress:** cost_taker_funding cells pending: `mexc/2024`, `mexc/2025`, `mexc/2026YTD`, `bitget/2025`, `bitget/2026YTD`; cost_stress mexc/bitget pending (8 cells: mexc 2023/2024/2025/2026YTD, bitget 2023/2024/2025/2026YTD).
-**C25 anchor:** `ANCHOR: OK` — all 16 `cost_base` cells reproduce C24 d15 exactly (cells checked 16/16; binance_um 47613.34, mexc 38334.15, bitget 30234.50 EXACT).
+**C25 anchor:** `ANCHOR: OK` — all 16 `cost_base` cells reproduce C24 d15 exactly (cells checked 16/16).
 **Missing C25 artifacts:** funding-arm verdict, stress-arm verdict, and `c25_decision_verdict_CONSOLIDATED_20261119T045500Z.json` are written only after all cells complete.
 **Pacing:** 13 cells remain; probe prescribes an **8h** re-check (`wake_after=8h`, ~1.6 h/cell at 4 saturated cores). The persistent runner computes across sessions.
 
@@ -76,23 +78,23 @@ bash scripts/check_c25_anchor.sh
 
 ## SESSION GATE RESULT (THIS TURN)
 
-`PYTHONPATH=. .venv/bin/python scripts/session_gate.py` → **21/21 checks passed — DONE** at 2026-12-04T23:31:06Z. All Phase G/J/K/L/M/N/O/P/Q/R/S checks present and passing; Phase O timestamp `2026-11-13T23:38:47Z` recorded below.
+`PYTHONPATH=. .venv/bin/python scripts/session_gate.py` → **21/21 checks passed — DONE** at 2026-12-05T01:02:16Z. All Phase G/J/K/L/M/N/O/P/Q/R/S checks present and passing; Phase O timestamp `2026-11-13T23:38:47Z` recorded below.
 
 ---
 
 ## BOTTLENOCKS REMOVED
 
-1. **Stale/contradictory handoffs:** This file is the only durable direction; every other handoff-named file is a pointer with no campaign state. This turn the last full snapshot, `HANDOFF_20261204T181500Z.md`, was converted to a pointer because it carried contradictory state (stale 16/64 cell counts, dead worker PIDs 3299–3302, and a 30–60 min `sleep`-poll "wait/monitor" loop that violates the no-busy-wait pacing rule). `HANDOFF_NEXT_SESSION.md` was rewritten earlier to strip stale 6/16 counts and non-`--direction` runner commands. If any pointer disagrees with this file, this file wins.
-2. **Duplicate-runner risk:** `run_c25_durable.sh` refuses duplicates; the next session must branch on `RUNNER: ALIVE` and must not add workers.
-3. **Missed dead-runner resume:** `next_c25_action.sh` checks `NOT ALIVE` before the substring `ALIVE` and emits the exact resume command.
-4. **Session pacing conflict:** The old 2–3 minute polling instruction is removed. Use the probe's pacing and scheduled re-check instead of busy-waiting.
-5. **C31 holdout-data acquisition:** Completed; all four archives are present, so no acquisition work blocks the cascade.
-6. **Unverifiable completion:** `session_gate.py` now passes only with this handoff's done-gate, Phase O timestamp, and evidence-verifier references present.
-7. **Runner-restart visibility:** Parent PID 3063 survived worker restarts; the durable runner is checkpoint-resume-safe and continues computing across sessions without intervention.
-8. **Worker PID drift:** Read `bash scripts/status_c25.sh` for live PIDs; do not hardcode PIDs in any script or note.
-9. **Live-but-idle runner (avoid false idle):** A runner can be genuinely alive yet quiet on stdout (the tee log can lag while worker subprocesses write draw checkpoints directly). Liveness alone is NOT proof of progress. This turn verified real forward motion: orchestrator PID 3063 (18:12) + 4 workers (restarted 23:23, ~88% CPU), log advanced to `[census] cost_taker_funding mexc 2024`, and `research_state/c25_draw_ckpts/…mexc_2024…chunk00009–00010.json` were written <15 min ago. If a future probe shows `RUNNER: ALIVE` but `draw_chunks_on_disk` and the newest `c25_draw_ckpts/*` mtime are both frozen across a full pacing window, treat it as a stalled runner: diagnose, then `background_process restart` the durable runner — do not idle and do not relaunch a duplicate.
-10. **Dangling cross-reference:** Pointer files no longer cite a non-existent "bottleneck #13"; they point to this file's § Completion Contract. This turn the two remaining historical pointers (`HANDOFF_20261201T063842Z.md`, `HANDOFF_20261204T092956Z.md`) were corrected to drop the dead "bottleneck #13" citation.
-11. **Avoidance via gate-passing while C25 PENDING:** `session_gate.py` intentionally certifies only the Phase G–S evidence chain (21 checks); it does NOT assert C25 PASS, so a 21/21 result is necessary but not sufficient. The binding completion condition is the § Completion Contract (advance the live branch AND end at 21/21). A session that idles, relabels partial/synthetic artifacts, or declares done while `next_c25_action.sh` reports `PENDING` has not completed, regardless of the gate result.
+1. **Fresh-CI dead runner + missing `.venv` (removed this turn):** The session began on a fresh CI job with no `.venv` and `RUNNER: NOT ALIVE` (`ACTION: RESUME_C25`). The single documented command `background_process start command="bash scripts/run_c25_durable.sh" persistent=true` bootstrapped the venv via `scripts/bootstrap_env.sh` and relaunched the canonical runner (orchestrator PID 2974 + 4 workers). A missing `.venv` is now explicitly expected and self-healing — never a reason to idle.
+2. **Stale/contradictory handoffs:** This file is the only durable direction; every other handoff-named file is a pointer with no campaign state. If any pointer disagrees with this file, this file wins.
+3. **Duplicate-runner risk:** `run_c25_durable.sh` refuses duplicates; the next session must branch on `RUNNER: ALIVE` and must not add workers.
+4. **Missed dead-runner resume:** `next_c25_action.sh` checks `NOT ALIVE` before the substring `ALIVE` and emits the exact resume command.
+5. **Session pacing conflict:** Use the probe's pacing and scheduled re-check instead of busy-waiting (no `sleep`-poll "wait/monitor" loops).
+6. **C31 holdout-data acquisition:** Completed; all four archives are present, so no acquisition work blocks the cascade.
+7. **Unverifiable completion:** `session_gate.py` passes only with this handoff's done-gate, Phase O timestamp, and evidence-verifier references present.
+8. **Runner-restart visibility:** The durable runner is checkpoint-resume-safe and continues computing across sessions without intervention; read `bash scripts/status_c25.sh` for live PIDs — do not hardcode PIDs.
+9. **Live-but-idle runner (avoid false idle):** Liveness alone is NOT proof of progress. If a future probe shows `RUNNER: ALIVE` but `draw_chunks_on_disk` and the newest `research_state/c25_draw_ckpts/*` mtime are both frozen across a full pacing window, treat it as stalled: diagnose, then `background_process restart` the durable runner — do not idle and do not relaunch a duplicate.
+10. **Dangling cross-reference:** Pointer files point to this file's § Completion Contract, not to a non-existent "bottleneck #13".
+11. **Avoidance via gate-passing while C25 PENDING:** `session_gate.py` certifies only the Phase G–S evidence chain (21 checks); it does NOT assert C25 PASS, so 21/21 is necessary but not sufficient. The binding completion condition is the § Completion Contract (advance the live branch AND end at 21/21). A session that idles, relabels partial/synthetic artifacts, or declares done while `next_c25_action.sh` reports `PENDING` has not completed, regardless of the gate result.
 
 ---
 
@@ -103,4 +105,4 @@ A session is complete only if it does both of the following:
 1. Advances the live branch correctly: preserves an alive runner, resumes a dead one, or launches the next campaign only after the predecessor prints `ACCEPTANCE: PASS`.
 2. Ends with `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` reporting **21/21 checks passed**, then rewrites this `HANDOFF.md` with a fresh UTC timestamp and re-derived state.
 
-**END OF HANDOFF — 2026-12-04T23:31:06Z**
+**END OF HANDOFF — 2026-12-05T01:02:16Z**
