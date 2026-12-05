@@ -1,4 +1,4 @@
-# HANDOFF_NEXT_SESSION — POINTER ONLY (refreshed 2026-12-05T11:11:24Z)
+# HANDOFF_NEXT_SESSION — POINTER ONLY (refreshed 2026-12-05T12:05:35Z)
 
 The single durable handoff and binding initial task message is `HANDOFF.md`. Read Section 1 there first.
 
