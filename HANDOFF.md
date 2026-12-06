@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-06T04:53:01Z
+**Timestamp:** 2026-12-06T04:53:40Z
 **Repository priority (inferred from the repo name):** `CRASH-REBOUND-STRATEGY` is a quantitative crash-rebound strategy *validation* pipeline. The repo name fixes the objective — produce decision-grade evidence that a crash-rebound edge is real (or provably underpowered) — NOT to re-run parameter searches or re-plan. The binding constraint is decision-grade evidence on the full 283-day Hyperliquid window, which is BLOCKED by public API retention (max 3796/6792 bars; see `scripts/probe_hyperliquid_blocker.py`). The only unblocked path is the pre-registered **C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A** cascade on real OKX/Binance/MEXc/Bitget data.
 **Single source of truth:** This `HANDOFF.md` file. Do NOT create another handoff or campaign snapshot. Every other handoff-named file (`AGENT_HANDOFF.md`, `INITIAL_TASK_MESSAGE.md`, `HANDOFF_NEXT_SESSION.md`, `NEXT_SESSION_HANDOFF.md`, `HANDOFF_*.md`) is a pointer with no campaign state and is superseded on any disagreement.
 
@@ -7,7 +7,7 @@
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
 
-**Timestamp:** 2026-12-06T04:53:01Z
+**Timestamp:** 2026-12-06T04:53:40Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**. Your job is NOT to explore or re-plan: the plan is pre-registered and the heavy battery is already wired and RUNNING. Your job is to **keep the C25→C32 validation cascade moving and never let it stall**. The single most relevant inferred task, given the repo name and the live state below, is: *let the ALIVE C25 cost/funding-fidelity runner finish the 15 remaining cells to the 20k floor, drive C25 to `ACCEPTANCE: PASS`, then launch the pre-registered cascade in strict predecessor order.*
 
@@ -49,7 +49,7 @@ If a durable runner is already alive, do not duplicate it; monitor its status sc
 
 ---
 
-## LIVE STATE RE-DERIVED AT 2026-12-06T04:02:00Z
+## LIVE STATE RE-DERIVED AT 2026-12-06T04:53:40Z
 
 | Campaign | Status | Evidence / blocker | Required next action |
 |----------|--------|--------------------|----------------------|
