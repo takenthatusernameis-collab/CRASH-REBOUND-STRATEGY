@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-05T19:05:32Z",
+  "generated_at_utc": "2026-12-06T18:59:26Z",
   "campaign": "C25",
   "arm": "cost_taker_funding",
   "kind": "fold_episode_edge",
@@ -1888,9 +1888,9 @@
     "jobs": 4,
     "canonical_total_pnl": -3857078.414885584,
     "null_total_pnl": {
-      "mean": -3713795.217367648,
+      "mean": -3713080.8882175256,
       "median": -3673111.0504122823,
-      "stdev": 79132.39351638239,
+      "stdev": 79547.02782360904,
       "min": -3857078.414885584,
       "max": -3633513.7219633386,
       "p05": -3850845.9069201043,
@@ -1902,7 +1902,7 @@
     "canonical_percentile_le": 0.05454545454545454,
     "p_null_ge_canonical": 1.0,
     "n_null_ge_canonical": 165,
-    "wall_seconds": 102.80199718475342,
+    "wall_seconds": 128.9626500606537,
     "limitation": null
   },
   "effective_independent_sample": {
