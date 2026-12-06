@@ -42,3 +42,4 @@
 [battery] Binance UM: total=-2640030.61 trades=55 legs=['buy'] episodes=8
 [done] cost_taker_funding binance_um 2024 pnl=-2640030.61
 [run] cost_taker_funding binance_um 2025
+[census] Binance UM: events=324 signal_pass=115 trades=55 matched=55 unexplained=53
