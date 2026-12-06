@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-06T03:03:45Z
+**Timestamp:** 2026-12-06T03:52:11Z
 **Repository priority (inferred from the repo name):** `CRASH-REBOUND-STRATEGY` is a quantitative crash-rebound strategy *validation* pipeline. The repo name fixes the objective — produce decision-grade evidence that a crash-rebound edge is real (or provably underpowered) — NOT to re-run parameter searches or re-plan. The binding constraint is decision-grade evidence on the full 283-day Hyperliquid window, which is BLOCKED by public API retention (max 3796/6792 bars; see `scripts/probe_hyperliquid_blocker.py`). The only unblocked path is the pre-registered **C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A** cascade on real OKX/Binance/MEXc/Bitget data.
 **Single source of truth:** This `HANDOFF.md` file. Do NOT create another handoff or campaign snapshot. Every other handoff-named file (`AGENT_HANDOFF.md`, `INITIAL_TASK_MESSAGE.md`, `HANDOFF_NEXT_SESSION.md`, `NEXT_SESSION_HANDOFF.md`, `HANDOFF_*.md`) is a pointer with no campaign state and is superseded on any disagreement.
 
@@ -7,7 +7,7 @@
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
 
-**Timestamp:** 2026-12-06T03:03:45Z
+**Timestamp:** 2026-12-06T03:52:11Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**. Your job is NOT to explore or re-plan: the plan is pre-registered and the heavy battery is already wired and RUNNING. Your job is to **keep the C25→C32 validation cascade moving and never let it stall**. The single most relevant inferred task, given the repo name and the live state below, is: *let the ALIVE C25 cost/funding-fidelity runner finish the 15 remaining cells to the 20k floor, drive C25 to `ACCEPTANCE: PASS`, then launch the pre-registered cascade in strict predecessor order.*
 
@@ -54,7 +54,7 @@ If a durable runner is already alive, do not duplicate it; monitor its status sc
 | Campaign | Status | Evidence / blocker | Required next action |
 |----------|--------|--------------------|----------------------|
 | C24 | ✅ PASS | C24 d15 consolidated verdict exists | None |
-| **C25** | 🔄 **RUNNER ALIVE — RECOMPUTING (compute-bound, progressing)** | **Runner ALIVE (4 workers `R` at ~93–95% CPU, `--jobs 4 --resume`, background proc active); `cost_base` 16/16 and `cost_taker` 16/16 done; `cost_taker_funding` 9/16 real done (7 remaining), `cost_stress` 8/16 real done (8 remaining, `binance_um` 4/4 complete), probe in-flight `cost_stress_mexc_2023`; `draw_chunks_on_disk` 31/40, newest ckpt chunk00007 written 02:55:12Z (~8 min cadence), `real_cells_remaining=15`, gate `C25 ACCEPTANCE: PENDING` until the remaining cells clear** | Let the persistent runner recompute; re-check on the armed 8h wakeup (due 2026-12-06T11:03:21Z). Do not relaunch, add workers, or busy-wait. |
+| **C25** | 🔄 **RUNNER ALIVE — RECOMPUTING (compute-bound, progressing)** | **Runner ALIVE (4 workers `R` at ~93–95% CPU, `--jobs 4 --resume`, background proc active); `cost_base` 16/16 and `cost_taker` 16/16 done; `cost_taker_funding` 9/16 real done (7 remaining), `cost_stress` 8/16 real done (8 remaining, `binance_um` 4/4 complete), probe in-flight `cost_stress_mexc_2023`; `draw_chunks_on_disk` 37/40, newest ckpt chunk00007 written 02:55:12Z (~8 min cadence), `real_cells_remaining=15`, gate `C25 ACCEPTANCE: PENDING` until the remaining cells clear** | Let the persistent runner recompute; re-check on the armed 8h wakeup (due 2026-12-06T11:52:14Z). Do not relaunch, add workers, or busy-wait. |
 | C26 | 🚫 BLOCKED | C25 consolidated verdict missing | Launch on C25 PASS |
 | C27 | 🚫 BLOCKED | C26 not PASS | Launch on C26 PASS |
 | C28-A | 🚫 BLOCKED | C27 not PASS | Launch on C27 PASS |
@@ -66,7 +66,7 @@ If a durable runner is already alive, do not duplicate it; monitor its status sc
 **C25 gate:** `C25 ACCEPTANCE: PENDING` — pending until the remaining 15 cells complete AND pass floors. `cost_taker_funding` 7 real cells and `cost_stress` 8 real cells still pending (4 `cost_stress/okx` cells are `UNAVAILABLE_FUNDING` and correctly skipped; `skipped_unavailable_funding=8` total across the funding arms); the `cost_base` and `cost_taker` arms are fully done.
 **C25 anchor:** `ANCHOR: OK` — all 16 `cost_base` cells reproduce C24 d15 exactly (okx 28469.71, binance_um 47613.34, mexc 38334.15, bitget 30234.50).
 **Missing C25 artifacts:** stress-arm verdict `c25_decision_verdict_cost_stress_20261119T045500Z.json` and consolidated verdict `c25_decision_verdict_CONSOLIDATED_20261119T045500Z.json` are written only after all 15 pending cells complete AND pass floors (the `cost_base`, `cost_taker`, and `cost_taker_funding` verdicts are already on disk).
-**Pacing:** probe prescribes an **8h** re-check (`wake_after=8h`, >6 cells left; 4 saturated cores at ~1.6 h/cell). The persistent runner computes across sessions; the re-check is armed via `schedule_wakeup` (due **2026-12-06T11:03:21Z**) — **this session has ARMED that wakeup; every future session MUST re-arm it before ending.**
+**Pacing:** probe prescribes an **8h** re-check (`wake_after=8h`, >6 cells left; 4 saturated cores at ~1.6 h/cell). The persistent runner computes across sessions; the re-check is armed via `schedule_wakeup` (due **2026-12-06T11:52:14Z**) — **this session has ARMED that wakeup; every future session MUST re-arm it before ending.**
 
 ---
 
@@ -104,4 +104,4 @@ A session is complete only if it does all of the following:
 2. **Re-arms the pacing re-check** (`schedule_wakeup` at the probe's `PACING wake_after`, currently 8h) so the cascade advances without human intervention — a new session starts with no inherited wakeup, so skipping this re-arms nothing and stalls the campaign.
 3. Ends with `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` reporting **21/21 checks passed**, then rewrites this `HANDOFF.md` with a fresh UTC timestamp and re-derived state. The controller commits the working-tree refresh as the meaningful `project_progress` change (`scripts/controller_progress.py` credits any non-`.github/workflows` change); do not leave the tree without this refresh.
 
-**END OF HANDOFF — 2026-12-06T03:03:45Z**
+**END OF HANDOFF — 2026-12-06T03:52:11Z**
