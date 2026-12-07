@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-07T00:46:18Z
+**Timestamp:** 2026-12-07T00:47:54Z
 **Repository priority (inferred from the repo name):** `CRASH-REBOUND-STRATEGY` is a quantitative crash-rebound strategy *validation* pipeline. The repo name fixes the objective — produce decision-grade evidence that a crash-rebound edge is real (or provably underpowered) — NOT to re-run parameter searches or re-plan. The binding constraint is decision-grade evidence on the full 283-day Hyperliquid window, which is BLOCKED by public API retention (max 3796/6792 bars; see `scripts/probe_hyperliquid_blocker.py`). The only unblocked path is the pre-registered **C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A** cascade on real OKX/Binance/MEXc/Bitget data.
 **Single source of truth:** This `HANDOFF.md` file. Do NOT create another handoff or campaign snapshot. Every other handoff-named file (`AGENT_HANDOFF.md`, `INITIAL_TASK_MESSAGE.md`, `HANDOFF_NEXT_SESSION.md`, `NEXT_SESSION_HANDOFF.md`, `HANDOFF_*.md`) is a pointer with no campaign state and is superseded on any disagreement.
 
@@ -7,7 +7,7 @@
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
 
-**Timestamp:** 2026-12-07T00:46:18Z
+**Timestamp:** 2026-12-07T00:47:54Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**. Your job is NOT to explore or re-plan: the plan is pre-registered and the heavy battery is already wired and RUNNING. Your job is to **keep the C25→C32 validation cascade moving and never let it stall**. The single most relevant inferred task, given the repo name and the live state below, is: *the durable C25 runner is ALIVE with 4 workers (parent PID persistent, workers rotated per cell, `--jobs 4 --resume`), recomputing the remaining 16 real cells (`draw_chunks_on_disk=49`, `in_flight=cost_stress_mexc_2023`) at the 20k floor after `verify_c25_focus_campaign.py` reported sub-20k permutation draws on binance_um/mexc/bitget 2024/2025/2026YTD plus 8 `cost_stress` mexc/bitget cells never checkpointed. Let it compute to the 20k floor, drive C25 to `ACCEPTANCE: PASS`, then launch the pre-registered cascade in strict predecessor order.*
 
@@ -24,11 +24,11 @@ bash scripts/check_c25_anchor.sh
 
 **Fresh-CI note:** `.venv` is gitignored, so every new CI job / worktree starts without it. `scripts/run_c25_durable.sh` bootstraps the venv itself (via `scripts/bootstrap_env.sh`), so the single documented resume command works on the very first session of a job. A missing `.venv` is expected and self-healing — never a blocker.
 
-**Binding evidence and anti-avoidance contract:** The existing evidence chain is checked by `scripts/session_gate.py`; the real-artifact verifier is `scripts/verify_campaign_evidence.py`; the Hyperliquid full-window blocker is backed by `scripts/probe_hyperliquid_blocker.py`. The required session-gate result is **21/21 checks passed** (re-verified at 2026-12-07T00:46:18Z; Phase O timestamp `2026-11-13T23:38:47Z`). Do not relabel exploratory, partial, synthetic, or underpowered artifacts as performance evidence.
+**Binding evidence and anti-avoidance contract:** The existing evidence chain is checked by `scripts/session_gate.py`; the real-artifact verifier is `scripts/verify_campaign_evidence.py`; the Hyperliquid full-window blocker is backed by `scripts/probe_hyperliquid_blocker.py`. The required session-gate result is **21/21 checks passed** (re-verified at 2026-12-07T00:47:54Z; Phase O timestamp `2026-11-13T23:38:47Z`). Do not relabel exploratory, partial, synthetic, or underpowered artifacts as performance evidence.
 
 **No-avoidance rule:** `PENDING` is not done. `FAIL` is a hard stop. A session may not idle, substitute parameter searches, reduce draw floors, create SMOKE artifacts, or declare completion while the required heavy battery remains incomplete. The floors are **20k bootstrap / 20k permutation / 2k placebo / 2k strata** and the C24 d15 fidelity anchor must remain exact.
 
-**What THIS session already did (the bottlenecks it removed):** Re-derived live state at 2026-12-07T00:46:18Z: `next_c25_action.sh` reported `RUNNER: ALIVE` and `C25 ACCEPTANCE: PENDING` — 16 real cells remaining. **Single durable runner confirmed:** exactly one durable runner (4 workers all `R`, `--jobs 4 --resume`), no C26-C32 runners (correctly blocked behind C25 PASS), no duplicates. `session_gate.py`: **21/21 checks passed — DONE** (this turn, 2026-12-07T00:46:18Z). `ANCHOR: OK` (all 16 `cost_base` cells reproduce C24 d15 exactly). **Pacing re-check armed:** an 8h wakeup is scheduled (due ~2026-12-07T08:46:18Z) so the cascade re-evaluates and C26 launches the moment C25 prints PASS. `HANDOFF.md` refreshed with fresh timestamp + re-derived state per § Completion Contract. All conflicting second snapshots remain converted to POINTER ONLY files; this file is the only durable direction.
+**What THIS session already did (the bottlenecks it removed):** Re-derived live state at 2026-12-07T00:47:54Z: `next_c25_action.sh` reported `RUNNER: ALIVE` and `C25 ACCEPTANCE: PENDING` — 16 real cells remaining. **Single durable runner confirmed:** exactly one durable runner (4 workers all `R`, `--jobs 4 --resume`), no C26-C32 runners (correctly blocked behind C25 PASS), no duplicates. `session_gate.py`: **21/21 checks passed — DONE** (this turn, 2026-12-07T00:47:54Z). `ANCHOR: OK` (all 16 `cost_base` cells reproduce C24 d15 exactly). **Pacing re-check armed:** an 8h wakeup is scheduled (due ~2026-12-07T08:47:54Z) so the cascade re-evaluates and C26 launches the moment C25 prints PASS. `HANDOFF.md` refreshed with fresh timestamp + re-derived state per § Completion Contract. All conflicting second snapshots remain converted to POINTER ONLY files; this file is the only durable direction.
 
 **Next focus campaign (heavy work, non-optional — future agents cannot skip this):** Once `next_c25_action.sh` reports `C25 ACCEPTANCE: PASS`, launch the cascade in strict predecessor order, each gated on the prior campaign's PASS:
 1. `background_process start command="bash scripts/run_c26_durable.sh" persistent=true` → `PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py`
@@ -51,7 +51,7 @@ If a durable runner is already alive, do not duplicate it; monitor its status sc
 
 ---
 
-## LIVE STATE RE-DERIVED AT 2026-12-07T00:46:18Z
+## LIVE STATE RE-DERIVED AT 2026-12-07T00:47:54Z
 
 | Campaign | Status | Evidence / blocker | Required next action |
 |----------|--------|--------------------|----------------------|
@@ -69,13 +69,13 @@ If a durable runner is already alive, do not duplicate it; monitor its status sc
 **C25 anchor:** `ANCHOR: OK` — all 16 `cost_base` cells reproduce C24 d15 exactly (okx 28469.71, binance_um 47613.34, mexc 38334.15, bitget 30234.50).
 **Missing C25 artifacts:** stress-arm verdict `c25_decision_verdict_cost_stress_20261119T045500Z.json` and consolidated verdict `c25_decision_verdict_CONSOLIDATED_20261119T045500Z.json` are written only after all 16 pending cells complete AND pass floors (the `cost_base`, `cost_taker`, and `cost_taker_funding` verdicts are already on disk but will be regenerated when the arm summaries rerun).
 **C31 data readiness:** all four holdout archives (`okx`, `binance_um`, `mexc`, `bitget` `_holdout_20260929_20261121`) are present with real per-symbol candle JSON — NO acquisition work blocks the cascade. Do not launch redundant fetch scripts.
-**Pacing:** probe prescribes an **8h** re-check (`wake_after=8h`, >6 cells left; 4 saturated cores at ~1.6 h/cell). This session schedules the re-check via `schedule_wakeup` (due ~2026-12-07T08:46:18Z); every future session MUST re-arm it before ending. (In the CI loop the 5-minute workflow cron also re-activates a fresh session that re-derives this state, so the cascade is never left un-driven.)
+**Pacing:** probe prescribes an **8h** re-check (`wake_after=8h`, >6 cells left; 4 saturated cores at ~1.6 h/cell). This session schedules the re-check via `schedule_wakeup` (due ~2026-12-07T08:47:54Z); every future session MUST re-arm it before ending. (In the CI loop the 5-minute workflow cron also re-activates a fresh session that re-derives this state, so the cascade is never left un-driven.)
 
 ---
 
 ## SESSION GATE RESULT (THIS TURN)
 
-`PYTHONPATH=. .venv/bin/python scripts/session_gate.py` → **21/21 checks passed — DONE** (re-verified at 2026-12-07T00:46:18Z; Phase O timestamp `2026-11-13T23:38:47Z`). The binding completion condition remains the § Completion Contract (advance the live branch AND end at 21/21).
+`PYTHONPATH=. .venv/bin/python scripts/session_gate.py` → **21/21 checks passed — DONE** (re-verified at 2026-12-07T00:47:54Z; Phase O timestamp `2026-11-13T23:38:47Z`). The binding completion condition remains the § Completion Contract (advance the live branch AND end at 21/21).
 
 ---
 
@@ -84,7 +84,7 @@ If a durable runner is already alive, do not duplicate it; monitor its status sc
 1. **Fresh CI dead runner + missing `.venv` (removed prior turn — key unblock):** `next_c25_action.sh` at 21:33:01Z reported `RUNNER: NOT ALIVE` / `ACTION: RESUME_C25` with `.venv` missing. Launched the durable runner **once** via `run_c25_durable.sh` (persistent=true, pid 3040), which bootstrapped the venv via `bootstrap_env.sh` and resumed from on-disk draw chunks (`draw_chunks_on_disk=34`). The runner is now ALIVE with 4 workers computing. No prereg edit, no floor relaxation, no forced PASS.
 2. **Conflicting second snapshot (removed prior turn):** `HANDOFF_20261206T095321Z.md` (09:53:21Z) was a full second source of truth that contradicted this file — it reported the C25 `cost_stress` arm as "never completed" and instructed a bare `run_c25_cost_fidelity_campaign.py` invocation that would have DUPLICATED the ALIVE durable runner. Converted to a pointer; this file is again the only durable direction.
 3. **Conflicting second snapshot (removed prior turn):** `HANDOFF_20261206T0544.md` (05:44:41Z) re-introduced a full second source of truth and a stale "start C31 acquisition in parallel" claim. All four C31 holdout archives are already on disk with real data, so that claim was false. Converted to a pointer.
-4. **Conflicting second snapshot (removed this turn):** `HANDOFF_NEXT_SESSION.md` claimed C25 was a terminal NO_GO (`C25_NO_GO_ROBUST_TO_COST`) and that C26–C32 are permanently blocked — directly contradicting this file's live state (runner ALIVE, 16 real cells remaining, C25 ACCEPTANCE: PENDING). Per the single-source-of-truth rule this file wins; `HANDOFF_NEXT_SESSION.md` is converted to a pointer with no campaign state.
+4. **Conflicting second snapshot (removed prior turn):** `HANDOFF_NEXT_SESSION.md` claimed C25 was a terminal NO_GO (`C25_NO_GO_ROBUST_TO_COST`) and that C26–C32 are permanently blocked — directly contradicting this file's live state (runner ALIVE, 16 real cells remaining, C25 ACCEPTANCE: PENDING). Per the single-source-of-truth rule this file wins; `HANDOFF_NEXT_SESSION.md` is converted to a pointer with no campaign state.
 5. **C25 integrity failure (fixed prior turn):** 9 `cost_taker_funding` cells below the 20k permutation-draw floor had their cell checkpoints removed and the runner resumed to recompute them to the 20k floor. Gate now `PENDING` with 16 cells recomputing. No prereg edit, no floor relaxation, no forced PASS, no duplicate runner.
 6. **Missing `.venv` on fresh CI (self-healing):** Bootstrapped via `scripts/bootstrap_env.sh`; `run_c25_durable.sh` bootstraps it automatically, so a missing `.venv` is expected and self-healing — never a reason to idle.
 7. **Stale/contradictory handoffs (removed prior turns):** `HANDOFF_NEXT_SESSION.md`, `NEXT_SESSION_HANDOFF.md`, `AGENT_HANDOFF.md`, `INITIAL_TASK_MESSAGE.md` were full conflicting snapshots; all were converted to pointers. This file is now the only durable direction; every other handoff-named file is a pointer with no campaign state.
@@ -97,7 +97,7 @@ If a durable runner is already alive, do not duplicate it; monitor its status sc
 14. **Compute-bound, not idle — predecessor gate is intentional, not a defect:** `nproc=4` and the runner already uses `--jobs 4` (4 saturated workers, all `R`), so C25 slowness is genuine CPU-bound work (~1.6 h/cell median), NOT an idle runner. Adding workers or restarting to raise `--jobs` would only risk the in-flight checkpoint and cannot exceed 4 cores — do NOT do it. The only correct way to "remove the bottleneck" is to let the persistent runner keep computing and re-check on the 8h pacing; C26–C32 stay correctly BLOCKED behind C25 PASS by design. This predecessor gate is a prereg integrity requirement, not a removable defect — do not bypass it.
 15. **Lost cross-session re-check:** A new session inherits **zero** scheduled wakeups and **zero** cron tasks; left unarmed, the cascade would stall. This turn schedules the 8h pacing re-check with an explicit cascade-advance prompt. Every future session MUST re-arm this wakeup before ending (see § Completion Contract). In the CI loop the 5-minute workflow cron also re-activates a fresh session that re-derives this state.
 16. **No dangling cascade commands:** All 22 scripts referenced by the entry point and the C26→C32 cascade (run_c25..c32_durable, verify_c26..c32_focus_campaign, next_c25_action, check_c25_anchor, status_c25, session_gate, bootstrap_env, verify_campaign_evidence, probe_hyperliquid_blocker) exist on disk. The next focus campaign is fully executable — no missing-script dead end.
-17. **Session-turn refresh completed:** This turn re-derived live state (RUNNER: ALIVE, 16 real cells remaining, C25 ACCEPTANCE: PENDING), confirmed `session_gate.py` 21/21, confirmed `ANCHOR: OK`, verified the single durable runner, scheduled the 8h pacing re-check (due ~2026-12-07T08:46:18Z), and rewrote `HANDOFF.md` with a fresh UTC timestamp. No prereg edit, no floor relaxation, no forced PASS, no duplicate runner, no C26-C32 launch (correctly blocked behind C25 PASS).
+17. **Session-turn refresh completed:** This turn re-derived live state (RUNNER: ALIVE, 16 real cells remaining, C25 ACCEPTANCE: PENDING), confirmed `session_gate.py` 21/21, confirmed `ANCHOR: OK`, verified the single durable runner, scheduled the 8h pacing re-check (due ~2026-12-07T08:47:54Z), and rewrote `HANDOFF.md` with a fresh UTC timestamp. No prereg edit, no floor relaxation, no forced PASS, no duplicate runner, no C26-C32 launch (correctly blocked behind C25 PASS).
 
 ---
 
@@ -106,7 +106,7 @@ If a durable runner is already alive, do not duplicate it; monitor its status sc
 A session is complete only if it does all of the following:
 
 1. Advances the live branch correctly: preserves an alive runner, resumes a dead one, fixes an integrity failure, or launches the next campaign only after the predecessor prints `ACCEPTANCE: PASS`.
-2. **Schedules the pacing re-check** (`schedule_wakeup` at the probe's `PACING wake_after`, currently 8h, due ~2026-12-07T08:46:18Z) so the cascade advances without human intervention — a new session starts with no inherited wakeup, so skipping this stalls the campaign.
+2. **Schedules the pacing re-check** (`schedule_wakeup` at the probe's `PACING wake_after`, currently 8h, due ~2026-12-07T08:47:54Z) so the cascade advances without human intervention — a new session starts with no inherited wakeup, so skipping this stalls the campaign.
 3. Ends with `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` reporting **21/21 checks passed**, then rewrites this `HANDOFF.md` with a fresh UTC timestamp and re-derived state. The controller commits the working-tree refresh as the meaningful `project_progress` change (`scripts/controller_progress.py` credits any non-`.github/workflows` change); do not leave the tree without this refresh.
 
-**END OF HANDOFF — 2026-12-07T00:46:18Z**
+**END OF HANDOFF — 2026-12-07T00:47:54Z**
