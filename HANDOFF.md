@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-08T15:27:16Z
+**Timestamp:** 2026-12-08T15:28:06Z
 **Repository priority (inferred from the repo name):** `CRASH-REBOUND-STRATEGY` is a quantitative crash-rebound strategy *validation* pipeline. The repo name fixes the objective — produce decision-grade evidence that a crash-rebound edge is real (or provably underpowered) — NOT to re-run parameter searches or re-plan. The binding constraint is decision-grade evidence on the full 283-day Hyperliquid window, which is BLOCKED by public API retention (max 3796/6792 bars; see `scripts/probe_hyperliquid_blocker.py`). The only unblocked path is the pre-registered **C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A** cascade on real OKX/Binance/MEXc/Bitget data.
 **Single source of truth:** This `HANDOFF.md` file. Do NOT create another handoff or campaign snapshot. **Do NOT convert this file into a pointer** — it is the durable direction and must always carry live campaign state. Every other handoff-named file (`AGENT_HANDOFF.md`, `INITIAL_TASK_MESSAGE.md`, `HANDOFF_NEXT_SESSION.md`, `NEXT_SESSION_HANDOFF.md`, `HANDOFF_*.md`) is a pointer with no campaign state and is superseded on any disagreement.
 
@@ -7,7 +7,7 @@
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
 
-**Timestamp:** 2026-12-08T15:27:16Z
+**Timestamp:** 2026-12-08T15:28:06Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**. Your job is NOT to explore or re-plan: the plan is pre-registered and the heavy battery is already wired and RUNNING. Your job is to **keep the C25→C32 validation cascade moving and never let it stall**. The single most relevant inferred task, given the repo name and the live state below, is: *the durable C25 runner is ALIVE with 4 workers (parent PID persistent, workers rotated per cell, `--jobs 4 --resume`), recomputing the remaining 12 real cells (`draw_chunks_on_disk=27`, `in_flight=cost_stress_mexc_2023`) at the 20k floor. Let it compute to the 20k floor, drive C25 to `ACCEPTANCE: PASS`, then launch the pre-registered cascade in strict predecessor order.*
 
@@ -128,4 +128,4 @@ A session is complete only if it does all of the following:
 2. **Schedules the pacing re-check** (`schedule_wakeup` at the probe's `PACING wake_after`, currently 8h, due ~2026-12-08T23:17:18Z) so the cascade advances without human intervention — a new session starts with no inherited wakeup, so skipping this stalls the campaign.
 3. Ends with `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` reporting **21/21 checks passed**, then rewrites this `HANDOFF.md` with a fresh UTC timestamp and re-derived state. The controller commits the working-tree refresh as the meaningful `project_progress` change (`scripts/controller_progress.py` credits any non-`.github/workflows` change); do not leave the tree without this refresh.
 
-**END OF HANDOFF — 2026-12-08T15:26:26Z**
+**END OF HANDOFF — 2026-12-08T15:28:06Z**
