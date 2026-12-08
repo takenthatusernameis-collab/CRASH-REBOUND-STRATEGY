@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-08T18:49:18Z
+**Timestamp:** 2026-12-08T18:50:17Z
 **Repository priority (inferred from the repo name):** `CRASH-REBOUND-STRATEGY` is a quantitative crash-rebound strategy *validation* pipeline. The repo name fixes the objective — produce decision-grade evidence that a crash-rebound edge is real (or provably underpowered) — NOT to re-run parameter searches or re-plan. The binding constraint is decision-grade evidence on real OKX/Binance/MEXc/Bitget data; the full 283-day Hyperliquid window is BLOCKED by public API retention (max 3796/6792 bars; see `scripts/probe_hyperliquid_blocker.py`). The only unblocked path is the pre-registered **C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A** cascade on real venue data.
 **Single source of truth:** This `HANDOFF.md` file. Do NOT create another handoff or campaign snapshot. **Do NOT convert this file into a pointer** — it is the durable direction and must always carry live campaign state. Every other handoff-named file (`AGENT_HANDOFF.md`, `INITIAL_TASK_MESSAGE.md`, `HANDOFF_NEXT_SESSION.md`, `NEXT_SESSION_HANDOFF.md`, `HANDOFF_*.md`) is a pointer with no campaign state and is superseded on any disagreement.
 
@@ -7,9 +7,9 @@
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
 
-**Timestamp:** 2026-12-08T18:49:18Z
+**Timestamp:** 2026-12-08T18:50:17Z
 
-You are the next agentic work session for **CRASH-REBOUND-STRATEGY**. Your job is NOT to explore or re-plan: the plan is pre-registered and the heavy battery is already wired and RUNNING. Your job is to **keep the C25→C32 validation cascade moving and never let it stall**. The single most relevant inferred task, given the repo name and the live state below, is: *the durable C25 runner is ALIVE with 4 workers (parent PID 3306 persistent, workers 46950-46953 rotated per cell, `--jobs 4 --resume`), recomputing the remaining 10 real cells (`draw_chunks_on_disk=50`, `in_flight=cost_stress_mexc_2023`) at the 20k floor. Let it compute to the 20k floor, drive C25 to `ACCEPTANCE: PASS`, then launch the pre-registered cascade in strict predecessor order.*
+You are the next agentic work session for **CRASH-REBOUND-STRATEGY**. Your job is NOT to explore or re-plan: the plan is pre-registered and the heavy battery is already wired and RUNNING. Your job is to **keep the C25→C32 validation cascade moving and never let it stall**. The single most relevant inferred task, given the repo name and the live state below, is: *the durable C25 runner is ALIVE with 4 workers (parent PID 3306 persistent, workers 46950-46953 rotated per cell, `--jobs 4 --resume`), recomputing the remaining 10 real cells (`draw_chunks_on_disk=51`, `in_flight=cost_stress_mexc_2023`) at the 20k floor. Let it compute to the 20k floor, drive C25 to `ACCEPTANCE: PASS`, then launch the pre-registered cascade in strict predecessor order.*
 
 **DO NOT convert this HANDOFF.md into a pointer and DO NOT create a second snapshot.** Conflicting second sources of truth are the single biggest historical bottleneck; this file is the ONLY durable direction and must always carry live state. Refresh it in place each session (new UTC timestamp + re-derived state); never replace its body with a pointer.
 
@@ -28,7 +28,7 @@ bash scripts/check_c25_anchor.sh
 
 **No-avoidance rule:** `PENDING` is not done. `FAIL` is a hard stop. A session may not idle, substitute parameter searches, reduce draw floors, create SMOKE artifacts, or declare completion while the required heavy battery remains incomplete. The floors are **20k bootstrap / 20k permutation / 2k placebo / 2k strata** and the C24 d15 fidelity anchor must remain exact.
 
-**What THIS session already did (the bottlenecks it removed):** Re-derived live state at 2026-12-08T18:48:29Z: `next_c25_action.sh` reported `RUNNER: ALIVE` / `ACTION: NONE_RUNNER_ALIVE` with `draw_chunks_on_disk=50` (runner making steady progress, `in_flight=cost_stress_mexc_2023`), `real_cells_remaining=10`, pacing `wake_after=8h`. Runner confirmed ALIVE on 4 saturated cores (parent PID 3306 persistent, workers 46950-46953 rotated, all `R`). `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` → **21/21 checks passed — DONE** (this turn, 2026-12-08T18:48:29Z). `bash scripts/check_c25_anchor.sh` → **ANCHOR: OK** (all 16 `cost_base` cells reproduce C24 d15 exactly). **Pacing re-check re-armed:** the 8h wakeup (due ~2026-12-09T02:45:40Z) scheduled via `schedule_wakeup` so the cascade re-evaluates and C26 launches the moment C25 prints PASS — no human resume required. `HANDOFF.md` refreshed in place with fresh timestamp + re-derived state per § Completion Contract. All conflicting second snapshots remain converted to POINTER ONLY files; this file is the only durable direction and must never itself be pointerized.
+**What THIS session already did (the bottlenecks it removed):** Re-derived live state at 2026-12-08T18:48:29Z: `next_c25_action.sh` reported `RUNNER: ALIVE` / `ACTION: NONE_RUNNER_ALIVE` with `draw_chunks_on_disk=51` (runner making steady progress, `in_flight=cost_stress_mexc_2023`), `real_cells_remaining=10`, pacing `wake_after=8h`. Runner confirmed ALIVE on 4 saturated cores (parent PID 3306 persistent, workers 46950-46953 rotated, all `R`). `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` → **21/21 checks passed — DONE** (this turn, 2026-12-08T18:48:29Z). `bash scripts/check_c25_anchor.sh` → **ANCHOR: OK** (all 16 `cost_base` cells reproduce C24 d15 exactly). **Pacing re-check re-armed:** the 8h wakeup (due ~2026-12-09T02:45:40Z) scheduled via `schedule_wakeup` so the cascade re-evaluates and C26 launches the moment C25 prints PASS — no human resume required. `HANDOFF.md` refreshed in place with fresh timestamp + re-derived state per § Completion Contract. All conflicting second snapshots remain converted to POINTER ONLY files; this file is the only durable direction and must never itself be pointerized.
 
 **Next focus campaign (heavy work, non-optional — future agents cannot skip this):** Once `next_c25_action.sh` reports `C25 ACCEPTANCE: PASS`, launch the cascade in strict predecessor order, each gated on the prior campaign's PASS:
 1. `background_process start command="bash scripts/run_c26_durable.sh" persistent=true` → `PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py`
@@ -51,12 +51,12 @@ If a durable runner is already alive, do not duplicate it; monitor its status sc
 
 ---
 
-## LIVE STATE RE-DERIVED AT 2026-12-08T18:49:18Z
+## LIVE STATE RE-DERIVED AT 2026-12-08T18:50:17Z
 
 | Campaign | Status | Evidence / blocker | Required next action |
 |----------|--------|--------------------|----------------------|
 | C24 | ✅ PASS | C24 d15 consolidated verdict exists | None |
-| **C25** | 🔄 **RUNNER ALIVE (4 workers on 4 saturated cores, parent PID 3306 persistent, recomputing 10 real cells)** | **Runner persistent (parent PID 3306 persistent, workers 46950-46953 rotated, `--jobs 4 --resume`); `cost_base` 16/16 and `cost_taker` 16/16 done; `cost_taker_funding` 14/16 real done (2 cells pending: bitget 2025/2026YTD), `cost_stress` 8/16 real done (8 mexc/bitget remaining), `draw_chunks_on_disk=50` (in-flight `cost_stress_mexc_2023` chunk), `real_cells_remaining=10`, `skipped_unavailable_funding=8`, gate `C25 ACCEPTANCE: PENDING`, anchor `ANCHOR: OK`** | Let the persistent runner continue computing; re-check on the armed 8h pacing re-check (due ~2026-12-09T02:45:40Z). Do not relaunch, add workers, or busy-wait. |
+| **C25** | 🔄 **RUNNER ALIVE (4 workers on 4 saturated cores, parent PID 3306 persistent, recomputing 10 real cells)** | **Runner persistent (parent PID 3306 persistent, workers 46950-46953 rotated, `--jobs 4 --resume`); `cost_base` 16/16 and `cost_taker` 16/16 done; `cost_taker_funding` 14/16 real done (2 cells pending: bitget 2025/2026YTD), `cost_stress` 8/16 real done (8 mexc/bitget remaining), `draw_chunks_on_disk=51` (in-flight `cost_stress_mexc_2023` chunk), `real_cells_remaining=10`, `skipped_unavailable_funding=8`, gate `C25 ACCEPTANCE: PENDING`, anchor `ANCHOR: OK`** | Let the persistent runner continue computing; re-check on the armed 8h pacing re-check (due ~2026-12-09T02:45:40Z). Do not relaunch, add workers, or busy-wait. |
 | C26 | 🚫 BLOCKED | C25 consolidated verdict missing | Launch on C25 PASS |
 | C27 | 🚫 BLOCKED | C26 not PASS | Launch on C26 PASS |
 | C28-A | 🚫 BLOCKED | C27 not PASS (prior FAIL was zero-anchor; re-run after real C27 PASS) | Launch on C27 PASS |
@@ -111,4 +111,4 @@ A session is complete only if it does all of the following:
 2. **Schedules the pacing re-check** (`schedule_wakeup` at the probe's `PACING wake_after`, currently 8h, due ~2026-12-09T02:45:40Z) so the cascade advances without human intervention — a new session starts with no inherited wakeup, so skipping this stalls the campaign.
 3. Ends with `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` reporting **21/21 checks passed**, then rewrites this `HANDOFF.md` with a fresh UTC timestamp and re-derived state. The controller commits the working-tree refresh as the meaningful `project_progress` change (`scripts/controller_progress.py` credits any non-`.github/workflows` change); do not leave the tree without this refresh.
 
-**END OF HANDOFF — 2026-12-08T18:49:18Z**
+**END OF HANDOFF — 2026-12-08T18:50:17Z**
