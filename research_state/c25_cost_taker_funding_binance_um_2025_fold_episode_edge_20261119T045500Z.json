@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-06T05:54:53Z",
+  "generated_at_utc": "2026-12-08T04:40:06Z",
   "campaign": "C25",
   "arm": "cost_taker_funding",
   "kind": "fold_episode_edge",
@@ -1689,7 +1689,7 @@
     "canonical_percentile_le": 0.008644979508196721,
     "p_null_ge_canonical": 1.0,
     "n_null_ge_canonical": 15616,
-    "wall_seconds": 954.4033584594727,
+    "wall_seconds": 7499.166164159775,
     "limitation": "Exact enumeration infeasible; deterministic seeded subset with documented seed/count."
   },
   "effective_independent_sample": {
