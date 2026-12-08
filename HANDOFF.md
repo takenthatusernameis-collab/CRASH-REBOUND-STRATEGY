@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-08T14:57:59Z
+**Timestamp:** 2026-12-08T15:06:55Z
 **Repository priority (inferred from the repo name):** `CRASH-REBOUND-STRATEGY` is a quantitative crash-rebound strategy *validation* pipeline. The repo name fixes the objective — produce decision-grade evidence that a crash-rebound edge is real (or provably underpowered) — NOT to re-run parameter searches or re-plan. The binding constraint is decision-grade evidence on the full 283-day Hyperliquid window, which is BLOCKED by public API retention (max 3796/6792 bars; see `scripts/probe_hyperliquid_blocker.py`). The only unblocked path is the pre-registered **C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A** cascade on real OKX/Binance/MEXc/Bitget data.
 **Single source of truth:** This `HANDOFF.md` file. Do NOT create another handoff or campaign snapshot. **Do NOT convert this file into a pointer** — it is the durable direction and must always carry live campaign state. Every other handoff-named file (`AGENT_HANDOFF.md`, `INITIAL_TASK_MESSAGE.md`, `HANDOFF_NEXT_SESSION.md`, `NEXT_SESSION_HANDOFF.md`, `HANDOFF_*.md`) is a pointer with no campaign state and is superseded on any disagreement.
 
