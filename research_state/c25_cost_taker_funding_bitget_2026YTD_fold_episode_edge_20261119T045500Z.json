@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-06T18:28:09Z",
+  "generated_at_utc": "2026-12-09T01:57:30Z",
   "campaign": "C25",
   "arm": "cost_taker_funding",
   "kind": "fold_episode_edge",
@@ -1100,7 +1100,7 @@
     "canonical_percentile_le": 0.75,
     "p_null_ge_canonical": 1.0,
     "n_null_ge_canonical": 4,
-    "wall_seconds": 1.0860095024108887,
+    "wall_seconds": 1.3195419311523438,
     "limitation": null
   },
   "effective_independent_sample": {
