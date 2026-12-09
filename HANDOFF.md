@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-09T12:18:56Z
+**Timestamp:** 2026-12-09T12:22:33Z
 **Repository priority (inferred from the repo name):** `CRASH-REBOUND-STRATEGY` is a quantitative crash-rebound strategy *validation* pipeline. The repo name fixes the objective — produce decision-grade evidence that a crash-rebound edge is real (or provably underpowered) — NOT to re-run parameter searches or re-plan. The binding constraint is decision-grade evidence on real OKX/Binance/MEXc/Bitget data; the full 283-day Hyperliquid window is BLOCKED by public API retention (max 3796/6792 bars; see `scripts/probe_hyperliquid_blocker.py`). The only unblocked path is the pre-registered **C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A** cascade on real venue data.
 **Single source of truth:** This `HANDOFF.md` file. Do NOT create another handoff or campaign snapshot. **Do NOT convert this file into a pointer** — it is the durable direction and must always carry live campaign state. Every other handoff-named file (`AGENT_HANDOFF.md`, `INITIAL_TASK_MESSAGE.md`, `HANDOFF_NEXT_SESSION.md`, `NEXT_SESSION_HANDOFF.md`, `HANDOFF_*.md`) is a pointer with no campaign state and is superseded on any disagreement.
 
@@ -7,7 +7,7 @@
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
 
-**Timestamp:** 2026-12-09T12:18:56Z
+**Timestamp:** 2026-12-09T12:22:33Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**. Your job is NOT to explore or re-plan: the plan is pre-registered and the heavy battery is already wired and RUNNING. Your job is to **keep the C25→C32 validation cascade moving and never let it stall**. The single most relevant inferred task, given the repo name and the live state below, is: *the durable C25 runner is ALIVE with 4 workers (parent PID persistent, workers all `R`, `--jobs 4 --resume`), `C25 ACCEPTANCE: PENDING` — the runner was resumed from a dead state on fresh CI (`.venv` missing, bootstrapped self-healing via `run_c25_durable.sh`) and is recomputing the 9 removed `cost_taker_funding` checkpoints to the 20k permutation-draw floor plus the remaining `cost_stress` cells (real_cells_remaining=17, draw_chunks_on_disk=31, in-flight `cost_stress_mexc_2023` at 31/40 chunks). Keep the persistent runner computing; do NOT relaunch, kill, add workers, or add CPU work. Re-check on the armed 8h pacing re-check (due ~2026-12-09T19:56:11Z). Drive C25 to `ACCEPTANCE: PASS`, then launch the pre-registered cascade in strict predecessor order.*
 
@@ -53,12 +53,12 @@ If a durable runner is already alive, do not duplicate it; monitor its status sc
 
 ---
 
-## LIVE STATE RE-DERIVED AT 2026-12-09T12:18:56Z
+## LIVE STATE RE-DERIVED AT 2026-12-09T12:22:33Z
 
 | Campaign | Status | Evidence / blocker | Required next action |
 |----------|--------|--------------------|----------------------|
 | C24 | ✅ PASS | C24 d15 consolidated verdict exists | None |
-| **C25** | 🔄 **RUNNER ALIVE (4 workers on 4 saturated cores, workers all `R`, `--jobs 4 --resume`)** | **Runner persistent (workers rotated per cell, `--jobs 4 --resume`); `cost_base` 16/16 and `cost_taker` 16/16 done; `cost_taker_funding` 7/16 checkpoints exist but 9 were below 20k perm floor (removed, now recomputing to floor: binance_um 2023/2024/2025/2026YTD, mexc 2024/2025/2026YTD, bitget 2025/2026YTD); `cost_stress` 8/16 real done (8 mexc/bitget remaining), `draw_chunks_on_disk=31` (in-flight `cost_stress_mexc_2023`), `real_cells_remaining=17`, `skipped_unavailable_funding=8`, gate `C25 ACCEPTANCE: PENDING`, anchor `ANCHOR: OK`** | Keep the persistent runner computing; re-check on the armed 8h pacing re-check (due ~2026-12-09T19:56:11Z). Do not relaunch, add workers, or busy-wait. |
+| **C25** | 🔄 **RUNNER ALIVE (4 workers on 4 saturated cores, workers all `R`, `--jobs 4 --resume`)** | **Runner persistent (workers rotated per cell, `--jobs 4 --resume`); `cost_base` 16/16 and `cost_taker` 16/16 done; `cost_taker_funding` 7/16 checkpoints exist but 9 were below 20k perm floor (removed, now recomputing to floor: binance_um 2023/2024/2025/2026YTD, mexc 2024/2025/2026YTD, bitget 2025/2026YTD); `cost_stress` 8/16 real done (8 mexc/bitget remaining), `draw_chunks_on_disk=31` (in-flight `cost_stress_mexc_2023`), `real_cells_remaining=17`, `skipped_unavailable_funding=8`, gate `C25 ACCEPTANCE: PENDING`, anchor `ANCHOR: OK`** | Keep the persistent runner computing; re-check on the armed 8h pacing re-check (due ~2026-12-09T20:22:33Z). Do not relaunch, add workers, or busy-wait. |
 | C26 | 🚫 BLOCKED | C25 consolidated verdict missing | Launch on C25 PASS |
 | C27 | 🚫 BLOCKED | C26 not PASS | Launch on C26 PASS |
 | C28-A | 🚫 BLOCKED | C27 not PASS (prior FAIL was zero-anchor; re-run after real C27 PASS) | Launch on C27 PASS |
@@ -71,7 +71,7 @@ If a durable runner is already alive, do not duplicate it; monitor its status sc
 **C25 anchor:** `ANCHOR: OK` — all 16 `cost_base` cells reproduce C24 d15 exactly (okx 28469.71, binance_um 47613.34, mexc 38334.15, bitget 30234.50).
 **Missing C25 artifacts:** stress-arm verdict `c25_decision_verdict_cost_stress_20261119T045500Z.json` and consolidated verdict `c25_decision_verdict_CONSOLIDATED_20261119T045500Z.json` are written only after all pending cells complete AND pass floors (the `cost_base`, `cost_taker`, and `cost_taker_funding` verdicts are on disk but will be regenerated when the arm summaries rerun).
 **C31 data readiness:** all four holdout archives (`okx`, `binance_um`, `mexc`, `bitget` `_holdout_20260929_20261121`) are present with real per-symbol candle JSON — NO acquisition work blocks the cascade. Do not launch redundant fetch scripts.
-**Pacing:** probe prescribes an **8h** re-check (`wake_after=8h`, >6 cells left; 4 saturated cores at ~1.6 h/cell). This session scheduled the re-check via `schedule_wakeup` (due ~2026-12-09T19:56:11Z); every future session MUST re-arm it before ending. (In the CI loop the 5-minute workflow cron also re-activates a fresh session that re-derives this state, so the cascade is never left un-driven.)
+**Pacing:** probe prescribes an **8h** re-check (`wake_after=8h`, >6 cells left; 4 saturated cores at ~1.6 h/cell). This session scheduled the re-check via `schedule_wakeup` (due ~2026-12-09T20:22:33Z); every future session MUST re-arm it before ending. (In the CI loop the 5-minute workflow cron also re-activates a fresh session that re-derives this state, so the cascade is never left un-driven.)
 
 ---
 
