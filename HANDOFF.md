@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-09T16:05:46Z
+**Timestamp:** 2026-12-09T16:08:00Z
 **Repository priority (inferred from the repo name):** `CRASH-REBOUND-STRATEGY` is a quantitative crash-rebound strategy *validation* pipeline. The repo name fixes the objective — produce decision-grade evidence that a crash-rebound edge is real (or provably underpowered) — NOT to re-run parameter searches or re-plan. The binding constraint is decision-grade evidence on real OKX/Binance/MEXc/Bitget data; the full 283-day Hyperliquid window is BLOCKED by public API retention (max 3796/6792 bars; see `scripts/probe_hyperliquid_blocker.py`). The only unblocked path is the pre-registered **C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A** cascade on real venue data.
 **Single source of truth:** This `HANDOFF.md` file. Do NOT create another handoff or campaign snapshot. **Do NOT convert this file into a pointer** — it is the durable direction and must always carry live campaign state. Every other handoff-named file (`AGENT_HANDOFF.md`, `INITIAL_TASK_MESSAGE.md`, `HANDOFF_NEXT_SESSION.md`, `NEXT_SESSION_HANDOFF.md`, `HANDOFF_*.md`) is a pointer with no campaign state and is superseded on any disagreement.
 
@@ -7,7 +7,7 @@
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
 
-**Timestamp:** 2026-12-09T16:05:46Z
+**Timestamp:** 2026-12-09T16:08:00Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**. Your job is NOT to explore or re-plan: the plan is pre-registered and the heavy battery is already wired and RUNNING. Your job is to **keep the C25→C32 validation cascade moving and never let it stall**. The single most relevant inferred task, given the repo name and the live state below, is: *the durable C25 runner is ALIVE with 4 workers (parent PID 3059 persistent, workers all `R` on 4 saturated cores at ~92-96% CPU, `--jobs 4 --resume`), `C25 ACCEPTANCE: PENDING` — it is recomputing the removed `cost_taker_funding` checkpoints to the 20k permutation-draw floor plus the remaining `cost_stress` cells (`real_cells_remaining=16`, `skipped_unavailable_funding=8`, `draw_chunks_on_disk=50`, in-flight `cost_stress_mexc_2023`, chunks advanced 49→50 since the prior handoff at 2026-12-09T15:54:31Z). Keep the persistent runner computing; do NOT relaunch, kill, add workers, or add CPU work. Re-check on the armed 8h pacing re-check (due 2026-12-10T00:03:26Z, wakeup `wku_25b8ba029001x9SoveE4cRbs2T`). Drive C25 to `ACCEPTANCE: PASS`, then launch the pre-registered cascade in strict predecessor order.*
 
