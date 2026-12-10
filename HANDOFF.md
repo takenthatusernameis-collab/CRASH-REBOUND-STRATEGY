@@ -1,14 +1,14 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-10T03:05:22Z
+**Timestamp:** 2026-12-10T03:12:31Z
 **Priority (inferred from repo name `CRASH-REBOUND-STRATEGY`):** produce decision-grade evidence that the crash-rebound edge is real (or provably underpowered) on real OKX/Binance-UM/MEXC/Bitget data — not parameter searches, not re-planning. The 283-day Hyperliquid full window is BLOCKED by public API retention (3796/6792 bars; `scripts/probe_hyperliquid_blocker.py`). The only unblocked path is the pre-registered **C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A** cascade.
 **Single source of truth:** this `HANDOFF.md` only. Never create another handoff/snapshot, never convert this file into a pointer. All other `HANDOFF*.md`/`AGENT_HANDOFF.md`/`INITIAL_TASK_MESSAGE.md`/`NEXT_SESSION_HANDOFF.md` files are pointer-only stubs with no campaign state and lose on any disagreement. **Refresh in place by REPLACING stale state — do not append** (append-only growth to 27KB/26 bottleneck items was itself a bottleneck; pruned 2026-12-10T02:36:09Z).
 
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-10T03:05:22Z
+**Timestamp:** 2026-12-10T03:12:31Z
 
-You are the next agentic work session for **CRASH-REBOUND-STRATEGY**. Do not explore or re-plan: the plan is pre-registered and the heavy C25 battery is already wired and RUNNING. Your single job: **keep the C25→C32-A cascade moving and never let it stall.** Most-relevant inferred task from the repo name + live state: the durable C25 runner is ALIVE (parent PID persistent since launch, 4 workers rotated per cell, `--jobs 4 --resume`, ~95-96% CPU on 4 saturated cores), `C25 ACCEPTANCE: PENDING`, recomputing the `cost_taker_funding` cells removed for being below the 20k permutation floor plus the remaining `cost_stress` cells (`real_cells_remaining=16`, `skipped_unavailable_funding=8`, `draw_chunks_on_disk=65`, in-flight `cost_stress_mexc_2023`). Keep it computing; do NOT relaunch/kill/add workers/add CPU work. Re-check on the armed 8h wakeup `wku_25de8d7d10013Mxz0ChOCrQKXF` due 2026-12-10T11:04:30Z (wakeups do NOT survive into a fresh session — re-arm one every session before ending). The instant C25 prints PASS, launch C26 in the same session, then each successor only on its predecessor's PASS.
+You are the next agentic work session for **CRASH-REBOUND-STRATEGY**. Do not explore or re-plan: the plan is pre-registered and the heavy C25 battery is already wired and RUNNING. Your single job: **keep the C25→C32-A cascade moving and never let it stall.** Most-relevant inferred task from the repo name + live state: the durable C25 runner is ALIVE (parent PID persistent since launch, 4 workers rotated per cell, `--jobs 4 --resume`, ~95-96% CPU on 4 saturated cores), `C25 ACCEPTANCE: PENDING`, recomputing the `cost_taker_funding` cells removed for being below the 20k permutation floor plus the remaining `cost_stress` cells (`real_cells_remaining=16`, `skipped_unavailable_funding=8`, `draw_chunks_on_disk=66`, in-flight `cost_stress_mexc_2023`). Keep it computing; do NOT relaunch/kill/add workers/add CPU work. Re-check on the armed 8h wakeup `wku_25df030ec001pBmPEl7v66EXQ1` due 2026-12-10T11:12:31Z (wakeups do NOT survive into a fresh session — re-arm one every session before ending). The instant C25 prints PASS, launch C26 in the same session, then each successor only on its predecessor's PASS.
 
 **Forbidden escapes — a session doing any of these HAS FAILED regardless of gate result:** re-planning/re-exploring instead of branching on `next_c25_action.sh`; launching C26–C32 before predecessor PASS; lowering floors (20k bootstrap / 20k permutation / 2k placebo / 2k strata); SMOKE/synthetic/partial artifacts called evidence; busy-wait `sleep` loops; relaunching/duplicating an ALIVE runner; editing a prereg to force PASS; a second handoff snapshot or pointerizing this file; stealing CPU from an ALIVE runner with heavy session work; ending without (a) an armed next pacing wakeup, (b) `session_gate.py` at 21/21 checks passed, and (c) this file refreshed in place with a fresh UTC timestamp. `PENDING` is not done; `FAIL` is a hard stop. The C24 d15 fidelity anchor must remain exact.
 
@@ -31,14 +31,14 @@ Fresh CI has no `.venv` (gitignored) — expected and self-healing: `scripts/run
 3. **`FIX_C25_INTEGRITY` / `P0_STOP_ANCHOR_MISMATCH`**: stop compute, fix only the exact failing condition, resume once. Never relax floors or edit the prereg.
 4. **`C25 ACCEPTANCE: PASS`**: launch C26 immediately (campaign below), same session.
 
-## LIVE STATE RE-DERIVED 2026-12-10T03:05:22Z
+## LIVE STATE RE-DERIVED 2026-12-10T03:12:31Z
 | Campaign | Status | Evidence / blocker | Next action |
 |---|---|---|---|
 | C24 | ✅ PASS | d15 consolidated verdict on disk | None |
-| **C25** | 🔄 **RUNNER ALIVE** (parent PID persistent; workers rotated `R` at probe time — never trust hardcoded PIDs, re-probe) | `cost_base` 16/16, `cost_taker` 16/16 done at 20k floor; `cost_taker_funding` 8/16 (4 okx UNAVAILABLE_FUNDING, 4 done; 8 pending: binance_um 2024/2025/2026YTD, mexc 2024/2025/2026YTD, bitget 2025/2026YTD); `cost_stress` 8/16 (okx UNAVAILABLE_FUNDING, binance_um done; 8 mexc/bitget pending); `draw_chunks_on_disk=65` (was 64 last refresh — progress verified), `real_cells_remaining=16`, gate `PENDING`, `ANCHOR: OK` (okx 28469.71, binance_um 47613.34, mexc 38334.15, bitget 30234.50 EXACT, 16/16) | Keep runner computing; re-check on armed wakeup due 2026-12-10T11:04:30Z |
+| **C25** | 🔄 **RUNNER ALIVE** (parent PID persistent; workers rotated `R` at probe time — never trust hardcoded PIDs, re-probe) | `cost_base` 16/16, `cost_taker` 16/16 done at 20k floor; `cost_taker_funding` 8/16 (4 okx UNAVAILABLE_FUNDING, 4 done; 8 pending: binance_um 2024/2025/2026YTD, mexc 2024/2025/2026YTD, bitget 2025/2026YTD); `cost_stress` 8/16 (okx UNAVAILABLE_FUNDING, binance_um done; 8 mexc/bitget pending); `draw_chunks_on_disk=66` (was 65 last refresh — progress verified), `real_cells_remaining=16`, gate `PENDING`, `ANCHOR: OK` (okx 28469.71, binance_um 47613.34, mexc 38334.15, bitget 30234.50 EXACT, 16/16) | Keep runner computing; re-check on armed wakeup due 2026-12-10T11:12:31Z |
 | C26–C32-A | 🚫 BLOCKED in strict order | C25 consolidated verdict missing; all 4 C31 holdout archives already on disk under `research_state/archives/` (`*_holdout_20260929_20261121`) — NO data acquisition blocks the cascade, do not re-run fetch scripts | Launch each only on predecessor PASS |
 
-Missing C25 artifacts (`c25_decision_verdict_cost_stress_*.json`, `c25_decision_verdict_CONSOLIDATED_*.json`) are written only after all pending cells complete at floor. Pacing: probe prescribes **8h** (`wake_after=8h`, >6 cells left, ~1.6h/cell on `nproc=4` at `--jobs 4` saturation — slowness is genuine CPU-bound compute, not an idle/broken runner; adding workers cannot exceed 4 cores and risks checkpoints).
+Missing C25 artifacts (`c25_decision_verdict_cost_stress_*.json`, `c25_decision_verdict_CONSOLIDATED_*.json`) are written only after all pending cells complete at floor. Pacing: probe prescribes **8h** (`wake_after=8h`, >6 cells left, ~1.6h/cell on `nproc=4` at `--jobs 4` saturation — slowness is genuine CPU-bound compute, not an idle/broken runner; adding workers cannot exceed 4 cores and risks checkpoints). This turn: runner progressing (chunks 65→66), anchor OK, 21/21 gate passed, no blocked sessions, no new bottlenecks.
 
 ## NEXT FOCUS CAMPAIGN — heavy work, non-optional (future agents cannot skip this)
 On each predecessor PASS, in the SAME session: launch the durable runner (persistent), wait via pacing wakeups (never busy-wait), then run its verifier and require PASS before successor. If a runner is already alive, never duplicate it.
@@ -69,7 +69,7 @@ C28-A note: prior FAIL was zero-anchor (C27 venue_totals were zeros); re-running
 ## COMPLETION CONTRACT
 A session is complete only if ALL hold:
 1. Live branch advanced correctly (alive runner preserved / dead runner resumed once / integrity failure fixed narrowly / successor launched only after predecessor PASS).
-2. Pacing wakeup armed at the probe's `wake_after` (currently 8h; this turn `wku_25de8d7d10013Mxz0ChOCrQKXF`, due 2026-12-10T11:04:30Z) — a fresh session inherits none.
+2. Pacing wakeup armed at the probe's `wake_after` (currently 8h; this turn `wku_25df030ec001pBmPEl7v66EXQ1`, due 2026-12-10T11:12:31Z) — a fresh session inherits none.
 3. `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` ends at **21/21 checks passed** (Phase O `2026-11-13T23:38:47Z`), and this `HANDOFF.md` is refreshed in place (replaced state, fresh UTC timestamp) so the controller commits it as `project_progress`.
 
-**END OF HANDOFF — 2026-12-10T03:05:22Z**
+**END OF HANDOFF — 2026-12-10T03:12:31Z**
