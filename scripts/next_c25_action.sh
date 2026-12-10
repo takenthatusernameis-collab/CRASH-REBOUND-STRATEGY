@@ -68,8 +68,12 @@ done
 
 # In-flight draw chunks (research_state/c25_draw_ckpts/) are a finer progress
 # signal than cell checkpoints: a cell mid-permutation has no cell ckpt yet.
+# in_flight = newest chunk by mtime (ls -t). Fixed 2026-12-10T05:24Z: the old
+# alphabetical `head -1` permanently reported cost_stress_mexc_2023 while the
+# runner had moved on to cost_taker_funding_binance_um_2025, so successive
+# handoffs copied a stale in-flight cell. Do not revert to alphabetical order.
 inflight_chunks="$(ls research_state/c25_draw_ckpts/ 2>/dev/null | grep -c 'c25_partial_perm' || true)"
-inflight_cell="$(ls research_state/c25_draw_ckpts/ 2>/dev/null | grep -o 'c25_partial_perm_[a-z_]*_[a-z_]*_[0-9]*' | head -1 | sed 's/^c25_partial_perm_//')"
+inflight_cell="$(ls -t research_state/c25_draw_ckpts/ 2>/dev/null | grep -m1 'c25_partial_perm' | grep -o 'c25_partial_perm_[a-z_]*_[a-z_]*_[0-9]*' | sed 's/^c25_partial_perm_//')"
 
 echo "RUNNER: ${runner_line:-UNKNOWN}"
 echo "GATE:   ${gate_c25:-C25 ACCEPTANCE: UNKNOWN$([ "$have_venv" -eq 1 ] || echo ' (no venv)')}"
