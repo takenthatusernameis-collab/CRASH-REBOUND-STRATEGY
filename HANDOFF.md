@@ -1,12 +1,12 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-10T03:52:40Z
+**Timestamp:** 2026-12-10T03:57:14Z
 **Priority (inferred from repo name `CRASH-REBOUND-STRATEGY`):** produce decision-grade evidence that the crash-rebound edge (21h RSI<20 crash buys, +9%/50h exits, rebound shorts hedged with ETH — `research_state/strategy_spec.md`) is real, or provably underpowered, on real OKX/Binance-UM/MEXC/Bitget data — not parameter searches, not re-planning. The 283-day Hyperliquid full window is BLOCKED by public API retention (3796/6792 bars; `scripts/probe_hyperliquid_blocker.py`). The only unblocked path is the pre-registered **C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A** cascade.
 **Single source of truth:** this `HANDOFF.md` only — audited as the sole `HANDOFF*.md` on disk, referenced by no stub, `README.md` points straight here. Never create another handoff/snapshot, never pointerize this file. **Refresh in place by REPLACING stale state — do not append.**
 
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-10T03:52:40Z
+**Timestamp:** 2026-12-10T03:57:14Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**. Do not explore or re-plan: the plan is pre-registered and the heavy C25 battery is already wired and RUNNING. Your single job: **keep the C25→C32-A cascade moving and never let it stall.** Most-relevant inferred task from the repo name + live state: the durable C25 runner is ALIVE (persistent `run_c25_durable.sh`, parent + 4 workers `R` at ~96% CPU on 4 saturated cores at the 2026-12-10T03:52Z probe, load 5.40/5.65/5.71 — never trust hardcoded PIDs, re-probe), `C25 ACCEPTANCE: PENDING`, recomputing the `cost_taker_funding` cells removed for being below the 20k permutation floor plus the remaining `cost_stress` cells (`real_cells_remaining=16`, `skipped_unavailable_funding=8`, `draw_chunks_on_disk=70`, in flight `cost_stress_mexc_2023` — re-derive all counts, they move). Keep it computing; do NOT relaunch/kill/add workers/add CPU work. No pacing wakeup is inherited into a fresh session — re-arm one every session before ending (probe prescribes 8h; due ≈ now + 8h). The instant C25 prints PASS, launch C26 in the same session, then each successor only on its predecessor's PASS.
 
@@ -27,11 +27,11 @@ Fresh CI has no `.venv` (gitignored) — expected and self-healing: `scripts/run
 
 ## BRANCH EXACTLY ON `next_c25_action.sh`
 1. **`RESUME_C25`** (runner NOT ALIVE): launch once — `background_process start command="bash scripts/run_c25_durable.sh" persistent=true` — then re-arm wakeup, refresh this file, end. No relaunch if already alive, no C26+, no busy-wait.
-2. **`NONE_RUNNER_ALIVE`** (current branch, probe 2026-12-10T03:52Z): cheap checks only (`check_c25_anchor.sh`, `session_gate.py`), re-arm 8h wakeup, refresh this file, end. No exploration, no subagents burning CPU, no heavy work — the runner owns all 4 cores.
+2. **`NONE_RUNNER_ALIVE`** (current branch, probe 2026-12-10T03:57Z): cheap checks only (`check_c25_anchor.sh`, `session_gate.py`), re-arm 8h wakeup, refresh this file, end. No exploration, no subagents burning CPU, no heavy work — the runner owns all 4 cores.
 3. **`FIX_C25_INTEGRITY` / `P0_STOP_ANCHOR_MISMATCH`**: stop compute, fix only the exact failing condition, resume once. Never relax floors or edit the prereg.
 4. **`C25 ACCEPTANCE: PASS`** (probe then emits `LAUNCH_C26` / `NONE_C26_RUNNER_ALIVE` / `FIX_C26_INTEGRITY` / `PROBE_AND_LAUNCH_C27` on later passes): launch the successor immediately in the same session (campaign below), each only on its predecessor's PASS.
 
-## LIVE STATE RE-DERIVED 2026-12-10T03:52:40Z
+## LIVE STATE RE-DERIVED 2026-12-10T03:57:14Z
 | Campaign | Status | Evidence / blocker | Next action |
 |---|---|---|---|
 | C24 | ✅ PASS | d15 consolidated verdict on disk | None |
@@ -72,4 +72,4 @@ A session is complete only if ALL hold:
 2. Pacing wakeup armed at the probe's `wake_after` (currently 8h; due ≈ now + 8h) — a fresh session inherits none.
 3. `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` ends at **21/21 checks passed** (Phase O `2026-11-13T23:38:47Z`), and this `HANDOFF.md` is refreshed in place (replaced state, fresh UTC timestamp) so the controller commits it as `project_progress`.
 
-**END OF HANDOFF — 2026-12-10T03:52:40Z**
+**END OF HANDOFF — 2026-12-10T03:57:14Z**
