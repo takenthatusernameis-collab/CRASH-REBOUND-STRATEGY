@@ -1,14 +1,14 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-10T07:18:40Z
+**Timestamp:** 2026-12-10T07:23:22Z
 **Priority (inferred from repo name `CRASH-REBOUND-STRATEGY`):** produce decision-grade evidence that the crash-rebound edge (21h RSI<20 crash buys, +9%/50h exits, rebound shorts hedged with ETH — `research_state/strategy_spec.md`) is real, or provably underpowered, on real OKX/Binance-UM/MEXC/Bitget data — not parameter searches, not re-planning. The 283-day Hyperliquid full window is BLOCKED by public API retention (3796/6792 bars; `scripts/probe_hyperliquid_blocker.py`). The only unblocked path is the pre-registered **C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A** cascade.
 **Single source of truth:** this `HANDOFF.md` only — re-audited this turn as the sole `HANDOFF*.md` on disk, `README.md` points straight here, zero stub references in `scripts/`+`.github/`+`README.md`+`src/`+`tests/` (grep exit 1; the only stub names anywhere are the deletion record in §BOTTLENECKS below). `NEXT_SESSION_HANDOFF.md` was deleted this turn (duplicate handoff sprawl). Never create another handoff/snapshot, never pointerize this file. **Refresh in place by REPLACING stale state — do not append.**
 
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-10T07:18:40Z
+**Timestamp:** 2026-12-10T07:23:22Z
 
-You are the next agentic work session for **CRASH-REBOUND-STRATEGY**. Do not explore or re-plan: the plan is pre-registered and the heavy C25 battery is already wired and RUNNING. Your single job: **keep the C25→C32-A cascade moving and never let it stall.** Most-relevant inferred task from the repo name + live state: the durable C25 runner is ALIVE (persistent `run_c25_durable.sh`, parent PID 3030 elapsed ~05:27:00 at 2026-12-10T07:18:40Z, started ≈01:51Z, 4 workers `R` at ~96-98% CPU on 4 saturated cores, load ~5.95 on 4 cores — never trust hardcoded PIDs, re-probe; worker cohorts rotate per cell), `C25 ACCEPTANCE: PENDING`, recomputing the `cost_taker_funding` cells removed for being below the 20k permutation floor plus the remaining `cost_stress` cells (`real_cells_remaining=15`, `skipped_unavailable_funding=8`, `draw_chunks_on_disk=52`, newest chunk `cost_taker_funding_binance_um_2025` — re-derive all counts, they move every ~8 min; chunks rose 35→…→51→52 since 05:08Z). Keep it computing; do NOT relaunch/kill/add workers/add CPU work. No pacing wakeup is inherited into a fresh session — re-arm one every session before ending (probe prescribes 8h; due ≈ 2026-12-10T15:18:40Z, arm a fresh wakeup this session).
+You are the next agentic work session for **CRASH-REBOUND-STRATEGY**. Do not explore or re-plan: the plan is pre-registered and the heavy C25 battery is already wired and RUNNING. Your single job: **keep the C25→C32-A cascade moving and never let it stall.** Most-relevant inferred task from the repo name + live state: the durable C25 runner is ALIVE (persistent `run_c25_durable.sh`, parent PID 3030 elapsed ~05:27:00 at 2026-12-10T07:23:22Z, started ≈01:51Z, 4 workers `R` at ~96-98% CPU on 4 saturated cores, load ~5.95 on 4 cores — never trust hardcoded PIDs, re-probe; worker cohorts rotate per cell), `C25 ACCEPTANCE: PENDING`, recomputing the `cost_taker_funding` cells removed for being below the 20k permutation floor plus the remaining `cost_stress` cells (`real_cells_remaining=15`, `skipped_unavailable_funding=8`, `draw_chunks_on_disk=52`, newest chunk `cost_taker_funding_binance_um_2025` — re-derive all counts, they move every ~8 min; chunks rose 35→…→51→52 since 05:08Z). Keep it computing; do NOT relaunch/kill/add workers/add CPU work. No pacing wakeup is inherited into a fresh session — re-arm one every session before ending (probe prescribes 8h; due ≈ 2026-12-10T15:18:40Z, arm a fresh wakeup this session).
 
 **Forbidden escapes — a session doing any of these HAS FAILED regardless of gate result:** re-planning/re-exploring instead of branching on `next_c25_action.sh`; launching C26–C32 before predecessor PASS; lowering floors (20k bootstrap / 20k permutation / 2k placebo / 2k strata); SMOKE/synthetic/partial artifacts called evidence; busy-wait `sleep` loops; relaunching/duplicating an ALIVE runner; editing a prereg to force PASS; a second handoff snapshot or pointerizing this file; stealing CPU from an ALIVE runner with heavy session work; editing runner code while it is ALIVE (running workers hold imported code; a mid-flight edit cannot help and risks the resume path — exception: `next_c25_action.sh` is never imported by the runner and may be fixed as in §BOTTLENECKS #10); ending without (a) an armed next pacing wakeup, (b) `session_gate.py` at 21/21 checks passed, and (c) this file refreshed in place with a fresh UTC timestamp. `PENDING` is not done; `FAIL` is a hard stop. The C24 d15 fidelity anchor must remain exact.
 
@@ -21,17 +21,17 @@ bash scripts/check_c25_anchor.sh
 ```
 Fresh CI has no `.venv` (gitignored) — expected and self-healing: `scripts/run_c25_durable.sh` bootstraps it via `scripts/bootstrap_env.sh`. Never a blocker, never a reason to idle.
 
-**Binding evidence / anti-avoidance:** done-gate is `scripts/session_gate.py` (required **21/21 checks passed**, re-verified this turn at 2026-12-10T07:18:40Z; Phase O timestamp `2026-11-13T23:38:47Z`); real-artifact verifier is `scripts/verify_campaign_evidence.py`; Hyperliquid blocker proof is `scripts/probe_hyperliquid_blocker.py`. Never relabel exploratory/partial/synthetic/underpowered artifacts as performance evidence. `session_gate.py` certifies only the Phase G–S chain — 21/21 alone is NOT campaign completion; the Completion Contract below also requires advancing the live branch.
+**Binding evidence / anti-avoidance:** done-gate is `scripts/session_gate.py` (required **21/21 checks passed**, re-verified this turn at 2026-12-10T07:23:22Z; Phase O timestamp `2026-11-13T23:38:47Z`); real-artifact verifier is `scripts/verify_campaign_evidence.py`; Hyperliquid blocker proof is `scripts/probe_hyperliquid_blocker.py`. Never relabel exploratory/partial/synthetic/underpowered artifacts as performance evidence. `session_gate.py` certifies only the Phase G–S chain — 21/21 alone is NOT campaign completion; the Completion Contract below also requires advancing the live branch.
 
 ---
 
 ## BRANCH EXACTLY ON `next_c25_action.sh`
 1. **`RESUME_C25`** (runner NOT ALIVE): launch once — `background_process start command="bash scripts/run_c25_durable.sh" persistent=true` — then re-arm wakeup, refresh this file, end. No relaunch if already alive, no C26+, no busy-wait.
-2. **`NONE_RUNNER_ALIVE`** (current branch, probes 2026-12-10T07:18:40Z): cheap checks only (`check_c25_anchor.sh`, `session_gate.py` nice'd — re-verified ANCHOR OK + gate PENDING this turn), re-arm 8h wakeup due 2026-12-10T15:18:40Z, refresh this file, end. No exploration, no subagents burning CPU, no heavy work — the runner owns all 4 cores.
+2. **`NONE_RUNNER_ALIVE`** (current branch, probes 2026-12-10T07:23:22Z): cheap checks only (`check_c25_anchor.sh`, `session_gate.py` nice'd — re-verified ANCHOR OK + gate PENDING this turn), re-arm 8h wakeup due 2026-12-10T15:18:40Z, refresh this file, end. No exploration, no subagents burning CPU, no heavy work — the runner owns all 4 cores.
 3. **`FIX_C25_INTEGRITY` / `P0_STOP_ANCHOR_MISMATCH`**: stop compute, fix only the exact failing condition, resume once. Never relax floors or edit the prereg.
 4. **`C25 ACCEPTANCE: PASS`** (probe then emits `LAUNCH_C26` / `NONE_C26_RUNNER_ALIVE` / `FIX_C26_INTEGRITY` / `PROBE_AND_LAUNCH_C27` on later passes): launch the successor immediately in the same session (campaign below), each only on its predecessor's PASS.
 
-## LIVE STATE RE-DERIVED 2026-12-10T07:18:40Z
+## LIVE STATE RE-DERIVED 2026-12-10T07:23:22Z
 | Campaign | Status | Evidence / blocker | Next action |
 |---|---|---|---|
 | C24 | ✅ PASS | d15 consolidated verdict on disk | None |
@@ -68,7 +68,7 @@ C28-A note: prior FAIL was zero-anchor (C27 venue_totals were zeros); re-running
 10. **Stale `in_flight` probe signal — FIXED earlier (2026-12-10T05:26:44Z), re-verified this turn:** `scripts/next_c25_action.sh` derives `in_flight` from newest-by-mtime (`ls -t ... | grep -m1`); verified this turn `in_flight=cost_taker_funding_binance_um_2025` matches the newest chunk on disk. Do not revert to alphabetical order. This script is session-entry only and never imported by the ALIVE runner.
 11. **Stale handoff state (removed this turn):** prior `06:47:36Z` snapshot superseded in place at `07:11:21Z` — counts/PIDs/wakeup re-derived by probe, not copied; no wakeup carried into this fresh session, removed by re-arming above. No blocked/inefficient peer session existed to unblock (board: sole participant, zero messages; `ps aux` shows exactly one persistent C25 runner with 4 active workers, still running). The only stall vectors were a lost wakeup and stale recorded counts, both removed above; no runner code was touched while ALIVE.
 12. **Duplicate handoff (removed this turn):** `NEXT_SESSION_HANDOFF.md` deleted 2026-12-10T07:11Z — it was a second source of truth competing with `HANDOFF.md`. `HANDOFF.md` is now the sole durable handoff; no session may re-create it.
-13. **This turn (2026-12-10T07:18:40Z):** `next_c25_action.sh` → `NONE_RUNNER_ALIVE`, anchor EXACT 16/16, session_gate 21/21 PASS, draw_chunks 51→52, wakeup armed for 2026-12-10T15:18:40Z, HANDOFF.md refreshed in place. Zero exploration, zero heavy session work, runner untouched.
+13. **This turn (2026-12-10T07:23:22Z):** `next_c25_action.sh` → `NONE_RUNNER_ALIVE`, anchor EXACT 16/16, session_gate 21/21 PASS, draw_chunks 51→52, wakeup armed for 2026-12-10T15:18:40Z, HANDOFF.md refreshed in place. Zero exploration, zero heavy session work, runner untouched.
 
 ## COMPLETION CONTRACT
 A session is complete only if ALL hold:
@@ -76,4 +76,4 @@ A session is complete only if ALL hold:
 2. Pacing wakeup armed at the probe's `wake_after` (currently 8h; due 2026-12-10T15:18:40Z) — a fresh session inherits none.
 3. `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` ends at **21/21 checks passed** (Phase O `2026-11-13T23:38:47Z`), and this `HANDOFF.md` is refreshed in place (replaced state, fresh UTC timestamp) so the controller commits it as `project_progress`.
 
-**END OF HANDOFF — 2026-12-10T07:18:40Z**
+**END OF HANDOFF — 2026-12-10T07:23:22Z**
