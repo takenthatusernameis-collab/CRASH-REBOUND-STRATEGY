@@ -1,12 +1,12 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-11T13:20:35Z
+**Timestamp:** 2026-12-11T13:26:03Z
 **Priority (inferred from repo name `CRASH-REBOUND-STRATEGY`):** produce decision-grade evidence that the crash-rebound edge (21h RSI<20 crash buys at next open, +9%/50h exits, rebound shorts after +9% hedged with ETH — `research_state/strategy_spec.md`) is real, or provably underpowered, on real OKX/Binance-UM/MEXC/Bitget data — not parameter searches, not re-planning. The 283-day Hyperliquid full window is BLOCKED by public API retention (`scripts/probe_hyperliquid_blocker.py`, `verify_campaign_evidence.py` confirms `mode: blocked`). The only unblocked path is the pre-registered **C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A** cascade, culminating in **C6 (C6-T1 multi-year cross-venue campaign)** with artifacts `campaign_results_real_okx_multiyear.json`, `crash_event_census_real_okx_multiyear.json`, `multiyear_cross_venue_power.json`, `universe_okx_multiyear_verified.json`, and `research_state/archives/okx_1h_multiyear_20230101_20260928/SOURCE.json`.
 **Single source of truth:** this `HANDOFF.md` only — re-audited this turn as the sole `HANDOFF*.md` on disk, `README.md` points straight here. `research_state/*snapshot*` files are campaign data artifacts, NOT competing handoffs. Never create another handoff/snapshot, never pointerize this file. **Refresh in place by REPLACING stale state — do not append.** Exactly one live-state snapshot exists below (the `LIVE STATE` section); never copy its numbers into prose elsewhere — re-probe instead. Explicit directions are NOT absent (the cascade below is pre-registered and wired), so this turn de-bottlenecks that campaign rather than inventing a new one.
 
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-11T13:20:35Z
+**Timestamp:** 2026-12-11T13:26:03Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**. Do not explore or re-plan: the plan is pre-registered and the heavy C25 battery is already wired. **Assume nothing from this file's snapshot survives except on-disk checkpoints/verdicts and (while the job lives) the persistent runner — probe first, every session.** Proven again this session: inherited **no wakeup, no cron** (`cancel_wakeup list` / `cron_list` empty), board sole participant `main` with zero messages — while the persistent background runner **did** survive. Wakeups/cron lists are session-local theatre; the durable scheduler is the CI `*/5 * * * *` cron in `.github/workflows/main.yml` (concurrency group `kilo-repository`, `cancel-in-progress: false`, 360-min job ceiling — any wakeup outlives the job that armed it, so never count on it firing; the probe now caps pacing at ≤55m for this reason). Your single job: **branch on `next_c25_action.sh` and keep the C25→C32-A→C6 cascade moving in the SAME session** — if `RESUME_C25`, launch the durable runner immediately this session (it self-bootstraps `.venv` and resumes from checkpoints; never end a session with a dead runner and only a wakeup armed).
 
@@ -23,7 +23,7 @@ Fresh CI has no `.venv` (gitignored) — expected and self-healing: gate/anchor 
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-11T13:20:35Z (probes re-ran; re-probe; do not quote elsewhere)
+## LIVE STATE — single snapshot, re-derived 2026-12-11T13:26:03Z (probes re-ran; re-probe; do not quote elsewhere)
 | Campaign | Status | Evidence / blocker | Next action |
 |---|---|---|---|
 | C24 | ✅ PASS | d15 consolidated verdict on disk | None |
@@ -77,7 +77,7 @@ C28-A note: prior FAIL was zero-anchor (C27 venue_totals were zeros); re-running
 13. **Dirty-tree false blocker — REMOVED earlier, re-confirmed:** `git status` at probe time showed no dirty tracked files; any untracked draw-chunk checkpoints are runner output. Successors must not burn a turn treating runner output as corruption, deleting it, or staging it by hand — it is the checkpoint stream the resume path depends on, and the controller checkpoints it. Added to Forbidden escapes above.
 14. **Entry-probe CPU theft — FIXED IN CODE (prior turn, re-verified this turn):** `next_c25_action.sh` used to run the *entire* `status_c25.sh` (one Python heredoc per existing checkpoint, ~54 process starts, plus a full verifier pass — all at normal priority on 4 saturated cores) and keep only its first `RUNNER:` line, then re-run both gate verifiers and the anchor at normal priority. Fixed in the two session-entry probes only (never imported by the runner; `bash -n` clean, runner code untouched, runner NOT relaunched): liveness now comes from sourcing `runner_alive.sh` directly (pure ps/awk, no Python); `status_c25.sh` collapses its per-cell heredocs into one `nice -n 19` Python pass; both probes' verifier/anchor calls are `nice -n 19` (re-grepped this turn, lines confirmed).
 15. **Worker oversubscription suspected from load > cores — AUDITED, NOT PRESENT:** load average exceeded core count, prompting a check before anyone "fixes" jobs/threads. `ps` shows each of the 4 workers is single-threaded (`NLWP=1`, ~91% CPU) under the single coordinator — there is no BLAS/nested-pool thread thrash to remove, and `--jobs 4` on 4 cores is correct. Do not retune worker count or thread env mid-run; a launch-script `OMP_NUM_THREADS=1` guard is at most a C26-launch-time hardening, never a reason to touch the live C25 runner.
-16. **This turn (2026-12-11T13:20:35Z):** inherited no wakeup/cron (board sole `main`, zero messages — no blocked peer session exists); re-probe → `NONE_RUNNER_ALIVE` with in-cell chunks still advancing; anchor EXACT, `session_gate.py` 21/21 checks passed, `verify_campaign_evidence.py` EVIDENCE VERIFIED, `verify_next_focus_campaign.py` C6 ACCEPTANCE: PASS (all nice'd); own-session wakeup armed (due in LIVE STATE pacing); refreshed this file in place, replacing the snapshot. Zero subagents, runner code untouched, runner NOT relaunched, no code edit needed — the remaining bottleneck is genuine compute time, and the only sanctioned session shape is the cheap loop above.
+16. **This turn (2026-12-11T13:26:03Z):** inherited no wakeup/cron (board sole `main`, zero messages — no blocked peer session exists); re-probe → `NONE_RUNNER_ALIVE` with in-cell chunks still advancing; anchor EXACT, `session_gate.py` 21/21 checks passed, `verify_campaign_evidence.py` EVIDENCE VERIFIED, `verify_next_focus_campaign.py` C6 ACCEPTANCE: PASS (all nice'd); own-session wakeup armed (due in LIVE STATE pacing); refreshed this file in place, replacing the snapshot. Zero subagents, runner code untouched, runner NOT relaunched, no code edit needed — the remaining bottleneck is genuine compute time, and the only sanctioned session shape is the cheap loop above.
 
 ---
 
@@ -87,4 +87,4 @@ A session is complete only if ALL hold:
 2. Own-session pacing wakeup armed at the probe's capped `wake_after` (≤55m; see LIVE STATE for this turn's arming) — a fresh session inherits none and must arm its own; the CI cron, not the wakeup, is the durable scheduler.
 3. `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` ends at **21/21 checks passed** (Phase O `2026-11-13T23:38:47Z`), and this `HANDOFF.md` is refreshed in place (replaced state, fresh UTC timestamp) so the controller commits it as `project_progress`.
 
-**END OF HANDOFF — 2026-12-11T13:20:35Z**
+**END OF HANDOFF — 2026-12-11T13:26:03Z**
