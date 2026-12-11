@@ -1,12 +1,12 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-11T08:40:48Z
+**Timestamp:** 2026-12-11T08:42:06Z
 **Priority (inferred from repo name `CRASH-REBOUND-STRATEGY`):** produce decision-grade evidence that the crash-rebound edge (21h RSI<20 crash buys at next open, +9%/50h exits, rebound shorts after +9% hedged with ETH — `research_state/strategy_spec.md`) is real, or provably underpowered, on real OKX/Binance-UM/MEXC/Bitget data — not parameter searches, not re-planning. The 283-day Hyperliquid full window is BLOCKED by public API retention (`scripts/probe_hyperliquid_blocker.py`). The only unblocked path is the pre-registered **C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A** cascade.
 **Single source of truth:** this `HANDOFF.md` only — re-audited this turn as the sole `HANDOFF*.md` on disk, `README.md` points straight here. Never create another handoff/snapshot, never pointerize this file. **Refresh in place by REPLACING stale state — do not append.** Exactly one live-state snapshot exists below (the `LIVE STATE` section); never copy its numbers into prose elsewhere — re-probe instead.
 
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-11T08:40:48Z
+**Timestamp:** 2026-12-11T08:42:06Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**. Do not explore or re-plan: the plan is pre-registered and the heavy C25 battery is already wired. **Assume the C25 runner is DEAD until the probe proves otherwise** — a persistent runner does not survive job/VM replacement (proven this turn: prior handoff claimed ALIVE + a wakeup due 2026-12-11T05:18:21Z; at 08:02Z this fresh session inherited no runner, no wakeup/cron, no `.venv`, board sole participant `main`). Only on-disk checkpoints (`research_state/c25_draw_ckpts/`, `research_state/c25_ckpt_*.json`) survive. Your single job: **branch on `next_c25_action.sh` and keep the C25→C32-A cascade moving in the SAME session** — if `RESUME_C25`, launch the durable runner immediately this session (it self-bootstraps `.venv` and resumes from checkpoints; never end a session with a dead runner and only a wakeup armed).
 
@@ -23,7 +23,7 @@ Fresh CI has no `.venv` (gitignored) — expected and self-healing: gate/anchor 
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-11T08:40:48Z (re-probe; do not quote elsewhere)
+## LIVE STATE — single snapshot, re-derived 2026-12-11T08:42:06Z (re-probe; do not quote elsewhere)
 | Campaign | Status | Evidence / blocker | Next action |
 |---|---|---|---|
 | C24 | ✅ PASS | d15 consolidated verdict on disk | None |
@@ -70,7 +70,7 @@ C28-A note: prior FAIL was zero-anchor (C27 venue_totals were zeros); re-running
 8. **No dangling wiring (re-audited this turn):** `run_c25..c32_durable.sh`, `verify_c25..c32_focus_campaign.py`, `next_c25_action.sh`, `check_c25_anchor.sh`, `session_gate.py`, `bootstrap_env.sh`, `verify_campaign_evidence.py` all exist on disk. Runner code audited for waste: per-cell census + chunked checkpointed draws under `--resume` are inherent to the preregistered battery — no safe speedup exists that does not risk the runner, so none was attempted.
 9. **Stale remote branches de-bottlenecked by classification:** `origin/fix/campaign-fixture-provenance-20261030` (PR #1 MERGED via squash — its 6 commits are not ancestors of `main`, which is far ahead) and `origin/fix/campaign-integrity-and-exposure-accounting-20261030` (11 commits, no PR, also 2026-10-30) are six-week-old side branches, NOT blocked sessions and NOT on the C25→C32-A critical path. Removed as a bottleneck by forbidding cascade sessions from merging/re-litigating them (see Forbidden escapes); revisit only after C32-A closeout, if ever. No branch was deleted or merged — that decision is explicitly deferred, not forgotten.
 10. **Duplicate-runner risk (guarded):** `run_c25_durable.sh` refuses a second runner via `scripts/runner_alive.sh`; the probe's `NONE_RUNNER_ALIVE` branch forbids relaunch.
-11. **This turn (2026-12-11T08:40:48Z):** probe → `NONE_RUNNER_ALIVE` (runner persisted across job boundary); anchor EXACT 16/16, session_gate 21/21 checks passed (nice'd); 61 draw chunks on disk, in-flight `cost_taker_funding_mexc_2024`; armed 8h pacing wakeup due 2026-12-11T16:40:48Z; replaced this file in place. Zero subagents, runner code untouched, runner NOT relaunched.
+11. **This turn (2026-12-11T08:42:06Z):** probe → `NONE_RUNNER_ALIVE` (runner persisted across job boundary); anchor EXACT 16/16, session_gate 21/21 checks passed (nice'd); 61 draw chunks on disk, in-flight `cost_taker_funding_mexc_2024`; armed 8h pacing wakeup due 2026-12-11T16:40:48Z; replaced this file in place. Zero subagents, runner code untouched, runner NOT relaunched.
 
 ---
 
@@ -80,4 +80,4 @@ A session is complete only if ALL hold:
 2. Pacing wakeup armed at the probe's `wake_after` (see LIVE STATE for this turn's arming) — a fresh session inherits none.
 3. `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` ends at **21/21 checks passed** (Phase O `2026-11-13T23:38:47Z`), and this `HANDOFF.md` is refreshed in place (replaced state, fresh UTC timestamp) so the controller commits it as `project_progress`.
 
-**END OF HANDOFF — 2026-12-11T08:40:48Z**
+**END OF HANDOFF — 2026-12-11T08:42:06Z**
