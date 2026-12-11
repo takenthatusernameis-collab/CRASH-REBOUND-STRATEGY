@@ -16,6 +16,17 @@
 #      made remaining=0 -> wake_after=0s and hid the real 48-cell backlog.
 #      Remaining cells are now counted from on-disk checkpoints in pure bash, so
 #      pacing and the resume decision work with or without a venv.
+#   3. It used to derive runner liveness by running the whole status_c25.sh
+#      (54 python heredocs + verifier at normal priority) and keeping only the
+#      RUNNER line, then re-running both verifiers at normal priority — stealing
+#      saturated cores from the ALIVE runner on every session entry. Liveness
+#      now comes from runner_alive.sh directly (pure ps/awk), and only the two
+#      gate greps + anchor run, all nice -n 19. Fixed 2026-12-11.
+#   4. It used to prescribe wake_after=8h/4h, but the CI job ceiling is 360 min
+#      (controller cutoff 355 min), so those wakeups could never fire and every
+#      session armed a dead reminder believing a re-check was scheduled. Pacing
+#      is now capped at <=55m; the durable scheduler is the CI */5 cron +
+#      controller successor sessions, never the wakeup. Fixed 2026-12-11.
 #
 # Usage: bash scripts/next_c25_action.sh
 set -uo pipefail
@@ -27,15 +38,21 @@ TS="20261119T045500Z"
 
 echo "UTC: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
-status_line="$(bash scripts/status_c25.sh 2>/dev/null | grep -m1 '^RUNNER:')"
-runner_line="${status_line#RUNNER: }"
+# Cheap liveness only (2026-12-11 bottleneck 3): do NOT run all of
+# status_c25.sh just for this line. runner_alive.sh is pure ps/awk.
+. "$REPO/scripts/runner_alive.sh"
+if runner_alive "run_c25_cost_fidelity_campaign.py"; then
+  runner_line="ALIVE"
+else
+  runner_line="NOT ALIVE"
+fi
 have_venv=0
 [ -x "$PY" ] && have_venv=1
 
 if [ "$have_venv" -eq 1 ]; then
-  gate_c25="$(PYTHONPATH=. "$PY" scripts/verify_c25_focus_campaign.py 2>/dev/null | grep -m1 '^C25 ACCEPTANCE:')"
-  gate_c26="$(PYTHONPATH=. "$PY" scripts/verify_c26_focus_campaign.py 2>/dev/null | grep -m1 '^C26 ACCEPTANCE:')"
-  anchor="$(bash scripts/check_c25_anchor.sh 2>/dev/null | grep -m1 '^ANCHOR:')"
+  gate_c25="$(nice -n 19 env PYTHONPATH=. "$PY" scripts/verify_c25_focus_campaign.py 2>/dev/null | grep -m1 '^C25 ACCEPTANCE:')"
+  gate_c26="$(nice -n 19 env PYTHONPATH=. "$PY" scripts/verify_c26_focus_campaign.py 2>/dev/null | grep -m1 '^C26 ACCEPTANCE:')"
+  anchor="$(nice -n 19 bash scripts/check_c25_anchor.sh 2>/dev/null | grep -m1 '^ANCHOR:')"
 else
   gate_c25=""
   gate_c26=""
@@ -89,17 +106,22 @@ echo "PROGRESS: real_cells_remaining=${real_remaining} skipped_unavailable_fundi
 
 # --- pacing -------------------------------------------------------------------
 # The tier is derived from ground truth (remaining cells), never from a guess.
-wake_after="8h"
-wake_why=">6 cells left; 4 saturated cores at ~1.6 h/cell"
+# wake_after is capped at <=55m: the CI job ceiling is 360 min (controller cutoff
+# 355 min incl. 5-min checkpoint reserve), so the old 8h/4h tiers could never
+# fire inside the job that armed them. The durable re-check scheduler is the
+# CI */5 * * * * cron + controller successor sessions; a wakeup here is only a
+# same-session courtesy and must stay well inside the remaining job budget.
+wake_after="55m"
+wake_why=">6 cells left; re-check <=55m (360-min job ceiling caps pacing; CI cron is the durable scheduler)"
 if [ "$real_remaining" -eq 0 ]; then
   wake_after="0s"
   wake_why="no real cells left; act in this turn, do not suspend"
 elif [ "$real_remaining" -le 2 ]; then
-  wake_after="90m"
-  wake_why="<=2 cells left; detect the C25 gate within ~1.5 h of PASS"
+  wake_after="30m"
+  wake_why="<=2 cells left; re-check <=30m to catch the C25 gate near PASS (CI cron is the durable scheduler)"
 elif [ "$real_remaining" -le 6 ]; then
-  wake_after="4h"
-  wake_why="<=6 cells left; detect the C25 gate within ~4 h of PASS"
+  wake_after="45m"
+  wake_why="<=6 cells left; re-check <=45m (CI cron is the durable scheduler)"
 fi
 
 echo "PACING: remaining=${real_remaining} draw_chunks=${inflight_chunks} wake_after=${wake_after} (${wake_why})"
@@ -168,7 +190,7 @@ if [[ "$runner_line" == *"ALIVE"* ]]; then
   emit "NONE_RUNNER_ALIVE" \
     "  The durable runner is the progress engine; do NOT relaunch/kill/start C26-C27/add CPU work." \
     "  Cheap checks only: bash scripts/check_c25_anchor.sh ; PYTHONPATH=. .venv/bin/python scripts/session_gate.py" \
-    "  Then END the session cleanly, or schedule_wakeup/cron_create a re-check at the PACING wake_after (${wake_after})." \
+    "  Then END the session cleanly. The CI */5 cron + controller successor session is the durable re-check scheduler; a same-session wakeup at wake_after (${wake_after}, <=55m courtesy cap) is optional and never the plan." \
     "  Do NOT busy-wait in-session (no 'sleep 540' loops); the persistent runner keeps computing across sessions."
 fi
 

@@ -40,28 +40,46 @@ for arm in cost_base cost_taker cost_taker_funding cost_stress; do
 done
 
 echo "--- cost/funding inference (all arms; 20k/20k/2k floors) ---"
-for arm in cost_base cost_taker cost_taker_funding cost_stress; do
-  for v in okx binance_um mexc bitget; do
-    for f in 2023 2024 2025 2026YTD; do
-      p="research_state/c25_ckpt_${arm}_${v}_${f}_${TS}.json"
-      if [ -f "$p" ]; then
-        "$PY" - "$p" <<'EOF' 2>/dev/null || echo "    ${arm}/${v}/${f}: unreadable"
-import json,sys
-d=json.load(open(sys.argv[1]))
-if d.get("unavailable_funding"):
-    print(f"    {d['arm']}/{d['venue']}/{d['fold']}: UNAVAILABLE_FUNDING")
-else:
-    ep=d.get("episode") or {}
-    print(f"    {d['arm']}/{d['venue']}/{d['fold']}: boot={(ep.get('episode_block_bootstrap') or {}).get('resamples')} "
-          f"perm={(ep.get('temporal_edge_permutation') or {}).get('draws')} "
-          f"placebo={((d.get('placebo') or {}).get('placebo') or {}).get('runs')}")
+# One nice'd python pass over all 64 cells (2026-12-11 bottleneck removal):
+# this used to spawn one python heredoc per existing checkpoint (~54 process
+# starts at normal priority on saturated cores) to print identical lines.
+if [ -x "$PY" ]; then
+  nice -n 19 "$PY" - "$TS" <<'EOF' 2>/dev/null
+import json, sys
+ts = sys.argv[1]
+for arm in ("cost_base", "cost_taker", "cost_taker_funding", "cost_stress"):
+    for v in ("okx", "binance_um", "mexc", "bitget"):
+        for f in ("2023", "2024", "2025", "2026YTD"):
+            p = f"research_state/c25_ckpt_{arm}_{v}_{f}_{ts}.json"
+            try:
+                d = json.load(open(p))
+            except FileNotFoundError:
+                print(f"    {arm}/{v}/{f}: pending")
+                continue
+            except Exception:
+                print(f"    {arm}/{v}/{f}: unreadable")
+                continue
+            if d.get("unavailable_funding"):
+                print(f"    {d['arm']}/{d['venue']}/{d['fold']}: UNAVAILABLE_FUNDING")
+            else:
+                ep = d.get("episode") or {}
+                print(f"    {d['arm']}/{d['venue']}/{d['fold']}: boot={(ep.get('episode_block_bootstrap') or {}).get('resamples')} "
+                      f"perm={(ep.get('temporal_edge_permutation') or {}).get('draws')} "
+                      f"placebo={((d.get('placebo') or {}).get('placebo') or {}).get('runs')}")
 EOF
-      else
-        echo "    ${arm}/${v}/${f}: pending"
-      fi
+else
+  for arm in cost_base cost_taker cost_taker_funding cost_stress; do
+    for v in okx binance_um mexc bitget; do
+      for f in 2023 2024 2025 2026YTD; do
+        if [ -f "research_state/c25_ckpt_${arm}_${v}_${f}_${TS}.json" ]; then
+          echo "    ${arm}/${v}/${f}: unreadable"
+        else
+          echo "    ${arm}/${v}/${f}: pending"
+        fi
+      done
     done
   done
-done
+fi
 
 echo "--- artifacts ---"
 for a in c25_prereg c25_decision_verdict_cost_base c25_decision_verdict_cost_taker \
@@ -72,7 +90,7 @@ done
 
 echo "--- gate ---"
 if [ -x "$PY" ] && [ -f scripts/verify_c25_focus_campaign.py ]; then
-  PYTHONPATH=. "$PY" scripts/verify_c25_focus_campaign.py 2>&1 | head -8
+  nice -n 19 env PYTHONPATH=. "$PY" scripts/verify_c25_focus_campaign.py 2>&1 | head -8
 else
   echo "  missing venv ($PY) or gate script; run: bash scripts/bootstrap_env.sh"
 fi
