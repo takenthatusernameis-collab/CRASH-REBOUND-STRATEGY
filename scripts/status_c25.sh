@@ -24,7 +24,10 @@ echo "--- arm/venue/fold cells (a cell is DONE only when its ckpt exists) ---"
 # (research_state/c25_draw_ckpts/). Without this, a healthy runner on a long
 # cell reads as "0/16 cells" for hours and a session may kill it. Read-only.
 chunks="$(ls research_state/c25_draw_ckpts/ 2>/dev/null | grep -c 'c25_partial_perm' || true)"
-chunk_cell="$(ls research_state/c25_draw_ckpts/ 2>/dev/null | grep -o 'c25_partial_perm_[a-z_]*_[a-z_]*_[0-9]*' | head -1 | sed 's/^c25_partial_perm_//')"
+# Newest-by-mtime (ls -t), same fix as next_c25_action.sh (2026-12-10): plain
+# `ls | head -1` is alphabetical and permanently reports cost_stress_mexc_2023
+# while the runner has moved on. Keep the two probes in agreement.
+chunk_cell="$(ls -t research_state/c25_draw_ckpts/ 2>/dev/null | grep -m1 'c25_partial_perm' | grep -o 'c25_partial_perm_[a-z_]*_[a-z_]*_[0-9]*' | sed 's/^c25_partial_perm_//')"
 echo "  in-flight draw chunks: ${chunks:-0}/40 (${chunk_cell:-none})"
 for arm in cost_base cost_taker cost_taker_funding cost_stress; do
   done=0
