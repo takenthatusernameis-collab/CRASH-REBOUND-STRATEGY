@@ -1,0 +1,354 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-12T06:37:57Z",
+  "campaign": "C27",
+  "probe": "futures_correct_retention",
+  "supersedes_for_retention": "probe_c27_venue_acquisition.py (stage-0; KuCoin leg was spot, not perp)",
+  "prereg_window": "2023-01-01T00:00:00Z..2026-09-28T23:00:00Z",
+  "viable_min_bars_per_48h_window": 24,
+  "venues": {
+    "kucoin_futures": {
+      "sol_symbol": "SOLUSDTM",
+      "btc_symbol": "XBTUSDTM",
+      "reachable_http200": true,
+      "windows_48h": {
+        "2023-01": {
+          "http_status": 200,
+          "n_bars": 0,
+          "n_bars_returned_total": 200,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": null,
+          "note": "endpoint returned bars outside requested window only (window params ignored; latest bars returned)"
+        },
+        "2023-06": {
+          "http_status": 200,
+          "n_bars": 0,
+          "n_bars_returned_total": 200,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": null,
+          "note": "endpoint returned bars outside requested window only (window params ignored; latest bars returned)"
+        },
+        "2023-12": {
+          "http_status": 200,
+          "n_bars": 0,
+          "n_bars_returned_total": 200,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": null,
+          "note": "endpoint returned bars outside requested window only (window params ignored; latest bars returned)"
+        },
+        "2024-01": {
+          "http_status": 200,
+          "n_bars": 0,
+          "n_bars_returned_total": 200,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": null,
+          "note": "endpoint returned bars outside requested window only (window params ignored; latest bars returned)"
+        },
+        "2024-06": {
+          "http_status": 200,
+          "n_bars": 0,
+          "n_bars_returned_total": 200,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": null,
+          "note": "endpoint returned bars outside requested window only (window params ignored; latest bars returned)"
+        },
+        "2024-10": {
+          "http_status": 200,
+          "n_bars": 0,
+          "n_bars_returned_total": 200,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": null,
+          "note": "endpoint returned bars outside requested window only (window params ignored; latest bars returned)"
+        },
+        "2025-06": {
+          "http_status": 200,
+          "n_bars": 0,
+          "n_bars_returned_total": 200,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": null,
+          "note": "endpoint returned bars outside requested window only (window params ignored; latest bars returned)"
+        },
+        "2026-06": {
+          "http_status": 200,
+          "n_bars": 0,
+          "n_bars_returned_total": 200,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": null,
+          "note": "endpoint returned bars outside requested window only (window params ignored; latest bars returned)"
+        }
+      },
+      "btc_2023_06_crosscheck": {
+        "http_status": 200,
+        "n_bars": 0,
+        "n_bars_returned_total": 200,
+        "first_bar_utc": null,
+        "last_bar_utc": null,
+        "error": null,
+        "note": "endpoint returned bars outside requested window only (window params ignored; latest bars returned)"
+      },
+      "earliest_window_with_data": null,
+      "serves_full_2023_fold_start": false
+    },
+    "bingx_swap": {
+      "sol_symbol": "SOL-USDT",
+      "btc_symbol": "BTC-USDT",
+      "reachable_http200": true,
+      "windows_48h": {
+        "2023-01": {
+          "http_status": 200,
+          "n_bars": 0,
+          "n_bars_returned_total": 0,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": null
+        },
+        "2023-06": {
+          "http_status": 200,
+          "n_bars": 0,
+          "n_bars_returned_total": 0,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": null
+        },
+        "2023-12": {
+          "http_status": 200,
+          "n_bars": 0,
+          "n_bars_returned_total": 0,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": null
+        },
+        "2024-01": {
+          "http_status": 200,
+          "n_bars": 0,
+          "n_bars_returned_total": 0,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": null
+        },
+        "2024-06": {
+          "http_status": 200,
+          "n_bars": 48,
+          "n_bars_returned_total": 48,
+          "first_bar_utc": "2024-06-15T00:00:00Z",
+          "last_bar_utc": "2024-06-16T23:00:00Z",
+          "error": null
+        },
+        "2024-10": {
+          "http_status": 200,
+          "n_bars": 48,
+          "n_bars_returned_total": 48,
+          "first_bar_utc": "2024-10-01T00:00:00Z",
+          "last_bar_utc": "2024-10-02T23:00:00Z",
+          "error": null
+        },
+        "2025-06": {
+          "http_status": 200,
+          "n_bars": 48,
+          "n_bars_returned_total": 48,
+          "first_bar_utc": "2025-06-15T00:00:00Z",
+          "last_bar_utc": "2025-06-16T23:00:00Z",
+          "error": null
+        },
+        "2026-06": {
+          "http_status": 200,
+          "n_bars": 48,
+          "n_bars_returned_total": 48,
+          "first_bar_utc": "2026-06-15T00:00:00Z",
+          "last_bar_utc": "2026-06-16T23:00:00Z",
+          "error": null
+        }
+      },
+      "btc_2023_06_crosscheck": {
+        "http_status": 200,
+        "n_bars": 0,
+        "n_bars_returned_total": 0,
+        "first_bar_utc": null,
+        "last_bar_utc": null,
+        "error": null
+      },
+      "earliest_window_with_data": "2024-06",
+      "serves_full_2023_fold_start": false
+    },
+    "bybit_linear": {
+      "sol_symbol": "SOLUSDT",
+      "btc_symbol": "BTCUSDT",
+      "reachable_http200": false,
+      "windows_48h": {
+        "2023-01": {
+          "http_status": 403,
+          "n_bars": 0,
+          "n_bars_returned_total": 0,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": "HTTP 403: '{\\n    error:The Amazon CloudFront distribution is configured to block access from your country\\n}'"
+        },
+        "2023-06": {
+          "http_status": 403,
+          "n_bars": 0,
+          "n_bars_returned_total": 0,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": "HTTP 403: '{\\n    error:The Amazon CloudFront distribution is configured to block access from your country\\n}'"
+        },
+        "2023-12": {
+          "http_status": 403,
+          "n_bars": 0,
+          "n_bars_returned_total": 0,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": "HTTP 403: '{\\n    error:The Amazon CloudFront distribution is configured to block access from your country\\n}'"
+        },
+        "2024-01": {
+          "http_status": 403,
+          "n_bars": 0,
+          "n_bars_returned_total": 0,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": "HTTP 403: '{\\n    error:The Amazon CloudFront distribution is configured to block access from your country\\n}'"
+        },
+        "2024-06": {
+          "http_status": 403,
+          "n_bars": 0,
+          "n_bars_returned_total": 0,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": "HTTP 403: '{\\n    error:The Amazon CloudFront distribution is configured to block access from your country\\n}'"
+        },
+        "2024-10": {
+          "http_status": 403,
+          "n_bars": 0,
+          "n_bars_returned_total": 0,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": "HTTP 403: '{\\n    error:The Amazon CloudFront distribution is configured to block access from your country\\n}'"
+        },
+        "2025-06": {
+          "http_status": 403,
+          "n_bars": 0,
+          "n_bars_returned_total": 0,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": "HTTP 403: '{\\n    error:The Amazon CloudFront distribution is configured to block access from your country\\n}'"
+        },
+        "2026-06": {
+          "http_status": 403,
+          "n_bars": 0,
+          "n_bars_returned_total": 0,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": "HTTP 403: '{\\n    error:The Amazon CloudFront distribution is configured to block access from your country\\n}'"
+        }
+      },
+      "btc_2023_06_crosscheck": {
+        "http_status": 403,
+        "n_bars": 0,
+        "n_bars_returned_total": 0,
+        "first_bar_utc": null,
+        "last_bar_utc": null,
+        "error": "HTTP 403: '{\\n    error:The Amazon CloudFront distribution is configured to block access from your country\\n}'"
+      },
+      "earliest_window_with_data": null,
+      "serves_full_2023_fold_start": false
+    },
+    "gate_futures": {
+      "sol_symbol": "SOL_USDT",
+      "btc_symbol": "BTC_USDT",
+      "reachable_http200": true,
+      "windows_48h": {
+        "2023-01": {
+          "http_status": 400,
+          "n_bars": 0,
+          "n_bars_returned_total": 0,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": "HTTP 400: '{\"label\":\"INVALID_PARAM_VALUE\",\"message\":\"Candlestick too long ago. Maximum 10000 points recently are allowed\"}'"
+        },
+        "2023-06": {
+          "http_status": 400,
+          "n_bars": 0,
+          "n_bars_returned_total": 0,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": "HTTP 400: '{\"label\":\"INVALID_PARAM_VALUE\",\"message\":\"Candlestick too long ago. Maximum 10000 points recently are allowed\"}'"
+        },
+        "2023-12": {
+          "http_status": 400,
+          "n_bars": 0,
+          "n_bars_returned_total": 0,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": "HTTP 400: '{\"label\":\"INVALID_PARAM_VALUE\",\"message\":\"Candlestick too long ago. Maximum 10000 points recently are allowed\"}'"
+        },
+        "2024-01": {
+          "http_status": 400,
+          "n_bars": 0,
+          "n_bars_returned_total": 0,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": "HTTP 400: '{\"label\":\"INVALID_PARAM_VALUE\",\"message\":\"Candlestick too long ago. Maximum 10000 points recently are allowed\"}'"
+        },
+        "2024-06": {
+          "http_status": 400,
+          "n_bars": 0,
+          "n_bars_returned_total": 0,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": "HTTP 400: '{\"label\":\"INVALID_PARAM_VALUE\",\"message\":\"Candlestick too long ago. Maximum 10000 points recently are allowed\"}'"
+        },
+        "2024-10": {
+          "http_status": 400,
+          "n_bars": 0,
+          "n_bars_returned_total": 0,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": "HTTP 400: '{\"label\":\"INVALID_PARAM_VALUE\",\"message\":\"Candlestick too long ago. Maximum 10000 points recently are allowed\"}'"
+        },
+        "2025-06": {
+          "http_status": 400,
+          "n_bars": 0,
+          "n_bars_returned_total": 0,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": "HTTP 400: '{\"label\":\"INVALID_PARAM_VALUE\",\"message\":\"Candlestick too long ago. Maximum 10000 points recently are allowed\"}'"
+        },
+        "2026-06": {
+          "http_status": 200,
+          "n_bars": 0,
+          "n_bars_returned_total": 0,
+          "first_bar_utc": null,
+          "last_bar_utc": null,
+          "error": null
+        }
+      },
+      "btc_2023_06_crosscheck": {
+        "http_status": 400,
+        "n_bars": 0,
+        "n_bars_returned_total": 0,
+        "first_bar_utc": null,
+        "last_bar_utc": null,
+        "error": "HTTP 400: '{\"label\":\"INVALID_PARAM_VALUE\",\"message\":\"Candlestick too long ago. Maximum 10000 points recently are allowed\"}'"
+      },
+      "earliest_window_with_data": null,
+      "serves_full_2023_fold_start": false
+    }
+  },
+  "htx_hbdm": {
+    "http_status": 200,
+    "n_bars": 0,
+    "latest_bar_utc": null,
+    "error": "unexpected payload: \"{'ts': 1797057491842, 'status': 'error', 'err-code': 'invalid-parameter', 'err-msg': 'invalid symbol'}\"",
+    "note": "no historical window parameters; cannot measure 2023 retention"
+  },
+  "verdict": "C27_FUTURES_RETENTION_BLOCKED_NO_2023_PERP",
+  "viable_2023_venues": [],
+  "note": "A venue counts viable only if its PERP kline API returns >=24 bars in BOTH the 2023-01 and 2023-06 48h windows for SOL, counting ONLY bars whose timestamps fall inside the requested window (KuCoin futures ignores startAt/endAt and returns latest bars; fixed 2026-12-12 after a false-positive run). Spot candles never count. HTX is indeterminate by API shape (latest-bars only)."
+}

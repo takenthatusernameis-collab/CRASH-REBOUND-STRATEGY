@@ -90,30 +90,52 @@ def _q(params: Dict[str, Any]) -> str:
     return urllib.parse.urlencode(params)
 
 
+def _in_window(times: List[float], start_iso: str, end_iso: str) -> List[float]:
+    # Count ONLY bars inside the requested window. Some endpoints (KuCoin
+    # futures kline/query, verified 2026-12-12) ignore startAt/endAt and
+    # always return the latest 200 bars; counting those as window evidence
+    # produced a false C27_FUTURES_2023_VIABLE verdict. Never again.
+    lo, hi = _ms(start_iso), _ms(end_iso)
+    return [t for t in times if lo <= t < hi]
+
+
+def _window_result(status, data, err, times, start_iso, end_iso, note=None):
+    inside = _in_window(times, start_iso, end_iso)
+    out = {"http_status": status, "n_bars": len(inside),
+           "n_bars_returned_total": len(times),
+           "first_bar_utc": _iso(min(inside)) if inside else None,
+           "last_bar_utc": _iso(max(inside)) if inside else None,
+           "error": err}
+    if note:
+        out["note"] = note
+    return out
+
+
 def probe_kucoin_futures(symbol: str, start_iso: str, end_iso: str) -> Dict[str, Any]:
     url = ("https://api-futures.kucoin.com/api/v1/kline/query?" + _q({
         "symbol": symbol, "granularity": 60,
-        "startAt": _sec(start_iso), "endAt": _sec(end_iso)}))
+        "startAt": _ms(start_iso), "endAt": _ms(end_iso)}))
     status, data, err = _get(url)
     bars = data.get("data") if isinstance(data, dict) else None
     times = [float(b[0]) for b in (bars or []) if isinstance(b, (list, tuple)) and b]
-    return {"http_status": status, "n_bars": len(times),
-            "first_bar_utc": _iso(min(times)) if times else None,
-            "last_bar_utc": _iso(max(times)) if times else None,
-            "error": err or (None if isinstance(bars, list) else f"unexpected payload: {str(data)[:160]!r}")}
+    res = _window_result(status, data, err, times, start_iso, end_iso)
+    res["error"] = err or (None if isinstance(bars, list) else f"unexpected payload: {str(data)[:160]!r}")
+    if times and not _in_window(times, start_iso, end_iso):
+        res["note"] = ("endpoint returned bars outside requested window only "
+                       "(window params ignored; latest bars returned)")
+    return res
 
 
 def probe_bingx(symbol: str, start_iso: str, end_iso: str) -> Dict[str, Any]:
     url = ("https://open-api.bingx.com/openApi/swap/v2/quote/klines?" + _q({
-        "symbol": symbol, "interval": "60m",
+        "symbol": symbol, "interval": "1h",
         "startTime": _ms(start_iso), "endTime": _ms(end_iso)}))
     status, data, err = _get(url)
     bars = data.get("data") if isinstance(data, dict) else None
-    times = [float(b[0]) for b in (bars or []) if isinstance(b, (list, tuple)) and b]
-    return {"http_status": status, "n_bars": len(times),
-            "first_bar_utc": _iso(min(times)) if times else None,
-            "last_bar_utc": _iso(max(times)) if times else None,
-            "error": err or (None if isinstance(bars, list) else f"unexpected payload: {str(data)[:160]!r}")}
+    times = [float(b["time"]) for b in (bars or []) if isinstance(b, dict) and "time" in b]
+    res = _window_result(status, data, err, times, start_iso, end_iso)
+    res["error"] = err or (None if isinstance(bars, list) else f"unexpected payload: {str(data)[:160]!r}")
+    return res
 
 
 def probe_bybit(symbol: str, start_iso: str, end_iso: str) -> Dict[str, Any]:
@@ -126,10 +148,9 @@ def probe_bybit(symbol: str, start_iso: str, end_iso: str) -> Dict[str, Any]:
         res = data.get("result") or {}
         bars = res.get("list") if isinstance(res, dict) else None
     times = [float(b[0]) for b in (bars or []) if isinstance(b, (list, tuple)) and b]
-    return {"http_status": status, "n_bars": len(times),
-            "first_bar_utc": _iso(min(times)) if times else None,
-            "last_bar_utc": _iso(max(times)) if times else None,
-            "error": err or (None if isinstance(bars, list) else f"unexpected payload: {str(data)[:160]!r}")}
+    res = _window_result(status, data, err, times, start_iso, end_iso)
+    res["error"] = err or (None if isinstance(bars, list) else f"unexpected payload: {str(data)[:160]!r}")
+    return res
 
 
 def probe_gate(contract: str, start_iso: str, end_iso: str) -> Dict[str, Any]:
@@ -139,10 +160,9 @@ def probe_gate(contract: str, start_iso: str, end_iso: str) -> Dict[str, Any]:
     status, data, err = _get(url)
     bars = data if isinstance(data, list) else None
     times = [float(b[0]) * 1000.0 for b in (bars or []) if isinstance(b, (list, tuple)) and b]
-    return {"http_status": status, "n_bars": len(times),
-            "first_bar_utc": _iso(min(times)) if times else None,
-            "last_bar_utc": _iso(max(times)) if times else None,
-            "error": err or (None if isinstance(bars, list) else f"unexpected payload: {str(data)[:160]!r}")}
+    res = _window_result(status, data, err, times, start_iso, end_iso)
+    res["error"] = err or (None if isinstance(bars, list) else f"unexpected payload: {str(data)[:160]!r}")
+    return res
 
 
 def probe_htx(symbol: str) -> Dict[str, Any]:
@@ -227,7 +247,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         "verdict": verdict,
         "viable_2023_venues": viable,
         "note": ("A venue counts viable only if its PERP kline API returns >=24 bars in BOTH the "
-                 "2023-01 and 2023-06 48h windows for SOL. Spot candles never count. "
+                 "2023-01 and 2023-06 48h windows for SOL, counting ONLY bars whose timestamps "
+                 "fall inside the requested window (KuCoin futures ignores startAt/endAt and "
+                 "returns latest bars; fixed 2026-12-12 after a false-positive run). "
+                 "Spot candles never count. "
                  "HTX is indeterminate by API shape (latest-bars only)."),
     }
     out = Path(args.out) if args.out else STATE / f"c27_futures_retention_probe_{ts}.json"

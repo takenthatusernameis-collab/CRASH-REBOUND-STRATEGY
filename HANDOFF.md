@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-12T06:10:06Z
+**Timestamp:** 2026-12-12T06:51:14Z
 **Priority (inferred from repo name `CRASH-REBOUND-STRATEGY`):** produce
 decision-grade evidence that the crash-rebound edge is real, or provably
 underpowered, on real OKX/Binance-UM/MEXC/Bitget data — not parameter
@@ -15,6 +15,9 @@ Explicit directions are NOT absent (that cascade is pre-registered and
 wired), so no new campaign is invented; the existing one is binding.
 C6 (C6-T1, artifact `campaign_results_real_okx_multiyear`) is COMPLETE —
 keep those references intact so `verify_next_focus_campaign.py` stays PASS.
+C27's data wall is now PROVEN with a corrected futures probe (06:37Z,
+Bottlenecks #20/#24): no probed perp serves 2023 — successors must
+supersede the prereg (before compute) or record a blocker closeout.
 
 **Single source of truth:** this `HANDOFF.md` only — re-audited this turn
 as the sole `HANDOFF*.md`; `README.md` points straight here.
@@ -27,15 +30,15 @@ Never copy LIVE STATE numbers into prose elsewhere — re-probe instead.
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-12T06:10:06Z
+**Timestamp:** 2026-12-12T06:51:14Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 Do not explore or re-plan: the plan is pre-registered and the heavy C25
 battery is already wired. **Assume nothing from this file's snapshot
 survives except on-disk checkpoints/verdicts and (while the job lives)
 the persistent runner — probe first, every session.**
-Proven repeatedly (incl. this session, 06:04:18Z entry: no wakeup, no
-cron, board sole `main`/zero messages, yet the persistent
+Proven repeatedly (incl. this session, 06:44:39Z wakeup entry:
+the firing wakeup was session-local; the persistent
 `run_c25_durable.sh` runner inherited ALIVE): *persistent background
 runners survive session turns while their job/VM lives; on-disk
 checkpoints/verdicts are the durable resume source; wakeups, cron lists,
@@ -108,44 +111,48 @@ below also requires advancing the live branch.
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-12T06:10:06Z
-(entry 06:04:18Z: no wakeup/cron inherited, board sole `main`/zero msgs;
-probe 06:05:27Z; anchor+gate re-run nice'd this turn; own wakeup
-`wku_268de8114001mv4T07LXbeFngP` due 2026-12-12T07:04:02Z — dies with
-this session/job, will NOT be inherited; re-probe, do not quote elsewhere)
+## LIVE STATE — single snapshot, re-derived 2026-12-12T06:51:14Z
+(wakeup `wku_268cc1d44001OYESsFlLo4eH2D` fired 06:43:57Z; probe
+06:44:39Z; stall check: newest chunk 06:39:15Z, <25m — healthy;
+anchor+gate+C6 re-run nice'd this turn; C27 futures probe verdict
+06:37:57Z — Bottleneck #24; own wakeup `wku_268fd0e9f001sD6e8oTRl5ZQJM`
+due 2026-12-12T07:37:24Z — dies with this session/job, will NOT be
+inherited; re-probe, do not quote elsewhere)
 
 - **C24: PASS** — d15 consolidated verdict on disk. No action.
 - **C25: RUNNER ALIVE, inherited** (`RUNNER: ALIVE`,
   `ACTION: NONE_RUNNER_ALIVE`, `C25/C26 ACCEPTANCE: PENDING`,
-  `real_cells_remaining=10`, `skipped_unavailable_funding=8`,
-  `draw_chunks_on_disk=70`, `wake_after=55m`).
+  `real_cells_remaining=9`, `skipped_unavailable_funding=8`,
+  `draw_chunks_on_disk=31` (70 at entry), `wake_after=55m`).
   Persistent runner `bgp_267df792f001CYZaWFPDemcdHm`, coordinator
-  pid 3099 (etime 4h39m at 06:10Z), 4 workers respawned ~06:08Z on
-  the chunk00035 sub-batch (~95% CPU — churn, not a restart).
-  In flight: `cost_taker_funding_bitget_2025`, chunk00035 at 06:08Z
-  (chunk00034 06:00Z, chunk00033 05:53Z — ~8m/chunk, no stall;
-  flat `draw_chunks_on_disk=70` is the probe's cumulative count,
-  mtimes are the progress signal).
+  pid 3099 (etime 5h14m at 06:44Z), 4 workers respawned ~06:39Z on
+  the chunk00039 sub-batch (~96% CPU — churn, not a restart).
+  In flight: `cost_taker_funding_bitget_2026YTD` (bitget_2025 cell
+  COMPLETED ~06:47Z — ckpt + fold battery/episode/placebo written,
+  perm chunks consumed). bitget_2025 chunks ran ~8m/chunk
+  (chunk00038 06:31Z → chunk00039 06:39:15Z, no stall);
+  `draw_chunks_on_disk` is the probe's cumulative count, mtimes are
+  the progress signal.
   Cells: `cost_base` 16/16, `cost_taker` 16/16,
-  `cost_taker_funding` 14/16, `cost_stress` 8/16.
+  `cost_taker_funding` 15/16, `cost_stress` 8/16.
   Verdicts on disk: `cost_base`, `cost_taker`,
   `cost_taker_funding` — `cost_stress` + `CONSOLIDATED` missing
   (written only after all pending cells complete at floor; a
   per-cell verdict does NOT mean that arm is complete without its
   pending cells). Anchor EXACT 16/16 (okx 28469.71, binance_um
-  47613.34, mexc 38334.15, bitget 30234.50, re-verified 06:05Z);
-  `session_gate.py` 21/21 checks passed (re-run nice'd 06:05Z).
+  47613.34, mexc 38334.15, bitget 30234.50, re-verified this turn);
+  `session_gate.py` 21/21 checks passed (re-run nice'd this turn).
   Next: probe → branch exactly → cheap checks only, nice'd → arm
   own wakeup → replace this snapshot → end. **Do NOT relaunch if ALIVE.**
 - **C26–C32-A: BLOCKED in strict order** — C25 `CONSOLIDATED` missing.
   C27 additionally blocked on data: KuCoin futures cache + verified
-  universe absent (re-verified this turn), and 2026-12-12 retention
-  probes show no probed venue serves the full 2023→2026 futures
-  window (Bottleneck 20). All 4 C31 holdout archives on disk
-  (`research_state/archives/*_holdout_20260929_20261121`) — NO C31
-  acquisition blocks the cascade; do not re-run fetch scripts.
+  universe absent, and the corrected futures probe (06:37Z, this turn)
+  verdict `C27_FUTURES_RETENTION_BLOCKED_NO_2023_PERP` — no probed
+  perp serves 2023 (Bottlenecks #20/#24). All 4 C31 holdout archives
+  on disk (`research_state/archives/*_holdout_20260929_20261121`) —
+  NO C31 acquisition blocks the cascade; do not re-run fetch scripts.
   Launch each only on predecessor PASS; C27 only via the
-  acquisition task in the cascade table.
+  acquisition/supersede task in the cascade table.
 - **C6 (C6-T1): COMPLETE** — all 7 acceptance artifacts present
   (archive, cache, universe, census, power, campaign
   `cross_venue_real`); `verify_next_focus_campaign.py` prints PASS
@@ -155,6 +162,9 @@ Pacing: probe prescribes `wake_after=55m` (capped ≤55m — 360-min job
 ceiling; slowness is genuine CPU-bound compute, adding workers cannot
 exceed 4 cores and risks checkpoints). Runner checkpoint/verdict
 rewrites under `research_state/` are runner output, not a blocker.
+Wakeup `wku_268fd0e9f001sD6e8oTRl5ZQJM` due 2026-12-12T07:37:24Z is
+this-session only; CI `*/5` cron + controller successors are the
+durable scheduler, not the wakeup.
 
 ---
 
@@ -214,17 +224,17 @@ blind):** `run_c27_campaign.py:load_kucoin_venue` SystemExits unless
 `research_state/cache/kucoin_1h_multiyear_20230101_20260928/`
 (`candles/<SYM>.json` + `provenance.json`) and
 `research_state/universe_kucoin_multiyear_verified.json` exist;
-neither exists (re-verified 2026-12-12). Today's evidence
-(Bottleneck 20): KuCoin **futures** 1h starts ~2024-09, so the
-preregistered 2023 fold may be unattainable on any probed venue.
+neither exists (re-verified 2026-12-12). The futures-correct
+probe (step (a), DONE 06:37:57Z — Bottleneck #24) returned verdict
+`C27_FUTURES_RETENTION_BLOCKED_NO_2023_PERP`: no probed perp serves
+the preregistered 2023 fold (BingX earliest viable 2024-06).
 The C27 session's heavy work, in order:
-(a) build a **futures-correct** retention probe (real perp symbols:
-KuCoin `XBTUSDTM`/`SOLUSDTM` via
-`api-futures.kucoin.com/api/v1/kline/query?granularity=60`, BingX
-`SOL-USDT`, Gate `SOL_USDT`, Bybit `SOLUSDT` — model on
-`probe_c27_venue_acquisition.py` but measure earliest-served futures
-bar per venue, not spot depth), run it nice'd, publish its
-timestamped JSON verdict under `research_state/`;
+(a) ~~build a futures-correct retention probe~~ **DONE
+2026-12-12T06:37:57Z:** `scripts/probe_c27_futures_retention.py`
+(real perp symbols incl. KuCoin `XBTUSDTM`/`SOLUSDTM`, BingX
+`SOL-USDT`, Gate `SOL_USDT`, Bybit `SOLUSDT`) published
+`research_state/c27_futures_retention_probe_20261212T063757Z.json`
+— verdict `C27_FUTURES_RETENTION_BLOCKED_NO_2023_PERP`, viable=[];
 (b) **if** a venue serves the full 2023-01-01→2026-09-28 window:
 build its fetcher modeled on `scripts/fetch_mexc_perp_archive.py`
 (normalized candle schema, `amount/close` volume, `analyze_coverage`
@@ -235,12 +245,12 @@ prereg's `new_venue` was explicitly TBD-by-probe; no
 `build_c27_prereg.py` exists, so write the superseding prereg
 artifacts yourself and adapt runner venue constants to match —
 before launch, never after), then launch;
-(c) **if no venue serves 2023** (today's evidence points here):
-publish the retention-blocked verdict, do **not** substitute spot,
-do **not** trim folds silently — legitimate exits are a superseding
-retention-feasible prereg (new artifacts, before compute) or a
-recorded C27 retention-blocker closeout successors must not
-relitigate without new evidence.
+(c) **no venue serves 2023 (proven, step (a)):** do **not**
+substitute spot, do **not** trim folds silently — the remaining
+legitimate exits are a superseding retention-feasible prereg (new
+artifacts, before compute; earliest viable perp history probed is
+BingX from 2024-06) or a recorded C27 retention-blocker closeout
+successors must not relitigate without new venue evidence.
 Either way `ACQUIRE_C27_KUCOIN_DATA_FIRST` stays the gate until
 cache+universe are on disk.
 
@@ -312,25 +322,18 @@ and `verify_campaign_evidence.py`.
     per stage, `FIX_C*_INTEGRITY` on FAIL, `CASCADE_COMPLETE_REVERIFY`
     after C32-A PASS. Sandbox-verified (7 scenarios).
 20. **C27 KuCoin futures retention wall — de-bottlenecked by
-    procedure:** stage-0 probe (`c27_venue_acquisition_probe_…json`,
-    verdict `ACQUISITION_VIABLE_KUCOIN_MULTIYEAR`) measured KuCoin
-    **spot**, never perp depth. Live re-probes: KuCoin futures return
-    0 bars for 2023-06/2024-01/2024-06 on XBT/ETH/SOLUSDTM (data from
-    ~2024-09); BingX 0 until ~2024-06; Gate rejects 2023 windows;
-    Bybit geo-blocked 403 here; HTX errors on all shapes tried. Disk
-    matches: no KuCoin cache/universe/fetcher exists. Blind C27 launch
-    would SystemExit; spot-filled cache would violate perp prereg.
-    Removed as surprise by `ACQUIRE_C27_KUCOIN_DATA_FIRST` branch +
-    rewritten C27 row + forbidden escapes. Remaining work = the
-    futures-correct probe→acquire-or-supersede task in the table.
-21. **HANDOFF bloat/truncation — REMOVED THIS TURN (2026-12-12T06:10Z):**
-    file had grown to 40,374 bytes by appending 13 repetitive
-    per-turn wakeup entries (old #21–33) with lines up to 2,309 chars
-    that readers truncate — the Initial Task Message itself was being
-    cut off, taxing every successor. Full rewrite this turn:
-    substantive bottlenecks condensed above, per-turn history
-    collapsed to #22 (details remain in git history), lines <140
-    chars. **Never append again: replace LIVE STATE only.**
+    procedure:** stage-0 probe measured KuCoin **spot**, never perp
+    depth (verdict `ACQUISITION_VIABLE_KUCOIN_MULTIYEAR` is void for
+    retention). Corrected futures probe proves no probed perp serves
+    2023 (#24). No KuCoin cache/universe/fetcher exists on disk;
+    blind C27 launch would SystemExit, spot-filled cache would
+    violate the perp prereg. Guarded by the
+    `ACQUIRE_C27_KUCOIN_DATA_FIRST` branch + C27 row + forbidden
+    escapes; remaining = supersede-or-closeout decision.
+21. **HANDOFF bloat/truncation — REMOVED 2026-12-12T06:10Z:** file
+    had grown to 40,374 bytes (appended per-turn logs, lines to
+    2,309 chars) cutting off the Initial Task Message. Rewritten
+    condensed, history in git. **Never append: replace LIVE STATE.**
 22. **History (collapsed):** 2026-12-12T01:56Z–05:52Z sessions repeatedly
     inherited the ALIVE runner, anchor EXACT 16/16, gate 21/21, chunks
     advancing ~8m, C6 PASS; fixes #18/#19 landed then. No peer session
@@ -338,8 +341,25 @@ and `verify_campaign_evidence.py`.
 23. **Stall-blindness — REMOVED this turn:** prior cheap-loop contract
     could refresh forever without checking progress. Stall rule added
     to Initial Task Message (>25m no new chunk ⇒ investigate via
-    `status_c25.sh`/ps, then resume-or-fix narrowly). This turn's
-    check: chunk00035 at 06:08Z, ~8m cadence — healthy, no action.
+    `status_c25.sh`/ps, then resume-or-fix narrowly). Latest check:
+    bitget_2026YTD placebo chunk00000 06:49Z, ~8m cadence — healthy.
+24. **C27 futures probe FIXED+RUN (2026-12-12T06:37:57Z):**
+    `scripts/probe_c27_futures_retention.py` (perp-correct; supersedes
+    the stage-0 probe for retention) →
+    `research_state/c27_futures_retention_probe_20261212T063757Z.json`:
+    verdict `C27_FUTURES_RETENTION_BLOCKED_NO_2023_PERP`, viable=[]
+    (BingX earliest viable 2024-06; KuCoin/Gate 0 in-window bars in
+    probed 2023–2024 windows; Bybit 403 geo-blocked; HTX invalid
+    symbol/latest-only). **Bug fixed this run — never regress:**
+    first run falsely printed `..._2023_VIABLE:kucoin_futures`
+    because KuCoin futures ignores `startAt/endAt` (returns latest
+    200 bars for ANY window) and BingX used invalid interval `60m`.
+    Probe now counts ONLY in-window bars (`n_bars_returned_total`
+    kept for audit), BingX `1h`, KuCoin ms params; the false
+    `...063212Z.json` was removed same-turn, never relied upon.
+    C27 step (a) DONE; (b) inapplicable; remaining (c) superseding
+    prereg or blocker closeout — never relitigate without new
+    in-window venue evidence.
 
 ---
 
@@ -349,12 +369,12 @@ A session is complete only if ALL hold:
    / alive runner preserved + stall check passed / integrity failure
    fixed narrowly / successor launched only after predecessor PASS).
 2. Own-session pacing wakeup armed at the probe's capped `wake_after`
-   (≤55m; this turn: `wku_268de8114001mv4T07LXbeFngP` due
-   2026-12-12T07:04:02Z) — fresh sessions inherit none; CI cron, not
+   (≤55m; this turn: `wku_268fd0e9f001sD6e8oTRl5ZQJM` due
+   2026-12-12T07:37:24Z) — fresh sessions inherit none; CI cron, not
    the wakeup, is the durable scheduler.
 3. `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` ends at
    **21/21 checks passed** (Phase O `2026-11-13T23:38:47Z`), and this
    `HANDOFF.md` is refreshed in place (replaced state, fresh UTC
    timestamp) so the controller commits it as `project_progress`.
 
-**END OF HANDOFF — 2026-12-12T06:10:06Z**
+**END OF HANDOFF — 2026-12-12T06:51:14Z**

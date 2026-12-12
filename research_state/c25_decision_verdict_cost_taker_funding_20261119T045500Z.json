@@ -2,7 +2,7 @@
   "schema_version": 1,
   "campaign": "C25",
   "arm": "cost_taker_funding",
-  "generated_at_utc": "2026-12-09T02:07:29Z",
+  "generated_at_utc": "2026-12-12T06:57:02Z",
   "prereg": "research_state/c25_prereg_20261119T045500Z.json",
   "prereg_sha256": "b1e22b36d074eed3aa2577edccd744343d1e8673c102257b7890a554504f2b6e",
   "real_market_data": true,
@@ -60,7 +60,7 @@
       "num_trades": 55,
       "total_pnl": -1879743.89,
       "perm_p": 1.0,
-      "placebo_p_ge_canonical": 0.9965,
+      "placebo_p_ge_canonical": 0.9975,
       "per_leg": {},
       "components": {},
       "exit_reasons": {}
@@ -104,7 +104,7 @@
       "num_trades": 50,
       "total_pnl": -1852960.95,
       "perm_p": 1.0,
-      "placebo_p_ge_canonical": 0.9955,
+      "placebo_p_ge_canonical": 0.9945,
       "per_leg": {},
       "components": {},
       "exit_reasons": {}
@@ -148,7 +148,7 @@
       "num_trades": 48,
       "total_pnl": -1787191.93,
       "perm_p": 1.0,
-      "placebo_p_ge_canonical": 0.9655,
+      "placebo_p_ge_canonical": 0.9645,
       "per_leg": {},
       "components": {},
       "exit_reasons": {}
