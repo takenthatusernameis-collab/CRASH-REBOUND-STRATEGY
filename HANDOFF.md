@@ -38,8 +38,7 @@ Never copy LIVE STATE numbers into prose elsewhere — re-probe instead.
 
 ---
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-12T18:32:00Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION\n**Timestamp:** 2026-12-12T18:41:56Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 Do not explore or re-plan: the plan is pre-registered, the heavy C25
@@ -124,10 +123,10 @@ below also requires advancing the live branch.
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-12T18:32:00Z
+## LIVE STATE — single snapshot, re-derived 2026-12-12T18:41:56Z
 (Probe 18:31Z: RUNNER: ALIVE, ACTION: NONE_RUNNER_ALIVE; anchor
 EXACT 16/16; session gate 21/21; 16 real cells remaining, 8
-unavailable-funding skips; draw chunks on disk 41, in-flight
+unavailable-funding skips; draw chunks on disk 42, in-flight
 cost_taker_funding_binance_um_2024; newest chunk 18:23Z; runner
 recomputing sub-floor funding cells.)
 
@@ -349,4 +348,4 @@ A session is complete only if ALL hold:
    `HANDOFF.md` is refreshed in place (replaced state, fresh UTC
    timestamp) so the controller commits it as `project_progress`.
 
-**END OF HANDOFF — 2026-12-12T18:32:00Z**
+**END OF HANDOFF — 2026-12-12T18:41:56Z**
