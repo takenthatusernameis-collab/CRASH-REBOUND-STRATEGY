@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-12T20:03:44Z
+**Timestamp:** 2026-12-12T20:13:10Z
 **Priority (inferred from repo name `CRASH-REBOUND-STRATEGY`):** produce
 decision-grade evidence that the crash-rebound edge is real, or provably
 underpowered, on real OKX/Binance-UM/MEXC/Bitget data — not parameter
@@ -38,7 +38,7 @@ Never copy LIVE STATE numbers into prose elsewhere — re-probe instead.
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-12T20:03:44Z
+**Timestamp:** 2026-12-12T20:13:10Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 Do not explore or re-plan: the plan is pre-registered, the heavy C25
@@ -57,7 +57,7 @@ Your single job: **branch on `next_c25_action.sh` and keep the
 C25→C32-A→C6 cascade moving in the SAME session** — if `RESUME_C25`,
 launch the durable runner immediately this session (it self-bootstraps
 `.venv`, resumes from checkpoints; never end with a dead runner).
-Current observed branch (probe 20:03Z): `NONE_RUNNER_ALIVE` with
+Current observed branch (probe 20:13Z): `NONE_RUNNER_ALIVE` with
 the runner ALIVE — follow branch 2 shape (cheap checks only, stall
 check, replace LIVE STATE, end).
 
@@ -128,19 +128,17 @@ below also requires advancing the live branch.
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-12T20:03:44Z
-(Probe 20:03Z: RUNNER: ALIVE, ACTION: NONE_RUNNER_ALIVE; anchor
+## LIVE STATE — single snapshot, re-derived 2026-12-12T20:13:10Z
+(Probe 20:13Z: RUNNER: ALIVE, ACTION: NONE_RUNNER_ALIVE; anchor
 EXACT 16/16; session gate 21/21 nice'd; C6 verifier PASS
 (re-run 19:38Z); 16 real cells remaining, 8 unavailable-funding
-skips; 50 draw chunks on disk, in-flight
+skips; 51 draw chunks on disk, in-flight
 cost_taker_funding_binance_um_2024.
-Stall check PASSES: ~10m cadence (19:51/20:02Z), newest
-chunk00015 20:02:10Z — newer than 19:51:46Z as required last
-snapshot; next session MUST confirm a newer chunk. ETA
-(`eta_c25.sh` 19:47Z, re-run it, never guess): median ~25.9h
-(→~2026-12-13T21:42Z), conservative ~40.7h (→~2026-12-14T12:31Z);
-in-flight 2.54h>median = variance — ALIVE+advancing = never
-kill/retune.)
+Stall check PASSES: newest chunk chunk00016 on cost_taker_funding_binance_um_2024
+advanced since the 20:03Z snapshot (chunk00015) — runner is advancing;
+next session MUST confirm a newer chunk. ETA (`eta_c25.sh` — re-run it,
+never guess): median ~25.9h (→~2026-12-13T21:42Z), conservative ~40.7h
+(→~2026-12-14T12:31Z); ALIVE+advancing = never kill/retune.)
 
 - **C24: PASS** — d15 consolidated verdict on disk. No action.
 - **C25: RUNNER ALIVE, recomputing sub-floor funding cells**
