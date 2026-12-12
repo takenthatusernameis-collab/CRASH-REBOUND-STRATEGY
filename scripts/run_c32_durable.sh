@@ -36,11 +36,19 @@ fi
 
 DIRECTION=""
 ARGS=()
-for a in "$@"; do
-  case "$a" in
-    --direction) DIRECTION="${2:-}"; shift 2 ;;
-    --direction=*) DIRECTION="${a#*=}"; shift ;;
-    *) ARGS+=("$a"); shift ;;
+# While-loop parser (status_c28.sh pattern). The old for-loop over "$@" leaked
+# the --direction value into ARGS (fixed 2026-12-12), so the campaign runner
+# received a stray positional and its strict argparse exited before any cell.
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --direction)
+      if [ $# -lt 2 ]; then
+        echo "[c32-launch] ERROR: --direction requires a value" >&2
+        exit 1
+      fi
+      DIRECTION="$2"; shift 2 ;;
+    --direction=*) DIRECTION="${1#*=}"; shift ;;
+    *) ARGS+=("$1"); shift ;;
   esac
 done
 
