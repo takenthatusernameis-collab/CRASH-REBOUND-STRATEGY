@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-12T16:45:11Z
+**Timestamp:** 2026-12-12T16:48:26Z
 **Priority (inferred from repo name `CRASH-REBOUND-STRATEGY`):** produce
 decision-grade evidence that the crash-rebound edge is real, or provably
 underpowered, on real OKX/Binance-UM/MEXC/Bitget data — not parameter
@@ -33,7 +33,7 @@ Never copy LIVE STATE numbers into prose elsewhere — re-probe instead.
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-12T16:45:11Z
+**Timestamp:** 2026-12-12T16:48:26Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 Do not explore or re-plan: the plan is pre-registered, the heavy C25
@@ -118,7 +118,7 @@ below also requires advancing the live branch.
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-12T16:45:11Z
+## LIVE STATE — single snapshot, re-derived 2026-12-12T16:48:26Z
 (probe 16:12Z NOT ALIVE/`RESUME_C25` → diagnosed #25 → stopped the
 relaunch, patched, quarantined 9 ckpts, relaunched 16:40Z; probe
 16:42Z ALIVE/PENDING/`NONE_RUNNER_ALIVE`; anchor EXACT 16/16 and gate
@@ -363,4 +363,4 @@ A session is complete only if ALL hold:
    `HANDOFF.md` is refreshed in place (replaced state, fresh UTC
    timestamp) so the controller commits it as `project_progress`.
 
-**END OF HANDOFF — 2026-12-12T16:45:11Z**
+**END OF HANDOFF — 2026-12-12T16:48:26Z**
