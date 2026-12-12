@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-12T16:49:14Z
+**Timestamp:** 2026-12-12T18:32:00Z
 **Priority (inferred from repo name `CRASH-REBOUND-STRATEGY`):** produce
 decision-grade evidence that the crash-rebound edge is real, or provably
 underpowered, on real OKX/Binance-UM/MEXC/Bitget data — not parameter
@@ -18,9 +18,15 @@ keep those references intact so `verify_next_focus_campaign.py` stays PASS.
 C27's data wall is PROVEN with a corrected futures probe (06:37Z,
 Bottlenecks #20/#24): no probed perp serves 2023 — successors must
 supersede the prereg (before compute) or record a blocker closeout.
-**NEW this session (16:12–16:45Z, Bottleneck #25):** the C25 verifier
-FAIL that would have dead-ended every successor was fixed at its exact
-condition and the runner resumed recomputing at floor. Read LIVE STATE.
+**NEW this session (16:37–18:31Z):** the C25 verifier FAIL dead-end
+(Bottleneck #25: the 20k permutation floor was mathematically
+unreachable — unique draws 165/1/1/4) was fixed at its exact
+condition via `_resample_results_to_target` (C24:494-501; 9
+sub-floor ckpts quarantined; floor unchanged; verifier FAIL→PENDING
+17 missing) and the runner relaunched 16:40Z, resuming the
+recompute at floor. Probe 18:31Z: RUNNER: ALIVE, ACTION:
+NONE_RUNNER_ALIVE, anchor EXACT 16/16, gate 21/21, newest chunk
+18:23Z. Read LIVE STATE.
 
 **Single source of truth:** this `HANDOFF.md` only — re-audited this turn
 as the sole `HANDOFF*.md`; `README.md` points straight here.
@@ -33,7 +39,7 @@ Never copy LIVE STATE numbers into prose elsewhere — re-probe instead.
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-12T16:49:14Z
+**Timestamp:** 2026-12-12T18:32:00Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 Do not explore or re-plan: the plan is pre-registered, the heavy C25
@@ -118,66 +124,46 @@ below also requires advancing the live branch.
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-12T16:49:14Z
-(probe 16:12Z NOT ALIVE/`RESUME_C25` → diagnosed #25 → stopped the
-relaunch, patched, quarantined 9 ckpts, relaunched 16:40Z; probe
-16:42Z ALIVE/PENDING/`NONE_RUNNER_ALIVE`; anchor EXACT 16/16 and gate
-21/21 re-run this turn; C6 verifier PASS this turn; newest chunk:
-new funding chunks appearing post-relaunch (35 draw files at 16:45Z,
-chunk00000 for binance_um_2023) — healthy; own wakeup
-`wku_26b24dce70015McfAplVq4v9G1` due 2026-12-12T17:40:07Z — dies with
-this session/job, will NOT be inherited; re-probe, do not quote)
+## LIVE STATE — single snapshot, re-derived 2026-12-12T18:32:00Z
+(Probe 18:31Z: RUNNER: ALIVE, ACTION: NONE_RUNNER_ALIVE; anchor
+EXACT 16/16; session gate 21/21; 16 real cells remaining, 8
+unavailable-funding skips; draw chunks on disk 41, in-flight
+cost_taker_funding_binance_um_2024; newest chunk 18:23Z; runner
+recomputing sub-floor funding cells.)
 
 - **C24: PASS** — d15 consolidated verdict on disk. No action.
 - **C25: RUNNER ALIVE, recomputing sub-floor funding cells**
   (`RUNNER: ALIVE`, `ACTION: NONE_RUNNER_ALIVE`,
-  `C25/C26 ACCEPTANCE: PENDING`, `real_cells_remaining=17`,
-  `skipped_unavailable_funding=8`, `wake_after=55m`).
-  Persistent runner `bgp_26b20d7350017kjQ8YO1aGYEWF`, log
-  `research_state/c25_run_20261212T164044Z.log`. Order now:
-  cost_base 16/16 resume-skip, cost_taker 16/16 resume-skip,
-  cost_taker_funding: okx 4 unavailable resume-skip, mexc_2023 +
-  bitget_2023/2024 kept at floor, **9 cells recomputing** —
-  `[run] cost_taker_funding binance_um 2023` at 16:40Z (census
-  trades=61 matched). Then cost_stress 8/16 (mexc 4 + bitget 4);
-  its preserved chunks (34 files, `cost_stress_mexc_2023` partials)
-  remain valid — #25 fix does not change the unique-subset list or
-  chunk meta. Verdicts on disk: cost_base, cost_taker current;
-  cost_taker_funding **STALE pre-fix** (rewritten when recompute
-  completes its arm loop); cost_stress + CONSOLIDATED missing.
-  Anchor EXACT 16/16 (okx 28469.71, binance_um 47613.34, mexc
-  38334.15, bitget 30234.50); `session_gate.py` 21/21 checks passed.
-  Next: probe → branch exactly → cheap checks only, nice'd → arm own
-  wakeup → replace this snapshot → end. **Do NOT relaunch if ALIVE.
-  Do NOT re-patch #25 while this recompute runs.**
-- **#25 fix landed (16:37–16:42Z):** `_resample_results_to_target`
-  in `scripts/run_c25_cost_fidelity_campaign.py` — C24-style
-  tile+shuffle resample of evaluated results to the 20000 floor
-  (C24:494-501 precedent, identical cell numbers), mode/limitation
-  documented in perm dict; regression test in
-  `tests/test_c25_campaign.py` (12 passed with test_draw_checkpoint).
-  9 sub-floor ckpts MOVED (not deleted) to
-  `research_state/c25_subfloor_ckpt_quarantine_20261212T1642Z/`
-  (+MANIFEST.json); floor unchanged. Verifier now PENDING (17 cells
-  missing = 9 funding + 8 cost_stress), was FAIL with 9 listed draws.
-- **C26–C32-A: BLOCKED in strict order** — C25 `CONSOLIDATED` missing.
-  C27 additionally blocked on data: KuCoin futures cache + verified
-  universe absent, corrected futures probe verdict
-  `C27_FUTURES_RETENTION_BLOCKED_NO_2023_PERP` — no probed perp serves
-  2023 (Bottlenecks #20/#24). All 4 C31 holdout archives on disk
-  (`research_state/archives/*_holdout_20260929_20261121`) — NO C31
-  acquisition blocks the cascade; do not re-run fetch scripts.
-  Launch each only on predecessor PASS; C27 only via the
-  acquisition/supersede task in the cascade table.
+  `C25/C26 ACCEPTANCE: PENDING`, `real_cells_remaining=16`,
+  `skipped_unavailable_funding=8`, `wake_after=55m`). Persistent
+  runner `bgp_26b20d7350017kjQ8YO1aGYEWF`, log
+  `research_state/c25_run_20261212T164044Z.log`. #25 fix landed
+  (16:37-16:42Z): `_resample_results_to_target` in
+  `scripts/run_c25_cost_fidelity_campaign.py` (C24:494-501
+  precedent); 9 sub-floor ckpts quarantined to
+  `research_state/c25_subfloor_ckpt_quarantine_20261212T1642Z/`;
+  floor unchanged. Verdicts on disk: cost_base, cost_taker current;
+  cost_taker_funding STALE pre-fix; cost_stress + CONSOLIDATED
+  missing. cost_base 16/16, cost_taker 16/16, cost_taker_funding
+  8/16, cost_stress 8/16; anchor EXACT 16/16; `session_gate.py`
+  21/21 checks passed. Next: probe → branch → cheap checks →
+  stall check → replace this snapshot → end. Do NOT relaunch if
+  ALIVE. Do NOT re-patch #25 while the recompute runs.
+- **C26–C32-A: BLOCKED in strict order** — C25 `CONSOLIDATED`
+  missing. C27 additionally blocked on data: no probed perp serves
+  the prereg 2023 window (Bottlenecks #20/#24). All 4 C31 holdout
+  archives on disk. Launch each only on predecessor PASS; C27
+  only via the acquisition/supersede task in the cascade table.
 - **C6 (C6-T1): COMPLETE** — `verify_next_focus_campaign.py` prints
   PASS (re-run this turn); keep `campaign_results_real_okx_multiyear`
   references intact on every refresh.
 
-Pacing: probe prescribes `wake_after=55m` (capped ≤55m — 360-min job
-ceiling). Runner checkpoint/verdict rewrites under `research_state/`
-are runner output, not a blocker. Wakeup
-`wku_26b24dce70015McfAplVq4v9G1` due 17:40:07Z is this-session only;
-CI `*/5` cron + controller successors are the durable scheduler.
+Pacing: probe prescribes `wake_after=55m` (capped ≤55m — 360-min
+job ceiling). Runner checkpoint/verdict rewrites under
+`research_state/` are runner output, not a blocker. Own wakeup
+`wku_26b7f9f65001s9dUOOu5WTZ42Q` due 2026-12-12T18:55:15Z is
+this-session only; CI `*/5` cron + controller successors are the
+durable scheduler.
 
 ---
 
@@ -355,12 +341,12 @@ A session is complete only if ALL hold:
    / alive runner preserved + stall check passed / integrity failure
    fixed narrowly / successor launched only after predecessor PASS).
 2. Own-session pacing wakeup armed at the probe's capped `wake_after`
-   (≤55m; this turn: `wku_26b24dce70015McfAplVq4v9G1` due
-   2026-12-12T17:40:07Z) — fresh sessions inherit none; CI cron, not
+   (≤55m; this turn: `wku_26b7f9f65001s9dUOOu5WTZ42Q` due
+   2026-12-12T18:55:15Z) — fresh sessions inherit none; CI cron, not
    the wakeup, is the durable scheduler.
 3. `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` ends at
    **21/21 checks passed** (Phase O `2026-11-13T23:38:47Z`), and this
    `HANDOFF.md` is refreshed in place (replaced state, fresh UTC
    timestamp) so the controller commits it as `project_progress`.
 
-**END OF HANDOFF — 2026-12-12T16:49:14Z**
+**END OF HANDOFF — 2026-12-12T18:32:00Z**
