@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-12T18:32:00Z
+**Timestamp:** 2026-12-12T19:02:23Z
 **Priority (inferred from repo name `CRASH-REBOUND-STRATEGY`):** produce
 decision-grade evidence that the crash-rebound edge is real, or provably
 underpowered, on real OKX/Binance-UM/MEXC/Bitget data — not parameter
@@ -18,15 +18,15 @@ keep those references intact so `verify_next_focus_campaign.py` stays PASS.
 C27's data wall is PROVEN with a corrected futures probe (06:37Z,
 Bottlenecks #20/#24): no probed perp serves 2023 — successors must
 supersede the prereg (before compute) or record a blocker closeout.
-**NEW this session (16:37–18:31Z):** the C25 verifier FAIL dead-end
+**NEW this session (16:37–18:51Z):** the C25 verifier FAIL dead-end
 (Bottleneck #25: the 20k permutation floor was mathematically
 unreachable — unique draws 165/1/1/4) was fixed at its exact
 condition via `_resample_results_to_target` (C24:494-501; 9
 sub-floor ckpts quarantined; floor unchanged; verifier FAIL→PENDING
 17 missing) and the runner relaunched 16:40Z, resuming the
-recompute at floor. Probe 18:31Z: RUNNER: ALIVE, ACTION:
+recompute at floor. Probe 19:02Z: RUNNER: ALIVE, ACTION:
 NONE_RUNNER_ALIVE, anchor EXACT 16/16, gate 21/21, newest chunk
-18:23Z. Read LIVE STATE.
+19:00Z (advanced from 18:39Z; stall check passes). Read LIVE STATE.
 
 **Single source of truth:** this `HANDOFF.md` only — re-audited this turn
 as the sole `HANDOFF*.md`; `README.md` points straight here.
@@ -38,7 +38,8 @@ Never copy LIVE STATE numbers into prose elsewhere — re-probe instead.
 
 ---
 
-## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION\n**Timestamp:** 2026-12-12T18:41:56Z
+## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
+**Timestamp:** 2026-12-12T19:02:23Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 Do not explore or re-plan: the plan is pre-registered, the heavy C25
@@ -123,12 +124,14 @@ below also requires advancing the live branch.
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-12T18:41:56Z
-(Probe 18:31Z: RUNNER: ALIVE, ACTION: NONE_RUNNER_ALIVE; anchor
+## LIVE STATE — single snapshot, re-derived 2026-12-12T19:02:23Z
+(Probe 19:02Z: RUNNER: ALIVE, ACTION: NONE_RUNNER_ALIVE; anchor
 EXACT 16/16; session gate 21/21; 16 real cells remaining, 8
-unavailable-funding skips; draw chunks on disk 42, in-flight
-cost_taker_funding_binance_um_2024; newest chunk 18:23Z; runner
-recomputing sub-floor funding cells.)
+unavailable-funding skips; draw chunks on disk 44, in-flight
+cost_taker_funding_binance_um_2024; newest chunk 19:00Z, advanced
+from 18:39Z — stall check passes, workers R in ps, log at
+`[run] cost_taker_funding binance_um 2024`; runner recomputing
+sub-floor funding cells.)
 
 - **C24: PASS** — d15 consolidated verdict on disk. No action.
 - **C25: RUNNER ALIVE, recomputing sub-floor funding cells**
@@ -159,10 +162,9 @@ recomputing sub-floor funding cells.)
 
 Pacing: probe prescribes `wake_after=55m` (capped ≤55m — 360-min
 job ceiling). Runner checkpoint/verdict rewrites under
-`research_state/` are runner output, not a blocker. Own wakeup
-`wku_26b7f9f65001s9dUOOu5WTZ42Q` due 2026-12-12T18:55:15Z is
-this-session only; CI `*/5` cron + controller successors are the
-durable scheduler.
+`research_state/` are runner output, not a blocker. No wakeup is
+inherited by a fresh session — arm your own (≤55m); CI `*/5` cron
++ controller successors are the durable scheduler. (Bottleneck #26.)
 
 ---
 
@@ -331,6 +333,15 @@ and `verify_campaign_evidence.py`.
     binance_um_2023 first. Floor NOT lowered; verifier untouched.
     **Never regress:** do not remove the resample, do not "simplify"
     back to bare C20 null, do not re-quarantine without a new FAIL list.
+26. **Stale session-local wakeup quoted + literal `\n` heading — REMOVED
+    2026-12-12T19:02:23Z:** this file quoted a predecessor's own-session
+    wakeup ID/due time in LIVE STATE and the Completion Contract —
+    fresh sessions inherit none, so the quote only wastes a re-check
+    and risks waiting on a dead wakeup. Both quotes deleted; rule is
+    now stated without any ID. The Initial Task Message heading also
+    carried a literal `\n` before its timestamp (same-line, hard to
+    scan/parse); split onto its own line. Never quote wakeup/cron IDs
+    from a predecessor snapshot; never put a literal `\n` in a heading.
 
 ---
 
@@ -340,12 +351,12 @@ A session is complete only if ALL hold:
    / alive runner preserved + stall check passed / integrity failure
    fixed narrowly / successor launched only after predecessor PASS).
 2. Own-session pacing wakeup armed at the probe's capped `wake_after`
-   (≤55m; this turn: `wku_26b7f9f65001s9dUOOu5WTZ42Q` due
-   2026-12-12T18:55:15Z) — fresh sessions inherit none; CI cron, not
-   the wakeup, is the durable scheduler.
+    (≤55m; fresh sessions inherit none — arm your own, never quote
+    a predecessor's); CI cron, not the wakeup, is the durable
+    scheduler. (Bottleneck #26.)
 3. `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` ends at
    **21/21 checks passed** (Phase O `2026-11-13T23:38:47Z`), and this
    `HANDOFF.md` is refreshed in place (replaced state, fresh UTC
    timestamp) so the controller commits it as `project_progress`.
 
-**END OF HANDOFF — 2026-12-12T18:41:56Z**
+**END OF HANDOFF — 2026-12-12T19:02:23Z**
