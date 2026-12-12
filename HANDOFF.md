@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-12T19:05:29Z
+**Timestamp:** 2026-12-12T19:22:04Z
 **Priority (inferred from repo name `CRASH-REBOUND-STRATEGY`):** produce
 decision-grade evidence that the crash-rebound edge is real, or provably
 underpowered, on real OKX/Binance-UM/MEXC/Bitget data — not parameter
@@ -18,15 +18,12 @@ keep those references intact so `verify_next_focus_campaign.py` stays PASS.
 C27's data wall is PROVEN with a corrected futures probe (06:37Z,
 Bottlenecks #20/#24): no probed perp serves 2023 — successors must
 supersede the prereg (before compute) or record a blocker closeout.
-**NEW this session (16:37–18:51Z):** the C25 verifier FAIL dead-end
-(Bottleneck #25: the 20k permutation floor was mathematically
-unreachable — unique draws 165/1/1/4) was fixed at its exact
-condition via `_resample_results_to_target` (C24:494-501; 9
-sub-floor ckpts quarantined; floor unchanged; verifier FAIL→PENDING
-17 missing) and the runner relaunched 16:40Z, resuming the
-recompute at floor. Probe 19:02Z: RUNNER: ALIVE, ACTION:
-NONE_RUNNER_ALIVE, anchor EXACT 16/16, gate 21/21, newest chunk
-19:00Z (advanced from 18:39Z; stall check passes). Read LIVE STATE.
+**NEW this session (16:37–19:14Z):** Bottleneck #25 (20k perm floor
+unreachable: unique draws 165/1/1/4) fixed at its exact condition via
+`_resample_results_to_target` (C24:494-501; 9 ckpts quarantined; floor
+unchanged; FAIL→PENDING) and runner relaunched 16:40Z. Probe 19:20Z:
+RUNNER: ALIVE, ACTION: NONE_RUNNER_ALIVE, anchor EXACT, gate 21/21.
+At entry also run `bash scripts/eta_c25.sh` (cheap) — see LIVE STATE.
 
 **Single source of truth:** this `HANDOFF.md` only — re-audited this turn
 as the sole `HANDOFF*.md`; `README.md` points straight here.
@@ -39,7 +36,7 @@ Never copy LIVE STATE numbers into prose elsewhere — re-probe instead.
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-12T19:05:29Z
+**Timestamp:** 2026-12-12T19:22:04Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 Do not explore or re-plan: the plan is pre-registered, the heavy C25
@@ -108,8 +105,10 @@ Fresh CI has no `.venv` (gitignored) — expected and self-healing:
 gate/anchor read `UNKNOWN (no venv)` in the probe, checkpoints still
 count, `scripts/run_c25_durable.sh` bootstraps via
 `scripts/bootstrap_env.sh`. For cheap checks bootstrap first
-(`bash scripts/bootstrap_env.sh`), then `bash scripts/check_c25_anchor.sh`
-and `nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/session_gate.py`.
+(`bash scripts/bootstrap_env.sh`), then `bash scripts/check_c25_anchor.sh`,
+`bash scripts/eta_c25.sh` (ETA/slow-cell check — never diagnose elapsed
+time from `ps` alone), and
+`nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/session_gate.py`.
 
 **Binding evidence / anti-avoidance:** done-gate is
 `scripts/session_gate.py` (required **21/21 checks passed**; Phase O
@@ -124,33 +123,35 @@ below also requires advancing the live branch.
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-12T19:05:29Z
-(Probe 19:05Z: RUNNER: ALIVE, ACTION: NONE_RUNNER_ALIVE; anchor
-EXACT 16/16; session gate 21/21; 16 real cells remaining, 8
-unavailable-funding skips; draw chunks on disk 44, in-flight
-cost_taker_funding_binance_um_2024; newest chunk 19:00Z, advanced
-from 18:39Z — stall check passes, workers R in ps, log at
-`[run] cost_taker_funding binance_um 2024`; runner recomputing
-sub-floor funding cells.)
+## LIVE STATE — single snapshot, re-derived 2026-12-12T19:22:04Z
+(Probe 19:20Z: RUNNER: ALIVE, ACTION: NONE_RUNNER_ALIVE; anchor
+EXACT 16/16; session gate 21/21; C6 verifier PASS re-run 19:12Z;
+16 real cells remaining, 8 unavailable-funding skips; 45 draw
+chunks on disk, in-flight cost_taker_funding_binance_um_2024.
+Stall check PASSES: chunk cadence ~10m (18:39/18:49/19:00/19:10Z),
+newest 19:10Z is <25m old — next session MUST confirm a chunk
+newer than 19:10Z. ETA (`eta_c25.sh` 19:09Z): ~1.62h/cell median,
+16 cells → ~26h (→~2026-12-13T21:02Z), conservative ~30h
+(→~2026-12-14T01:14Z); in-flight cell elapsed 1.88h > median is
+expected variance — ALIVE + advancing chunks = never kill/retune.)
 
 - **C24: PASS** — d15 consolidated verdict on disk. No action.
 - **C25: RUNNER ALIVE, recomputing sub-floor funding cells**
   (`RUNNER: ALIVE`, `ACTION: NONE_RUNNER_ALIVE`,
   `C25/C26 ACCEPTANCE: PENDING`, `real_cells_remaining=16`,
-  `skipped_unavailable_funding=8`, `wake_after=55m`). Persistent
-  runner `bgp_26b20d7350017kjQ8YO1aGYEWF`, log
-  `research_state/c25_run_20261212T164044Z.log`. #25 fix landed
-  (16:37-16:42Z): `_resample_results_to_target` in
-  `scripts/run_c25_cost_fidelity_campaign.py` (C24:494-501
-  precedent); 9 sub-floor ckpts quarantined to
-  `research_state/c25_subfloor_ckpt_quarantine_20261212T1642Z/`;
-  floor unchanged. Verdicts on disk: cost_base, cost_taker current;
-  cost_taker_funding STALE pre-fix; cost_stress + CONSOLIDATED
-  missing. cost_base 16/16, cost_taker 16/16, cost_taker_funding
-  8/16, cost_stress 8/16; anchor EXACT 16/16; `session_gate.py`
-  21/21 checks passed. Next: probe → branch → cheap checks →
-  stall check → replace this snapshot → end. Do NOT relaunch if
-  ALIVE. Do NOT re-patch #25 while the recompute runs.
+  `skipped_unavailable_funding=8`, `wake_after=55m`; ETA in snapshot
+  above — re-run `eta_c25.sh`, never guess). Persistent runner
+  `bgp_26b20d7350017kjQ8YO1aGYEWF`, log
+  `research_state/c25_run_20261212T164044Z.log`. #25 fix (16:37-16:42Z):
+  `_resample_results_to_target`; 9 ckpts quarantined to
+  `research_state/c25_subfloor_ckpt_quarantine_20261212T1642Z/`.
+  Verdicts: cost_base, cost_taker current; cost_taker_funding STALE
+  pre-fix (do not quote); cost_stress + CONSOLIDATED missing.
+  Cells: cost_base 16/16, cost_taker 16/16, cost_taker_funding
+  8/16, cost_stress 8/16; anchor EXACT 16/16; gate 21/21.
+  Next: probe → branch → cheap checks (anchor+eta+gate, nice'd) →
+  stall check → replace snapshot → end. Do NOT relaunch if ALIVE.
+  Do NOT re-patch #25 while the recompute runs.
 - **C26–C32-A: BLOCKED in strict order** — C25 `CONSOLIDATED`
   missing. C27 additionally blocked on data: no probed perp serves
   the prereg 2023 window (Bottlenecks #20/#24). All 4 C31 holdout
@@ -160,11 +161,10 @@ sub-floor funding cells.)
   PASS (re-run this turn); keep `campaign_results_real_okx_multiyear`
   references intact on every refresh.
 
-Pacing: probe prescribes `wake_after=55m` (capped ≤55m — 360-min
-job ceiling). Runner checkpoint/verdict rewrites under
-`research_state/` are runner output, not a blocker. No wakeup is
-inherited by a fresh session — arm your own (≤55m); CI `*/5` cron
-+ controller successors are the durable scheduler. (Bottleneck #26.)
+Pacing: `wake_after=55m` (≤55m cap, 360-min job ceiling). Runner
+rewrites under `research_state/` are output, not a blocker. No
+wakeup is inherited — arm your own; CI `*/5` cron + controller
+successors are the durable scheduler. (Bottleneck #26.)
 
 ---
 
@@ -182,10 +182,9 @@ The probe walks the whole cascade and emits exactly one ACTION:
    owns all 4 cores. This loop is the ONLY sanctioned shape while
    ALIVE; the heavy work IS the runner (see campaign table).
 3. **`FIX_C25_INTEGRITY` / `P0_STOP_ANCHOR_MISMATCH`**: stop compute,
-   read the verifier FAIL list, fix only the exact failing condition,
-   resume once. Never relax floors or edit the prereg. (#25 template:
-   FAIL list → C24 precedent for identical cells → narrow wrapper fix
-   + test → quarantine ONLY named ckpts → relaunch same-session.)
+   read the FAIL list, fix only the exact failing condition, resume
+   once; never relax floors/prereg. (#25 template: FAIL list → C24
+   precedent → narrow fix+test → quarantine ONLY named ckpts.)
 4. **Successor branches** (each only after predecessor PASS, launched
    same-session): `LAUNCH_C26`/`NONE_C26_RUNNER_ALIVE`, then
    `ACQUIRE_C27_KUCOIN_DATA_FIRST` (do the acquisition task below, do
@@ -303,8 +302,8 @@ and `verify_campaign_evidence.py`.
 21. **HANDOFF bloat/truncation — REMOVED 2026-12-12T06:10Z:** was
     40,374 bytes with 2,309-char lines, truncating the Initial Task
     Message. **Never append: replace LIVE STATE.**
-22. **History (collapsed):** 2026-12-12T01:56Z–06:51Z sessions inherited
-    the ALIVE runner repeatedly (anchor EXACT, gate 21/21, C6 PASS).
+22. **History (collapsed):** pre-07Z sessions repeatedly inherited the
+    ALIVE runner (anchor EXACT, gate 21/21, C6 PASS).
 23. **Stall-blindness — REMOVED:** stall rule in Initial Task Message
     (>25m no new chunk ⇒ investigate narrowly, never just re-refresh).
 24. **C27 futures probe FIXED+RUN (2026-12-12T06:37:57Z):** perp-correct
@@ -323,11 +322,10 @@ and `verify_campaign_evidence.py`.
     C21–C24 resample unique draws to target (C24:494-501) — C24 PASS
     shows identical cells as `resampled_to_20000_from_165_draws` etc.
     Fix (runner stopped first, chunks preserved): `_resample_results_*`
-    tile+shuffle of evaluated results in `_c25_permutation` (engine is
-    deterministic per subset ⇒ identical stats to C24's evaluate-dupes,
-    no redundant passes; unique-subset list/chunk meta unchanged ⇒
-    in-flight cost_stress chunks stay valid), perm mode/limitation
-    documents it, regression test added, 12 tests pass. 9 ckpts moved
+    tile+shuffle of evaluated results in `_c25_permutation` (deterministic
+    engine ⇒ identical stats to C24; chunk meta unchanged ⇒ in-flight
+    chunks stay valid), documented in perm mode, regression test added.
+    9 ckpts moved
     (not deleted) to `c25_subfloor_ckpt_quarantine_20261212T1642Z/`;
     verifier FAIL→PENDING (17 missing), runner ALIVE recomputing
     binance_um_2023 first. Floor NOT lowered; verifier untouched.
@@ -342,6 +340,13 @@ and `verify_campaign_evidence.py`.
     carried a literal `\n` before its timestamp (same-line, hard to
     scan/parse); split onto its own line. Never quote wakeup/cron IDs
     from a predecessor snapshot; never put a literal `\n` in a heading.
+27. **ETA-blindness / slow-cell panic — REMOVED 2026-12-12T19:14Z:**
+    `eta_c25.sh` existed but the handoff never cited it, so a fresh
+    session seeing one cell elapsed >median (1.88h vs 1.44h median
+    perm) could misread normal variance as a wedge and kill/retune.
+    Fix: ETA + chunk cadence now in LIVE STATE; entry cheap checks
+    mandate `eta_c25.sh`. The ONLY stall trigger remains >25m with
+    no new chunk (plus dead-runner ps check) — never elapsed time.
 
 ---
 
@@ -350,13 +355,11 @@ A session is complete only if ALL hold:
 1. Live branch advanced correctly (dead runner relaunched same-session
    / alive runner preserved + stall check passed / integrity failure
    fixed narrowly / successor launched only after predecessor PASS).
-2. Own-session pacing wakeup armed at the probe's capped `wake_after`
-    (≤55m; fresh sessions inherit none — arm your own, never quote
-    a predecessor's); CI cron, not the wakeup, is the durable
-    scheduler. (Bottleneck #26.)
+2. Own-session wakeup armed at capped `wake_after` (≤55m; inherit
+    none, quote none); CI cron, not the wakeup, is the scheduler. (#26.)
 3. `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` ends at
    **21/21 checks passed** (Phase O `2026-11-13T23:38:47Z`), and this
    `HANDOFF.md` is refreshed in place (replaced state, fresh UTC
    timestamp) so the controller commits it as `project_progress`.
 
-**END OF HANDOFF — 2026-12-12T19:05:29Z**
+**END OF HANDOFF — 2026-12-12T19:22:04Z**
