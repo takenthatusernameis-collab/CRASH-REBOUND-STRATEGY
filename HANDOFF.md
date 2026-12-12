@@ -1,113 +1,360 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-12T05:52:34Z
-**Priority (inferred from repo name `CRASH-REBOUND-STRATEGY`):** produce decision-grade evidence that the crash-rebound edge (21h RSI<20 crash buys at next open, +9%/50h exits, rebound shorts after +9% hedged with ETH — `research_state/strategy_spec.md`) is real, or provably underpowered, on real OKX/Binance-UM/MEXC/Bitget data — not parameter searches, not re-planning. The 283-day Hyperliquid full window is BLOCKED by public API retention (`scripts/probe_hyperliquid_blocker.py`, `verify_campaign_evidence.py` confirms `mode: blocked`). The only unblocked path is the pre-registered **C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A** cascade, culminating in **C6 (C6-T1 multi-year cross-venue campaign)** with artifacts `campaign_results_real_okx_multiyear.json`, `crash_event_census_real_okx_multiyear.json`, `multiyear_cross_venue_power.json`, `universe_okx_multiyear_verified.json`, and `research_state/archives/okx_1h_multiyear_20230101_20260928/SOURCE.json`. **Prior-turn fixes (running record 2026-12-12T01:56:00Z session; re-verified 2026-12-12T03:03:04Z):** two launch-path bugs that would have burned the C28 and post-C27 sessions are fixed in code (Bottlenecks 18–19), and a previously unrecorded wall is now on the record: **C27's KuCoin futures data does not reach the 2023 fold on any probed venue** (Bottleneck 20) — the C27 stage below is rewritten as the heavy acquisition/retention task it actually is. Explicit directions are NOT absent (the cascade is pre-registered and wired), so no new campaign is invented; the existing one is de-bottlenecked. **Prior turn (2026-12-12T02:42:39Z):** fresh-session probe re-ran — persistent C25 runner inherited ALIVE and advancing (chunk00008 at 02:39Z), anchor EXACT 16/16, gate 21/21, sole `HANDOFF*.md`, successor launchers `bash -n` clean, board sole `main`/zero messages with no wakeup/cron inherited — no code fix needed, no relaunch; the only remaining walls are genuine C25 compute (10 cells) plus the C27 retention decision (Bottlenecks 20, 23). This turn (2026-12-12T05:40:00Z, wakeup-fired): the 04:33Z session's own wakeup fired 05:28:44Z inside this job — ≤55m wakeups fire only while the job/VM lives, never a guarantee; entry probe `NONE_RUNNER_ALIVE`, runner advancing (chunk00030 at 05:30Z), anchor EXACT 16/16, gate 21/21, no relaunch.
+**Timestamp:** 2026-12-12T06:10:06Z
+**Priority (inferred from repo name `CRASH-REBOUND-STRATEGY`):** produce
+decision-grade evidence that the crash-rebound edge is real, or provably
+underpowered, on real OKX/Binance-UM/MEXC/Bitget data — not parameter
+searches, not re-planning (`research_state/strategy_spec.md`: 21h RSI<20
+crash buys at next open, +9%/50h exits, rebound shorts after +9% hedged
+with ETH).
+The 283-day Hyperliquid full window is BLOCKED by public API retention
+(`scripts/probe_hyperliquid_blocker.py`,
+`scripts/verify_campaign_evidence.py` confirms `mode: blocked`).
+The only unblocked path is the pre-registered cascade
+**C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A→C6**.
+Explicit directions are NOT absent (that cascade is pre-registered and
+wired), so no new campaign is invented; the existing one is binding.
+C6 (C6-T1, artifact `campaign_results_real_okx_multiyear`) is COMPLETE —
+keep those references intact so `verify_next_focus_campaign.py` stays PASS.
 
-**Single source of truth:** this `HANDOFF.md` only — re-audited this turn as the sole `HANDOFF*.md` on disk, `README.md` points straight here. `research_state/*snapshot*` files are campaign data artifacts, NOT competing handoffs. Never create another handoff/snapshot, never pointerize this file. **Refresh in place by REPLACING stale state — do not append.** Exactly one live-state snapshot exists below (the `LIVE STATE` section); never copy its numbers into prose elsewhere — re-probe instead.
+**Single source of truth:** this `HANDOFF.md` only — re-audited this turn
+as the sole `HANDOFF*.md`; `README.md` points straight here.
+`research_state/*snapshot*` files are data artifacts, NOT handoffs.
+Never create another handoff, never pointerize this file.
+**Refresh in place by REPLACING the LIVE STATE snapshot — never append
+per-turn logs** (see Bottleneck 21). Keep lines <140 chars, file <22KB.
+Never copy LIVE STATE numbers into prose elsewhere — re-probe instead.
 
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-12T05:52:34Z
+**Timestamp:** 2026-12-12T06:10:06Z
 
-You are the next agentic work session for **CRASH-REBOUND-STRATEGY**. Do not explore or re-plan: the plan is pre-registered and the heavy C25 battery is already wired. **Assume nothing from this file's snapshot survives except on-disk checkpoints/verdicts and (while the job lives) the persistent runner — probe first, every session.** Proven again every recent session (incl. this one — 05:46:55Z wakeup probe: no wakeup, no cron at entry, board sole `main`/zero messages, yet the persistent `run_c25_durable.sh` runner inherited ALIVE): inherited **no wakeup, no cron** (`cancel_wakeup list` / `cron_list` empty), board sole participant `main` with zero messages — while the persistent runner launched by the prior session inside this same job **did** survive the session boundary (`background_process list` shows it, `RUNNER: ALIVE` on entry probe; this split is now proven in both directions: persistent runners survive session turns within a job, nothing survives VM/job replacement). Wakeups/cron lists are session-local theatre; the durable scheduler is the CI `*/5 * * * *` cron in `.github/workflows/main.yml` (concurrency group `kilo-repository`, `cancel-in-progress: false`, 360-min job ceiling — any wakeup outlives the job that armed it, so never count on it firing; the probe caps pacing at ≤55m for this reason). Your single job: **branch on `next_c25_action.sh` and keep the C25→C32-A→C6 cascade moving in the SAME session** — if `RESUME_C25`, launch the durable runner immediately this session (it self-bootstraps `.venv` and resumes from checkpoints; never end a session with a dead runner and only a wakeup armed).
+You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
+Do not explore or re-plan: the plan is pre-registered and the heavy C25
+battery is already wired. **Assume nothing from this file's snapshot
+survives except on-disk checkpoints/verdicts and (while the job lives)
+the persistent runner — probe first, every session.**
+Proven repeatedly (incl. this session, 06:04:18Z entry: no wakeup, no
+cron, board sole `main`/zero messages, yet the persistent
+`run_c25_durable.sh` runner inherited ALIVE): *persistent background
+runners survive session turns while their job/VM lives; on-disk
+checkpoints/verdicts are the durable resume source; wakeups, cron lists,
+and in-memory state are not.* The durable scheduler is the CI
+`*/5 * * * *` cron in `.github/workflows/main.yml` (concurrency group
+`kilo-repository`, `cancel-in-progress: false`, 360-min job ceiling).
+Wakeup/cron lists are session-local: a fresh session inherits none —
+arm your own (≤55m), never quote one from this file.
+Your single job: **branch on `next_c25_action.sh` and keep the
+C25→C32-A→C6 cascade moving in the SAME session** — if `RESUME_C25`,
+launch the durable runner immediately this session (it self-bootstraps
+`.venv`, resumes from checkpoints; never end with a dead runner and
+only a wakeup armed).
 
-**Forbidden escapes — a session doing any of these HAS FAILED regardless of gate result:** re-planning/re-exploring instead of branching on `next_c25_action.sh`; launching C26–C32 before predecessor PASS; launching C27 before its KuCoin-data precondition below is met; lowering floors (20k bootstrap / 20k permutation / 2k placebo / 2k strata); SMOKE/synthetic/partial artifacts called evidence; **substituting KuCoin (or any) SPOT candles for the C27 USDT-perp prereg — the stage-0 probe's spot measurement is exactly the trap Bottleneck 20 documents**; silently shortening C27 folds or editing any prereg to force PASS (a superseding prereg built *before* compute, with published retention evidence, is the only legitimate prereg change); busy-wait `sleep` loops; relaunching/duplicating an ALIVE runner; a second handoff snapshot or pointerizing this file; stealing CPU from an ALIVE runner with heavy session work (while ALIVE, all session python must be `nice -n 19`, zero subagents — the entry probes enforce this internally, your own commands must too); editing runner code while it is ALIVE (exception: `next_c25_action.sh`/`status_c25.sh` are session-entry probes never imported by the runner); spending cascade sessions on the stale remote `fix/*20261030` branches (see §BOTTLENECKS); quoting a wakeup ID/due from this file as if it will greet you (it will not — arm your own, ≤55m); treating untracked runner checkpoint chunks in `git status` as a dirty-tree blocker to delete/stage (they are runner output; the controller checkpoints them); ending without (a) launch-if-dead done same-session, (b) a wakeup armed for your own session at the probe's capped `wake_after`, (c) `session_gate.py` at 21/21 checks passed, and (d) this file refreshed in place with a fresh UTC timestamp. `PENDING` is not done; `FAIL` is a hard stop. The C24 d15 fidelity anchor must remain exact.
+**Forbidden escapes — a session doing any of these HAS FAILED regardless
+of gate result:**
+- re-planning/re-exploring instead of branching on `next_c25_action.sh`
+- launching C26–C32 before predecessor PASS; launching C27 before its
+  KuCoin-data precondition below is met
+- lowering floors (20k bootstrap / 20k permutation / 2k placebo / 2k strata)
+- SMOKE/synthetic/partial artifacts called evidence
+- substituting KuCoin (or any) SPOT candles for the C27 USDT-perp prereg
+  (the Bottleneck-20 trap: the stage-0 probe measured spot, not futures)
+- silently shortening C27 folds or editing any prereg to force PASS
+  (a superseding prereg built *before* compute, with published
+  retention evidence, is the only legitimate prereg change)
+- busy-wait `sleep` loops; relaunching/duplicating an ALIVE runner
+- a second handoff snapshot, pointerizing this file, or appending
+  per-turn log entries instead of replacing LIVE STATE
+- stealing CPU from an ALIVE runner (while ALIVE, all session python
+  must be `nice -n 19`, zero subagents — the runner owns all 4 cores)
+- editing runner code while it is ALIVE (exception: the session-entry
+  probes `next_c25_action.sh`/`status_c25.sh`, never imported by runner)
+- spending cascade sessions on stale remote `fix/*20261030` branches
+- treating untracked runner checkpoint chunks in `git status` as a
+  dirty-tree blocker to delete/stage (runner output; controller
+  checkpoints it)
+- ending without (a) launch-if-dead done same-session, (b) own wakeup
+  armed at the probe's capped `wake_after`, (c) `session_gate.py` at
+  21/21 checks passed, (d) this file refreshed in place, fresh UTC.
+**Stall rule (anti-avoidance):** while ALIVE, verify the newest draw
+chunk mtime advanced since the previous snapshot (~8m/chunk). If no new
+chunk for >25m, do NOT just re-refresh: run `status_c25.sh`, check
+coordinator/worker ps+CPU; if runner dead → `RESUME_C25` path; if alive
+but wedged → fix only the exact wedged condition, never relax floors.
+`PENDING` is not done; `FAIL` is a hard stop. The C24 d15 fidelity
+anchor must remain exact (16/16).
 
 **Mandatory entry point — run before any other work:**
 ```bash
 cd /home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY
 bash scripts/next_c25_action.sh
 ```
-Fresh CI has no `.venv` (gitignored) — expected and self-healing: gate/anchor read `UNKNOWN (no venv)` in the probe, checkpoints still count, and `scripts/run_c25_durable.sh` bootstraps via `scripts/bootstrap_env.sh`. For the cheap checks, bootstrap first (`bash scripts/bootstrap_env.sh`), then `bash scripts/check_c25_anchor.sh` and `nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/session_gate.py`. Never a blocker, never a reason to idle.
+Fresh CI has no `.venv` (gitignored) — expected and self-healing:
+gate/anchor read `UNKNOWN (no venv)` in the probe, checkpoints still
+count, `scripts/run_c25_durable.sh` bootstraps via
+`scripts/bootstrap_env.sh`. For cheap checks bootstrap first
+(`bash scripts/bootstrap_env.sh`), then `bash scripts/check_c25_anchor.sh`
+and `nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/session_gate.py`.
 
-**Binding evidence / anti-avoidance:** done-gate is `scripts/session_gate.py` (required **21/21 checks passed**; Phase O timestamp `2026-11-13T23:38:47Z`); real-artifact verifier is `scripts/verify_campaign_evidence.py`; Hyperliquid blocker proof is `scripts/probe_hyperliquid_blocker.py`. Never relabel exploratory/partial/synthetic/underpowered artifacts as performance evidence. `session_gate.py` certifies only the Phase G–S chain — 21/21 checks passed alone is NOT campaign completion; the Completion Contract below also requires advancing the live branch.
+**Binding evidence / anti-avoidance:** done-gate is
+`scripts/session_gate.py` (required **21/21 checks passed**; Phase O
+timestamp `2026-11-13T23:38:47Z`); real-artifact verifier is
+`scripts/verify_campaign_evidence.py`; Hyperliquid blocker proof is
+`scripts/probe_hyperliquid_blocker.py`. Never relabel exploratory/
+partial/synthetic/underpowered artifacts as performance evidence.
+`session_gate.py` certifies only the Phase G–S chain — 21/21 checks
+passed alone is NOT campaign completion; the Completion Contract
+below also requires advancing the live branch.
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-12T05:52:34Z (wakeup-fired session, wakeup `wku_2689ce46e001moe0REQ0SMpjN9` fired 05:52:22Z; entry probe re-ran 05:52:25Z; cheap checks done — anchor EXACT 16/16, gate 21/21; own wakeup armed due 06:47:29Z; do not quote elsewhere)
-| Campaign | Status | Evidence / blocker | Next action |
-|---|---|---|---|
-| C24 | ✅ PASS | d15 consolidated verdict on disk | None |
-| **C25** | 🔁 **RUNNER ALIVE, inherited (wakeup-fired session 05:52Z; persistent runner `bgp_267df792f001CYZaWFPDemcdHm` through prior sessions in this job)** (entry probe 05:52:25Z: `RUNNER: ALIVE`, `ACTION: NONE_RUNNER_ALIVE`, `C25 ACCEPTANCE: PENDING`, `C26 ACCEPTANCE: PENDING`, `real_cells_remaining=10`, `skipped_unavailable_funding=8`, `draw_chunks_on_disk=70`, `in_flight=cost_taker_funding_bitget_2025`, `wake_after=55m`; in-flight chunks advancing ~8m/chunk — newest `...bitget_2025...chunk00032.json` at 05:45:30Z, prior chunk00031 at 05:37:48Z (chunk00024 was 04:43:52Z) — no stall, do not relaunch; worker pool respawned ~05:45Z on the chunk00032 sub-batch at 95–97% CPU (coordinator etime 4h16m — churn, not a restart) (flat `draw_chunks_on_disk=70` is the probe's cumulative count; mtimes are the progress signal); per-cell verdicts on disk: `cost_base`, `cost_taker`, `cost_taker_funding` (01:26Z) — `cost_stress` + `CONSOLIDATED` still missing (written only after all pending cells complete at floor); anchor `ANCHOR: OK` EXACT 16/16 (okx 28469.71, binance_um 47613.34, mexc 38334.15, bitget 30234.50 — re-verified this turn 05:48Z); `session_gate.py` 21/21 checks passed (re-run nice'd this turn 05:48Z)) | Next session: probe → branch exactly (see below) → cheap checks only (anchor + gate), nice'd → arm your own wakeup → refresh this file → end. **Do NOT relaunch if ALIVE.** |
-| C26–C32-A | 🚫 BLOCKED in strict order | C25 consolidated verdict missing (written only after all pending cells complete at floor); **C27 additionally blocked on data**: KuCoin futures cache + verified universe do not exist on disk, and 2026-12-12 retention probes show no probed venue serves the full 2023→2026 futures window (Bottleneck 20); all 4 C31 holdout archives already on disk under `research_state/archives/` (binance_um, bitget, mexc, okx `*_holdout_20260929_20261121` — re-verified) — NO C31 acquisition blocks the cascade, do not re-run fetch scripts | Launch each only on predecessor PASS; C27 only via the acquisition task in the cascade table |
-| **C6 (C6-T1)** | ✅ **COMPLETE** | All 7 C6 acceptance artifacts present (archive, cache, universe, census, power, campaign `cross_venue_real`) and `verify_next_focus_campaign.py` prints PASS; this file carries the required C6-T1 + `campaign_results_real_okx_multiyear` references | Keep references intact on every refresh so the C6 verifier stays PASS |
+## LIVE STATE — single snapshot, re-derived 2026-12-12T06:10:06Z
+(entry 06:04:18Z: no wakeup/cron inherited, board sole `main`/zero msgs;
+probe 06:05:27Z; anchor+gate re-run nice'd this turn; own wakeup
+`wku_268de8114001mv4T07LXbeFngP` due 2026-12-12T07:04:02Z — dies with
+this session/job, will NOT be inherited; re-probe, do not quote elsewhere)
 
-Pacing: probe prescribes `wake_after=55m` (capped ≤55m — see §BOTTLENECKS; slowness is genuine CPU-bound compute, not an idle/broken runner, and adding workers cannot exceed 4 cores and risks checkpoints). Armed **this session only**: wakeup `wku_268cf5c92001g6jr2lpJKEN4Gw` due **2026-12-12T06:47:29Z** — it dies with this session/job (360-min ceiling) and will NOT be inherited; the CI `*/5 * * * *` cron + controller successor sessions are the durable backstop that spawn the next probing session, not the wakeup. Runner checkpoint/verdict rewrites under `research_state/` are runner output, not a blocker — do not delete/edit.
+- **C24: PASS** — d15 consolidated verdict on disk. No action.
+- **C25: RUNNER ALIVE, inherited** (`RUNNER: ALIVE`,
+  `ACTION: NONE_RUNNER_ALIVE`, `C25/C26 ACCEPTANCE: PENDING`,
+  `real_cells_remaining=10`, `skipped_unavailable_funding=8`,
+  `draw_chunks_on_disk=70`, `wake_after=55m`).
+  Persistent runner `bgp_267df792f001CYZaWFPDemcdHm`, coordinator
+  pid 3099 (etime 4h39m at 06:10Z), 4 workers respawned ~06:08Z on
+  the chunk00035 sub-batch (~95% CPU — churn, not a restart).
+  In flight: `cost_taker_funding_bitget_2025`, chunk00035 at 06:08Z
+  (chunk00034 06:00Z, chunk00033 05:53Z — ~8m/chunk, no stall;
+  flat `draw_chunks_on_disk=70` is the probe's cumulative count,
+  mtimes are the progress signal).
+  Cells: `cost_base` 16/16, `cost_taker` 16/16,
+  `cost_taker_funding` 14/16, `cost_stress` 8/16.
+  Verdicts on disk: `cost_base`, `cost_taker`,
+  `cost_taker_funding` — `cost_stress` + `CONSOLIDATED` missing
+  (written only after all pending cells complete at floor; a
+  per-cell verdict does NOT mean that arm is complete without its
+  pending cells). Anchor EXACT 16/16 (okx 28469.71, binance_um
+  47613.34, mexc 38334.15, bitget 30234.50, re-verified 06:05Z);
+  `session_gate.py` 21/21 checks passed (re-run nice'd 06:05Z).
+  Next: probe → branch exactly → cheap checks only, nice'd → arm
+  own wakeup → replace this snapshot → end. **Do NOT relaunch if ALIVE.**
+- **C26–C32-A: BLOCKED in strict order** — C25 `CONSOLIDATED` missing.
+  C27 additionally blocked on data: KuCoin futures cache + verified
+  universe absent (re-verified this turn), and 2026-12-12 retention
+  probes show no probed venue serves the full 2023→2026 futures
+  window (Bottleneck 20). All 4 C31 holdout archives on disk
+  (`research_state/archives/*_holdout_20260929_20261121`) — NO C31
+  acquisition blocks the cascade; do not re-run fetch scripts.
+  Launch each only on predecessor PASS; C27 only via the
+  acquisition task in the cascade table.
+- **C6 (C6-T1): COMPLETE** — all 7 acceptance artifacts present
+  (archive, cache, universe, census, power, campaign
+  `cross_venue_real`); `verify_next_focus_campaign.py` prints PASS
+  (re-run nice'd this turn). Keep references intact on every refresh.
+
+Pacing: probe prescribes `wake_after=55m` (capped ≤55m — 360-min job
+ceiling; slowness is genuine CPU-bound compute, adding workers cannot
+exceed 4 cores and risks checkpoints). Runner checkpoint/verdict
+rewrites under `research_state/` are runner output, not a blocker.
 
 ---
 
 ## BRANCH EXACTLY ON `next_c25_action.sh`
-The probe now walks the whole cascade (Bottleneck 19) and emits exactly one ACTION. Branch on it, nothing else:
-1. **`RESUME_C25`** (runner NOT ALIVE — the expected branch whenever the job/VM was replaced): launch once same-session — `background_process start command="bash scripts/run_c25_durable.sh" persistent=true` — confirm `RUNNER: ALIVE` via `bash scripts/status_c25.sh`, then arm your own wakeup, refresh this file, end. The durable script bootstraps `.venv` if missing and resumes from draw checkpoints. Never end with the runner still dead.
-2. **`NONE_RUNNER_ALIVE`** (today's branch): cheap checks only (`check_c25_anchor.sh`, `session_gate.py` nice'd), arm wakeup at the probe's capped `wake_after` for your own session, refresh this file in place, end. No exploration, no subagents burning CPU, no heavy work — the runner owns all 4 cores. This cheap probe→verify→refresh→end loop is the ONLY sanctioned session shape while ALIVE; anything heavier is the inefficiency the §BOTTLENECKS CPU contracts forbid.
-3. **`FIX_C25_INTEGRITY` / `P0_STOP_ANCHOR_MISMATCH`**: stop compute, fix only the exact failing condition, resume once. Never relax floors or edit the prereg.
-4. **Successor branches** (each only after its predecessor PASS, launched same-session): `LAUNCH_C26`/`NONE_C26_RUNNER_ALIVE`, then `ACQUIRE_C27_KUCOIN_DATA_FIRST` (C27 data wall — do the acquisition task in the table, do NOT launch blind), `LAUNCH_C27`/`NONE_C27_RUNNER_ALIVE` (only once cache+universe exist), `LAUNCH_C28`…`LAUNCH_C32`/`NONE_C*_RUNNER_ALIVE`, `FIX_C*_INTEGRITY` on any FAIL (fix narrowly, never force PASS), finally `CASCADE_COMPLETE_REVERIFY` (re-run the three verifiers in its output, refresh this file, relaunch nothing).
+The probe walks the whole cascade and emits exactly one ACTION:
+1. **`RESUME_C25`** (runner NOT ALIVE — expected when job/VM replaced):
+   launch once same-session —
+   `background_process start command="bash scripts/run_c25_durable.sh" persistent=true`
+   — confirm `RUNNER: ALIVE` via `bash scripts/status_c25.sh`, arm
+   your own wakeup, replace LIVE STATE, end. Never end with runner dead.
+2. **`NONE_RUNNER_ALIVE`** (today's branch): cheap checks only
+   (`check_c25_anchor.sh`, `session_gate.py` nice'd), stall-rule chunk
+   check, arm wakeup at capped `wake_after`, replace LIVE STATE, end.
+   No exploration, no subagents, no heavy session work — the runner
+   owns all 4 cores. This loop is the ONLY sanctioned shape while
+   ALIVE; the heavy work IS the runner (see campaign table).
+3. **`FIX_C25_INTEGRITY` / `P0_STOP_ANCHOR_MISMATCH`**: stop compute,
+   fix only the exact failing condition, resume once. Never relax
+   floors or edit the prereg.
+4. **Successor branches** (each only after predecessor PASS, launched
+   same-session): `LAUNCH_C26`/`NONE_C26_RUNNER_ALIVE`, then
+   `ACQUIRE_C27_KUCOIN_DATA_FIRST` (do the acquisition task below, do
+   NOT launch blind), `LAUNCH_C27`/`NONE_C27_RUNNER_ALIVE` (only once
+   cache+universe exist), `LAUNCH_C28`…`LAUNCH_C32`/`NONE_C*_RUNNER_ALIVE`,
+   `FIX_C*_INTEGRITY` on any FAIL (fix narrowly, never force PASS),
+   finally `CASCADE_COMPLETE_REVERIFY` (re-run the three verifiers in
+   its output, refresh this file, relaunch nothing).
 
 ---
 
-## NEXT FOCUS CAMPAIGN — heavy work, non-optional (future agents cannot skip this)
-On each predecessor PASS, in the SAME session: launch the durable runner (persistent), wait via pacing wakeups / next cron-spawned sessions (never busy-wait), then run its verifier and require PASS before successor. If a runner is already alive, never duplicate it. A stage is NOT done on launch alone — it is done only when its verifier prints PASS on real artifacts at the 20k/20k/2k/2k floors, `session_gate.py` still reads 21/21 checks passed, and this file is refreshed in place in the same session. Ending a session with a stage merely launched and no wakeup armed is a FAILED session; ending with a dead runner unlaunched is equally FAILED.
+## NEXT FOCUS CAMPAIGN — heavy work, non-optional
+On each predecessor PASS, in the SAME session: launch the durable
+runner (persistent), wait via pacing wakeups / next cron-spawned
+sessions (never busy-wait), run its verifier, require PASS before
+successor. Never duplicate an alive runner. A stage is NOT done on
+launch alone — done only when its verifier prints PASS on real
+artifacts at the 20k/20k/2k/2k floors, `session_gate.py` still reads
+21/21 checks passed, and this file is refreshed in place same-session.
+Ending with a stage merely launched and no wakeup armed, or with a
+dead runner unlaunched, is a FAILED session.
 
 | # | Launch (persistent) | Then verify (must print PASS) |
 |---|---|---|
-| 1. C26 | `bash scripts/run_c26_durable.sh` | `PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py` |
-| 2. C27 | **DATA FIRST (see below) — only then** `bash scripts/run_c27_durable.sh` | `PYTHONPATH=. .venv/bin/python scripts/verify_c27_focus_campaign.py` |
-| 3. C28-A | `bash scripts/run_c28_durable.sh --direction c28-a` | `PYTHONPATH=. .venv/bin/python scripts/verify_c28_focus_campaign.py --direction c28-a` |
-| 4. C29-A | `bash scripts/run_c29_durable.sh --direction c29-a` | `PYTHONPATH=. .venv/bin/python scripts/verify_c29_focus_campaign.py --direction c29-a` |
-| 5. C30-A | `bash scripts/run_c30_durable.sh --direction c30-a` | `PYTHONPATH=. .venv/bin/python scripts/verify_c30_focus_campaign.py --direction c30-a` |
-| 6. C31-A | `bash scripts/run_c31_durable.sh --direction c31-a` | `PYTHONPATH=. .venv/bin/python scripts/verify_c31_focus_campaign.py --direction c31-a` |
-| 7. C32-A | `bash scripts/run_c32_durable.sh --direction c32-a` | `PYTHONPATH=. .venv/bin/python scripts/verify_c32_focus_campaign.py --direction c32-a` |
-| 8. C6 (C6-T1) | **NONE — artifacts complete, verifier PASS this turn** | `PYTHONPATH=. .venv/bin/python scripts/verify_next_focus_campaign.py` |
+| 1. C26 | `bash scripts/run_c26_durable.sh` | `verify_c26_focus_campaign.py` |
+| 2. C27 | **DATA FIRST (below), then** `bash scripts/run_c27_durable.sh` | `verify_c27_focus_campaign.py` |
+| 3. C28-A | `bash scripts/run_c28_durable.sh --direction c28-a` | `verify_c28_focus_campaign.py --direction c28-a` |
+| 4. C29-A | `bash scripts/run_c29_durable.sh --direction c29-a` | `verify_c29_focus_campaign.py --direction c29-a` |
+| 5. C30-A | `bash scripts/run_c30_durable.sh --direction c30-a` | `verify_c30_focus_campaign.py --direction c30-a` |
+| 6. C31-A | `bash scripts/run_c31_durable.sh --direction c31-a` | `verify_c31_focus_campaign.py --direction c31-a` |
+| 7. C32-A | `bash scripts/run_c32_durable.sh --direction c32-a` | `verify_c32_focus_campaign.py --direction c32-a` |
+| 8. C6 (C6-T1) | **NONE — artifacts complete, verifier PASS** | `verify_next_focus_campaign.py` |
 
-**C27 heavy acquisition task (the row-2 work — non-optional, do not launch blind):** `run_c27_campaign.py:load_kucoin_venue` SystemExits unless `research_state/cache/kucoin_1h_multiyear_20230101_20260928/` (with `candles/<SYM>.json` + `provenance.json`) and `research_state/universe_kucoin_multiyear_verified.json` exist; neither exists (re-verified 2026-12-12). Today's evidence (Bottleneck 20) says KuCoin **futures** 1h history starts ~2024-09, so the preregistered 2023 fold may be unattainable on any probed venue. The C27 session's heavy work, in order: (a) build a **futures-correct** retention probe (real perp symbols: KuCoin `XBTUSDTM`/`SOLUSDTM` via `api-futures.kucoin.com/api/v1/kline/query?granularity=60`, BingX `SOL-USDT`, Gate `SOL_USDT`, Bybit `SOLUSDT` — model it on `probe_c27_venue_acquisition.py` but measure earliest-served futures bar per venue, not spot depth), run it nice'd, and publish its timestamped JSON verdict under `research_state/`; (b) **if** a venue serves the full 2023-01-01→2026-09-28 window: build its fetcher modeled on `scripts/fetch_mexc_perp_archive.py` (normalized candle schema, `amount/close` volume convention, `analyze_coverage` provenance manifest), acquire the cache, derive the universe with `scripts/derive_verified_universe.py --require-complete-manifest`, supersede the C27 prereg's TBD venue **before any compute** (the prereg's `new_venue` was explicitly TBD-by-probe; there is no `build_c27_prereg.py`, so write the superseding prereg artifacts yourself and adapt the runner's venue constants to match — before launch, never after), then launch; (c) **if no venue serves 2023** (today's evidence points here): publish the retention-blocked verdict, do **not** substitute spot, do **not** trim folds silently — the legitimate exits are a superseding retention-feasible prereg (new artifacts, before compute) or a recorded C27 retention-blocker closeout that successors must not relitigate without new evidence.
-  Either way the probe's `ACQUIRE_C27_KUCOIN_DATA_FIRST` branch stays the gate until cache+universe are on disk.
+Full verifier paths: `PYTHONPATH=. .venv/bin/python scripts/<name>`.
 
-C28-A note: prior FAIL was zero-anchor (C27 venue_totals were zeros); re-running after a real C27 PASS is the fix — not a prereg edit. At every stage also re-run `session_gate.py` (21/21 checks passed) and `verify_campaign_evidence.py`; a stage is done only when its verifier prints PASS on real artifacts at the 20k/20k/2k/2k floors.
+**C27 heavy acquisition task (row-2 work — non-optional, never launch
+blind):** `run_c27_campaign.py:load_kucoin_venue` SystemExits unless
+`research_state/cache/kucoin_1h_multiyear_20230101_20260928/`
+(`candles/<SYM>.json` + `provenance.json`) and
+`research_state/universe_kucoin_multiyear_verified.json` exist;
+neither exists (re-verified 2026-12-12). Today's evidence
+(Bottleneck 20): KuCoin **futures** 1h starts ~2024-09, so the
+preregistered 2023 fold may be unattainable on any probed venue.
+The C27 session's heavy work, in order:
+(a) build a **futures-correct** retention probe (real perp symbols:
+KuCoin `XBTUSDTM`/`SOLUSDTM` via
+`api-futures.kucoin.com/api/v1/kline/query?granularity=60`, BingX
+`SOL-USDT`, Gate `SOL_USDT`, Bybit `SOLUSDT` — model on
+`probe_c27_venue_acquisition.py` but measure earliest-served futures
+bar per venue, not spot depth), run it nice'd, publish its
+timestamped JSON verdict under `research_state/`;
+(b) **if** a venue serves the full 2023-01-01→2026-09-28 window:
+build its fetcher modeled on `scripts/fetch_mexc_perp_archive.py`
+(normalized candle schema, `amount/close` volume, `analyze_coverage`
+provenance), acquire the cache, derive the universe with
+`scripts/derive_verified_universe.py --require-complete-manifest`,
+supersede the C27 prereg's TBD venue **before any compute** (the
+prereg's `new_venue` was explicitly TBD-by-probe; no
+`build_c27_prereg.py` exists, so write the superseding prereg
+artifacts yourself and adapt runner venue constants to match —
+before launch, never after), then launch;
+(c) **if no venue serves 2023** (today's evidence points here):
+publish the retention-blocked verdict, do **not** substitute spot,
+do **not** trim folds silently — legitimate exits are a superseding
+retention-feasible prereg (new artifacts, before compute) or a
+recorded C27 retention-blocker closeout successors must not
+relitigate without new evidence.
+Either way `ACQUIRE_C27_KUCOIN_DATA_FIRST` stays the gate until
+cache+universe are on disk.
+
+C28-A note: prior FAIL was zero-anchor (C27 venue_totals were zeros);
+re-running after a real C27 PASS is the fix — not a prereg edit.
+At every stage also re-run `session_gate.py` (21/21 checks passed)
+and `verify_campaign_evidence.py`.
 
 ---
 
-## BOTTLENECKS REMOVED
-1. **Handoff sprawl — re-audited clean:** `HANDOFF.md` is the only `HANDOFF*.md` on disk; `README.md` points straight here — no session may spend steps disambiguating authority again. `research_state/*snapshot*` data artifacts are not handoffs. Git history retains deleted stubs if ever needed.
-2. **"Runner + wakeup survive into the next session" — REMOVED, split by durability:** fresh sessions inherit **zero** wakeups/cron and an empty board, and no runner survives VM/job replacement — only on-disk checkpoints do. New rule, stated once here and in the Initial Task Message: *persistent background runner survives session turns while its job/VM lives; on-disk checkpoints/verdicts are the durable resume source; wakeups, cron lists, and in-memory session state are not — probe first, assume dead until proven alive, launch same-session on `RESUME_C25`, arm your own wakeup for your own session only.*
-3. **8h pacing vs 6h job ceiling — FIXED IN CODE (was prose-only):** the probe prescribed `wake_after=8h`/`4h`/`90m` under a 360-min CI job ceiling (355-min controller cutoff incl. 5-min checkpoint reserve), so wakeup-armed sessions routinely died before firing while successors burned a turn rediscovering this. `scripts/next_c25_action.sh` now caps pacing at ≤55m (tiers 55m/45m/30m) and the `NONE_RUNNER_ALIVE` branch states the real contract: END cleanly; the `*/5 * * * *` cron + controller successor is the durable scheduler; a same-session wakeup is a ≤55m courtesy, never the plan. Sessions must not end believing a wakeup guarantees a re-check.
-4. **Dead runner + missing `.venv` on fresh CI (removed earlier):** `run_c25_durable.sh` self-bootstraps via `bootstrap_env.sh` and resumes from `research_state/c25_draw_ckpts/*` (per-cell skip-if-exists at `--resume`). Resume is one documented probe branch, not a blocker.
-5. **Probe disagreement on in-flight cell — FIXED earlier, re-verified:** `status_c25.sh` and `next_c25_action.sh` agree on the in-flight cell (both newest-by-mtime). Do not revert either probe to alphabetical order. Both scripts are session-entry only, never imported by the runner.
-6. **Sub-floor checkpoints (fixed earlier, still being recomputed):** cells below the 20k permutation floor had checkpoints removed; runner recomputes them to floor. No floor relaxation, no forced PASS.
-7. **Multi-session CPU churn (removed by contract, re-audited):** board shows exactly one participant (`main`, zero messages) — no peer session is blocked or competing; this session spawned zero subagents and ran all session python `nice -n 19`. On `NONE_RUNNER_ALIVE`, sessions do only probe→anchor→gate→arm-own-wakeup→refresh→end. Heavy CPU belongs exclusively to the persistent runner; exploration/subagents/session compute while ALIVE steals cores 1:1 (4 workers on 4 cores) and burns the job budget with zero cascade progress.
-8. **C31 data (done, re-verified):** all four holdout archives present with real data (`research_state/archives/*_holdout_20260929_20261121`); no acquisition blocks C30/C31. Do not re-fetch.
-9. **No dangling wiring (re-audited):** `run_c25..c32_durable.sh`, `verify_c26..c32_focus_campaign.py`, `verify_next_focus_campaign.py`, `next_c25_action.sh`, `status_c25.sh`, `check_c25_anchor.sh`, `session_gate.py`, `bootstrap_env.sh`, `verify_campaign_evidence.py`, `probe_hyperliquid_blocker.py`, `runner_alive.sh` all exist on disk. Runner code audited for waste: per-cell census + chunked checkpointed draws under `--resume` are inherent to the preregistered battery — no safe speedup exists that does not risk the runner, so none was attempted.
-10. **Stale remote branches de-bottlenecked by classification (re-verified via `git branch -a`):** `origin/fix/campaign-fixture-provenance-20261030` (PR #1, MERGED 2026-10-30, not an ancestor of `main`) and `origin/fix/campaign-integrity-and-exposure-accounting-20261030` (no PR) are six-week-old side branches, NOT blocked sessions and NOT on the C25→C32-A critical path. Removed as a bottleneck by forbidding cascade sessions from merging/re-litigating them (see Forbidden escapes); revisit only after C32-A closeout, if ever. No branch was deleted or merged — that decision is explicitly deferred, not forgotten. (Do not delete remote branches from a cascade session: the repository token cannot authorize remote-branch deletion side effects and it is off the critical path.)
-11. **Duplicate-runner risk (guarded):** `run_c25_durable.sh` refuses a second runner via `scripts/runner_alive.sh`; the probe's `NONE_RUNNER_ALIVE` branch forbids relaunch. Confirmed exactly one persistent runner (see LIVE STATE).
-12. **Sequential-session churn within one workflow run (named):** the CI controller starts successor sessions back-to-back while the runner computes, so a successor that re-explores, re-plans, or runs heavy session python is pure waste — it cannot speed a 4-core-saturated runner and it steals its cores. Removed by the branch-2 contract above: while ALIVE the sanctioned session is probe→cheap checks→own wakeup→refresh-in-place→end, nothing more. Do not invent a new plan to fill the session.
-13. **Dirty-tree false blocker — REMOVED earlier, re-confirmed:** `git status` at probe time showed no dirty tracked files; any untracked draw-chunk checkpoints are runner output. Successors must not burn a turn treating runner output as corruption, deleting it, or staging it by hand — it is the checkpoint stream the resume path depends on, and the controller checkpoints it. Added to Forbidden escapes above.
-14. **Entry-probe CPU theft — FIXED IN CODE (prior turn, re-verified):** `next_c25_action.sh` used to run the *entire* `status_c25.sh` (one Python heredoc per existing checkpoint, ~54 process starts, plus a full verifier pass — all at normal priority on 4 saturated cores) and keep only its first `RUNNER:` line, then re-run both gate verifiers and the anchor at normal priority. Fixed in the two session-entry probes only (never imported by the runner; `bash -n` clean, runner code untouched): liveness now comes from sourcing `runner_alive.sh` directly (pure ps/awk, no Python); `status_c25.sh` collapses its per-cell heredocs into one `nice -n 19` Python pass; both probes' verifier/anchor calls are `nice -n 19`.
-15. **Worker oversubscription suspected from load > cores — AUDITED, NOT PRESENT:** load average exceeded core count, prompting a check before anyone "fixes" jobs/threads. Prior audit showed each worker single-threaded under the single coordinator — there is no BLAS/nested-pool thread thrash to remove, and `--jobs 4` on 4 cores is correct. Do not retune worker count or thread env mid-run; a launch-script `OMP_NUM_THREADS=1` guard is at most a C26-launch-time hardening, never a reason to touch the live C25 runner.
-16. **Stale-snapshot trap — REMOVED by contract:** a snapshot inside this file is evidence only of its own probe minute — the entry probe, not this file, decides the branch. Never end a session asserting ALIVE without a same-session re-probe proving it.
-17. **"No data acquisition blocks the cascade" — CORRECTED this turn:** true for C31 holdouts (Bottleneck 8), false for C27 (Bottleneck 20). The cascade table now carries the C27 acquisition task explicitly so no successor discovers the wall by launching into a `SystemExit`.
-18. **C28–C32 launchers would have died on launch — FIXED IN CODE this turn (2026-12-12):** `run_c28_durable.sh`…`run_c32_durable.sh` parsed `--direction` with a `for a in "$@"` loop that leaked the direction value into the passthrough `ARGS`, so the canonical launch (`--direction c28-a`) exec'd the campaign with a stray positional `c28-a` and its strict `argparse.parse_args` exited before any cell ran (reproduced in a shell simulation: old parser → `ARGS=[c28-a]`; all five campaign scripts use strict `parse_args`). The future session reaching C28 would have burned turns relaunching a corpse. Fixed by replacing the loop with the while-loop parser already used correctly by `status_c28.sh` (plus a missing-value guard) in all five wrappers — launchers only, never imported by the live C25 runner. Verified: `bash -n` clean on all five; no-args and bare-`--direction` invocations exit 1 with the intended error before any exec; extracted-parser harness: `--direction c28-a` → `DIRECTION=c28-a ARGS=[]`, `--direction=c28-a --smoke` → `ARGS=[--smoke]`, leading-extra-arg case also correct.
-19. **Entry probe dead-ended after C26 — FIXED IN CODE this turn (2026-12-12):** `next_c25_action.sh` emitted `PROBE_AND_LAUNCH_C27` whenever C25+C26 PASSed — forever, even after C27 PASS — and had no C28+ branch at all, so post-C27 successors fell through to a bogus `RESUME_C25`. Replaced with a lazy successor cascade: each stage's gate is computed (nice'd) only after all predecessors PASS, `FIX_C*_INTEGRITY` on FAIL, `LAUNCH_C*`/`NONE_C*_RUNNER_ALIVE` otherwise, `CASCADE_COMPLETE_REVERIFY` after C32-A PASS; header comment records the fix (point 5). Verified: `bash -n` clean; live probe output byte-identical in behavior (`NONE_RUNNER_ALIVE`, same progress line); 7 sandbox scenarios (extracted function+case with stubbed gates/runner) all emit the correct ACTION, including `LAUNCH_C32` and `CASCADE_COMPLETE_REVERIFY`.
-20. **C27 KuCoin futures retention wall — DISCOVERED this turn, de-bottlenecked by procedure (2026-12-12, light nice'd probes, runner untouched):** the stage-0 probe artifact (`c27_venue_acquisition_probe_20261119T215721Z.json`, verdict `ACQUISITION_VIABLE_KUCOIN_MULTIYEAR`) measured KuCoin **spot** candles (`SOL-USDT` via `api.kucoin.com/api/v1/market/candles`), not futures — it never established perp depth. Live re-probes today: KuCoin futures (`api-futures.kucoin.com/api/v1/kline/query?granularity=60`, max 200 bars/call) return **0 bars for 2023-06, 2024-01 and 2024-06 on XBTUSDTM/ETHUSDTM/SOLUSDTM, data from ~2024-09**; BingX swap klines return 0 for 2023-06/2023-12/2024-01/2024-03 (data by 2024-06); Gate.io futures rejects 2023 windows (`Maximum 10000 points recently are allowed`); Bybit (and bytick) return geo-block 403/non-JSON from this runner; HTX hbdm klines error on every parameter shape tried. And the disk state matches the wall: no KuCoin cache dir, no `universe_kucoin_multiyear_verified.json`, no kucoin fetcher script exists (C22/C23 each built one for MEXC/Bitget; C27 never built its own). So a blind `run_c27_durable.sh` launch at C26 PASS would `SystemExit` instantly — and a spot-filled cache would silently violate the USDT-perp prereg. Removed as a *surprise* bottleneck by: the probe's new `ACQUIRE_C27_KUCOIN_DATA_FIRST` branch (Bottleneck 19), the rewritten C27 cascade row, and Forbidden-escapes entries banning spot substitution and silent fold trims. What remains is genuine, unavoidable heavy work for the C27 session (futures-correct retention probe → acquire-or-supersede decision), specified in the cascade table.
-21. **Prior turn (2026-12-12T02:29:50Z, wakeup-fired):** the prior session's own wakeup (due 02:28:01Z) fired inside this same job — further proof a wakeup can fire only if its job/VM/session chain lives that long, never a guarantee to quote. Entry probe → `NONE_RUNNER_ALIVE` with in-flight chunks still advancing (newest chunk 02:24Z; 4 workers ~95% CPU) — the unchanged `draw_chunks_on_disk=70` total is the probe's cumulative count, and chunk mtimes are the intra-cell progress signal; do not misread a flat total for a stall while mtimes advance. Cheap checks only (anchor EXACT 16/16, `session_gate.py` 21/21, nice'd, zero subagents, runner untouched); armed own wakeup due 03:26:11Z; refreshed this file in place.
-22. **Successor launch-path audit — CLEAN, no code fix needed (prior turn, 2026-12-12T02:29:50Z; spot re-verified this turn):** every remaining cascade entry point re-checked cheaply while the C25 runner owns all 4 cores (runner untouched): `bash -n` clean on `run_c25_durable.sh`, `run_c26_durable.sh`, `run_c27_durable.sh`, `run_c28_durable.sh`…`run_c32_durable.sh`, `next_c25_action.sh`, `status_c25.sh`, `status_c26.sh`…`status_c32.sh`, `bootstrap_env.sh` (all status scripts exist — the probe's `then: bash scripts/status_c*.sh` pointers resolve); `py_compile` clean on `verify_c26…c32_focus_campaign.py` + `session_gate.py`; C26/C27 launchers take no `--direction` argument so the Bottleneck-18 leak class cannot recur there, and C28–C32 keep the fixed while-loop parser. KuCoin cache dir + `universe_kucoin_multiyear_verified.json` re-verified absent (C27 wall unchanged). HANDOFF line 61 (the only >2000-char line, truncated by readers) wrapped. No blocked peer session exists (board sole participant, zero messages); the inefficiency successors must avoid is named in Bottlenecks 7/12 — while ALIVE, probe→cheap checks→own wakeup→refresh→end, nothing heavy.
-23. **This turn (2026-12-12T02:42:39Z, fresh session, no peer blockage):** board sole `main`/zero messages, entry wakeup/cron lists empty, persistent runner inherited ALIVE — again proving only the runner + on-disk checkpoints survive a session turn, nothing else (Bottleneck 2). Cheap audit only, runner untouched, zero subagents, all session python `nice -n 19`: `bash -n` clean on all 8 durable launchers + `next_c25_action.sh`/`status_c25.sh`/`bootstrap_env.sh`/`check_c25_anchor.sh`; sole `HANDOFF*.md` on disk; stale `origin/fix/*20261030` branches re-confirmed off-path (Bottleneck 10); C6 artifacts + references intact; KuCoin cache/universe still absent (C27 wall, Bottleneck 20); all 4 C31 holdout archives still present. Corrected LIVE STATE accounting: `cost_taker_funding` per-cell verdict exists (01:26Z) while its bitget 2025/2026YTD perm cells are still pending — verdict presence does NOT mean that arm is complete; only `CONSOLIDATED` at floor counts. Armed own wakeup `wku_268203b97001Zz312xp2jlL5FV` due 03:36:12Z. No inefficiency remains removable without stealing runner CPU; successors must not invent work — the heavy work IS the cascade table, executed on predecessor PASS.
-24. **Prior refresh (2026-12-12T02:53:56Z, wakeup-fired):** the 01:56Z session's own ≤55m wakeup fired inside this job (successor armed as `wku_2682be512001TBMkqkMkKYrXLi`, due 03:48:56Z) — the cap works as designed, and it still guarantees nothing across job death. Entry probe 02:51:33Z → `NONE_RUNNER_ALIVE`, runner inherited ALIVE (coordinator pid 3099 etime 1h21m; worker pool respawned ~02:48Z on the chunk00009 write at 96–97% CPU — sub-batch churn, not a restart; do not misread new worker PIDs as a relaunch). Cell progress unchanged (10 remaining; in-flight `cost_taker_funding_bitget_2025`; chunks advancing ~8m/chunk: chunk00009 02:47:55Z, chunk00008 02:39:56Z). Anchor EXACT 16/16, `session_gate.py` 21/21, C6 PASS — all nice'd, zero subagents, runner untouched. This file had already been refreshed by successor sessions at 02:29Z and 02:42Z and checkpoint-committed (`git status` clean at entry) — several sessions per job is the norm; each re-probes and refreshes in place, none quotes another's snapshot. No new bottleneck found: genuine compute plus the C27 retention decision (Bottleneck 20) remain the only walls.
-25. **Prior turn (2026-12-12T02:56:10Z) re-audit — CLEAN:** sole `HANDOFF*.md`, clean `git status`, board sole `main`/zero messages, no blocked peer session, zero subagents, all session python nice'd; no new code fix needed (probe branch `NONE_RUNNER_ALIVE` with inherited ALIVE runner); remaining walls are genuine C25 compute (10 cells) plus the C27 retention decision (Bottleneck 20).
-26. **Prior turn (2026-12-12T03:47:30Z, wakeup-fired):** the 02:42Z session's own wakeup fired 03:36:12Z inside this job (successor re-armed as `wku_26853fb6e001IQTkQGZ3XNI5Fh`, due 04:32:44Z) — the ≤55m cap works as designed and still guarantees nothing across job death. Entry probe 03:36:14Z → `NONE_RUNNER_ALIVE`, runner inherited ALIVE; chunks advancing ~7-8m/chunk (chunk00008 02:39Z → chunk00015 03:34Z) — flat `draw_chunks_on_disk=70` is not a stall. Anchor EXACT 16/16, `session_gate.py` 21/21, all nice'd, zero subagents, runner untouched, no relaunch. No new bottleneck: genuine C25 compute (10 cells) plus the C27 retention decision (Bottleneck 20) remain the only walls; successors branch on the probe, nothing else.
-27. **Prior turn (2026-12-12T03:54:40Z, wakeup-fired):** the 02:53:56Z session's own ≤55m wakeup (`wku_2682be512001TBMkqkMkKYrXLi`) fired 03:48:56Z inside this job; successor re-armed as `wku_268637404001pBcmQPheeSiHbK`, due 04:49:37Z. Entry probe 03:50:18Z → `NONE_RUNNER_ALIVE`, runner inherited ALIVE (coordinator pid 3099 etime 2h21m; worker pool respawned ~03:48Z on the chunk00017 sub-batch at 96–97% CPU — churn, not a restart). Cell progress unchanged (10 remaining; in-flight `cost_taker_funding_bitget_2025`; chunks advancing ~8m/chunk: chunk00017 03:49:58Z, chunk00016 03:42:18Z — eight chunks since chunk00009 at 02:47:55Z). Anchor EXACT 16/16, `session_gate.py` 21/21, C6 PASS — all nice'd, zero subagents, runner untouched, no relaunch. Successor sessions refreshed this file at 02:56Z and 03:38Z in between (checkpoint commits on `main`) — the multi-session-per-job cheap loop remains the norm and the only sanctioned session shape while ALIVE. No new bottleneck: genuine C25 compute (10 cells) plus the C27 retention decision (Bottleneck 20) remain the only walls.
-28. **Prior turn (2026-12-12T04:45:00Z, wakeup-fired):** the 03:38Z session's own wakeup `wku_26853fb6e001IQTkQGZ3XNI5Fh` fired 04:32:44Z inside this job; successor re-armed as `wku_268874058001LLh2CZgnSAk7JI`, due 05:28:44Z. Entry probe 04:33:25Z → `NONE_RUNNER_ALIVE`, runner inherited ALIVE; chunks advancing (chunk00015 03:34Z → chunk00022 04:28Z, ~7-8m/chunk; 10 cells still remaining, in-flight `cost_taker_funding_bitget_2025`). Anchor EXACT 16/16, `session_gate.py` 21/21 — all nice'd, zero subagents, runner untouched, no relaunch. Successor sessions refreshed this file at 03:38Z/04:01Z in between — the cheap probe loop remains the only sanctioned shape while ALIVE. No new bottleneck: genuine C25 compute plus the C27 retention decision (Bottleneck 20) remain the only walls.
-29. **Prior turn (2026-12-12T04:45:00Z, wakeup-armed):** entry probe 04:41:01Z → `NONE_RUNNER_ALIVE`, runner inherited ALIVE (bgp_267df792f001CYZaWFPDemcdHm); anchor EXACT 16/16, `session_gate.py` 21/21, no relaunch; own wakeup `wku_2688f34a8001Vf6DPkysFgKDiR` due 05:36:01Z. Successor sessions refreshed this file at 04:01Z in between — cheap probe→anchor→gate→own-wakeup→refresh→end remains the only sanctioned session shape while ALIVE. No new bottleneck: genuine C25 compute (10 cells) plus the C27 retention decision (Bottleneck 20) remain the only walls.
-30. **Prior turn (2026-12-12T05:40:00Z, wake-armed):** entry probe 05:36:40Z → `NONE_RUNNER_ALIVE`, runner inherited ALIVE (bgp_267df792f001CYZaWFPDemcdHm); anchor EXACT 16/16, `session_gate.py` 21/21, no relaunch; own wakeup `wku_268c2be0a00177waJaf14IQSKH` due 06:31:40Z.
-31. **Prior turn (2026-12-12T04:52:28Z, wakeup-fired):** the 03:54:40Z session's own ≤55m wakeup (`wku_268637404001pBcmQPheeSiHbK`) fired 04:49:37Z inside this job; successor re-armed as `wku_26897dca9001AM41IMbDRskXFt`, due 05:46:52Z. Entry probe 04:50:35Z → `NONE_RUNNER_ALIVE`, runner inherited ALIVE (coordinator pid 3099 etime 3h19m; worker pool respawned ~04:44Z on the chunk00024 sub-batch at 96–97% CPU — churn, not a restart). Cell progress unchanged (10 remaining; in-flight `cost_taker_funding_bitget_2025`; chunks advancing ~8m/chunk: chunk00024 04:43:52Z, chunk00023 04:36:11Z — seven chunks since chunk00017 at 03:49:58Z). Anchor EXACT 16/16, `session_gate.py` 21/21, C6 PASS — all nice'd, zero subagents, runner untouched, no relaunch. Successor sessions refreshed this file at 04:01Z and 04:45Z in between — the multi-session-per-job cheap loop remains the only sanctioned session shape while ALIVE. No new bottleneck: genuine C25 compute (10 cells) plus the C27 retention decision (Bottleneck 20) remain the only walls.
-
-32. **Prior turn (2026-12-12T05:40:00Z, wakeup-fired):** the 04:33Z session's own wakeup `wku_268874058001LLh2CZgnSAk7JI` fired 05:28:44Z inside this job; successor re-armed as `wku_268bcf78c0018seFhf2KRRvx0a`, due 06:27:24Z. Entry probe 05:29:49Z → `NONE_RUNNER_ALIVE`, runner inherited ALIVE; chunks advancing ~7-8m/chunk (chunk00022 04:28Z → chunk00030 05:30Z; 10 cells still remaining, in-flight `cost_taker_funding_bitget_2025`). Anchor EXACT 16/16, `session_gate.py` 21/21 — all nice'd, zero subagents, runner untouched, no relaunch. Successor sessions refreshed this file at 04:01Z/04:33Z/04:57Z in between — the cheap probe loop remains the only sanctioned shape while ALIVE. No new bottleneck: genuine C25 compute plus the C27 retention decision (Bottleneck 20) remain the only walls.
-33. **This turn (2026-12-12T05:49:44Z, wakeup-fired):** the 04:52:28Z session's own ≤55m wakeup (`wku_26897dca9001AM41IMbDRskXFt`) fired 05:46:52Z inside this job; successor re-armed as `wku_268cc1d44001OYESsFlLo4eH2D`, due 06:43:57Z. Entry probe 05:46:55Z → `NONE_RUNNER_ALIVE`, runner inherited ALIVE (coordinator pid 3099 etime 4h16m; worker pool respawned ~05:45Z on the chunk00032 sub-batch at 95–97% CPU — churn, not a restart). Cell progress unchanged (10 remaining; in-flight `cost_taker_funding_bitget_2025`; chunks advancing ~8m/chunk: chunk00032 05:45:30Z, chunk00031 05:37:48Z — eight chunks since chunk00024 at 04:43:52Z). Anchor EXACT 16/16, `session_gate.py` 21/21, C6 PASS — all nice'd, zero subagents, runner untouched, no relaunch. Also de-duplicated this section's numbering: three successor sessions each appended an item 30 (the 04:52Z item landed between two 05:40Z items) — renumbered in file order to 30/31/32, this item is 33. No new bottleneck: genuine C25 compute (10 cells) plus the C27 retention decision (Bottleneck 20) remain the only walls.
+## BOTTLENECKS REMOVED (condensed — replace, never append per-turn logs)
+1. **Handoff sprawl — clean:** sole `HANDOFF*.md`, README points here.
+2. **Survival split (proven both directions):** persistent runner +
+   on-disk checkpoints survive session turns within a job; nothing
+   survives VM/job replacement; wakeups/cron are session-local.
+   Rule: probe first, assume dead until proven alive, launch
+   same-session on `RESUME_C25`, arm own wakeup for own session only.
+3. **8h pacing vs 6h job ceiling — FIXED IN CODE:** probe caps at
+   ≤55m (55/45/30 tiers); CI `*/5` cron + controller successor is
+   the durable scheduler, wakeup is a ≤55m courtesy, never the plan.
+4. **Dead runner + missing `.venv` — fixed:** `run_c25_durable.sh`
+   self-bootstraps via `bootstrap_env.sh`, resumes from
+   `research_state/c25_draw_ckpts/*` (per-cell skip-if-exists).
+5. **Probe in-flight disagreement — fixed:** `status_c25.sh` and
+   `next_c25_action.sh` agree (newest-by-mtime). Entry probes only.
+6. **Sub-floor checkpoints:** below-20k-perm checkpoints removed;
+   runner recomputes to floor. No relaxation, no forced PASS.
+7. **Multi-session CPU churn — by contract:** while ALIVE, sessions do
+   probe→anchor→gate→stall-check→own wakeup→replace LIVE STATE→end.
+   Heavy CPU belongs exclusively to the runner (4 workers/4 cores);
+   session compute/subagents while ALIVE steal cores 1:1. Re-audited
+   this turn: board sole `main`, zero subagents, all python nice'd.
+8. **C31 data — done:** all 4 holdout archives present with real data.
+9. **Wiring — re-audited this turn:** `run_c25..c32_durable.sh`,
+   `verify_c26..c32_focus_campaign.py`, `verify_next_focus_campaign.py`,
+   `next_c25_action.sh`, `status_c25.sh`, `check_c25_anchor.sh`,
+   `session_gate.py`, `bootstrap_env.sh`, `verify_campaign_evidence.py`,
+   `probe_hyperliquid_blocker.py`, `runner_alive.sh` all exist;
+   `bash -n` clean on all launchers + probes this turn. Per-cell
+   census + chunked checkpointed draws are inherent to the prereg —
+   no safe speedup exists that does not risk the live runner.
+10. **Stale `origin/fix/*20261030` branches:** off the C25→C32-A path
+    (one PR #1 merged 2026-10-30, not an ancestor of `main`). Forbidden
+    in cascade sessions; revisit only after C32-A closeout, if ever.
+    Do not delete remote branches from a cascade session (off-path).
+11. **Duplicate-runner risk — guarded:** `run_c25_durable.sh` refuses
+    a second runner via `runner_alive.sh`; probe branch forbids relaunch.
+12. **Sequential-session churn within one run — named:** controller
+    starts successors back-to-back while runner computes; re-exploring
+    or heavy session python is pure waste. Sanctioned shape = #7.
+13. **Dirty-tree false blocker — removed:** untracked draw chunks are
+    runner output the resume path depends on; never delete/stage by hand.
+14. **Entry-probe CPU theft — FIXED IN CODE:** probes source
+    `runner_alive.sh` (pure ps/awk), one nice'd Python pass, all
+    verifier/anchor calls `nice -n 19`. Runner code untouched.
+15. **Oversubscription from load>cores — audited, NOT present:**
+    workers single-threaded under one coordinator; `--jobs 4` on
+    4 cores correct. Never retune mid-run.
+16. **Stale-snapshot trap — by contract:** snapshot = evidence of its
+    probe minute only; the entry probe decides the branch.
+17. **"No acquisition blocks cascade" — corrected:** false for C27 (#20).
+18. **C28–C32 launchers would die on launch — FIXED IN CODE
+    (2026-12-12):** `--direction` leak into passthrough ARGS made
+    strict `parse_args` exit before any cell. Fixed with the
+    while-loop parser (as in `status_c28.sh`) + missing-value guard
+    in all five wrappers; launchers only, live C25 runner untouched.
+19. **Entry probe dead-ended after C26 — FIXED IN CODE (2026-12-12):**
+    lazy successor cascade now emits `LAUNCH_C*`/`NONE_C*_RUNNER_ALIVE`
+    per stage, `FIX_C*_INTEGRITY` on FAIL, `CASCADE_COMPLETE_REVERIFY`
+    after C32-A PASS. Sandbox-verified (7 scenarios).
+20. **C27 KuCoin futures retention wall — de-bottlenecked by
+    procedure:** stage-0 probe (`c27_venue_acquisition_probe_…json`,
+    verdict `ACQUISITION_VIABLE_KUCOIN_MULTIYEAR`) measured KuCoin
+    **spot**, never perp depth. Live re-probes: KuCoin futures return
+    0 bars for 2023-06/2024-01/2024-06 on XBT/ETH/SOLUSDTM (data from
+    ~2024-09); BingX 0 until ~2024-06; Gate rejects 2023 windows;
+    Bybit geo-blocked 403 here; HTX errors on all shapes tried. Disk
+    matches: no KuCoin cache/universe/fetcher exists. Blind C27 launch
+    would SystemExit; spot-filled cache would violate perp prereg.
+    Removed as surprise by `ACQUIRE_C27_KUCOIN_DATA_FIRST` branch +
+    rewritten C27 row + forbidden escapes. Remaining work = the
+    futures-correct probe→acquire-or-supersede task in the table.
+21. **HANDOFF bloat/truncation — REMOVED THIS TURN (2026-12-12T06:10Z):**
+    file had grown to 40,374 bytes by appending 13 repetitive
+    per-turn wakeup entries (old #21–33) with lines up to 2,309 chars
+    that readers truncate — the Initial Task Message itself was being
+    cut off, taxing every successor. Full rewrite this turn:
+    substantive bottlenecks condensed above, per-turn history
+    collapsed to #22 (details remain in git history), lines <140
+    chars. **Never append again: replace LIVE STATE only.**
+22. **History (collapsed):** 2026-12-12T01:56Z–05:52Z sessions repeatedly
+    inherited the ALIVE runner, anchor EXACT 16/16, gate 21/21, chunks
+    advancing ~8m, C6 PASS; fixes #18/#19 landed then. No peer session
+    was ever blocked (board sole `main` throughout).
+23. **Stall-blindness — REMOVED this turn:** prior cheap-loop contract
+    could refresh forever without checking progress. Stall rule added
+    to Initial Task Message (>25m no new chunk ⇒ investigate via
+    `status_c25.sh`/ps, then resume-or-fix narrowly). This turn's
+    check: chunk00035 at 06:08Z, ~8m cadence — healthy, no action.
 
 ---
 
 ## COMPLETION CONTRACT
 A session is complete only if ALL hold:
-1. Live branch advanced correctly (dead runner relaunched same-session / alive runner preserved / integrity failure fixed narrowly / successor launched only after predecessor PASS).
-2. Own-session pacing wakeup armed at the probe's capped `wake_after` (≤55m; see LIVE STATE for this turn's arming) — a fresh session inherits none and must arm its own; the CI cron, not the wakeup, is the durable scheduler.
-3. `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` ends at **21/21 checks passed** (Phase O `2026-11-13T23:38:47Z`), and this `HANDOFF.md` is refreshed in place (replaced state, fresh UTC timestamp) so the controller commits it as `project_progress`.
+1. Live branch advanced correctly (dead runner relaunched same-session
+   / alive runner preserved + stall check passed / integrity failure
+   fixed narrowly / successor launched only after predecessor PASS).
+2. Own-session pacing wakeup armed at the probe's capped `wake_after`
+   (≤55m; this turn: `wku_268de8114001mv4T07LXbeFngP` due
+   2026-12-12T07:04:02Z) — fresh sessions inherit none; CI cron, not
+   the wakeup, is the durable scheduler.
+3. `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` ends at
+   **21/21 checks passed** (Phase O `2026-11-13T23:38:47Z`), and this
+   `HANDOFF.md` is refreshed in place (replaced state, fresh UTC
+   timestamp) so the controller commits it as `project_progress`.
 
-**END OF HANDOFF — 2026-12-12T05:52:34Z**
+**END OF HANDOFF — 2026-12-12T06:10:06Z**
