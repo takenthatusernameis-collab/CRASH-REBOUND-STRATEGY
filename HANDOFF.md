@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-12T19:22:04Z
+**Timestamp:** 2026-12-12T20:03:44Z
 **Priority (inferred from repo name `CRASH-REBOUND-STRATEGY`):** produce
 decision-grade evidence that the crash-rebound edge is real, or provably
 underpowered, on real OKX/Binance-UM/MEXC/Bitget data — not parameter
@@ -21,8 +21,10 @@ supersede the prereg (before compute) or record a blocker closeout.
 **NEW this session (16:37–19:14Z):** Bottleneck #25 (20k perm floor
 unreachable: unique draws 165/1/1/4) fixed at its exact condition via
 `_resample_results_to_target` (C24:494-501; 9 ckpts quarantined; floor
-unchanged; FAIL→PENDING) and runner relaunched 16:40Z. Probe 19:20Z:
-RUNNER: ALIVE, ACTION: NONE_RUNNER_ALIVE, anchor EXACT, gate 21/21.
+unchanged; FAIL→PENDING) and runner relaunched 16:40Z. Probe 20:03Z:
+RUNNER: ALIVE, ACTION: NONE_RUNNER_ALIVE, anchor EXACT 16/16,
+gate 21/21; 50 draw chunks on disk; 16 real cells remaining;
+8 unavailable-funding skips.
 At entry also run `bash scripts/eta_c25.sh` (cheap) — see LIVE STATE.
 
 **Single source of truth:** this `HANDOFF.md` only — re-audited this turn
@@ -36,7 +38,7 @@ Never copy LIVE STATE numbers into prose elsewhere — re-probe instead.
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-12T19:22:04Z
+**Timestamp:** 2026-12-12T20:03:44Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 Do not explore or re-plan: the plan is pre-registered, the heavy C25
@@ -55,6 +57,9 @@ Your single job: **branch on `next_c25_action.sh` and keep the
 C25→C32-A→C6 cascade moving in the SAME session** — if `RESUME_C25`,
 launch the durable runner immediately this session (it self-bootstraps
 `.venv`, resumes from checkpoints; never end with a dead runner).
+Current observed branch (probe 20:03Z): `NONE_RUNNER_ALIVE` with
+the runner ALIVE — follow branch 2 shape (cheap checks only, stall
+check, replace LIVE STATE, end).
 
 **Forbidden escapes — a session doing any of these HAS FAILED:**
 - re-planning/re-exploring instead of branching on `next_c25_action.sh`
@@ -123,17 +128,19 @@ below also requires advancing the live branch.
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-12T19:22:04Z
-(Probe 19:20Z: RUNNER: ALIVE, ACTION: NONE_RUNNER_ALIVE; anchor
-EXACT 16/16; session gate 21/21; C6 verifier PASS re-run 19:12Z;
-16 real cells remaining, 8 unavailable-funding skips; 45 draw
-chunks on disk, in-flight cost_taker_funding_binance_um_2024.
-Stall check PASSES: chunk cadence ~10m (18:39/18:49/19:00/19:10Z),
-newest 19:10Z is <25m old — next session MUST confirm a chunk
-newer than 19:10Z. ETA (`eta_c25.sh` 19:09Z): ~1.62h/cell median,
-16 cells → ~26h (→~2026-12-13T21:02Z), conservative ~30h
-(→~2026-12-14T01:14Z); in-flight cell elapsed 1.88h > median is
-expected variance — ALIVE + advancing chunks = never kill/retune.)
+## LIVE STATE — single snapshot, re-derived 2026-12-12T20:03:44Z
+(Probe 20:03Z: RUNNER: ALIVE, ACTION: NONE_RUNNER_ALIVE; anchor
+EXACT 16/16; session gate 21/21 nice'd; C6 verifier PASS
+(re-run 19:38Z); 16 real cells remaining, 8 unavailable-funding
+skips; 50 draw chunks on disk, in-flight
+cost_taker_funding_binance_um_2024.
+Stall check PASSES: ~10m cadence (19:51/20:02Z), newest
+chunk00015 20:02:10Z — newer than 19:51:46Z as required last
+snapshot; next session MUST confirm a newer chunk. ETA
+(`eta_c25.sh` 19:47Z, re-run it, never guess): median ~25.9h
+(→~2026-12-13T21:42Z), conservative ~40.7h (→~2026-12-14T12:31Z);
+in-flight 2.54h>median = variance — ALIVE+advancing = never
+kill/retune.)
 
 - **C24: PASS** — d15 consolidated verdict on disk. No action.
 - **C25: RUNNER ALIVE, recomputing sub-floor funding cells**
@@ -158,13 +165,13 @@ expected variance — ALIVE + advancing chunks = never kill/retune.)
   archives on disk. Launch each only on predecessor PASS; C27
   only via the acquisition/supersede task in the cascade table.
 - **C6 (C6-T1): COMPLETE** — `verify_next_focus_campaign.py` prints
-  PASS (re-run this turn); keep `campaign_results_real_okx_multiyear`
+  PASS (re-run 19:38Z); keep `campaign_results_real_okx_multiyear`
   references intact on every refresh.
 
 Pacing: `wake_after=55m` (≤55m cap, 360-min job ceiling). Runner
-rewrites under `research_state/` are output, not a blocker. No
-wakeup is inherited — arm your own; CI `*/5` cron + controller
-successors are the durable scheduler. (Bottleneck #26.)
+rewrites under `research_state/` are output, not a blocker. Own
+wakeup is session-local only — arm your own; CI `*/5` cron +
+controller successors are the durable scheduler. (Bottleneck #26.)
 
 ---
 
@@ -197,6 +204,9 @@ The probe walks the whole cascade and emits exactly one ACTION:
 ---
 
 ## NEXT FOCUS CAMPAIGN — heavy work, non-optional
+Live priority: finish the in-flight C25 recompute (16 real cells
+remaining), then the C26→C32-A cascade per the table. C27 stays
+data-gated (no probed perp serves the prereg 2023 window).
 On each predecessor PASS, in the SAME session: launch the durable
 runner (persistent), wait via pacing wakeups / next cron-spawned
 sessions (never busy-wait), run its verifier, require PASS before
@@ -362,4 +372,4 @@ A session is complete only if ALL hold:
    `HANDOFF.md` is refreshed in place (replaced state, fresh UTC
    timestamp) so the controller commits it as `project_progress`.
 
-**END OF HANDOFF — 2026-12-12T19:22:04Z**
+**END OF HANDOFF — 2026-12-12T20:03:44Z**
