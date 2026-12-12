@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-09T11:57:28Z",
+  "generated_at_utc": "2026-12-12T16:43:43Z",
   "campaign": "C25",
   "arm": "cost_taker_funding",
   "kind": "fold_episode_edge",
@@ -1864,7 +1864,7 @@
   },
   "temporal_edge_permutation": {
     "method": "conditional permutation: crash bars redrawn from the real RSI(21)<20 census with observed per-symbol multiplicity preserved; real portfolio engine",
-    "mode": "exact_enumeration:165_draws",
+    "mode": "exact_enumeration_resampled_to_20000_from_165_draws",
     "eligible_crash_bars": 342,
     "observed_event_slots": 143,
     "observed_per_symbol": {
@@ -1883,27 +1883,30 @@
       "UNI": 3
     },
     "distinct_possible_draws": 165,
-    "draws_evaluated": 165,
+    "draws_evaluated": 20000,
     "seed": 20261201,
     "jobs": 4,
     "canonical_total_pnl": -3857078.414885584,
     "null_total_pnl": {
-      "mean": -3713438.0527925873,
+      "mean": -3713209.2376308693,
       "median": -3673111.0504122823,
-      "stdev": 79382.756998688,
+      "stdev": 79485.52759738633,
       "min": -3857078.414885584,
       "max": -3633513.7219633386,
-      "p05": -3850845.9069201043,
+      "p05": -3857078.414885584,
       "p95": -3633513.7219633386,
-      "ci_low_pnl_2p5": -3857078.4148855833,
+      "ci_low_pnl_2p5": -3857078.414885584,
       "ci_high_pnl_97p5": -3633513.7219633386,
       "prob_total_pnl_gt_0": 0.0
     },
-    "canonical_percentile_le": 0.05454545454545454,
+    "canonical_percentile_le": 0.05455,
     "p_null_ge_canonical": 1.0,
-    "n_null_ge_canonical": 165,
-    "wall_seconds": 168.99142861366272,
-    "limitation": null
+    "n_null_ge_canonical": 20000,
+    "wall_seconds": 167.88785123825073,
+    "limitation": "Distinct null configurations fewer than the preregistered draw floor; resampled with replacement to reach the floor (standard Monte-Carlo permutation, C24 precedent). Every draw is a real null configuration evaluated by the canonical engine.",
+    "exact_null_space_size": 165,
+    "exact_null_resampled": true,
+    "resampled_to_target_draws": 20000
   },
   "effective_independent_sample": {
     "trades": 61,

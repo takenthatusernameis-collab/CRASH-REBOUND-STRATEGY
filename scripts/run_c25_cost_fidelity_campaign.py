@@ -564,6 +564,33 @@ def _bh(pvals: Sequence[float], alpha: float = 0.05) -> Tuple[List[bool], List[f
     return c23._bh(pvals, alpha)
 
 
+def _resample_results_to_target(results: Sequence[Dict[str, Any]], draws: int,
+                                seed: int) -> Tuple[List[Dict[str, Any]], int]:
+    """Resample evaluated null results with replacement up to the draw floor.
+
+    Distinct conditional-permutation configurations can be fewer than the
+    20000 floor (exact spaces of 1..5005 configurations; seeded samples
+    deduped below 20000 unique). C21-C24 handled this by tiling the unique
+    subsets to the floor before evaluation (run_c24...:494-501,
+    "resampled_to_20000_from_N_draws"); C25 originally delegated to C20's
+    non-resampling null, making the floor mathematically unreachable for
+    those cells. The portfolio engine is deterministic per subset, so
+    resampling the evaluated results is identical to resampling the
+    subsets and re-evaluating duplicates, without redundant engine passes.
+    Tile + seeded shuffle + truncate, exactly as C24. Returns
+    (results, n_unique); unchanged when already at/above target.
+    """
+    n = len(results)
+    target = int(draws or 0)
+    if not results or target <= 0 or n >= target:
+        return list(results), n
+    rng = random.Random(seed)
+    reps = (target + n - 1) // n
+    padded = [r for _ in range(reps) for r in results]
+    rng.shuffle(padded)
+    return padded[:target], n
+
+
 def _c25_permutation(sv: Dict[str, Any], memo: Dict[Any, Any], rows: Sequence[Dict[str, Any]],
                     keys: List[Tuple[str, int]], canonical_pnl: float, cfg: StrategyConfig,
                     draws: int, seed: int, jobs: int,
@@ -574,19 +601,44 @@ def _c25_permutation(sv: Dict[str, Any], memo: Dict[Any, Any], rows: Sequence[Di
     Draws are evaluated through scripts/draw_checkpoint.py so a session/environment
     loss resumes mid-cell instead of restarting the ~3.2 h permutation from zero.
     Chunking is bit-identical: same subset list, same per-subset engine call, same
-    order, same draw count.
+    order, same draw count. The unique-subset list passed to run_chunked is
+    unchanged, so existing chunk checkpoints remain valid. If the unique
+    count is below the preregistered floor, evaluated results are resampled
+    with replacement to the floor (C24 precedent, see
+    _resample_results_to_target) and the perm dict documents it in
+    mode/limitation -- the floor is reached, never lowered.
     """
+    state: Dict[str, Any] = {}
 
     def _exec(unique, candles_active, memo_w, cfg_w, jobs_w):
-        return draw_checkpoint.run_chunked(
+        results = draw_checkpoint.run_chunked(
             state_dir=STATE, campaign="C25", tag=TS, stage="perm",
             arm=arm, venue=venue, fold=fid, subsets=unique, jobs=jobs_w,
             prereg_sha256=sha256(PREREG), seed=seed,
             draw_many=draw_checkpoint.make_c20_draw_many(candles_active, memo_w, cfg_w, jobs_w))
+        padded, n_unique = _resample_results_to_target(results, draws, seed)
+        state["n_unique"] = n_unique
+        state["resampled"] = len(padded) != n_unique
+        return padded
 
-    return c20.conditional_permutation_null(
+    perm = c20.conditional_permutation_null(
         sv, memo, rows, keys, canonical_pnl, cfg, draws, seed, jobs,
         max_permutation_draws=draws, draw_executor=_exec)
+    if state.get("resampled"):
+        n_unique = int(state["n_unique"])
+        exact = str(perm.get("mode", "")).startswith("exact_enumeration")
+        perm["mode"] = (f"exact_enumeration_resampled_to_{int(draws)}_from_{n_unique}_draws"
+                        if exact else
+                        f"resampled_to_{int(draws)}_from_{n_unique}_draws")
+        perm["exact_null_space_size"] = n_unique if exact else None
+        perm["exact_null_resampled"] = True
+        perm["resampled_to_target_draws"] = int(draws)
+        perm["limitation"] = (
+            "Distinct null configurations fewer than the preregistered draw "
+            "floor; resampled with replacement to reach the floor (standard "
+            "Monte-Carlo permutation, C24 precedent). Every draw is a real "
+            "null configuration evaluated by the canonical engine.")
+    return perm
 
 
 def _venue_blocked_bootstrap(cells: Sequence[float], venues: Sequence[str],

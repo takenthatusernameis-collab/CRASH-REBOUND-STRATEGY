@@ -86,3 +86,23 @@ def test_c25_gate_reports_pending_when_no_cells(monkeypatch):
 def test_c25_no_smoke_artifacts():
     smokes = list(STATE.glob(f"c25_*_{TS}_SMOKE.json"))
     assert smokes == [], f"unexpected smoke artifacts: {smokes}"
+
+
+def test_c25_resample_results_to_target():
+    # C24 precedent: distinct null configs below the 20000 floor (exact
+    # spaces of 1..5005, deduped seeded samples) are resampled with
+    # replacement to the floor -- reached, never lowered.
+    from scripts.run_c25_cost_fidelity_campaign import _resample_results_to_target
+
+    results = [{"total_pnl": float(i)} for i in range(165)]
+    padded, n_unique = _resample_results_to_target(results, 20000, 20261201)
+    assert n_unique == 165 and len(padded) == 20000
+    assert {r["total_pnl"] for r in padded} == {float(i) for i in range(165)}
+
+    full = [{"total_pnl": float(i)} for i in range(20000)]
+    out, n_full = _resample_results_to_target(full, 20000, 7)
+    assert out == full and n_full == 20000
+
+    a, _ = _resample_results_to_target(results, 500, 42)
+    b, _ = _resample_results_to_target(results, 500, 42)
+    assert a == b and len(a) == 500  # deterministic for a fixed seed
