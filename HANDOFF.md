@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-12T20:36:47Z
+**Timestamp:** 2026-12-12T21:17:30Z
 **Priority (inferred from repo name):** decision-grade evidence that the
 crash-rebound edge (21h RSI<20 buys at next open, +9%/50h exits, rebound
 shorts after +9% hedged with ETH — `research_state/strategy_spec.md`) is
@@ -20,9 +20,9 @@ impossible on an unseen venue, #31 REOPENS unreachable (`per_venue_pos>=3`
 on one venue). Do not relitigate; execute the decision at the C26-PASS gate.
 Bottleneck #25 (20k perm floor unreachable: unique draws 165/1/1/4) stays
 fixed via `_resample_results_to_target` (C24:494-501; 9 ckpts quarantined;
-floor unchanged; FAIL→PENDING); runner relaunched 16:40Z. Probe 20:36Z:
+floor unchanged; FAIL→PENDING); runner relaunched 16:40Z. Probe 21:10Z:
 RUNNER: ALIVE, ACTION: NONE_RUNNER_ALIVE, anchor EXACT 16/16, gate 21/21;
-53 draw chunks on disk; 16 real cells remaining; 8 unavailable-funding
+57 draw chunks on disk; 16 real cells remaining; 8 unavailable-funding
 skips. At entry also run `bash scripts/eta_c25.sh`.
 
 **Single source of truth:** this `HANDOFF.md` only — re-audited this turn
@@ -36,7 +36,7 @@ Never copy LIVE STATE numbers into prose elsewhere — re-probe instead.
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-12T20:36:47Z
+**Timestamp:** 2026-12-12T21:17:30Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 Do not explore or re-plan: the plan is pre-registered, the heavy C25
@@ -56,7 +56,7 @@ Your single job: **branch on `next_c25_action.sh` and keep the
 C25→C32-A→C6 cascade moving in the SAME session** — if `RESUME_C25`,
 launch the durable runner immediately this session (it self-bootstraps
 `.venv`, resumes from checkpoints; never end with a dead runner).
-Current observed branch (probe 20:36Z): `NONE_RUNNER_ALIVE`, runner
+Current observed branch (probe 21:10Z): `NONE_RUNNER_ALIVE`, runner
 ALIVE — follow branch 2 shape (cheap checks, stall check, replace
 LIVE STATE, armed wakeup, end). The #29 drafting duty is DONE (decision
 artifact on disk); ALIVE sessions no longer owe parallel C27 drafting.
@@ -99,7 +99,7 @@ with stall check passed — the heavy work IS the runner.
   21/21 checks passed, (d) this file refreshed in place, fresh UTC.
 **Stall rule (anti-avoidance):** while ALIVE, verify the newest draw
 chunk mtime advanced since the previous snapshot (~10m/chunk observed;
-chunk00018 at 20:33Z this session). If no new chunk for >25m, do NOT
+chunk00021 at 21:04Z this session). If no new chunk for >25m, do NOT
 just re-refresh: run `status_c25.sh`, check coordinator/worker ps+CPU;
 if runner dead → `RESUME_C25` path; if alive but wedged → fix only the
 exact wedged condition, never relax floors. `PENDING` is not done;
@@ -135,17 +135,17 @@ below also requires advancing the live branch.
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-12T20:36:47Z
-(Probe 20:36Z: RUNNER: ALIVE, ACTION: NONE_RUNNER_ALIVE; anchor
+## LIVE STATE — single snapshot, re-derived 2026-12-12T21:17:30Z
+(Probe 21:10Z: RUNNER: ALIVE, ACTION: NONE_RUNNER_ALIVE; anchor
 EXACT 16/16; session gate 21/21 nice'd; C6 verifier PASS (re-run
-20:2xZ this session); 16 real cells remaining, 8 unavailable-funding
-skips; 53 draw chunks on disk, newest chunk00018 on
-cost_taker_funding_binance_um_2024 at 20:33Z. Stall PASSES: chunk00018
-advanced since 20:24Z snapshot's chunk00017 (20:22Z), ~11m cadence —
-advancing; next session MUST confirm a chunk newer than chunk00018.
-ETA (`eta_c25.sh` 20:36Z — re-run it, never guess): median ~25.9h
-(→~2026-12-13T22:29Z), conservative ~53.3h (→~2026-12-15T01:56Z);
-in-flight elapsed 3.33h > median is expected variance, never kill.)
+21:10Z this session); 16 real cells remaining, 8 unavailable-funding
+skips; 57 draw chunks on disk, newest chunk00021 on
+cost_taker_funding_binance_um_2024 at 21:04Z. Stall PASSES: chunk00021
+advanced since 20:33Z snapshot's chunk00018 (20:22Z), ~31m cadence —
+advancing; next session MUST confirm a chunk newer than chunk00021.
+ETA (`eta_c25.sh` 21:11Z — re-run it, never guess): median ~25.9h
+(→~2026-12-13T23:04Z), conservative ~62.5h (→~2026-12-15T11:41Z);
+in-flight elapsed 3.91h > median is expected variance, never kill.)
 
 - **C24: PASS** — d15 consolidated verdict on disk. No action.
 - **C25: RUNNER ALIVE, recomputing sub-floor funding cells**
@@ -381,4 +381,4 @@ A session is complete only if ALL hold:
    `HANDOFF.md` is refreshed in place (replaced state, fresh UTC
    timestamp, ≤22KB) so the controller commits it as `project_progress`.
 
-**END OF HANDOFF — 2026-12-12T20:36:47Z**
+**END OF HANDOFF — 2026-12-12T21:17:30Z**
