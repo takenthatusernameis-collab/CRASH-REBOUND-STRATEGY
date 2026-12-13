@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-13T22:14:15Z
+**Timestamp:** 2026-12-13T22:41:00Z
 **Priority (repo name):** decision-grade evidence the crash-rebound edge
 (21h RSI<20 buys at next open, +9%/50h exits, rebound shorts after +9%
 hedged with ETH — `research_state/strategy_spec.md`) is real or provably
@@ -30,7 +30,7 @@ elsewhere — re-probe. Entry probe decides; snapshot = probe minute only.
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-13T22:14:15Z
+**Timestamp:** 2026-12-13T22:41:00Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 Do not explore or re-plan: the plan is pre-registered, the C25 battery
@@ -47,9 +47,9 @@ cron in `.github/workflows/main.yml` (`kilo-repository`,
 `next_c25_action.sh`; keep C25→C32-A→C6 moving SAME session** — if
 `RESUME_C25`, launch the durable runner immediately (self-bootstraps
 `.venv`, resumes from checkpoints; never end with a dead runner).
-Current branch (probe 22:14Z): `NONE_RUNNER_ALIVE` — branch 2 shape
+Current branch (probe 22:31:59Z): `NONE_RUNNER_ALIVE` — branch 2 shape
 (cheap checks, stall verdict, replace LIVE STATE, armed wakeup, end).
-Latest probe (22:14Z): RUNNER: ALIVE (relaunched previous session
+Latest probe (22:31:59Z): RUNNER: ALIVE (relaunched previous session
 22:03Z after `RESUME_C25` on a fresh CI checkout); ANCHOR: OK (C24 d15
 EXACT 16/16); STALL: NOT_STALLED_WORKERS_BUSY (workers_busy=4); ACTION:
 NONE_RUNNER_ALIVE; C25 PENDING (15 real cells remaining).
@@ -120,16 +120,16 @@ relabel exploratory/partial/synthetic/underpowered as evidence.
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-13T22:14:15Z
-(Probes 22:13–22:14Z: entry `NONE_RUNNER_ALIVE` (RUNNER: ALIVE,
+## LIVE STATE — single snapshot, re-derived 2026-12-13T22:41:00Z
+(Probes 22:31–22:41Z: entry `NONE_RUNNER_ALIVE` (RUNNER: ALIVE,
 4 workers R); anchor OK (C24 d15 EXACT 16/16); gate 21/21 nice'd;
-C25 PENDING (15 cells); C6 PASS re-run 22:14Z. Stall verdict:
-`NOT_STALLED_WORKERS_BUSY`, workers_busy=4, newest perm
-chunk00013 cost_taker_funding/binance_um/2025 age=2m,
-last_ckpt_age=11m. Chunks=48 perm (placebo=0): leftover chunks are
+C25 PENDING (15 real cells remaining); C6 PASS re-run; stall
+verdict: `NOT_STALLED_WORKERS_BUSY`, workers_busy=4, newest perm
+chunk (cost_taker_funding/binance_um/2025) age=1m,
+last_ckpt_age=29m. Chunks=53 perm (placebo=0): leftover chunks are
 meta-guarded safe head-start — never delete. ETA (`eta_c25.sh`
-22:14Z — re-run, never guess): median 24.3h →~2026-12-14T22:30:01Z
-±30%; per-cell ~1.62h; in-flight elapsed 0.20h (#34: median binding,
+22:33:32Z — re-run, never guess): median 24.3h →~2026-12-14T22:49:17Z
+±30%; per-cell ~1.62h; in-flight elapsed 0.52h (#34: median binding,
 never a stall trigger). In-flight: cost_taker_funding/binance_um/2025
 (perm). Never kill on elapsed.)
 
@@ -149,7 +149,7 @@ never a stall trigger). In-flight: cost_taker_funding/binance_um/2025
   C27 also data+decision-gated (5 gates, Bottlenecks #29–#31). All 4
   C31 holdout archives on disk. Launch only on predecessor PASS.
 - **C6 (C6-T1): COMPLETE** — `verify_next_focus_campaign.py` PASS
-  (re-run 22:14Z); keep `campaign_results_real_okx_multiyear` intact.
+  (re-run); keep `campaign_results_real_okx_multiyear` intact.
 
 Pacing: `wake_after=55m` (≤55m cap, 360-min ceiling). Runner rewrites
 under `research_state/` are output, not a blocker. Arm your own
@@ -161,7 +161,7 @@ wakeup; CI `*/5` cron + successors are the durable scheduler.
 1. **`RESUME_C25`** (runner NOT ALIVE): launch once same-session —
    `background_process start command="bash scripts/run_c25_durable.sh" persistent=true`
    — confirm via `status_c25.sh`, arm wakeup, replace LIVE STATE, end.
-2. **`NONE_RUNNER_ALIVE`** (current, 22:14Z): cheap checks only
+2. **`NONE_RUNNER_ALIVE`** (current, probe 22:31:59Z): cheap checks only
    (anchor, eta, gate nice'd), stall check via `STALL:` verdict
    (#38: busy workers ⇒ proceed), wakeup, replace, end. No session
    compute/subagents — heavy work IS runner.
@@ -283,4 +283,4 @@ recreate a second handoff; gate `durable_handoff` enforces tokens.
    **21/21 checks passed** (Phase O `2026-11-13T23:38:47Z`) AND this
    file refreshed in place (fresh UTC, ≤22KB) for controller checkpoint.
 
-**END OF HANDOFF — 2026-12-13T22:14:15Z**
+**END OF HANDOFF — 2026-12-13T22:41:00Z**
