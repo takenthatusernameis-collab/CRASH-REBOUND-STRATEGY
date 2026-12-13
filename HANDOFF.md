@@ -1,42 +1,36 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-13T06:51:03Z
-**Priority (repo name):** decision-grade evidence that the
-crash-rebound edge (21h RSI<20 buys at next open, +9%/50h exits, rebound
-shorts after +9% hedged with ETH — `research_state/strategy_spec.md`) is
-real or provably underpowered on real OKX/Binance-UM/MEXC/Bitget data —
-not parameter searches, not re-planning. Hyperliquid 283d is BLOCKED by
-API retention (`probe_hyperliquid_blocker.py`; `verify_campaign_evidence.py`:
+**Timestamp:** 2026-12-13T07:12:00Z
+**Priority (repo name):** decision-grade evidence the crash-rebound edge
+(21h RSI<20 buys at next open, +9%/50h exits, rebound shorts after +9%
+hedged with ETH — `research_state/strategy_spec.md`) is real or provably
+underpowered on real OKX/Binance-UM/MEXC/Bitget data — not parameter
+searches, not re-planning. Hyperliquid 283d is BLOCKED by API retention
+(`probe_hyperliquid_blocker.py`; `verify_campaign_evidence.py`:
 `mode: blocked`). Only path: pre-registered cascade
 **C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A→C6** (directions NOT absent;
 no new campaign invented). C6 (C6-T1, `campaign_results_real_okx_multiyear`)
 COMPLETE — keep references intact for `verify_next_focus_campaign.py`.
-**This + prior sessions removed Bottlenecks #29–#32:** #29 C27 decision
-artifact (`c27_retention_decision_20261212T203544Z.{json,md}`): KuCoin/2023
-closed, conditional BingX successor (5 gates, zero compute yet); #30/#31
-anchor+REOPENS fixes specified in it. #32 (fresh-CI mtime collapse) below.
-Do not relitigate; execute at C26 PASS.
-Bottleneck #25 (20k perm floor unreachable) stays fixed via
-`_resample_results_to_target` (C24:494-501; 9 ckpts quarantined; floor
-unchanged; FAIL→PENDING). Entry 06:25Z (fresh CI, VM replaced):
-`RUNNER: NOT ALIVE`, `ACTION: RESUME_C25` → relaunched same-session
-06:31Z (`bgp_26e199031001Si3V3Clk944SeP`, log
-`c25_run_20261213T063139Z.log`); 06:32Z probe: ALIVE,
-`NONE_RUNNER_ALIVE`, anchor EXACT 16/16, gate 21/21, C6 PASS;
-61 draw chunks (60→61 in-session), 16 real cells remaining,
-8 unavailable-funding skips. At entry also run `bash scripts/eta_c25.sh`.
+**Bottlenecks #29–#32 stand; #33 removed this refresh** (HANDOFF regrew to
+22009B >22KB cap while LIVE STATE/ETA/baseline went stale: now trimmed +
+re-snapshotted below, never appended). C27 decision artifact:
+`c27_retention_decision_20261212T203544Z.{json,md}` (KuCoin/2023 closed,
+conditional BingX successor, 5 gates, zero compute yet). #25 fix intact
+(`_resample_results_to_target` C24-style; 9 ckpts quarantined; floor
+unchanged; FAIL→PENDING). Do not relitigate; execute at C26 PASS.
 
-**Single source of truth:** this `HANDOFF.md` only — re-audited this turn
-as the sole `HANDOFF*.md`; `README.md` points straight here.
-`research_state/*snapshot*` files are data artifacts, NOT handoffs.
-Never create another handoff, never pointerize this file.
-**Refresh in place by REPLACING the LIVE STATE snapshot — never append
-per-turn logs** (Bottleneck 21). Keep lines <140 chars, file <22KB.
-Never copy LIVE STATE numbers into prose elsewhere — re-probe instead.
+**Single source of truth:** this `HANDOFF.md` only — sole `HANDOFF*.md`;
+`README.md` points straight here. `research_state/*snapshot*` files are
+data artifacts, NOT handoffs. Never create another handoff, never
+pointerize this file. **Refresh in place by REPLACING the LIVE STATE
+snapshot — never append per-turn logs** (Bottleneck 21). Keep lines
+<140 chars, file <22KB. Never copy LIVE STATE numbers into prose
+elsewhere — re-probe instead. This turn re-audited: sole handoff, all
+cascade runners/verifiers present, `bash -n` clean, runner ALIVE.
 
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-13T06:51:03Z
+**Timestamp:** 2026-12-13T07:12:00Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 Do not explore or re-plan: the plan is pre-registered, the heavy C25
@@ -56,13 +50,13 @@ Your single job: **branch on `next_c25_action.sh` and keep the
 C25→C32-A→C6 cascade moving in the SAME session** — if `RESUME_C25`,
 launch the durable runner immediately this session (it self-bootstraps
 `.venv`, resumes from checkpoints; never end with a dead runner).
-Current observed branch (probe 06:32Z, after this session's RESUME
-relaunch): `NONE_RUNNER_ALIVE`, runner ALIVE — follow branch 2 shape
-(cheap checks, stall check, replace LIVE STATE, armed wakeup, end).
-The #29 drafting duty is DONE (decision artifact on disk); ALIVE
-sessions no longer owe parallel C27 drafting.
-Ending in minutes with only a refresh is now legitimate ONLY in branch 2
-with stall check passed — the heavy work IS the runner.
+Current observed branch (probe 07:04Z): `NONE_RUNNER_ALIVE`, runner
+ALIVE — follow branch 2 shape (cheap checks, stall check, replace LIVE
+STATE, armed wakeup, end). The #29 drafting duty is DONE; ALIVE sessions
+owe no parallel C27 drafting. Ending in minutes with only a refresh is
+legitimate ONLY in branch 2 with stall check passed — the heavy work
+IS the runner. No successor may be launched early, and no session may
+end on a plan/checklist instead of the probe verdict.
 
 **Forbidden escapes — a session doing any of these HAS FAILED:**
 - re-planning/re-exploring instead of branching on `next_c25_action.sh`
@@ -98,12 +92,11 @@ with stall check passed — the heavy work IS the runner.
   capped `wake_after`, (c) gate 21/21 checks passed, (d) refresh here
   in place, fresh UTC, ≤22KB.
 **Stall rule (anti-avoidance):** while ALIVE, verify a NEW draw chunk
-appeared since the previous snapshot — by chunk COUNT/id (06:51Z:
-61 chunks, newest `...chunk00026` on
-cost_taker_funding_binance_um_2024; next session MUST see >61 /
->chunk00026), NOT by mtime (#32: fresh-CI checkout collapses all
-mtimes to one instant). ~10m/chunk observed pre-replacement. If no
-new chunk for >25m of wall-clock within a live VM, do NOT just
+appeared since the previous snapshot — by chunk COUNT/id (07:12Z:
+63 chunks, newest `...chunk00028` on cost_taker_funding_binance_um_2024;
+next session MUST see >63 / >chunk00028), NOT by mtime (#32: fresh-CI
+checkout collapses all mtimes to one instant). ~8–25m/chunk observed.
+If no new chunk for >25m of wall-clock within a live VM, do NOT just
 re-refresh: run `status_c25.sh`, check coordinator/worker ps+CPU;
 if runner dead → `RESUME_C25` path; if alive but wedged → fix only
 the exact wedged condition, never relax floors. `PENDING` is not
@@ -128,9 +121,9 @@ time from `ps` alone), and
 `nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/session_gate.py`.
 
 **Binding evidence:** done-gate is `scripts/session_gate.py` (required
-**21/21**; Phase O `2026-11-13T23:38:47Z`); real-artifact verifier is
-`scripts/verify_campaign_evidence.py`; Hyperliquid blocker proof is
-`scripts/probe_hyperliquid_blocker.py`; C25 gate is
+**21/21 checks passed**; Phase O `2026-11-13T23:38:47Z`); real-artifact
+verifier is `scripts/verify_campaign_evidence.py`; Hyperliquid blocker
+proof is `scripts/probe_hyperliquid_blocker.py`; C25 gate is
 `scripts/verify_c25_focus_campaign.py`. Never relabel exploratory/
 partial/synthetic/underpowered artifacts as evidence. 21/21 alone is
 NOT campaign completion — the Completion Contract also requires
@@ -138,35 +131,34 @@ advancing the live branch.
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-13T06:51:03Z
-(Probes 06:25–06:32Z: entry `RESUME_C25` (fresh CI, runner NOT ALIVE)
-→ relaunched 06:31Z same-session → `NONE_RUNNER_ALIVE`, ALIVE;
-anchor EXACT 16/16; session gate 21/21 nice'd; C6 verifier PASS;
-C25 verifier PENDING (16 cells); 61 draw chunks, newest chunk00026
-on cost_taker_funding_binance_um_2024 (in-flight; 60→61 in-session).
-Stall baseline =
-chunk count 61/chunk00026 — mtimes all = checkout 06:21:58Z (#32),
-so next session MUST confirm >61 chunks. ETA (`eta_c25.sh` 06:28Z —
-re-run it, never guess): median ~25.9h (→~2026-12-14T08:21Z);
-conservative model runs later — never kill/retune on elapsed time;
-in-flight-elapsed from mtime is meaningless on fresh CI (#32).)
+## LIVE STATE — single snapshot, re-derived 2026-12-13T07:12:00Z
+(Probes 07:04–07:12Z: entry `NONE_RUNNER_ALIVE`, runner ALIVE
+(inherited persistent, same VM); anchor EXACT 16/16; session gate
+21/21 checks passed nice'd; C25 verifier PENDING (16 cells); C6
+verifier PASS. Stall baseline = 63 chunks / chunk00028 on
+cost_taker_funding_binance_um_2024 (61 at 06:51Z → 62 at 07:04Z →
+63 at 07:12Z: advancing, stall check PASSED). Mtimes are checkout
+times on fresh CI (#32) — count chunks, never mtimes. ETA
+(`eta_c25.sh` 07:04Z — re-run it, never guess): median ~25.9h
+(→~2026-12-14T08:57:43Z, ±30%); per-cell ~1.62h; in-flight cell
+cost_taker_funding/binance_um/2024. Never kill/retune on elapsed time.)
 
 - **C24: PASS** — d15 consolidated verdict on disk. No action.
-- **C25: RUNNER ALIVE (relaunched this session), recomputing
-  sub-floor funding cells** (`RUNNER: ALIVE`,
-  `ACTION: NONE_RUNNER_ALIVE`, `C25/C26 ACCEPTANCE: PENDING`,
-  `real_cells_remaining=16`, `skipped_unavailable_funding=8`,
-  `wake_after=55m`; ETA in snapshot above — re-run `eta_c25.sh`).
-  Persistent runner `bgp_26e199031001Si3V3Clk944SeP`, log
-  `research_state/c25_run_20261213T063139Z.log`; 4 workers ~97% CPU
-  at 06:31Z, resumed in-flight cell cost_taker_funding/binance_um/2024.
-  #25 fix (2026-12-12T16:37-16:42Z) intact; do NOT re-patch.
-  Verdicts: cost_base, cost_taker current; cost_taker_funding STALE
-  pre-fix (do not quote); cost_stress + CONSOLIDATED missing.
-  Cells: cost_base 16/16, cost_taker 16/16, cost_taker_funding
-  8/16, cost_stress 8/16; anchor EXACT 16/16; gate 21/21.
-  Next: probe → branch → cheap checks (anchor+eta+gate, nice'd) →
-  stall check (chunk count) → replace snapshot → arm wakeup → end.
+- **C25: RUNNER ALIVE, recomputing sub-floor funding cells**
+  (`RUNNER: ALIVE`, `ACTION: NONE_RUNNER_ALIVE`,
+  `C25/C26 ACCEPTANCE: PENDING`, `real_cells_remaining=16`,
+  `skipped_unavailable_funding=8`, `wake_after=55m`; ETA above —
+  re-run `eta_c25.sh`). Persistent runner
+  `bgp_26e199031001Si3V3Clk944SeP`, log
+  `research_state/c25_run_20261213T063139Z.log`; 4 workers R,
+  in-flight cell cost_taker_funding/binance_um/2024. #25 fix
+  (2026-12-12T16:37-16:42Z) intact; do NOT re-patch. Verdicts:
+  cost_base, cost_taker current; cost_taker_funding STALE pre-fix
+  (do not quote); cost_stress + CONSOLIDATED missing. Cells:
+  cost_base 16/16, cost_taker 16/16, cost_taker_funding 8/16,
+  cost_stress 8/16; anchor EXACT 16/16; gate 21/21. Next: probe →
+  branch → cheap checks (anchor+eta+gate, nice'd) → stall check
+  (chunk count >63) → replace snapshot → arm wakeup → end.
   Do NOT relaunch if ALIVE.
 - **C26–C32-A: BLOCKED in strict order** — C25 `CONSOLIDATED`
   missing. C27 additionally data+decision-gated: original prereg
@@ -175,7 +167,7 @@ in-flight-elapsed from mtime is meaningless on fresh CI (#32).)
   20261212T203544Z.*`, Bottlenecks #29–#31). All 4 C31 holdout
   archives on disk. Launch each only on predecessor PASS.
 - **C6 (C6-T1): COMPLETE** — `verify_next_focus_campaign.py` prints
-  PASS (re-run 06:28Z); keep `campaign_results_real_okx_multiyear`
+  PASS (re-run 07:05Z); keep `campaign_results_real_okx_multiyear`
   references intact on every refresh.
 
 Pacing: `wake_after=55m` (≤55m cap, 360-min ceiling). Runner rewrites
@@ -191,7 +183,7 @@ The probe walks the whole cascade and emits exactly one ACTION:
    `background_process start command="bash scripts/run_c25_durable.sh" persistent=true`
    — confirm `RUNNER: ALIVE` via `bash scripts/status_c25.sh`, arm
    your own wakeup, replace LIVE STATE, end. Never end with runner dead.
-2. **`NONE_RUNNER_ALIVE`** (current branch, 06:32Z): cheap checks only
+2. **`NONE_RUNNER_ALIVE`** (current branch, 07:04Z): cheap checks only
    (`check_c25_anchor.sh`, `eta_c25.sh`, `session_gate.py` nice'd),
    stall-rule chunk check, arm wakeup at capped `wake_after`, replace
    LIVE STATE, end. No heavy session compute, no subagents — the runner
@@ -283,8 +275,8 @@ the fix, not a prereg edit. Each stage: also re-run `session_gate.py`
    stall-check→wakeup→replace LIVE STATE→end. Heavy CPU belongs
    exclusively to the runner (4 workers/4 cores).
 8. **C31 data — done:** all 4 holdout archives present.
-9. **Wiring — re-audited:** all runners/verifiers/probes in the table
-   exist; `bash -n` clean (re-verified 20:24Z incl. probes/eta/anchor).
+9. **Wiring — re-audited 07:05Z:** all runners/verifiers/probes in the
+   table exist; `bash -n` clean (probes/eta/anchor/entry scripts).
 10. **Stale `origin/fix/*20261030`:** off cascade path; forbidden here.
 11. **Duplicate-runner risk — guarded:** `runner_alive.sh` refuses a
     second runner; probe forbids relaunch.
@@ -302,54 +294,55 @@ the fix, not a prereg edit. Each stage: also re-run `session_gate.py`
 19. **Probe dead-end after C26 — FIXED:** lazy cascade emits
     `LAUNCH_C*`/`NONE_C*_RUNNER_ALIVE`/`FIX_C*_INTEGRITY`/
     `CASCADE_COMPLETE_REVERIFY` after C32-A.
-20. **C27 KuCoin futures retention wall:** stage-0 probe measured spot;
-    corrected probe proves no probed perp serves 2023 (#24). Guarded
-    by `ACQUIRE_C27_KUCOIN_DATA_FIRST`; resolved by decision (#29).
-21. **HANDOFF bloat — REMOVED 06:10Z:** was 40,374B/2,309-char lines
+20. **C27 KuCoin futures retention wall:** corrected probe proves no
+    probed perp serves 2023 (#24). Guarded by
+    `ACQUIRE_C27_KUCOIN_DATA_FIRST`; resolved by decision (#29).
+21. **HANDOFF bloat — REMOVED:** was 40,374B/2,309-char lines
     truncating the Initial Task Message. **Never append: replace.**
 22. **History (collapsed):** pre-07Z sessions inherited ALIVE runner.
 23. **Stall-blindness — REMOVED:** no new chunk >25m ⇒ investigate narrowly.
-24. **C27 futures probe FIXED+RUN 06:37:57Z:** verdict
-    `..._BLOCKED_NO_2023_PERP`, viable=[] (BingX ≥2024-06-15; KuCoin/
-    Gate 0 in-window 2023–2024; Bybit 403; HTX invalid). Counts ONLY
-    in-window bars. Never regress.
-25. **C25 20k perm floor unreachable — REMOVED 16:42Z:** FAIL listed 9
-    cells (spaces 165/1/1/4; deduped ≤19999 <20000 ⇒ PASS impossible,
-    loop on `FIX_C25_INTEGRITY`). C25 used C20 non-resampling null;
-    C21–C24 resample (C24:494-501). Fix (runner stopped first):
-    tile+shuffle in `_c25_permutation`; 9 ckpts quarantined to
-    `c25_subfloor_ckpt_quarantine_20261212T1642Z/`; FAIL→PENDING.
-    Floor/verifier untouched. **Never regress** the resample.
-26. **Stale wakeup quoted + literal `\n` heading — REMOVED 19:02Z:**
-    never quote predecessor wakeup/cron IDs; headings on own lines.
-27. **ETA-blindness — REMOVED 19:14Z:** `eta_c25.sh` in LIVE STATE +
-    entry checks. ONLY stall trigger = >25m no chunk / dead runner.
-28. **HANDOFF cap violated — REMOVED 2026-12-12T20:24:59Z:** had regrown
-    >22KB with lagging footer. Trim at every refresh; unify timestamps.
-29. **Idle-loop + C27 dead-end — REMOVED 20:35:44Z:** created
+24. **C27 futures probe FIXED+RUN:** `..._BLOCKED_NO_2023_PERP`,
+    viable=[] (BingX ≥2024-06-15; KuCoin/Gate 0 in-window 2023–2024;
+    Bybit 403; HTX invalid). Counts ONLY in-window bars. Never regress.
+25. **C25 20k perm floor unreachable — REMOVED:** FAIL listed 9 cells
+    (deduped ≤19999 <20000 ⇒ PASS impossible). C25 used C20
+    non-resampling null; C21–C24 resample (C24:494-501). Fix (runner
+    stopped first): tile+shuffle in `_c25_permutation`; 9 ckpts
+    quarantined; FAIL→PENDING. Floor/verifier untouched. Never regress.
+26. **Stale wakeup quoted + literal `\n` heading — REMOVED:** never
+    quote predecessor wakeup/cron IDs; headings on own lines.
+27. **ETA-blindness — REMOVED:** `eta_c25.sh` in LIVE STATE + entry
+    checks. ONLY stall trigger = >25m no chunk / dead runner.
+28. **HANDOFF cap violated — REMOVED:** regrew >22KB with lagging
+    footer. Trim at every refresh; unify timestamps. (See #33.)
+29. **Idle-loop + C27 dead-end — REMOVED:** created
     `c27_retention_decision_20261212T203544Z.{json,md}` (text only):
     KuCoin/2023 CLOSEOUT + conditional BingX successor (folds
-    2024PARTIAL/2025/2026YTD, frozen spec/floors) + 5 gates. Branch-2
-    drafting duty discharged; do not relitigate.
-30. **C27 anchor impossible — SPECIFIED 20:35Z:** runner `:674-681` +
+    2024PARTIAL/2025/2026YTD, frozen spec/floors) + 5 gates. Done;
+    do not relitigate or re-draft per session.
+30. **C27 anchor impossible — SPECIFIED:** runner `:674-681` +
     verifier `:117-162` compare unseen-venue path_base to C26 totals
     (absent → 0.0 ⇒ PASS needs ≈0). Fix in gate 3, BEFORE compute:
     same-seed/same-cache determinism re-run within 1.0/fold.
-31. **C27 REOPENS unreachable + stale refs — SPECIFIED 2026-12-12T20:35Z:**
-    runner `:687` `per_venue_pos>=3` on a 1-venue campaign (max 1) would
-    mislabel any positive replication NO_GO; runner `:746` names missing
-    `build_c27_prereg.py`; probe `:201-210` gates on unacquirable KuCoin
-    paths. Fixes in decision gate 3: per_venue_pos>=1, ≥2 evaluable
-    folds positive, BingX gate paths, corrected message, unit tests
-    proving REOPENS reachable pre-compute.
-32. **Fresh-CI mtime collapse breaks stall/ETA-elapsed — REMOVED
-    2026-12-13T06:33Z:** on VM replacement all 60 draw chunks carry the
-    checkout mtime (06:21:58Z), so mtime-based stall checks and
-    `eta_c25.sh` in-flight-elapsed are meaningless/false-alarm prone.
-    Stall signal is now chunk COUNT/id vs this snapshot (>60 /
-    >chunk00025); median-model ETA unaffected. Dead runner on entry
-    (06:25Z `RESUME_C25`) relaunched same-session 06:31Z — the
-    standing remedy; never end with it dead.
+31. **C27 REOPENS unreachable + stale refs — SPECIFIED:** runner
+    `:687` `per_venue_pos>=3` on a 1-venue campaign (max 1); runner
+    `:746` names missing `build_c27_prereg.py`; probe `:201-210` gates
+    on unacquirable KuCoin paths. Fixes in decision gate 3:
+    per_venue_pos>=1, ≥2 evaluable folds positive, BingX gate paths,
+    corrected message, unit tests proving REOPENS reachable pre-compute.
+32. **Fresh-CI mtime collapse — REMOVED:** checkout mtimes make stall/
+    ETA-elapsed meaningless. Stall signal = chunk COUNT/id vs this
+    snapshot (>63 / >chunk00028); median ETA unaffected. Dead runner
+    on entry ⇒ relaunch same-session; never end with it dead.
+33. **HANDOFF regrowth + stale snapshot — REMOVED 07:12Z:** file had
+    regrown to 22009B (>22KB cap) with a 06:51Z snapshot (61 chunks,
+    stale ETA) while the runner advanced to 63/chunk00028. This
+    refresh replaces (never appends) LIVE STATE, trims to ≤22KB with
+    all lines <140 chars, re-derives ETA at 07:04Z, resets the stall
+    baseline to 63/chunk00028, re-verifies wiring + C6 PASS + gate
+    21/21, and arms a fresh own-session wakeup. Future refreshes must
+    keep the trim — a >22KB or stale-baseline handoff is a FAILED
+    refresh, not a log append.
 
 ---
 
@@ -365,4 +358,4 @@ A session is complete only if ALL hold:
    `HANDOFF.md` is refreshed in place (replaced state, fresh UTC
    timestamp, ≤22KB) so the controller commits it as `project_progress`.
 
-**END OF HANDOFF — 2026-12-13T06:51:03Z**
+**END OF HANDOFF — 2026-12-13T07:12:00Z**
