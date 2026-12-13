@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-13T10:35:49Z
+**Timestamp:** 2026-12-13T11:03:31Z
 **Priority (repo name):** decision-grade evidence the crash-rebound edge
 (21h RSI<20 buys at next open, +9%/50h exits, rebound shorts after +9%
 hedged with ETH — `research_state/strategy_spec.md`) is real or provably
@@ -28,7 +28,7 @@ elsewhere — re-probe. Entry probe decides; snapshot = probe minute only.
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-13T10:35:49Z
+**Timestamp:** 2026-12-13T11:03:31Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 Do not explore or re-plan: the plan is pre-registered, the C25 battery
@@ -45,7 +45,7 @@ cron in `.github/workflows/main.yml` (`kilo-repository`,
 `next_c25_action.sh`; keep C25→C32-A→C6 moving SAME session** — if
 `RESUME_C25`, launch the durable runner immediately (self-bootstraps
 `.venv`, resumes from checkpoints; never end with a dead runner).
-Current branch (probe 10:35Z): `NONE_RUNNER_ALIVE` — branch 2 shape
+Current branch (probe 11:02Z): `NONE_RUNNER_ALIVE` — branch 2 shape
 (cheap checks, stall verdict, replace LIVE STATE, armed wakeup, end).
 #29 drafting is DONE; ALIVE sessions owe no parallel C27 drafting.
 Ending in minutes with only a refresh is legitimate ONLY in branch 2
@@ -113,18 +113,18 @@ relabel exploratory/partial/synthetic/underpowered as evidence.
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-13T10:35:49Z
-(Probes 10:35Z: `NONE_RUNNER_ALIVE`, ALIVE same VM;
+## LIVE STATE — single snapshot, re-derived 2026-12-13T11:03:31Z
+(Probes 11:02Z: `NONE_RUNNER_ALIVE`, ALIVE same VM;
 anchor OK (C24 d15 EXACT 16/16); gate 21/21 nice'd; C25 PENDING
-(15 cells); C6 PASS re-run 10:35Z. Stall verdict:
-`NOT_STALLED_WORKERS_BUSY`, workers_busy=4, newest perm chunk00001
-cost_taker_funding/binance_um/2025 age 0m, last_ckpt_age=19m.
-Chunks=36: 2 in-flight + 34 meta-guarded leftover for future
-cost_stress/mexc/2023 (safe, do not delete). ETA (re-run
-`eta_c25.sh`, never guess): median 24.3h →~2026-12-14T10:51:17Z
-±30%; per-cell ~1.62h; in-flight elapsed 0.32h (#34: median binding,
-never a stall trigger). In-flight:
-cost_taker_funding/binance_um/2025 (perm). Never kill on elapsed.)
+(15 cells); C6 PASS re-run 11:02Z. Stall verdict:
+`NOT_STALLED_WORKERS_BUSY`, workers_busy=4, newest perm chunk00003
+cost_taker_funding/binance_um/2025 age 8m, last_ckpt_age=45m.
+Chunks=38: in-flight perm + meta-guarded leftovers (safe, do not
+delete). ETA (`eta_c25.sh` 11:02Z — re-run, never guess): median
+24.3h →~2026-12-14T11:18:20Z ±30%; per-cell ~1.62h; in-flight
+elapsed 0.77h (#34: median binding, never a stall trigger).
+In-flight: cost_taker_funding/binance_um/2025 (perm). Never kill
+on elapsed.)
 
 - **C24: PASS** — d15 verdict on disk. No action.
 - **C25: RUNNER ALIVE recomputing sub-floor funding cells**
@@ -143,7 +143,7 @@ cost_taker_funding/binance_um/2025 (perm). Never kill on elapsed.)
   C27 also data+decision-gated (5 gates, Bottlenecks #29–#31). All 4
   C31 holdout archives on disk. Launch only on predecessor PASS.
 - **C6 (C6-T1): COMPLETE** — `verify_next_focus_campaign.py` PASS
-  (re-run 10:35Z); keep `campaign_results_real_okx_multiyear` intact.
+  (re-run 11:02Z); keep `campaign_results_real_okx_multiyear` intact.
 
 Pacing: `wake_after=55m` (≤55m cap, 360-min ceiling). Runner rewrites
 under `research_state/` are output, not a blocker. Arm your own
@@ -155,7 +155,7 @@ wakeup; CI `*/5` cron + successors are the durable scheduler.
 1. **`RESUME_C25`** (runner NOT ALIVE): launch once same-session —
    `background_process start command="bash scripts/run_c25_durable.sh" persistent=true`
    — confirm via `status_c25.sh`, arm wakeup, replace LIVE STATE, end.
-2. **`NONE_RUNNER_ALIVE`** (current, 10:35Z): cheap checks only
+2. **`NONE_RUNNER_ALIVE`** (current, 11:02Z): cheap checks only
    (anchor, eta, gate nice'd), stall check via `STALL:` verdict
    (#38: busy workers ⇒ proceed), wakeup, replace, end. No session
    compute/subagents — heavy work IS runner.
@@ -272,4 +272,4 @@ head-start — never delete, never stall-judge by their mtime.
    **21/21 checks passed** (Phase O `2026-11-13T23:38:47Z`) AND this
    file refreshed in place (fresh UTC, ≤22KB) for controller checkpoint.
 
-**END OF HANDOFF — 2026-12-13T10:35:49Z**
+**END OF HANDOFF — 2026-12-13T11:03:31Z**
