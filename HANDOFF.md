@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-13T07:59:00Z
+**Timestamp:** 2026-12-13T08:07:45Z
 **Priority (repo name):** decision-grade evidence the crash-rebound edge
 (21h RSI<20 buys at next open, +9%/50h exits, rebound shorts after +9%
 hedged with ETH — `research_state/strategy_spec.md`) is real or provably
@@ -30,7 +30,7 @@ snapshot is only its probe minute.
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-13T07:59:00Z
+**Timestamp:** 2026-12-13T08:07:45Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 Do not explore or re-plan: the plan is pre-registered, the heavy C25
@@ -50,7 +50,7 @@ Your single job: **branch on `next_c25_action.sh` and keep the
 C25→C32-A→C6 cascade moving in the SAME session** — if `RESUME_C25`,
 launch the durable runner immediately this session (it self-bootstraps
 `.venv`, resumes from checkpoints; never end with a dead runner).
-Current observed branch (probe 07:59Z): `NONE_RUNNER_ALIVE`, runner
+Current observed branch (probe 08:07Z): `NONE_RUNNER_ALIVE`, runner
 ALIVE — follow branch 2 shape (cheap checks, stall check, replace LIVE
 STATE, armed wakeup, end). The #29 drafting duty is DONE; ALIVE sessions
 owe no parallel C27 drafting. Ending in minutes with only a refresh is
@@ -92,9 +92,9 @@ end on a plan/checklist instead of the probe verdict.
   capped `wake_after`, (c) gate 21/21 checks passed, (d) refresh here
   in place, fresh UTC, ≤22KB.
 **Stall rule (anti-avoidance):** while ALIVE, verify a NEW draw chunk
-appeared since the previous snapshot — by chunk COUNT/id (07:59Z:
-66 chunks, newest `...chunk00033` on cost_stress/mexc_2023;
-next session MUST see >66 / >chunk00033), NOT by mtime (#32: fresh-CI
+appeared since the previous snapshot — by chunk COUNT/id (08:07Z:
+67 chunks, newest `...chunk00034` on cost_stress/mexc_2023;
+next session MUST see >67 / >chunk00034), NOT by mtime (#32: fresh-CI
 checkout collapses all mtimes to one instant). ~8–25m/chunk observed.
 If no new chunk for >25m of wall-clock within a live VM, do NOT just
 re-refresh: run `status_c25.sh`, check coordinator/worker ps+CPU;
@@ -131,17 +131,17 @@ advancing the live branch.
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-13T07:59:00Z
-(Probes 07:28–07:59Z: entry `NONE_RUNNER_ALIVE`, runner ALIVE
+## LIVE STATE — single snapshot, re-derived 2026-12-13T08:07:45Z
+(Probes 08:07Z: entry `NONE_RUNNER_ALIVE`, runner ALIVE
 (inherited persistent, same VM); anchor EXACT 16/16; session gate
 21/21 checks passed nice'd; C25 verifier PENDING (16 cells); C6
-verifier PASS. Stall baseline = 66 chunks / chunk00033 on
-cost_stress/mexc_2023 (65 at 07:40Z → 66 at 07:48Z:
+verifier PASS. Stall baseline = 67 chunks / chunk00034 on
+cost_stress/mexc_2023 (66 at 07:59Z → 67 at 08:07Z:
 advancing, stall check PASSED). Mtimes are checkout
 times on fresh CI (#32) — count chunks, never mtimes. ETA
-(`eta_c25.sh` 07:42Z — re-run it, never guess): median ~25.9h
-(→~2026-12-14T09:38:59Z, ±30%); per-cell ~1.62h; in-flight elapsed
-1.40h (same VM); in-flight cell cost_taker_funding/binance_um/2024.
+(`eta_c25.sh` 08:07Z — re-run it, never guess): median ~25.9h
+(→~2026-12-14T10:00:41Z, ±30%); per-cell ~1.62h; in-flight elapsed
+1.77h (same VM); in-flight cell cost_taker_funding/binance_um/2024.
 Never kill/retune on elapsed time.)
 
 - **C24: PASS** — d15 consolidated verdict on disk. No action.
@@ -159,7 +159,7 @@ Never kill/retune on elapsed time.)
   cost_base 16/16, cost_taker 16/16, cost_taker_funding 8/16,
   cost_stress 8/16; anchor EXACT 16/16; gate 21/21. Next: probe →
   branch → cheap checks (anchor+eta+gate, nice'd) → stall check
-  (chunk count >66) → replace snapshot → arm wakeup → end.
+  (chunk count >67) → replace snapshot → arm wakeup → end.
   Do NOT relaunch if ALIVE.
 - **C26–C32-A: BLOCKED in strict order** — C25 `CONSOLIDATED`
   missing. C27 additionally data+decision-gated: original prereg
@@ -168,7 +168,7 @@ Never kill/retune on elapsed time.)
   20261212T203544Z.*`, Bottlenecks #29–#31). All 4 C31 holdout
   archives on disk. Launch each only on predecessor PASS.
 - **C6 (C6-T1): COMPLETE** — `verify_next_focus_campaign.py` prints
-  PASS (re-run 07:29Z); keep `campaign_results_real_okx_multiyear`
+  PASS (re-run 08:07Z); keep `campaign_results_real_okx_multiyear`
   references intact on every refresh.
 
 Pacing: `wake_after=55m` (≤55m cap, 360-min ceiling). Runner rewrites
@@ -184,7 +184,7 @@ The probe walks the whole cascade and emits exactly one ACTION:
    `background_process start command="bash scripts/run_c25_durable.sh" persistent=true`
    — confirm `RUNNER: ALIVE` via `bash scripts/status_c25.sh`, arm
    your own wakeup, replace LIVE STATE, end. Never end with runner dead.
-2. **`NONE_RUNNER_ALIVE`** (current branch, 07:48Z): cheap checks only
+2. **`NONE_RUNNER_ALIVE`** (current branch, 08:07Z): cheap checks only
    (`check_c25_anchor.sh`, `eta_c25.sh`, `session_gate.py` nice'd),
    stall-rule chunk check, arm wakeup at capped `wake_after`, replace
    LIVE STATE, end. No heavy session compute, no subagents — the runner
@@ -207,7 +207,7 @@ The probe walks the whole cascade and emits exactly one ACTION:
 Live priority: finish the in-flight C25 recompute (16 real cells
 remaining), then the C26→C32-A cascade per the table. C27 is
 decision-gated: execute `c27_retention_decision_20261212T203544Z.*`
-at the C26-PASS gate — do not re-plan it.
+at the C26 PASS gate — do not re-plan it.
 On each predecessor PASS, in the SAME session: launch the durable
 runner (persistent), wait via pacing wakeups / next cron-spawned
 sessions (never busy-wait), run its verifier, require PASS before
@@ -333,7 +333,7 @@ the fix, not a prereg edit. Each stage: also re-run `session_gate.py`
     corrected message, unit tests proving REOPENS reachable pre-compute.
 32. **Fresh-CI mtime collapse — REMOVED:** checkout mtimes make stall/
     ETA-elapsed meaningless. Stall signal = chunk COUNT/id vs this
-    snapshot (>66 / >chunk00033); median ETA unaffected. Dead runner
+    snapshot (>67 / >chunk00034); median ETA unaffected. Dead runner
     on entry ⇒ relaunch same-session; never end with it dead.
 
 ---
@@ -350,4 +350,4 @@ A session is complete only if ALL hold:
    `HANDOFF.md` is refreshed in place (replaced state, fresh UTC
    timestamp, ≤22KB) so the controller commits it as `project_progress`.
 
-**END OF HANDOFF — 2026-12-13T07:59:00Z**
+**END OF HANDOFF — 2026-12-13T08:07:45Z**
