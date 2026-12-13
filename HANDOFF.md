@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-13T11:03:31Z
+**Timestamp:** 2026-12-13T11:18:07Z
 **Priority (repo name):** decision-grade evidence the crash-rebound edge
 (21h RSI<20 buys at next open, +9%/50h exits, rebound shorts after +9%
 hedged with ETH — `research_state/strategy_spec.md`) is real or provably
@@ -28,7 +28,7 @@ elsewhere — re-probe. Entry probe decides; snapshot = probe minute only.
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-13T11:03:31Z
+**Timestamp:** 2026-12-13T11:18:07Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 Do not explore or re-plan: the plan is pre-registered, the C25 battery
@@ -45,7 +45,7 @@ cron in `.github/workflows/main.yml` (`kilo-repository`,
 `next_c25_action.sh`; keep C25→C32-A→C6 moving SAME session** — if
 `RESUME_C25`, launch the durable runner immediately (self-bootstraps
 `.venv`, resumes from checkpoints; never end with a dead runner).
-Current branch (probe 11:02Z): `NONE_RUNNER_ALIVE` — branch 2 shape
+Current branch (probe 11:16Z): `NONE_RUNNER_ALIVE` — branch 2 shape
 (cheap checks, stall verdict, replace LIVE STATE, armed wakeup, end).
 #29 drafting is DONE; ALIVE sessions owe no parallel C27 drafting.
 Ending in minutes with only a refresh is legitimate ONLY in branch 2
