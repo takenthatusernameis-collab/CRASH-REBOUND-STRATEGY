@@ -54,6 +54,15 @@
 #      (R-state matching python procs) + last-cell-ckpt age: busy workers =>
 #      NOT_STALLED regardless of chunk age; in_flight is only the newest
 #      chunk's cell when that chunk postdates the last completed cell ckpt.
+#   9. The NONE_RUNNER_ALIVE emit still ordered an unconditional HANDOFF.md
+#      LIVE STATE rewrite, contradicting anti-churn rule #40 (2026-12-13):
+#      every branch-2 session rewrote numbers stale within ~15m, generating
+#      checkpoint-commit churn while the runner did all real work. The emit
+#      now orders the #40 rule (rewrite only on branch/verdict/cell change,
+#      integrity fix, or age >=55m; re-probe always) PLUS a mandatory
+#      successor-readiness audit, so a branch-2 session cannot exit free:
+#      bash -n + py_compile the C26->C32-A chain, re-run the cheap
+#      read-only verifiers (C6 PASS, C26 PENDING), nice -n 19 throughout.
 #
 # Usage: bash scripts/next_c25_action.sh
 set -uo pipefail
@@ -390,8 +399,13 @@ if [[ "$runner_line" == *"ALIVE"* ]]; then
     "  The durable runner is the progress engine; do NOT relaunch/kill/start C26-C27/add CPU work." \
     "  Cheap checks only (all nice -n 19): bash scripts/check_c25_anchor.sh ; bash scripts/eta_c25.sh ; PYTHONPATH=. .venv/bin/python scripts/session_gate.py" \
     "  Stall = STALL verdict line (#38): NOT_STALLED_WORKERS_BUSY / NOT_STALLED_CHUNK_FRESH => proceed (chunk age alone, incl. transition windows with stale future-cell chunks, is NEVER a stall). Only verdict=INVESTIGATE_* => status_c25.sh + ps/CPU; alive-but-wedged fix only that condition. Never judge by handoff counts or elapsed cell time." \
-    "  Then arm your OWN wakeup at wake_after=${wake_after} (mandatory, <=55m; CI */5 cron + successors are the durable scheduler), refresh HANDOFF.md LIVE STATE in place, END cleanly." \
-    "  Do NOT busy-wait in-session (no 'sleep 540' loops); the persistent runner keeps computing across sessions."
+    "  Then arm your OWN wakeup at wake_after=${wake_after} (mandatory, <=55m; CI */5 cron + successors are the durable scheduler), END cleanly. Do NOT busy-wait in-session (no 'sleep 540' loops); the persistent runner keeps computing across sessions." \
+    "  HANDOFF rewrite ONLY on #40 trigger (branch/verdict/cell change, integrity fix, age >=55m) — never unconditional churn; re-probe is always mandatory." \
+    "  Mandatory successor-readiness audit (nice -n 19, read-only; branch-2 is NOT a free exit — skipping it = FAILED session):" \
+    "    for f in scripts/run_c26_durable.sh scripts/run_c27_durable.sh scripts/run_c28_durable.sh scripts/run_c29_durable.sh scripts/run_c30_durable.sh scripts/run_c31_durable.sh scripts/run_c32_durable.sh; do bash -n \"\$f\" || echo \"BASHN FAIL \$f\"; done" \
+    "    nice -n 19 .venv/bin/python -m py_compile scripts/verify_c26_focus_campaign.py scripts/verify_c27_focus_campaign.py scripts/verify_c28_focus_campaign.py scripts/verify_c29_focus_campaign.py scripts/verify_c30_focus_campaign.py scripts/verify_c31_focus_campaign.py scripts/verify_c32_focus_campaign.py scripts/run_c26_path_fidelity_campaign.py scripts/run_c27_campaign.py" \
+    "    nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/verify_next_focus_campaign.py  (must print C6 ACCEPTANCE: PASS)" \
+    "    nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py  (must print C26 ACCEPTANCE: PENDING while C25 PENDING)"
 fi
 
 emit "RESUME_C25" \
