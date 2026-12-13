@@ -33,6 +33,18 @@
 #      instantly without cache+universe). The cascade below now walks
 #      C26-single -> C27 (data-gated) -> C28-A -> ... -> C32-A -> complete.
 #      Fixed 2026-12-12.
+#   6. Stall signal counted ONLY perm chunks: it froze at 74 when the in-flight
+#      cell finished perm 40/40 and entered placebo (2026-12-13T09:38Z), so the
+#      handoff ">74 chunks" rule false-alarmed on a healthy runner. Chunks are
+#      also deleted per finished cell (draw_checkpoint.clear_partials), invalidating
+#      any cross-cell count baseline. Stall is now derived here from the newest
+#      chunk of ANY stage (identity + same-VM mtime age). Fixed 2026-12-13.
+#   7. The C27 branch still gated on KuCoin cache/universe paths the retention
+#      decision proved unacquirable for 2023 (decision Bottleneck B32). It now
+#      gates on the conditional BingX successor in
+#      research_state/c27_retention_decision_20261212T203544Z.* (gates 1-4 at
+#      C26 PASS; probe-only edit, no runner/verifier/prereg change, no compute).
+#      Fixed 2026-12-13.
 #
 # Usage: bash scripts/next_c25_action.sh
 set -uo pipefail
@@ -91,12 +103,22 @@ done
 
 # In-flight draw chunks (research_state/c25_draw_ckpts/) are a finer progress
 # signal than cell checkpoints: a cell mid-permutation has no cell ckpt yet.
-# in_flight = newest chunk by mtime (ls -t). Fixed 2026-12-10T05:24Z: the old
-# alphabetical `head -1` permanently reported cost_stress_mexc_2023 while the
-# runner had moved on to cost_taker_funding_binance_um_2025, so successive
-# handoffs copied a stale in-flight cell. Do not revert to alphabetical order.
-inflight_chunks="$(ls research_state/c25_draw_ckpts/ 2>/dev/null | grep -c 'c25_partial_perm' || true)"
-inflight_cell="$(ls -t research_state/c25_draw_ckpts/ 2>/dev/null | grep -m1 'c25_partial_perm' | grep -o 'c25_partial_perm_[a-z_]*_[a-z_]*_[0-9]*' | sed 's/^c25_partial_perm_//')"
+# Fixed 2026-12-13 (#36, header item 6): count chunks of ANY stage (perm +
+# placebo), take in_flight from the NEWEST chunk overall, and report its
+# same-VM mtime age. The old perm-only count froze in the placebo phase and
+# clear_partials() deletes a finished cell's chunks, so no count baseline
+# survives a stage/cell boundary — age+identity is the stall signal.
+# Newest-by-mtime (ls -t) also keeps the 2026-12-10 fix (never alphabetical).
+perm_chunks="$(ls research_state/c25_draw_ckpts/ 2>/dev/null | grep -c 'c25_partial_perm_' || true)"
+placebo_chunks="$(ls research_state/c25_draw_ckpts/ 2>/dev/null | grep -c 'c25_partial_placebo_' || true)"
+inflight_chunks=$(( ${perm_chunks:-0} + ${placebo_chunks:-0} ))
+newest_chunk="$(ls -t research_state/c25_draw_ckpts/ 2>/dev/null | grep -m1 'c25_partial_' || true)"
+inflight_cell="$(printf '%s' "$newest_chunk" | grep -o 'c25_partial_[a-z]*_[a-z_]*_[a-z_]*_[0-9]*' | sed 's/^c25_partial_[a-z]*_//')"
+chunk_age_min="unknown"
+if [ -n "$newest_chunk" ]; then
+  chunk_mtime="$(stat -c %Y "research_state/c25_draw_ckpts/$newest_chunk" 2>/dev/null || true)"
+  case "$chunk_mtime" in *[!0-9]*|'') : ;; *) chunk_age_min=$(( ($(date +%s) - chunk_mtime) / 60 )) ;; esac
+fi
 
 echo "RUNNER: ${runner_line:-UNKNOWN}"
 echo "GATE:   ${gate_c25:-C25 ACCEPTANCE: UNKNOWN$([ "$have_venv" -eq 1 ] || echo ' (no venv)')}"
@@ -108,7 +130,8 @@ elif [ "$have_venv" -eq 1 ]; then
 else
   echo "ANCHOR: UNKNOWN (no venv; bootstrap to enable the anchor check)"
 fi
-echo "PROGRESS: real_cells_remaining=${real_remaining} skipped_unavailable_funding=${skipped} draw_chunks_on_disk=${inflight_chunks} in_flight=${inflight_cell:-none}"
+echo "PROGRESS: real_cells_remaining=${real_remaining} skipped_unavailable_funding=${skipped} draw_chunks_on_disk=${inflight_chunks} (perm=${perm_chunks:-0} placebo=${placebo_chunks:-0}) in_flight=${inflight_cell:-none}"
+echo "STALL: newest_chunk=${newest_chunk:-none} age=${chunk_age_min}m (same-VM mtime; ALIVE + age>25m = investigate via status_c25.sh/ps, never kill on age or elapsed alone)"
 
 # --- pacing -------------------------------------------------------------------
 # The tier is derived from ground truth (remaining cells), never from a guess.
@@ -146,9 +169,8 @@ emit() {
 # Later gates are computed lazily (nice'd, read-only) only after every
 # predecessor PASSes, so today's C25-PENDING entry stays exactly as cheap.
 # The C27 branch also gained the data precondition it lacked: run_c27 exits
-# immediately without the KuCoin cache+universe, which do not exist yet and,
-# per 2026-12-12 futures-retention probes, cannot cover the 2023 fold on any
-# probed venue (see HANDOFF.md). ACQUIRE_C27_KUCOIN_DATA_FIRST is that branch.
+# immediately without its venue cache+universe. Its content is now the BingX
+# successor gates of c27_retention_decision_20261212T203544Z.* (header item 7).
 state_of() {  # $1 = raw "Cx ACCEPTANCE: ..." line -> PASS/FAIL/PENDING/UNKNOWN
   case "$1" in
     *"ACCEPTANCE: PASS"*) echo PASS ;;
@@ -198,15 +220,23 @@ case "$gate_c25" in
         ;;
       PASS) : ;;  # fall through to C28-A below
       *)
-        if [ ! -d research_state/cache/kucoin_1h_multiyear_20230101_20260928 ] || [ ! -f research_state/universe_kucoin_multiyear_verified.json ]; then
-          emit "ACQUIRE_C27_KUCOIN_DATA_FIRST" \
-            "  run_c27_durable.sh would exit at once: load_kucoin_venue SystemExit (cache/universe missing)." \
-            "  FUTURES RETENTION WALL (probed 2026-12-12; evidence in HANDOFF.md): KuCoin futures 1h starts" \
-            "  ~2024-09, BingX near 2024, Gate caps at 10000 bars, Bybit geo-blocked; stage-0 probe used SPOT." \
-            "  Do NOT substitute spot candles for the USDT-perp prereg; do NOT launch C27 blind." \
-            "  Heavy task first: futures-correct retention probe + published verdict, then full-window" \
-            "  futures acquisition + derive_verified_universe, or a superseding C27 prereg before compute." \
-            "  Never fabricate data, never shorten folds silently, never edit a prereg to force PASS."
+        # B32 probe leg fixed 2026-12-13 (header item 7): gate on the BingX
+        # successor cache, not the KuCoin paths the retention decision proved
+        # unacquirable for 2023. Content: gates 1-4 of
+        # research_state/c27_retention_decision_20261212T203544Z.* — this emit
+        # authorizes acquisition/change-set work at C26 PASS, never compute.
+        if ! ls -d research_state/cache/bingx_1h_* >/dev/null 2>&1; then
+          emit "ACQUIRE_C27_BINGX_DATA_FIRST" \
+            "  No BingX perp cache yet (research_state/cache/bingx_1h_<window>/candles + provenance.json)." \
+            "  Execute c27_retention_decision_20261212T203544Z.* gates 1-4 AT C26 PASS, in order:" \
+            "  (2) scripts/fetch_bingx_perp_archive.py (modeled on fetch_mexc_perp_archive.py), then" \
+            "      derive_verified_universe.py --require-complete-manifest; first_continuous_bar from" \
+            "      coverage/provenance only. No history reaching 2024 => STOP, record BingX blocker" \
+            "      closeout. NEVER substitute spot, never trim folds silently, never edit a prereg." \
+            "  (3) ONE pre-compute change-set (B30 anchor determinism re-run, B31 PRIMARY/REOPENS fix," \
+            "      BingX loader + recorded taker bps, FOLDS 2024PARTIAL/2025/2026YTD, new TS," \
+            "      test_c27_campaign.py); (4) tests + session_gate 21/21 nice'd, zero cells; (5) launch." \
+            "  KuCoin/2023 prereg stays CLOSED untouched; do not re-probe retention or re-draft."
         fi
         launch_or_none C27 "run_c27_campaign.py --jobs" \
           "bash scripts/run_c27_durable.sh" "scripts/status_c27.sh"
@@ -314,8 +344,9 @@ fi
 if [[ "$runner_line" == *"ALIVE"* ]]; then
   emit "NONE_RUNNER_ALIVE" \
     "  The durable runner is the progress engine; do NOT relaunch/kill/start C26-C27/add CPU work." \
-    "  Cheap checks only: bash scripts/check_c25_anchor.sh ; PYTHONPATH=. .venv/bin/python scripts/session_gate.py" \
-    "  Then END the session cleanly. The CI */5 cron + controller successor session is the durable re-check scheduler; a same-session wakeup at wake_after (${wake_after}, <=55m courtesy cap) is optional and never the plan." \
+    "  Cheap checks only (all nice -n 19): bash scripts/check_c25_anchor.sh ; bash scripts/eta_c25.sh ; PYTHONPATH=. .venv/bin/python scripts/session_gate.py" \
+    "  Stall = STALL line above (newest chunk ANY stage): ALIVE + age>25m => status_c25.sh + ps/CPU; alive-but-wedged fix only that condition. Never judge by handoff counts or elapsed cell time." \
+    "  Then arm your OWN wakeup at wake_after=${wake_after} (mandatory, <=55m; CI */5 cron + successors are the durable scheduler), refresh HANDOFF.md LIVE STATE in place, END cleanly." \
     "  Do NOT busy-wait in-session (no 'sleep 540' loops); the persistent runner keeps computing across sessions."
 fi
 

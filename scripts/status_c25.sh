@@ -23,12 +23,22 @@ echo "--- arm/venue/fold cells (a cell is DONE only when its ckpt exists) ---"
 # Intra-cell progress: permutation/placebo draws checkpoint every 500 subsets
 # (research_state/c25_draw_ckpts/). Without this, a healthy runner on a long
 # cell reads as "0/16 cells" for hours and a session may kill it. Read-only.
-chunks="$(ls research_state/c25_draw_ckpts/ 2>/dev/null | grep -c 'c25_partial_perm' || true)"
-# Newest-by-mtime (ls -t), same fix as next_c25_action.sh (2026-12-10): plain
-# `ls | head -1` is alphabetical and permanently reports cost_stress_mexc_2023
-# while the runner has moved on. Keep the two probes in agreement.
-chunk_cell="$(ls -t research_state/c25_draw_ckpts/ 2>/dev/null | grep -m1 'c25_partial_perm' | grep -o 'c25_partial_perm_[a-z_]*_[a-z_]*_[0-9]*' | sed 's/^c25_partial_perm_//')"
-echo "  in-flight draw chunks: ${chunks:-0}/40 (${chunk_cell:-none})"
+# Fixed 2026-12-13 (#36, mirrors next_c25_action.sh): count chunks of ANY stage
+# and report the NEWEST chunk (any stage) + same-VM age. Counting only perm
+# froze at 74 in the placebo phase (2026-12-13T09:38Z) and clear_partials()
+# deletes a finished cell's chunks, so count baselines are invalid stall tests.
+perm_chunks="$(ls research_state/c25_draw_ckpts/ 2>/dev/null | grep -c 'c25_partial_perm_' || true)"
+placebo_chunks="$(ls research_state/c25_draw_ckpts/ 2>/dev/null | grep -c 'c25_partial_placebo_' || true)"
+chunks=$(( ${perm_chunks:-0} + ${placebo_chunks:-0} ))
+newest_chunk="$(ls -t research_state/c25_draw_ckpts/ 2>/dev/null | grep -m1 'c25_partial_' || true)"
+chunk_cell="$(printf '%s' "$newest_chunk" | grep -o 'c25_partial_[a-z]*_[a-z_]*_[a-z_]*_[0-9]*' | sed 's/^c25_partial_[a-z]*_//')"
+chunk_age_min="unknown"
+if [ -n "$newest_chunk" ]; then
+  chunk_mtime="$(stat -c %Y "research_state/c25_draw_ckpts/$newest_chunk" 2>/dev/null || true)"
+  case "$chunk_mtime" in *[!0-9]*|'') : ;; *) chunk_age_min=$(( ($(date +%s) - chunk_mtime) / 60 )) ;; esac
+fi
+echo "  draw chunks: total=${chunks} perm=${perm_chunks:-0} placebo=${placebo_chunks:-0} (${chunk_cell:-none})"
+echo "  newest chunk: ${newest_chunk:-none} age=${chunk_age_min}m (same-VM; ALIVE + age>25m = investigate, never kill on age/elapsed alone)"
 for arm in cost_base cost_taker cost_taker_funding cost_stress; do
   done=0
   for v in okx binance_um mexc bitget; do
