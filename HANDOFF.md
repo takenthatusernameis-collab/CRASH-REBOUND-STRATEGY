@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-13T10:07:31Z
+**Timestamp:** 2026-12-13T10:14:12Z
 **Priority (repo name):** decision-grade evidence the crash-rebound edge
 (21h RSI<20 buys at next open, +9%/50h exits, rebound shorts after +9%
 hedged with ETH — `research_state/strategy_spec.md`) is real or provably
@@ -28,7 +28,7 @@ elsewhere — re-probe. Entry probe decides; snapshot = probe minute only.
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-13T10:07:31Z
+**Timestamp:** 2026-12-13T10:14:12Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 Do not explore or re-plan: the plan is pre-registered, the C25 battery
@@ -45,7 +45,7 @@ cron in `.github/workflows/main.yml` (`kilo-repository`,
 `next_c25_action.sh`; keep C25→C32-A→C6 moving SAME session** — if
 `RESUME_C25`, launch the durable runner immediately (self-bootstraps
 `.venv`, resumes from checkpoints; never end with a dead runner).
-Current branch (probe 10:01Z): `NONE_RUNNER_ALIVE` — branch 2 shape
+Current branch (probe 10:13Z): `NONE_RUNNER_ALIVE` — branch 2 shape
 (cheap checks, stall check, replace LIVE STATE, armed wakeup, end).
 #29 drafting is DONE; ALIVE sessions owe no parallel C27 drafting.
 Ending in minutes with only a refresh is legitimate ONLY in branch 2
@@ -109,16 +109,16 @@ relabel exploratory/partial/synthetic/underpowered as evidence.
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-13T10:07:31Z
-(Probes 10:04–10:07Z: `NONE_RUNNER_ALIVE`, runner ALIVE same VM;
+## LIVE STATE — single snapshot, re-derived 2026-12-13T10:14:12Z
+(Probes 10:13–10:14Z: `NONE_RUNNER_ALIVE`, runner ALIVE same VM;
 anchor EXACT 16/16; gate 21/21 checks passed nice'd; C25 verifier
-PENDING (16 cells); C6 verifier PASS 10:06Z. Stall per `STALL:` line,
+PENDING (16 cells); C6 verifier PASS 10:13Z. Stall per `STALL:` line,
 NOT counts: newest chunk = placebo chunk00002 for
-cost_taker_funding/binance_um/2024, age 3m at 10:07Z — PASSED.
+cost_taker_funding/binance_um/2024, age 9m at 10:14Z — PASSED.
 Chunks any-stage: perm=74 placebo=3 total=77 — informational only.
-ETA (`eta_c25.sh` 10:06Z — re-run, never guess): median ~25.9h
-→~2026-12-14T11:59:16Z ±30%; per-cell ~1.62h; in-flight elapsed
-3.74h. Conservative ETA is elapsed-inflated (#34) — median binding,
+ETA (`eta_c25.sh` 10:13Z — re-run, never guess): median ~25.9h
+→~2026-12-14T12:06:36Z ±30%; per-cell ~1.62h; in-flight elapsed
+3.86h. Conservative ETA is elapsed-inflated (#34) — median binding,
 never a stall trigger. In-flight: cost_taker_funding/binance_um/2024
 (placebo phase). Never kill on elapsed.)
 
@@ -137,7 +137,7 @@ never a stall trigger. In-flight: cost_taker_funding/binance_um/2024
   C27 also data+decision-gated (5 gates, Bottlenecks #29–#31). All 4
   C31 holdout archives on disk. Launch only on predecessor PASS.
 - **C6 (C6-T1): COMPLETE** — `verify_next_focus_campaign.py` PASS
-  (re-run 10:04Z); keep `campaign_results_real_okx_multiyear` intact.
+  (re-run 10:13Z); keep `campaign_results_real_okx_multiyear` intact.
 
 Pacing: `wake_after=55m` (≤55m cap, 360-min ceiling). Runner rewrites
 under `research_state/` are output, not a blocker. Arm your own
@@ -259,4 +259,4 @@ verifier B30/B31/B32 legs remain gate-3 at C26 PASS — not ALIVE work.
    **21/21 checks passed** (Phase O `2026-11-13T23:38:47Z`) AND this
    file refreshed in place (fresh UTC, ≤22KB) for controller checkpoint.
 
-**END OF HANDOFF — 2026-12-13T10:07:31Z**
+**END OF HANDOFF — 2026-12-13T10:14:12Z**
