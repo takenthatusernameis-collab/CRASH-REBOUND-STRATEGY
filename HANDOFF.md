@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-13T10:14:12Z
+**Timestamp:** 2026-12-13T10:35:49Z
 **Priority (repo name):** decision-grade evidence the crash-rebound edge
 (21h RSI<20 buys at next open, +9%/50h exits, rebound shorts after +9%
 hedged with ETH — `research_state/strategy_spec.md`) is real or provably
@@ -10,9 +10,9 @@ searches, not re-planning. Hyperliquid 283d is BLOCKED by API retention
 **C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A→C6** (directions present;
 no new campaign invented). C6 (C6-T1, `campaign_results_real_okx_multiyear`)
 COMPLETE — keep those references intact for `verify_next_focus_campaign.py`.
-**Bottlenecks #29–#32 stand** (C27 gates, only at C26 PASS); **#33–#37
-removed** (#36/#37 this refresh: any-stage stall signal in both entry
-probes; probe C27 branch now gates on BingX decision, not KuCoin paths).
+**Bottlenecks #29–#32 stand** (C27 gates, only at C26 PASS); **#33–#38
+removed** (#38 this refresh: probe stall verdict now uses worker busyness
++ last-ckpt age; transition windows no longer false-alarm — see below).
 C27 artifact: `c27_retention_decision_20261212T203544Z.{json,md}`
 (KuCoin/2023 closed, conditional BingX successor, 5 gates, zero compute).
 #25 fix intact (C24-style resampling; 9 ckpts quarantined; floor
@@ -28,7 +28,7 @@ elsewhere — re-probe. Entry probe decides; snapshot = probe minute only.
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-13T10:14:12Z
+**Timestamp:** 2026-12-13T10:35:49Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 Do not explore or re-plan: the plan is pre-registered, the C25 battery
@@ -45,8 +45,8 @@ cron in `.github/workflows/main.yml` (`kilo-repository`,
 `next_c25_action.sh`; keep C25→C32-A→C6 moving SAME session** — if
 `RESUME_C25`, launch the durable runner immediately (self-bootstraps
 `.venv`, resumes from checkpoints; never end with a dead runner).
-Current branch (probe 10:13Z): `NONE_RUNNER_ALIVE` — branch 2 shape
-(cheap checks, stall check, replace LIVE STATE, armed wakeup, end).
+Current branch (probe 10:35Z): `NONE_RUNNER_ALIVE` — branch 2 shape
+(cheap checks, stall verdict, replace LIVE STATE, armed wakeup, end).
 #29 drafting is DONE; ALIVE sessions owe no parallel C27 drafting.
 Ending in minutes with only a refresh is legitimate ONLY in branch 2
 with stall passed — the heavy work IS the runner. No successor early;
@@ -80,17 +80,21 @@ no session ends on a plan instead of the probe verdict.
   chunks in `git status` as a blocker to delete/stage (output)
 - ending without (a) launch-if-dead, (b) own wakeup at `wake_after`,
   (c) gate 21/21 checks passed, (d) in-place refresh, fresh UTC, ≤22KB.
-**Stall rule (#36 — count baselines RETIRED):** judge stall ONLY from
-the probe `STALL:` line — newest chunk of ANY stage (perm or placebo)
-+ its same-VM age. Perm-only counts freeze in the placebo phase and
-`clear_partials()` deletes a finished cell's chunks, so NO handoff
-chunk-count baseline is valid (10:01Z proof: perm frozen at 74 while
-placebo chunk00001 landed; perm-age alone would false-stall at 35m).
-ALIVE + newest-chunk age >25m ⇒ `status_c25.sh`, ps+CPU; dead ⇒
-`RESUME_C25`; alive-but-wedged ⇒ fix only the exact condition, never
-relax floors. `PENDING` ≠ done; `FAIL` = hard stop, read its list
-first (#25 template). C24 d15 anchor must stay EXACT 16/16. Elapsed
-cell time alone is NEVER a stall trigger (#27).
+**Stall rule (#38 — count AND age baselines RETIRED):** judge stall
+ONLY from the probe `STALL:` **verdict**. `workers_busy>=1` (R-state
+campaign workers) ⇒ `NOT_STALLED_WORKERS_BUSY` regardless of chunk
+age; fresh chunk (≤25m) ⇒ `NOT_STALLED_CHUNK_FRESH`. Chunk age alone
+false-alarms at cell transitions: `clear_partials()` deletes the
+finished cell's chunks, so the newest survivor is a FUTURE cell's
+leftover (mtime = VM restore; 10:21Z proof: age=239m + wrong
+in_flight on a healthy 4-worker R runner). Those leftovers are SAFE
+head-start (`draw_checkpoint` meta-guard + deterministic reuse) —
+never delete. Probe `in_flight` is trusted only when the newest chunk
+postdates the last cell ckpt. Only `verdict=INVESTIGATE_*` ⇒
+`status_c25.sh`, ps+CPU; dead ⇒ `RESUME_C25`; wedged ⇒ fix only that
+exact condition, never relax floors. `PENDING` ≠ done; `FAIL` = hard
+stop, read its list first (#25 template). C24 d15 anchor EXACT 16/16.
+Elapsed cell time alone is NEVER a stall trigger (#27).
 
 **Mandatory entry point — before any other work:**
 ```bash
@@ -109,35 +113,37 @@ relabel exploratory/partial/synthetic/underpowered as evidence.
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-13T10:14:12Z
-(Probes 10:13–10:14Z: `NONE_RUNNER_ALIVE`, runner ALIVE same VM;
-anchor EXACT 16/16; gate 21/21 checks passed nice'd; C25 verifier
-PENDING (16 cells); C6 verifier PASS 10:13Z. Stall per `STALL:` line,
-NOT counts: newest chunk = placebo chunk00002 for
-cost_taker_funding/binance_um/2024, age 9m at 10:14Z — PASSED.
-Chunks any-stage: perm=74 placebo=3 total=77 — informational only.
-ETA (`eta_c25.sh` 10:13Z — re-run, never guess): median ~25.9h
-→~2026-12-14T12:06:36Z ±30%; per-cell ~1.62h; in-flight elapsed
-3.86h. Conservative ETA is elapsed-inflated (#34) — median binding,
-never a stall trigger. In-flight: cost_taker_funding/binance_um/2024
-(placebo phase). Never kill on elapsed.)
+## LIVE STATE — single snapshot, re-derived 2026-12-13T10:35:49Z
+(Probes 10:35Z: `NONE_RUNNER_ALIVE`, ALIVE same VM;
+anchor OK (C24 d15 EXACT 16/16); gate 21/21 nice'd; C25 PENDING
+(15 cells); C6 PASS re-run 10:35Z. Stall verdict:
+`NOT_STALLED_WORKERS_BUSY`, workers_busy=4, newest perm chunk00001
+cost_taker_funding/binance_um/2025 age 0m, last_ckpt_age=19m.
+Chunks=36: 2 in-flight + 34 meta-guarded leftover for future
+cost_stress/mexc/2023 (safe, do not delete). ETA (re-run
+`eta_c25.sh`, never guess): median 24.3h →~2026-12-14T10:51:17Z
+±30%; per-cell ~1.62h; in-flight elapsed 0.32h (#34: median binding,
+never a stall trigger). In-flight:
+cost_taker_funding/binance_um/2025 (perm). Never kill on elapsed.)
 
 - **C24: PASS** — d15 verdict on disk. No action.
 - **C25: RUNNER ALIVE recomputing sub-floor funding cells**
-  (`C25/C26 ACCEPTANCE: PENDING`, `real_cells_remaining=16`,
+  (`C25/C26 ACCEPTANCE: PENDING`, `real_cells_remaining=15`,
   `skipped_unavailable_funding=8`, `wake_after=55m`). Log:
-  `research_state/c25_run_20261213T063139Z.log`; 4 workers R. #25 fix
-  intact; do NOT re-patch. Verdicts: cost_base/cost_taker current;
-  cost_taker_funding STALE pre-fix (do not quote); cost_stress +
+  `research_state/c25_run_20261213T063139Z.log` (block-buffered —
+  trust probe/ckpts, not log tail). 4 workers R. #25 fix intact;
+  do NOT re-patch. Verdicts: cost_base + cost_taker current;
+  cost_taker_funding STALE pre-fix (mtime 06:21Z checkout artifact;
+  do not quote until arm complete + verifier PASS); cost_stress +
   CONSOLIDATED missing. Cells: cost_base 16/16, cost_taker 16/16,
-  cost_taker_funding 8/16, cost_stress 8/16. Next: probe → branch →
-  cheap checks → stall (`STALL:` age ≤25m) → replace snapshot →
-  arm wakeup → end.
+  cost_taker_funding 9/16 (binance/2024 done 10:16Z), cost_stress
+  8/16. Next: probe → branch → cheap checks → stall verdict →
+  replace snapshot → arm wakeup → end.
 - **C26–C32-A: BLOCKED in strict order** — C25 `CONSOLIDATED` missing.
   C27 also data+decision-gated (5 gates, Bottlenecks #29–#31). All 4
   C31 holdout archives on disk. Launch only on predecessor PASS.
 - **C6 (C6-T1): COMPLETE** — `verify_next_focus_campaign.py` PASS
-  (re-run 10:13Z); keep `campaign_results_real_okx_multiyear` intact.
+  (re-run 10:35Z); keep `campaign_results_real_okx_multiyear` intact.
 
 Pacing: `wake_after=55m` (≤55m cap, 360-min ceiling). Runner rewrites
 under `research_state/` are output, not a blocker. Arm your own
@@ -149,9 +155,10 @@ wakeup; CI `*/5` cron + successors are the durable scheduler.
 1. **`RESUME_C25`** (runner NOT ALIVE): launch once same-session —
    `background_process start command="bash scripts/run_c25_durable.sh" persistent=true`
    — confirm via `status_c25.sh`, arm wakeup, replace LIVE STATE, end.
-2. **`NONE_RUNNER_ALIVE`** (current, 10:01Z): cheap checks only
-   (anchor, eta, gate nice'd), stall check via `STALL:` line, wakeup,
-   replace, end. No session compute/subagents — heavy work IS runner.
+2. **`NONE_RUNNER_ALIVE`** (current, 10:35Z): cheap checks only
+   (anchor, eta, gate nice'd), stall check via `STALL:` verdict
+   (#38: busy workers ⇒ proceed), wakeup, replace, end. No session
+   compute/subagents — heavy work IS runner.
 3. **`FIX_C25_INTEGRITY` / `P0_STOP_ANCHOR_MISMATCH`**: stop, read
    FAIL list, fix only that condition, resume once; never relax
    floors/prereg (#25 template).
@@ -164,7 +171,7 @@ wakeup; CI `*/5` cron + successors are the durable scheduler.
 ---
 
 ## NEXT FOCUS CAMPAIGN — heavy work, non-optional
-Priority: finish C25 recompute (16 cells), then C26→C32-A per table.
+Priority: finish C25 recompute (15 cells), then C26→C32-A per table.
 C27: execute `c27_retention_decision_20261212T203544Z.*` at C26 PASS.
 On predecessor PASS, SAME session: launch durable runner (persistent),
 wait via wakeups/cron sessions (never busy-wait), run verifier,
@@ -247,6 +254,12 @@ line); count baselines in handoff retired (placebo freeze +
 branch is now `ACQUIRE_C27_BINGX_DATA_FIRST` executing decision
 gates 1–4; NONE-branch wakeup wording aligned to mandatory. Runner/
 verifier B30/B31/B32 legs remain gate-3 at C26 PASS — not ALIVE work.
+38 Stall/in-flight transition false alarm REMOVED 10:35Z: both entry
+probes emit a stall VERDICT (worker busyness + last-ckpt age + chunk
+age); in_flight trusted only if newest chunk postdates last ckpt.
+Proof: 10:21Z age=239m + wrong cell on healthy 4-worker runner.
+Leftover chunks (34, cost_stress/mexc/2023) are meta-guarded safe
+head-start — never delete, never stall-judge by their mtime.
 
 ---
 
@@ -259,4 +272,4 @@ verifier B30/B31/B32 legs remain gate-3 at C26 PASS — not ALIVE work.
    **21/21 checks passed** (Phase O `2026-11-13T23:38:47Z`) AND this
    file refreshed in place (fresh UTC, ≤22KB) for controller checkpoint.
 
-**END OF HANDOFF — 2026-12-13T10:14:12Z**
+**END OF HANDOFF — 2026-12-13T10:35:49Z**

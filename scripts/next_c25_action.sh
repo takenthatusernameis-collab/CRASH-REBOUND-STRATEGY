@@ -45,6 +45,15 @@
 #      research_state/c27_retention_decision_20261212T203544Z.* (gates 1-4 at
 #      C26 PASS; probe-only edit, no runner/verifier/prereg change, no compute).
 #      Fixed 2026-12-13.
+#   8. Stall/in-flight false alarm at cell transitions (2026-12-13T10:21Z,
+#      Bottleneck #38): after clear_partials() deletes a finished cell's
+#      chunks, the newest remaining chunk belongs to a NOT-YET-STARTED cell
+#      (git-tracked leftover; mtime = VM restore/checkout), so the probe
+#      reported that future cell as in_flight with age=239m on a healthy
+#      runner (4 workers R @95% CPU). Stall now also uses worker state
+#      (R-state matching python procs) + last-cell-ckpt age: busy workers =>
+#      NOT_STALLED regardless of chunk age; in_flight is only the newest
+#      chunk's cell when that chunk postdates the last completed cell ckpt.
 #
 # Usage: bash scripts/next_c25_action.sh
 set -uo pipefail
@@ -113,11 +122,46 @@ perm_chunks="$(ls research_state/c25_draw_ckpts/ 2>/dev/null | grep -c 'c25_part
 placebo_chunks="$(ls research_state/c25_draw_ckpts/ 2>/dev/null | grep -c 'c25_partial_placebo_' || true)"
 inflight_chunks=$(( ${perm_chunks:-0} + ${placebo_chunks:-0} ))
 newest_chunk="$(ls -t research_state/c25_draw_ckpts/ 2>/dev/null | grep -m1 'c25_partial_' || true)"
-inflight_cell="$(printf '%s' "$newest_chunk" | grep -o 'c25_partial_[a-z]*_[a-z_]*_[a-z_]*_[0-9]*' | sed 's/^c25_partial_[a-z]*_//')"
+chunk_cell="$(printf '%s' "$newest_chunk" | grep -o 'c25_partial_[a-z]*_[a-z_]*_[a-z_]*_[0-9]*' | sed 's/^c25_partial_[a-z]*_//')"
 chunk_age_min="unknown"
+chunk_mtime=0
 if [ -n "$newest_chunk" ]; then
   chunk_mtime="$(stat -c %Y "research_state/c25_draw_ckpts/$newest_chunk" 2>/dev/null || true)"
-  case "$chunk_mtime" in *[!0-9]*|'') : ;; *) chunk_age_min=$(( ($(date +%s) - chunk_mtime) / 60 )) ;; esac
+  case "$chunk_mtime" in *[!0-9]*|'') chunk_mtime=0 ;; *) chunk_age_min=$(( ($(date +%s) - chunk_mtime) / 60 )) ;; esac
+fi
+# Fixed 2026-12-13 (#38): the newest chunk overall is NOT necessarily the
+# in-flight cell. At a cell transition clear_partials() has just deleted the
+# finished cell's chunks, so the newest survivor is a future cell's leftover
+# (mtime = VM restore). The in-flight cell is the newest chunk's cell ONLY
+# when that chunk postdates the last completed cell checkpoint; otherwise
+# the runner is between cells (first chunk of the new cell not yet flushed).
+last_ckpt="$(ls -t research_state/c25_ckpt_*_${TS}.json 2>/dev/null | head -1 || true)"
+ckpt_age_min="unknown"
+ckpt_mtime=0
+if [ -n "$last_ckpt" ]; then
+  ckpt_mtime="$(stat -c %Y "$last_ckpt" 2>/dev/null || true)"
+  case "$ckpt_mtime" in *[!0-9]*|'') ckpt_mtime=0 ;; *) ckpt_age_min=$(( ($(date +%s) - ckpt_mtime) / 60 )) ;; esac
+fi
+if [ -n "$chunk_cell" ] && [ "$chunk_mtime" -gt "$ckpt_mtime" ]; then
+  inflight_cell="$chunk_cell"
+else
+  inflight_cell="transition(first_chunk_pending_or_stale_chunks_only)"
+fi
+# Worker busyness: R-state real-python procs running this campaign (the
+# parent sits Sl waiting on pool.map; its workers go R while computing).
+# Busy workers override chunk age: a long chunk age with R workers is the
+# transition/stale-chunk artifact above, never a stall.
+workers_busy="$(ps -eww -o stat=,comm=,args= 2>/dev/null \
+  | awk -v pat="run_c25_cost_fidelity_campaign.py" \
+      '$2 ~ /^python/ && index($0, pat) && $1 ~ /^R/ {n++} END {print n+0}')"
+if [ "$runner_line" != "ALIVE" ]; then
+  stall_verdict="RUNNER_DEAD"
+elif [ "${workers_busy:-0}" -ge 1 ]; then
+  stall_verdict="NOT_STALLED_WORKERS_BUSY"
+elif [ "$chunk_age_min" != "unknown" ] && [ "$chunk_age_min" -le 25 ]; then
+  stall_verdict="NOT_STALLED_CHUNK_FRESH"
+else
+  stall_verdict="INVESTIGATE_ALIVE_BUT_NO_BUSY_WORKERS_AND_CHUNK_STALE"
 fi
 
 echo "RUNNER: ${runner_line:-UNKNOWN}"
@@ -130,8 +174,8 @@ elif [ "$have_venv" -eq 1 ]; then
 else
   echo "ANCHOR: UNKNOWN (no venv; bootstrap to enable the anchor check)"
 fi
-echo "PROGRESS: real_cells_remaining=${real_remaining} skipped_unavailable_funding=${skipped} draw_chunks_on_disk=${inflight_chunks} (perm=${perm_chunks:-0} placebo=${placebo_chunks:-0}) in_flight=${inflight_cell:-none}"
-echo "STALL: newest_chunk=${newest_chunk:-none} age=${chunk_age_min}m (same-VM mtime; ALIVE + age>25m = investigate via status_c25.sh/ps, never kill on age or elapsed alone)"
+echo "PROGRESS: real_cells_remaining=${real_remaining} skipped_unavailable_funding=${skipped} draw_chunks_on_disk=${inflight_chunks} (perm=${perm_chunks:-0} placebo=${placebo_chunks:-0}) in_flight=${inflight_cell:-none} newest_chunk_cell=${chunk_cell:-none}"
+echo "STALL: newest_chunk=${newest_chunk:-none} age=${chunk_age_min}m last_ckpt_age=${ckpt_age_min}m workers_busy=${workers_busy:-0} verdict=${stall_verdict} (same-VM mtimes; verdict=INVESTIGATE_* + ALIVE => status_c25.sh/ps, never kill on age/elapsed alone; NOT_STALLED_* = proceed)"
 
 # --- pacing -------------------------------------------------------------------
 # The tier is derived from ground truth (remaining cells), never from a guess.
@@ -345,7 +389,7 @@ if [[ "$runner_line" == *"ALIVE"* ]]; then
   emit "NONE_RUNNER_ALIVE" \
     "  The durable runner is the progress engine; do NOT relaunch/kill/start C26-C27/add CPU work." \
     "  Cheap checks only (all nice -n 19): bash scripts/check_c25_anchor.sh ; bash scripts/eta_c25.sh ; PYTHONPATH=. .venv/bin/python scripts/session_gate.py" \
-    "  Stall = STALL line above (newest chunk ANY stage): ALIVE + age>25m => status_c25.sh + ps/CPU; alive-but-wedged fix only that condition. Never judge by handoff counts or elapsed cell time." \
+    "  Stall = STALL verdict line (#38): NOT_STALLED_WORKERS_BUSY / NOT_STALLED_CHUNK_FRESH => proceed (chunk age alone, incl. transition windows with stale future-cell chunks, is NEVER a stall). Only verdict=INVESTIGATE_* => status_c25.sh + ps/CPU; alive-but-wedged fix only that condition. Never judge by handoff counts or elapsed cell time." \
     "  Then arm your OWN wakeup at wake_after=${wake_after} (mandatory, <=55m; CI */5 cron + successors are the durable scheduler), refresh HANDOFF.md LIVE STATE in place, END cleanly." \
     "  Do NOT busy-wait in-session (no 'sleep 540' loops); the persistent runner keeps computing across sessions."
 fi

@@ -27,18 +27,48 @@ echo "--- arm/venue/fold cells (a cell is DONE only when its ckpt exists) ---"
 # and report the NEWEST chunk (any stage) + same-VM age. Counting only perm
 # froze at 74 in the placebo phase (2026-12-13T09:38Z) and clear_partials()
 # deletes a finished cell's chunks, so count baselines are invalid stall tests.
+# Fixed 2026-12-13 (#38, mirrors next_c25_action.sh): at a cell transition the
+# newest surviving chunk is a future cell's git-tracked leftover (mtime = VM
+# restore), so chunk age alone false-alarms (239m on a healthy runner at
+# 10:21Z). Verdict also uses R-state worker busyness + last-cell-ckpt age;
+# busy workers => NOT_STALLED regardless of chunk age.
 perm_chunks="$(ls research_state/c25_draw_ckpts/ 2>/dev/null | grep -c 'c25_partial_perm_' || true)"
 placebo_chunks="$(ls research_state/c25_draw_ckpts/ 2>/dev/null | grep -c 'c25_partial_placebo_' || true)"
 chunks=$(( ${perm_chunks:-0} + ${placebo_chunks:-0} ))
 newest_chunk="$(ls -t research_state/c25_draw_ckpts/ 2>/dev/null | grep -m1 'c25_partial_' || true)"
 chunk_cell="$(printf '%s' "$newest_chunk" | grep -o 'c25_partial_[a-z]*_[a-z_]*_[a-z_]*_[0-9]*' | sed 's/^c25_partial_[a-z]*_//')"
 chunk_age_min="unknown"
+chunk_mtime=0
 if [ -n "$newest_chunk" ]; then
   chunk_mtime="$(stat -c %Y "research_state/c25_draw_ckpts/$newest_chunk" 2>/dev/null || true)"
-  case "$chunk_mtime" in *[!0-9]*|'') : ;; *) chunk_age_min=$(( ($(date +%s) - chunk_mtime) / 60 )) ;; esac
+  case "$chunk_mtime" in *[!0-9]*|'') chunk_mtime=0 ;; *) chunk_age_min=$(( ($(date +%s) - chunk_mtime) / 60 )) ;; esac
+fi
+# #38: last completed cell ckpt age + worker busyness -> stall verdict.
+last_ckpt="$(ls -t research_state/c25_ckpt_*_${TS}.json 2>/dev/null | head -1 || true)"
+ckpt_age_min="unknown"
+ckpt_mtime=0
+if [ -n "$last_ckpt" ]; then
+  ckpt_mtime="$(stat -c %Y "$last_ckpt" 2>/dev/null || true)"
+  case "$ckpt_mtime" in *[!0-9]*|'') ckpt_mtime=0 ;; *) ckpt_age_min=$(( ($(date +%s) - ckpt_mtime) / 60 )) ;; esac
+fi
+chunk_note="in-flight cell"
+if [ "$chunk_mtime" -le "$ckpt_mtime" ]; then
+  chunk_note="STALE/future-cell leftover (predates last ckpt; not in-flight)"
+fi
+workers_busy="$(ps -eww -o stat=,comm=,args= 2>/dev/null \
+  | awk -v pat="run_c25_cost_fidelity_campaign.py" \
+      '$2 ~ /^python/ && index($0, pat) && $1 ~ /^R/ {n++} END {print n+0}')"
+if ! runner_alive "run_c25_cost_fidelity_campaign.py"; then
+  stall_verdict="RUNNER_DEAD"
+elif [ "${workers_busy:-0}" -ge 1 ]; then
+  stall_verdict="NOT_STALLED_WORKERS_BUSY"
+elif [ "$chunk_age_min" != "unknown" ] && [ "$chunk_age_min" -le 25 ]; then
+  stall_verdict="NOT_STALLED_CHUNK_FRESH"
+else
+  stall_verdict="INVESTIGATE_ALIVE_BUT_NO_BUSY_WORKERS_AND_CHUNK_STALE"
 fi
 echo "  draw chunks: total=${chunks} perm=${perm_chunks:-0} placebo=${placebo_chunks:-0} (${chunk_cell:-none})"
-echo "  newest chunk: ${newest_chunk:-none} age=${chunk_age_min}m (same-VM; ALIVE + age>25m = investigate, never kill on age/elapsed alone)"
+echo "  newest chunk: ${newest_chunk:-none} age=${chunk_age_min}m [${chunk_note}] last_ckpt_age=${ckpt_age_min}m workers_busy=${workers_busy:-0} verdict=${stall_verdict} (never kill on age/elapsed alone)"
 for arm in cost_base cost_taker cost_taker_funding cost_stress; do
   done=0
   for v in okx binance_um mexc bitget; do
