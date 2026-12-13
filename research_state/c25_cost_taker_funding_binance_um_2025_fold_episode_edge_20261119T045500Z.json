@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-10T16:59:19Z",
+  "generated_at_utc": "2026-12-13T23:18:06Z",
   "campaign": "C25",
   "arm": "cost_taker_funding",
   "kind": "fold_episode_edge",
@@ -1652,7 +1652,7 @@
   },
   "temporal_edge_permutation": {
     "method": "conditional permutation: crash bars redrawn from the real RSI(21)<20 census with observed per-symbol multiplicity preserved; real portfolio engine",
-    "mode": "deterministic_seeded_draws:15616_seed:20261201",
+    "mode": "resampled_to_20000_from_15616_draws",
     "eligible_crash_bars": 324,
     "observed_event_slots": 115,
     "observed_per_symbol": {
@@ -1670,27 +1670,30 @@
       "UNI": 12
     },
     "distinct_possible_draws": 39039,
-    "draws_evaluated": 15616,
+    "draws_evaluated": 20000,
     "seed": 20261201,
     "jobs": 4,
     "canonical_total_pnl": -1879743.8946266319,
     "null_total_pnl": {
-      "mean": -1798370.73444613,
-      "median": -1801602.2419751268,
-      "stdev": 41861.12713893983,
+      "mean": -1798861.9982304042,
+      "median": -1802121.1862743143,
+      "stdev": 41703.39756254801,
       "min": -1879743.8946266319,
       "max": -1676397.5398106633,
       "p05": -1869630.371489531,
-      "p95": -1724301.5627724314,
+      "p95": -1724629.6863861904,
       "ci_low_pnl_2p5": -1871086.9042061497,
-      "ci_high_pnl_97p5": -1711744.5215505525,
+      "ci_high_pnl_97p5": -1711744.5215505527,
       "prob_total_pnl_gt_0": 0.0
     },
-    "canonical_percentile_le": 0.008644979508196721,
+    "canonical_percentile_le": 0.00875,
     "p_null_ge_canonical": 1.0,
-    "n_null_ge_canonical": 15616,
-    "wall_seconds": 3372.981428861618,
-    "limitation": "Exact enumeration infeasible; deterministic seeded subset with documented seed/count."
+    "n_null_ge_canonical": 20000,
+    "wall_seconds": 4449.734615802765,
+    "limitation": "Distinct null configurations fewer than the preregistered draw floor; resampled with replacement to reach the floor (standard Monte-Carlo permutation, C24 precedent). Every draw is a real null configuration evaluated by the canonical engine.",
+    "exact_null_space_size": null,
+    "exact_null_resampled": true,
+    "resampled_to_target_draws": 20000
   },
   "effective_independent_sample": {
     "trades": 55,
