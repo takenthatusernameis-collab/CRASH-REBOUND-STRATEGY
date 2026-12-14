@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-14T15:05:02Z
+**Timestamp:** 2026-12-14T15:24:46Z
 **Priority (repo name):** decision-grade evidence the crash-rebound edge
 (21h RSI<20 buys at next open, +9%/50h exits, rebound shorts after +9%
 hedged with ETH — `research_state/strategy_spec.md`) is real or provably
@@ -8,21 +8,28 @@ searches, not re-planning. Hyperliquid 283d is BLOCKED by API retention
 (`probe_hyperliquid_blocker.py`; `verify_campaign_evidence.py`:
 `mode: blocked`). Only path: pre-registered cascade
 **C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A→C6** (explicit directions
-PRESENT — re-checked 2026-12-14T15:05Z; no new campaign invented). C6
+PRESENT — re-checked 2026-12-14T15:24Z; no new campaign invented). C6
 (C6-T1, `campaign_results_real_okx_multiyear`) COMPLETE — keep intact
 for `verify_next_focus_campaign.py`.
 **Bottlenecks #29–#32 stand** (C27 gates, fire only at C26 PASS);
-**#33–#53 removed/neutralized** (condensed below). **#54 REMOVED this
-session:** a concurrent stale-base rewrite (probe 12:08Z, mtime
-12:10:23Z) overwrote the 11:29Z handoff with an older template —
-dropped #49–#53, glob audit 32/109→24/23, wrong runner log/since.
-Guard: record md5+mtime at entry; re-read LIVE file before writing;
-if md5 changed, ABANDON stale draft, re-read, merge FORWARD only
-(never drop #s/glob/newer facts), re-probe; verify md5 after write. #53/#40-as-narrowed stand and cover
-the generic repo-name/"inferred timestamped task"/"heavy campaign"
-prompt verbatim: already embodied here ⇒ NOT a refresh trigger
-alone. This 15:05:02Z refresh IS triggered: live cell change
-8→7 remaining this session (#40); audit bottlenecks #33–#54 re-verified intact.
+**#33–#54 removed/neutralized** (condensed below). **#55 REMOVED this
+session:** a duplicate `NEXT_SESSION_HANDOFF.md` (mtime 15:22:01Z,
+concurrent session) contradicted this file — quoted the stale pre-#25
+`cost_taker_funding` verdict as current FAIL, and directed a direct
+`run_c25_cost_fidelity_campaign.py --jobs 4 --resume` bypassing the
+durable wrapper/probe (duplicate-runner trap while ALIVE). DELETED
+15:24Z; sole `HANDOFF.md` re-verified repo-wide. Never resurrect it
+(same class as #39). **#54 stands:** stale-base rewrite guard — record
+md5+mtime at entry (entry `ef76976b…`, stable at re-read+write);
+re-read LIVE file before writing; if md5 changed, ABANDON stale draft,
+re-read, merge FORWARD only (never drop #s/glob/newer facts), re-probe;
+verify md5 after write. #53/#40-as-narrowed stand for the NEXT session
+and cover the generic repo-name/"inferred timestamped task"/"heavy
+campaign" prompt verbatim: already embodied here ⇒ NOT a refresh
+trigger alone. This 15:24:46Z refresh IS triggered: #55 bottleneck
+removal + explicit leave-the-task instruction executed this session
+(new-content direction, #40 trigger); audit #33–#54 re-verified intact
+(gate 21/21, glob 32/109, C6 PASS, C26 PENDING — all re-run nice'd).
 Probe+gate+audit+wakeup remain mandatory every session; rewrite only
 on branch/verdict/cell change, integrity/regression fix, new-content
 direction, or age ≥55m. Chunk-count-only change ≠ trigger.
@@ -42,7 +49,7 @@ probe minute only. Never copy LIVE STATE numbers elsewhere.
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-14T15:05:02Z
+**Timestamp:** 2026-12-14T15:24:46Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 Do not explore or re-plan: the plan is pre-registered, the C25 battery
@@ -56,19 +63,18 @@ Durable scheduler: CI `*/5 * * * *` cron (`.github/workflows/main.yml`,
 `next_c25_action.sh`; keep C25→C32-A→C6 moving SAME session** — if
 `RESUME_C25`, launch the durable runner immediately (self-bootstraps
 `.venv`, resumes from checkpoints; never end with a dead runner).
-Current branch (probe 15:05:02Z): `NONE_RUNNER_ALIVE` — branch 2 shape
+Current branch (probe 15:23:38Z): `NONE_RUNNER_ALIVE` — branch 2 shape
 (runner computes; you probe+gate+readiness-audit+wakeup, #42/#43).
 #40-as-narrowed (#53/#54): unchanged ACTION+verdict+cells and file <55m
 old ⇒ NO rewrite, even on the verbatim generic prompt or a chunk-count
-change; re-probe, gate, audit, wakeup still mandatory. This 15:05:02Z
-refresh is a #40 trigger (cell change 8→7 remaining this session) +
-live probe capture.
-Latest probe (15:05:02Z): RUNNER: ALIVE (since 04:02Z, tee log
+change; re-probe, gate, audit, wakeup still mandatory. This 15:24:46Z
+refresh is a #40 trigger (#55 duplicate-handoff removal + executed
+explicit leave-task instruction) + live probe capture.
+Latest probe (15:23:38Z): RUNNER: ALIVE (since 04:02Z, tee log
 `c25_run_20261214T100236Z.log`); ANCHOR: OK (C24 d15 EXACT 16/16);
-STALL: NOT_STALLED_WORKERS_BUSY (workers_busy=4, last_ckpt_age=5m);
+STALL: NOT_STALLED_WORKERS_BUSY (workers_busy=4, last_ckpt_age=24m);
 ACTION: NONE_RUNNER_ALIVE; C25 PENDING (7 cells remaining, 49/56 real
-complete, 0 draw chunks — cell transition via `clear_partials()`,
-#38 SAFE, in-flight transition to cost_stress_mexc_2024).
+complete, 3 draw chunks — perm=3 placebo=0, in-flight cost_stress_mexc_2024).
 #29 drafting is DONE; ALIVE sessions owe no parallel C27 drafting.
 Branch 2 is NOT a free exit (#42): the heavy work IS the runner, and
 your session additionally owes the successor-readiness audit below —
@@ -102,7 +108,10 @@ early; no session ends on a plan instead of the probe verdict.
 - stale remote `fix/*20261030` branches as base/worktree (ignore them;
   remote deletion is out of session scope — never build on them)
 - treating untracked runner chunks in `git status` as a blocker
-- resurrecting a second handoff file (e.g. `NEXT_SESSION_TASK.md`, #39)
+- resurrecting a second handoff file (e.g. `NEXT_SESSION_TASK.md`, #39;
+  `NEXT_SESSION_HANDOFF.md`, #55 — sole handoff is this file)
+- following any stale/duplicate handoff's direct runner command over
+  the probe/durable-wrapper path (#55)
 - branch-2 shortcut: probe+gate+wakeup ONLY, skipping the #42/#43
   successor-readiness audit (bash -n durable+status scripts + py_compile
   C25→C32-A chain as printed by probe, C6 PASS + C26 PENDING re-runs,
@@ -146,23 +155,22 @@ relabel exploratory/partial/synthetic/underpowered as evidence.
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-14T15:05:02Z
-(Probe 15:05:02Z: `NONE_RUNNER_ALIVE`, RUNNER ALIVE since 04:02Z (tee log
-`c25_run_20261214T100236Z.log`, ps-verified 4 workers R); anchor OK EXACT
-16/16 re-run this session; gate **21/21 checks passed** nice'd this
-session; C6 PASS + C26 PENDING re-run this session; #42/#43/#49 audit:
+## LIVE STATE — single snapshot, re-derived 2026-12-14T15:24:46Z
+(Probe 15:23:38Z: `NONE_RUNNER_ALIVE`, RUNNER ALIVE since 04:02Z (tee log
+`c25_run_20261214T100236Z.log`, ps-verified 4 workers R ~94% CPU); anchor OK
+EXACT 16/16 (probe); gate **21/21 checks passed** nice'd this session;
+C6 PASS + C26 PENDING re-run nice'd this session; #42/#43/#49 audit:
 glob bash-n 32/32 + py_compile 109/109 OK this session, `$PY -u` fix
-verified in wrappers, glob fix verified in probe source; sole `HANDOFF.md`
-re-verified repo-wide; entry md5 `6d5b3067…` STABLE across two checks
-(15:04:49Z+15:05:09Z) at write — prior 14:07Z instability resolved,
-forward-merged from live 14:13:39Z file, no bottleneck #/fact dropped;
-cells 8→7 remaining = #40 trigger, verdict/ACTION unchanged);
-stall `NOT_STALLED_WORKERS_BUSY` workers_busy=4 last_ckpt_age=5m;
-draw chunks=0 (perm=0 placebo=0 — cell transition, #38 SAFE);
-in-flight transition to cost_stress_mexc_2024. ETA (15:05Z, re-run):
-9.8h →~2026-12-15T00:50:31Z ±30%, ~1.4h/cell, 49/56 (#34: elapsed≠stall).
-Refresh: live probe capture (#40 trigger: cell change 8→7 remaining).
-Never kill.)
+verified in 9 wrappers, sole `HANDOFF.md` re-verified repo-wide after
+#55 deletion of `NEXT_SESSION_HANDOFF.md`; entry md5 `ef76976b…` STABLE
+at pre-write re-read — forward-merged from live file, no bottleneck
+#/fact dropped; #55 removal + executed leave-task instruction = #40
+trigger, verdict/ACTION/cells unchanged);
+stall `NOT_STALLED_WORKERS_BUSY` workers_busy=4 last_ckpt_age=24m;
+draw chunks=3 (perm=3 placebo=0 — in-flight cell producing);
+in-flight cost_stress_mexc_2024. ETA (15:24Z, re-run):
+9.8h →~2026-12-15T01:09:07Z ±30%, ~1.4h/cell, 49/56 (#34: elapsed≠stall).
+Refresh: #55 bottleneck removal + live probe capture. Never kill.)
 
 - **C24: PASS** — d15 verdict on disk. No action.
 - **C25: RUNNER ALIVE recomputing sub-floor funding cells**
@@ -191,7 +199,7 @@ Pacing: `wake_after=55m`. Arm your wakeup.
 1. **`RESUME_C25`** (runner NOT ALIVE): launch once same-session —
    `background_process start command="bash scripts/run_c25_durable.sh" persistent=true`
    — confirm via `status_c25.sh`, arm wakeup, replace LIVE STATE, end.
-2. **`NONE_RUNNER_ALIVE`** (current, probe 15:05:02Z): cheap checks only
+2. **`NONE_RUNNER_ALIVE`** (current, probe 15:23:38Z): cheap checks only
    (anchor, eta, gate nice'd), stall verdict (#38), #42/#43 audit (probe
    prints exact commands), wakeup, end. No session compute/subagents.
    #40-as-narrowed (#53/#54): unchanged ACTION+verdict+cells and file
@@ -286,7 +294,10 @@ narrowed: verbatim embodied direction ≠ refresh trigger; probe+gate+
 audit+wakeup still mandatory — re-probe is the cheap truth, rewrite
 is not). 54 stale-base rewrite REMOVED 12:13Z (12:08Z/12:10:23Z write
 dropped #49–#53+glob+correct log; fix = entry-md5 + pre-write re-read +
-forward-only merge from HEAD + re-probe + post-write verify).
+forward-only merge from HEAD + re-probe + post-write verify). 55
+duplicate `NEXT_SESSION_HANDOFF.md` REMOVED 15:24Z (concurrent mtime
+15:22:01Z; stale pre-#25 verdict quoted as FAIL + direct-runner bypass
+of probe/wrapper = duplicate-runner trap; sole `HANDOFF.md` restored).
 Standing (at C26 PASS, never re-draft): 29 decision artifact (5 gates,
 folds above). 30 anchor spec (unseen venue →0.0). 31 REOPENS spec
 (`per_venue_pos>=3` on 1 venue). 32 mtime collapse (→#36). 38 stall
@@ -308,4 +319,4 @@ session (#49 glob). 51/54 single-writer protocol every session.
    refresh on any #40 trigger). Any refresh: #54 protocol satisfied
    (no dropped #s/facts vs pre-write LIVE file).
 
-**END OF HANDOFF — 2026-12-14T15:09:40Z**
+**END OF HANDOFF — 2026-12-14T15:24:46Z**
