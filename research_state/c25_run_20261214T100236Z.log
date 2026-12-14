@@ -77,3 +77,8 @@
 [run] cost_stress mexc 2023
 [census] MEXC: events=325 signal_pass=110 trades=49 matched=49 unexplained=56
 [episode] cost_stress mexc 2023: trades=49 pnl=-4054754.49 perm_p=0.97395
+[placebo] cost_stress mexc 2023: pool=110 choose=49 runs=2000 p_ge=1.0
+[battery] MEXC: total=-4054754.49 trades=49 legs=['buy'] episodes=9
+[done] cost_stress mexc 2023 pnl=-4054754.49
+[run] cost_stress mexc 2024
+[census] MEXC: events=314 signal_pass=124 trades=54 matched=54 unexplained=55
