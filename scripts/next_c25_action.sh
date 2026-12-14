@@ -71,6 +71,16 @@
 #      status_c26..c32.sh and py_compiles run_c28..c32_campaign.py (plus the
 #      C25 runner/verifier as a sanity pair). Probe-only edit; never
 #      imported by the runner. Expanded list verified passing 2026-12-14.
+#  11. Two wrapper blind spots (2026-12-14, Bottlenecks #45/#46): (a) every
+#      run_c{24..32}_durable.sh piped block-buffered python to tee, so the
+#      run log sat stale for hours (C25 log mtime 23:39Z while workers busy
+#      at 02:21Z) and sessions wasted probes distrusting it — wrappers now
+#      exec `python -u` (wrapper-only; ALIVE process already exec'd, takes
+#      effect next resume; no campaign code/floor touched). (b) The audit
+#      bash-n'd run_c26..c32 wrappers but never run_c24/run_c25_durable.sh —
+#      the exact script a RESUME_C25 launch executes — so a syntax break
+#      there passed branch-2 audits and surfaced only at resume. Audit
+#      list now includes both. Probe-only edit; never imported by runner.
 #
 # Usage: bash scripts/next_c25_action.sh
 set -uo pipefail
@@ -410,7 +420,7 @@ if [[ "$runner_line" == *"ALIVE"* ]]; then
     "  Then arm your OWN wakeup at wake_after=${wake_after} (mandatory, <=55m; CI */5 cron + successors are the durable scheduler), END cleanly. Do NOT busy-wait in-session (no 'sleep 540' loops); the persistent runner keeps computing across sessions." \
     "  HANDOFF rewrite ONLY on #40 trigger (branch/verdict/cell change, integrity fix, age >=55m) — never unconditional churn; re-probe is always mandatory." \
     "  Mandatory successor-readiness audit (nice -n 19, read-only; branch-2 is NOT a free exit — skipping it = FAILED session):" \
-    "    for f in scripts/run_c26_durable.sh scripts/run_c27_durable.sh scripts/run_c28_durable.sh scripts/run_c29_durable.sh scripts/run_c30_durable.sh scripts/run_c31_durable.sh scripts/run_c32_durable.sh scripts/status_c26.sh scripts/status_c27.sh scripts/status_c28.sh scripts/status_c29.sh scripts/status_c30.sh scripts/status_c31.sh scripts/status_c32.sh; do bash -n \"\$f\" || echo \"BASHN FAIL \$f\"; done" \
+    "    for f in scripts/run_c24_durable.sh scripts/run_c25_durable.sh scripts/run_c26_durable.sh scripts/run_c27_durable.sh scripts/run_c28_durable.sh scripts/run_c29_durable.sh scripts/run_c30_durable.sh scripts/run_c31_durable.sh scripts/run_c32_durable.sh scripts/status_c26.sh scripts/status_c27.sh scripts/status_c28.sh scripts/status_c29.sh scripts/status_c30.sh scripts/status_c31.sh scripts/status_c32.sh; do bash -n \"\$f\" || echo \"BASHN FAIL \$f\"; done" \
     "    nice -n 19 .venv/bin/python -m py_compile scripts/verify_c25_focus_campaign.py scripts/verify_c26_focus_campaign.py scripts/verify_c27_focus_campaign.py scripts/verify_c28_focus_campaign.py scripts/verify_c29_focus_campaign.py scripts/verify_c30_focus_campaign.py scripts/verify_c31_focus_campaign.py scripts/verify_c32_focus_campaign.py scripts/run_c25_cost_fidelity_campaign.py scripts/run_c26_path_fidelity_campaign.py scripts/run_c27_campaign.py scripts/run_c28_campaign.py scripts/run_c29_campaign.py scripts/run_c30_campaign.py scripts/run_c31_campaign.py scripts/run_c32_campaign.py" \
     "    nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/verify_next_focus_campaign.py  (must print C6 ACCEPTANCE: PASS)" \
     "    nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py  (must print C26 ACCEPTANCE: PENDING while C25 PENDING)"

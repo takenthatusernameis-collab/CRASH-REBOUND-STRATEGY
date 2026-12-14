@@ -49,4 +49,4 @@ export PYTHONPATH=.
 # monolithic (non-resumable) audit run; results are identical either way.
 export C25_DRAW_RESUME="${C25_DRAW_RESUME:-1}"
 export C25_DRAW_CHUNK="${C25_DRAW_CHUNK:-500}"
-exec "$PY" scripts/run_c27_campaign.py --jobs 4 --resume 2>&1 | tee "$LOG"
+exec "$PY" -u scripts/run_c27_campaign.py --jobs 4 --resume 2>&1 | tee "$LOG"

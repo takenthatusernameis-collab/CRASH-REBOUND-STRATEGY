@@ -30,4 +30,4 @@ fi
 
 echo "[c24-launch] starting canonical C24 resume run -> $LOG"
 export PYTHONPATH=.
-exec "$PY" scripts/run_c24_margin_fidelity_campaign.py --jobs 4 --resume 2>&1 | tee "$LOG"
+exec "$PY" -u scripts/run_c24_margin_fidelity_campaign.py --jobs 4 --resume 2>&1 | tee "$LOG"
