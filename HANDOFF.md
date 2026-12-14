@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-14T01:21:47Z
+**Timestamp:** 2026-12-14T01:50:16Z
 **Priority (repo name):** decision-grade evidence the crash-rebound edge
 (21h RSI<20 buys at next open, +9%/50h exits, rebound shorts after +9%
 hedged with ETH — `research_state/strategy_spec.md`) is real or provably
@@ -11,8 +11,8 @@ searches, not re-planning. Hyperliquid 283d is BLOCKED by API retention
 no new campaign invented). C6 (C6-T1, `campaign_results_real_okx_multiyear`)
 COMPLETE — keep those references intact for `verify_next_focus_campaign.py`.
 **Bottlenecks #29–#32 stand** (C27 gates, only at C26 PASS); **#33–#43
-removed** (#43 this refresh: #42 audit blind to C28–C32 runners +
-status scripts — probe-only expand, verified; #41/#42 prior). See list.
+removed** (#43: #42 audit blind to C28–C32 runners + status
+scripts — probe-only expand, verified; #41/#42 prior). See list.
 C27 artifact: `c27_retention_decision_20261212T203544Z.{json,md}`
 (KuCoin/2023 closed, conditional BingX successor, 5 gates, zero compute).
 #25 fix intact (C24-style resampling; 9 ckpts quarantined; floor
@@ -29,7 +29,7 @@ probe minute only. Never copy LIVE STATE numbers elsewhere.
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-14T01:21:47Z
+**Timestamp:** 2026-12-14T01:50:16Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 Do not explore or re-plan: the plan is pre-registered, the C25 battery
@@ -43,15 +43,15 @@ Durable scheduler: CI `*/5 * * * *` cron (`.github/workflows/main.yml`,
 `next_c25_action.sh`; keep C25→C32-A→C6 moving SAME session** — if
 `RESUME_C25`, launch the durable runner immediately (self-bootstraps
 `.venv`, resumes from checkpoints; never end with a dead runner).
-Current branch (probe 01:21:47Z): `NONE_RUNNER_ALIVE` — branch 2 shape
+Current branch (probe 01:50:16Z): `NONE_RUNNER_ALIVE` — branch 2 shape
 (runner computes; you probe+gate+readiness-audit+wakeup, #42/#43; #40/#41:
 no probe-only rewrite while branch/verdict/cells unchanged and file
 <55m old — explicit user direction is a refresh trigger).
-Latest probe (01:21:47Z): RUNNER: ALIVE (persistent runner since 22:03Z);
+Latest probe (01:50:16Z): RUNNER: ALIVE (persistent runner since 22:03Z);
 ANCHOR: OK (C24 d15 EXACT 16/16); STALL: NOT_STALLED_WORKERS_BUSY
-(workers_busy=4, newest chunk age=4m, last_ckpt_age=102m); ACTION:
-NONE_RUNNER_ALIVE; C25 PENDING (13 cells remaining, 53 chunks:
-53 perm/0 placebo).
+(workers_busy=4, newest chunk age=0m, last_ckpt_age=131m); ACTION:
+NONE_RUNNER_ALIVE; C25 PENDING (13 cells remaining, 59 chunks:
+59 perm/0 placebo).
 #29 drafting is DONE; ALIVE sessions owe no parallel C27 drafting.
 Branch 2 is NOT a free exit (#42): the heavy work IS the runner, and
 your session additionally owes the successor-readiness audit below —
@@ -123,18 +123,18 @@ relabel exploratory/partial/synthetic/underpowered as evidence.
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-14T01:21:47Z
-(Probe 01:21:47Z: `NONE_RUNNER_ALIVE`, RUNNER ALIVE 4×R since 22:03Z;
+## LIVE STATE — single snapshot, re-derived 2026-12-14T01:50:16Z
+(Probe 01:50:16Z: `NONE_RUNNER_ALIVE`, RUNNER ALIVE 4×R since 22:03Z;
 anchor OK EXACT 16/16; gate **21/21 checks passed** nice'd this session;
 C6 PASS + C26 PENDING re-run this session; #42/#43 audit: bash-n 14/14 +
-py_compile 16/16 OK 01:21Z; stall
-`NOT_STALLED_WORKERS_BUSY` workers_busy=4 chunk age=4m
-last_ckpt_age=102m; chunks=53 (53 perm/0 placebo), in-flight
-cost_taker_funding/mexc_2024. ETA (`eta_c25.sh` 01:14Z —
-re-run, never guess): median 19.2h →~2026-12-14T20:27:14Z ±30%,
-~1.48h/cell, in-flight 1.58h (#34: never a stall trigger). Refresh
-trigger: explicit user direction 01:10:39Z + fresh probe (chunks 49→53)
-+ #43 probe fix. Never kill on elapsed.)
+py_compile 16/16 OK (this session); stall
+`NOT_STALLED_WORKERS_BUSY` workers_busy=4 chunk age=0m
+last_ckpt_age=131m; chunks=59 (59 perm/0 placebo), in-flight
+cost_taker_funding/mexc_2024. ETA (`eta_c25.sh` 01:55:59Z —
+re-run, never guess): median 19.2h →~2026-12-14T21:08:56Z ±30%,
+~1.48h/cell, in-flight 2.28h (#34: never a stall trigger). Refresh
+trigger: explicit user direction + fresh probe (chunks 53→59).
+Never kill on elapsed.)
 
 - **C24: PASS** — d15 verdict on disk. No action.
 - **C25: RUNNER ALIVE recomputing sub-floor funding cells**
@@ -162,7 +162,7 @@ Pacing: `wake_after=55m`. Arm your wakeup.
 1. **`RESUME_C25`** (runner NOT ALIVE): launch once same-session —
    `background_process start command="bash scripts/run_c25_durable.sh" persistent=true`
    — confirm via `status_c25.sh`, arm wakeup, replace LIVE STATE, end.
-2. **`NONE_RUNNER_ALIVE`** (current, probe 01:21:47Z): cheap checks only
+2. **`NONE_RUNNER_ALIVE`** (current, probe 01:50:16Z): cheap checks only
    (anchor, eta, gate nice'd), stall verdict (#38), #42/#43 audit (probe
    prints exact commands), wakeup, end. No session compute/subagents.
    #40/#41: unchanged ACTION+verdict+cells and file <55m old ⇒ NO
@@ -274,4 +274,4 @@ bash-n 14/14 + py_compile 16/16, verified passing this session).
    #40 unchanged-branch-2 sessions <55m: no rewrite (probe+gate+audit+
    wakeup suffice; refresh on any #40 trigger).
 
-**END OF HANDOFF — 2026-12-14T01:21:47Z**
+**END OF HANDOFF — 2026-12-14T01:50:16Z**
