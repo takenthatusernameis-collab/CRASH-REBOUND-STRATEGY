@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-14T13:03:15Z
+**Timestamp:** 2026-12-14T13:27:33Z
 **Priority (repo name):** decision-grade evidence the crash-rebound edge
 (21h RSI<20 buys at next open, +9%/50h exits, rebound shorts after +9%
 hedged with ETH — `research_state/strategy_spec.md`) is real or provably
@@ -40,7 +40,7 @@ probe minute only. Never copy LIVE STATE numbers elsewhere.
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-14T13:03:15Z
+**Timestamp:** 2026-12-14T13:27:33Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 Do not explore or re-plan: the plan is pre-registered, the C25 battery
@@ -58,14 +58,14 @@ Current branch (probe 13:03:15Z): `NONE_RUNNER_ALIVE` — branch 2 shape
 (runner computes; you probe+gate+readiness-audit+wakeup, #42/#43).
 #40-as-narrowed (#53/#54): unchanged ACTION+verdict+cells and file <55m
 old ⇒ NO rewrite, even on the verbatim generic prompt or a chunk-count
-change; re-probe, gate, audit, wakeup still mandatory. This 13:03Z
+change; re-probe, gate, audit, wakeup still mandatory. This 13:27Z
 refresh is on explicit user direction this session + live probe capture
-(12:25Z precedent); next session re-probes.
-Latest probe (13:03:15Z): RUNNER: ALIVE (since 10:02Z, tee log
+(13:03Z precedent); next session re-probes.
+Latest probe (13:27:33Z): RUNNER: ALIVE (since 10:02Z, tee log
 `c25_run_20261214T100236Z.log`); ANCHOR: OK (C24 d15 EXACT 16/16);
 STALL: NOT_STALLED_WORKERS_BUSY (workers_busy=4, newest chunk age=4m,
-last_ckpt_age=142m); ACTION: NONE_RUNNER_ALIVE; C25 PENDING (10 cells
-remaining, 46/56 real complete, 64 chunks: 64 perm/0 placebo).
+last_ckpt_age=166m); ACTION: NONE_RUNNER_ALIVE; C25 PENDING (10 cells
+remaining, 46/56 real complete, 69 chunks: 69 perm/0 placebo).
 #29 drafting is DONE; ALIVE sessions owe no parallel C27 drafting.
 Branch 2 is NOT a free exit (#42): the heavy work IS the runner, and
 your session additionally owes the successor-readiness audit below —
@@ -143,21 +143,21 @@ relabel exploratory/partial/synthetic/underpowered as evidence.
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-14T13:03:15Z
-(Probe 13:03:15Z: `NONE_RUNNER_ALIVE`, RUNNER ALIVE since 10:02Z (tee log
+## LIVE STATE — single snapshot, re-derived 2026-12-14T13:27:33Z
+(Probe 13:27:33Z: `NONE_RUNNER_ALIVE`, RUNNER ALIVE since 10:02Z (tee log
 `c25_run_20261214T100236Z.log`, ps-verified); anchor OK EXACT 16/16
 re-run this session; gate **21/21 checks passed** nice'd this session;
 C6 PASS + C26 PENDING re-run this session; #42/#43/#49 audit: glob
 bash-n 32/32 + py_compile 109/109 OK this session, `$PY -u` fix verified
 in wrappers, glob fix verified in probe source; sole `HANDOFF.md`
 re-verified repo-wide; #54: entry md5 `cc9e39b3…` STABLE at write —
-no concurrent writer, forward-merged from live 12:25Z file, no
-bottleneck #/fact dropped; chunks 56→64 is chunk-count-only (#54),
+no concurrent writer, forward-merged from live 13:03Z file, no
+bottleneck #/fact dropped; chunks 64→69 is chunk-count-only (#54),
 cells/verdict unchanged);
 stall `NOT_STALLED_WORKERS_BUSY` workers_busy=4 chunk age=4m
-last_ckpt_age=142m; chunks=64 (64 perm/0 placebo), in-flight
-cost_taker_funding_bitget_2025. ETA (13:05:46Z, re-run): 14.8h
-→~2026-12-15T03:52:39Z ±30%, ~1.48h/cell, 46/56 (#34: elapsed≠stall).
+last_ckpt_age=166m; chunks=69 (69 perm/0 placebo), in-flight
+cost_taker_funding_bitget_2025. ETA (13:30:16Z, re-run): 14.8h
+→~2026-12-15T04:18:16Z ±30%, ~1.48h/cell, 46/56 (#34: elapsed≠stall).
 Refresh: explicit user direction this session + live probe capture
 (#40 trigger: probe re-ran, new snapshot). Never kill.)
 
