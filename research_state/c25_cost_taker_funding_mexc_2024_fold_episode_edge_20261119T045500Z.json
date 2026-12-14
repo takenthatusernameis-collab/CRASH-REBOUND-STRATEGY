@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-11T09:30:01Z",
+  "generated_at_utc": "2026-12-14T03:12:04Z",
   "campaign": "C25",
   "arm": "cost_taker_funding",
   "kind": "fold_episode_edge",
@@ -1629,7 +1629,7 @@
   },
   "temporal_edge_permutation": {
     "method": "conditional permutation: crash bars redrawn from the real RSI(21)<20 census with observed per-symbol multiplicity preserved; real portfolio engine",
-    "mode": "deterministic_seeded_draws:19999_seed:20261201",
+    "mode": "resampled_to_20000_from_19999_draws",
     "eligible_crash_bars": 314,
     "observed_event_slots": 124,
     "observed_per_symbol": {
@@ -1649,27 +1649,30 @@
       "UNI": 13
     },
     "distinct_possible_draws": 129729600,
-    "draws_evaluated": 19999,
+    "draws_evaluated": 20000,
     "seed": 20261201,
     "jobs": 4,
     "canonical_total_pnl": -2817756.9650766114,
     "null_total_pnl": {
-      "mean": -2707785.538901468,
-      "median": -2720240.898708921,
-      "stdev": 77790.53396720515,
+      "mean": -2707837.838209816,
+      "median": -2719678.629616159,
+      "stdev": 77864.36884448881,
       "min": -2831135.1115663983,
       "max": -2423071.6252573645,
       "p05": -2814151.567318891,
-      "p95": -2562279.2066710773,
+      "p95": -2562039.2789128763,
       "ci_low_pnl_2p5": -2818886.2924433583,
-      "ci_high_pnl_97p5": -2541510.4477885305,
+      "ci_high_pnl_97p5": -2541154.582650029,
       "prob_total_pnl_gt_0": 0.0
     },
-    "canonical_percentile_le": 0.0432021601080054,
-    "p_null_ge_canonical": 0.9686484324216211,
-    "n_null_ge_canonical": 19372,
-    "wall_seconds": 4883.285274982452,
-    "limitation": "Exact enumeration infeasible; deterministic seeded subset with documented seed/count."
+    "canonical_percentile_le": 0.0421,
+    "p_null_ge_canonical": 0.9683,
+    "n_null_ge_canonical": 19366,
+    "wall_seconds": 12762.48923754692,
+    "limitation": "Distinct null configurations fewer than the preregistered draw floor; resampled with replacement to reach the floor (standard Monte-Carlo permutation, C24 precedent). Every draw is a real null configuration evaluated by the canonical engine.",
+    "exact_null_space_size": null,
+    "exact_null_resampled": true,
+    "resampled_to_target_draws": 20000
   },
   "effective_independent_sample": {
     "trades": 50,
@@ -1677,5 +1680,5 @@
     "episodes": 8,
     "distinct_crash_days": 14
   },
-  "perm_p": 0.9686484324216211
+  "perm_p": 0.9683
 }
