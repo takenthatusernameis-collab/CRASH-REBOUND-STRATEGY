@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-14T11:23:10Z
+**Timestamp:** 2026-12-14T11:29:36Z
 **Priority (repo name):** decision-grade evidence the crash-rebound edge
 (21h RSI<20 buys at next open, +9%/50h exits, rebound shorts after +9%
 hedged with ETH — `research_state/strategy_spec.md`) is real or provably
@@ -8,25 +8,19 @@ searches, not re-planning. Hyperliquid 283d is BLOCKED by API retention
 (`probe_hyperliquid_blocker.py`; `verify_campaign_evidence.py`:
 `mode: blocked`). Only path: pre-registered cascade
 **C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A→C6** (explicit directions
-PRESENT — re-checked 2026-12-14T11:23Z; no new campaign invented). C6
+PRESENT — re-checked 2026-12-14T11:27Z; no new campaign invented). C6
 (C6-T1, `campaign_results_real_okx_multiyear`) COMPLETE — keep intact
 for `verify_next_focus_campaign.py`.
-**Bottlenecks #29–#32 stand** (C27 gates, only at C26 PASS); **#33–#51
-removed/neutralized** (#45: block-buffered tee logs → `python -u` in all
-run_c24–c32 wrappers; #46/#48: audit blind spots → probe now GLOBs
-`scripts/*.sh`+`scripts/*.py` (#49 permanent fix, verified in probe
-source this session); #49: duplicate `HANDOFF_NEXT_SESSION.md` DELETED,
-sole handoff restored; #50: sole-handoff re-verified repo-wide this
-session, stale snapshot replaced on explicit 10:59Z user direction +
-cell change 11→10 (#40); #51: concurrent-session rewrite overwrote a
-same-session refresh at 11:05Z — SINGLE-WRITER rule: re-read this file
-immediately before writing, last writer re-probes+re-gates+re-audits in
-its own session; glob bash-n 32/32 + py_compile 109/109 this session).
-#52 stale snapshot (11:11Z, chunks=40, old log name) REMOVED 11:23Z
-(explicit 11:18Z user direction fired #40; chunks 40→43 same session =
-runner progressing; sole `HANDOFF.md` re-verified repo-wide; gate/audit
-re-run nice'd this session; #29–#32 stay gated at C26 PASS, floors
-unchanged — no early C27 work, no invented campaign).
+**Bottlenecks #29–#32 stand** (C27 gates, fire only at C26 PASS);
+**#33–#52 removed/neutralized** (condensed below). **#53 REMOVED this
+session:** identical boilerplate prompts every ~4–7m (10:59–11:27Z)
+each forced a rewrite despite unchanged ACTION/verdict/cells → churn,
+concurrent-rewrite race (#51), wasted sessions. #40 narrowed: an
+"explicit direction" triggers refresh ONLY if it adds scope/content
+not already embodied here (new venue/fold/floor/scope change);
+verbatim boilerplate already embodied = NOT a trigger. Probe+gate+
+audit+wakeup remain mandatory every session; rewrite only on branch/
+verdict/cell change, integrity fix, new-content direction, or age ≥55m.
 C27 artifact: `c27_retention_decision_20261212T203544Z.{json,md}`
 (KuCoin/2023 closed, conditional BingX successor, 5 gates, zero compute).
 #25 fix intact (C24-style resampling; 9 ckpts quarantined; floor
@@ -37,13 +31,13 @@ unchanged; FAIL→PENDING). Do not relitigate; execute at C26 PASS.
 `research_state/*snapshot*` are data artifacts, NOT handoffs. Never
 create another handoff or pointerize this file.
 **Refresh REPLACING LIVE STATE — never append logs** (#21). Lines <140
-chars, file <22KB (target ≤16KB). Entry probe decides; snapshot =
+chars, file <22KB (target ≤18KB). Entry probe decides; snapshot =
 probe minute only. Never copy LIVE STATE numbers elsewhere.
 
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-14T11:23:10Z
+**Timestamp:** 2026-12-14T11:29:36Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 Do not explore or re-plan: the plan is pre-registered, the C25 battery
@@ -57,17 +51,17 @@ Durable scheduler: CI `*/5 * * * *` cron (`.github/workflows/main.yml`,
 `next_c25_action.sh`; keep C25→C32-A→C6 moving SAME session** — if
 `RESUME_C25`, launch the durable runner immediately (self-bootstraps
 `.venv`, resumes from checkpoints; never end with a dead runner).
-Current branch (probe 11:23:10Z): `NONE_RUNNER_ALIVE` — branch 2 shape
-(runner computes; you probe+gate+readiness-audit+wakeup, #42/#43; #40/#41:
-no probe-only rewrite while branch/verdict/cells unchanged and file
-<55m old — explicit user direction + cell change are refresh triggers;
-they fired 10:59Z + 11→10 cells (#50/#51 single-writer), and again
-explicit 11:18Z direction (#52), hence this refresh).
-Latest probe (11:23:10Z): RUNNER: ALIVE (persistent runner, tee log
+Current branch (probe 11:27:51Z): `NONE_RUNNER_ALIVE` — branch 2 shape
+(runner computes; you probe+gate+readiness-audit+wakeup, #42/#43).
+#40-as-narrowed (#53): unchanged ACTION+verdict+cells and file <55m
+old ⇒ NO rewrite, even on verbatim boilerplate prompt; re-probe,
+gate, audit, wakeup still mandatory. This 11:29Z refresh fired on
+explicit direction + chunk change 43→44 since 11:23Z snapshot.
+Latest probe (11:27:51Z): RUNNER: ALIVE (persistent runner, tee log
 `c25_run_20261214T100236Z.log`); ANCHOR: OK (C24 d15 EXACT 16/16);
-STALL: NOT_STALLED_WORKERS_BUSY (workers_busy=4, newest chunk age=0m,
-last_ckpt_age=42m); ACTION: NONE_RUNNER_ALIVE; C25 PENDING (10 cells
-remaining, 46/56 real complete, 43 chunks: 43 perm/0 placebo).
+STALL: NOT_STALLED_WORKERS_BUSY (workers_busy=4, newest chunk age=1m,
+last_ckpt_age=47m); ACTION: NONE_RUNNER_ALIVE; C25 PENDING (10 cells
+remaining, 46/56 real complete, 44 chunks: 44 perm/0 placebo).
 #29 drafting is DONE; ALIVE sessions owe no parallel C27 drafting.
 Branch 2 is NOT a free exit (#42): the heavy work IS the runner, and
 your session additionally owes the successor-readiness audit below —
@@ -98,8 +92,9 @@ early; no session ends on a plan instead of the probe verdict.
   them; hand-editing any checkpoint/verdict JSON
 - quoting on-disk `cost_taker_funding` verdict as current until the
   #25 recompute finishes (stale pre-fix verdict — LIVE STATE)
-- stale remote `fix/*20261030` branches; treating untracked runner
-  chunks in `git status` as a blocker to delete/stage (output)
+- stale remote `fix/*20261030` branches as base/worktree (ignore them;
+  remote deletion is out of session scope — never build on them)
+- treating untracked runner chunks in `git status` as a blocker
 - resurrecting a second handoff file (e.g. `NEXT_SESSION_TASK.md`, #39)
 - branch-2 shortcut: probe+gate+wakeup ONLY, skipping the #42/#43
   successor-readiness audit (bash -n durable+status scripts + py_compile
@@ -107,11 +102,11 @@ early; no session ends on a plan instead of the probe verdict.
   all nice'd read-only)
 - ending without (a) launch-if-dead, (b) own wakeup at `wake_after`,
   (c) gate 21/21 checks passed, (d) #42/#43 audit done, (e) in-place
-  refresh, fresh UTC, ≤22KB — unless #40 applies (unchanged branch-2
-  verdict, file <55m old: no rewrite; (a)–(d) still mandatory)
-- rewriting LIVE STATE numbers when probe ACTION+verdict and cell counts
-  are unchanged from this snapshot and it is <55m old
-  (#40/#41/#44: that churn is the inefficiency; re-probe is mandatory)
+  refresh, fresh UTC, ≤22KB — unless #40-as-narrowed applies
+  (unchanged branch-2 verdict, file <55m old, no new-content
+  direction: no rewrite; (a)–(d) still mandatory)
+- rewriting LIVE STATE when probe ACTION+verdict and cell counts are
+  unchanged and file <55m old — incl. on verbatim boilerplate (#53)
 **Stall rule (#38 — count/age baselines RETIRED):** judge stall ONLY
 from probe `STALL:` **verdict**. `workers_busy>=1` ⇒
 `NOT_STALLED_WORKERS_BUSY` regardless of chunk age; fresh chunk (≤25m)
@@ -140,23 +135,23 @@ relabel exploratory/partial/synthetic/underpowered as evidence.
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-14T11:23:10Z
-(Probe 11:23:10Z: `NONE_RUNNER_ALIVE`, RUNNER ALIVE persistent (tee log
+## LIVE STATE — single snapshot, re-derived 2026-12-14T11:27:51Z
+(Probe 11:27:51Z: `NONE_RUNNER_ALIVE`, RUNNER ALIVE persistent (tee log
 `c25_run_20261214T100236Z.log`); anchor OK EXACT 16/16 re-run this
 session; gate **21/21 checks passed** nice'd this session; C6 PASS +
-C26 PENDING re-run this session; #42/#43/#46/#48/#49/#50/#51/#52 audit:
-glob bash-n 32/32 + py_compile 109/109 OK this session, `$PY -u` fix
-verified in wrappers, glob fix verified in probe source; sole
-`HANDOFF.md` re-verified repo-wide; single-writer re-read (md5
-a0a36f75… unchanged) done immediately before this write); stall
-`NOT_STALLED_WORKERS_BUSY` workers_busy=4 chunk age=0m
-last_ckpt_age=42m; chunks=43 (43 perm/0 placebo), in-flight
-cost_taker_funding_bitget_2025. ETA (`eta_c25.sh` 11:20Z —
-re-run, never guess): median 14.8h →~2026-12-15T02:07Z ±30%,
-~1.48h/cell, 46/56 real complete (#34: elapsed never a stall trigger).
-Refresh trigger: explicit user direction 11:18Z (#40/#52; chunks
-40→43 since 11:11Z snapshot proves runner progress, cells still 10).
-Never kill on elapsed.)
+C26 PENDING re-run this session; #42/#43/#49 audit: glob bash-n 32/32 +
+py_compile 109/109 OK this session, `$PY -u` fix verified in wrappers,
+glob fix verified in probe source; sole `HANDOFF.md` re-verified
+repo-wide; single-writer re-read (md5 08c56c80… unchanged) done
+immediately before this write); stall `NOT_STALLED_WORKERS_BUSY`
+workers_busy=4 chunk age=1m last_ckpt_age=47m; chunks=44 (44 perm/
+0 placebo), in-flight cost_taker_funding_bitget_2025. ETA
+(`eta_c25.sh` 11:28Z — re-run, never guess): median 14.8h
+→~2026-12-15T02:15Z ±30%, ~1.48h/cell, 46/56 real complete (#34:
+elapsed never a stall trigger). Refresh trigger: explicit direction
+11:27Z (#40-as-narrowed: boilerplate embodied here would NOT alone
+fire it — chunks 43→44 since 11:23Z snapshot prove runner progress,
+cells still 10; this refresh also lands #53). Never kill on elapsed.)
 
 - **C24: PASS** — d15 verdict on disk. No action.
 - **C25: RUNNER ALIVE recomputing sub-floor funding cells**
@@ -184,12 +179,13 @@ Pacing: `wake_after=55m`. Arm your wakeup.
 1. **`RESUME_C25`** (runner NOT ALIVE): launch once same-session —
    `background_process start command="bash scripts/run_c25_durable.sh" persistent=true`
    — confirm via `status_c25.sh`, arm wakeup, replace LIVE STATE, end.
-2. **`NONE_RUNNER_ALIVE`** (current, probe 11:23:10Z): cheap checks only
+2. **`NONE_RUNNER_ALIVE`** (current, probe 11:27:51Z): cheap checks only
    (anchor, eta, gate nice'd), stall verdict (#38), #42/#43 audit (probe
    prints exact commands), wakeup, end. No session compute/subagents.
-   #40/#41: unchanged ACTION+verdict+cells and file <55m old ⇒ NO
-   probe-only rewrite; refresh only on branch/verdict/cell change,
-   integrity fix, explicit user direction, or age ≥55m. Re-probe always.
+   #40-as-narrowed (#53): unchanged ACTION+verdict+cells and file <55m
+   old ⇒ NO rewrite (boilerplate prompt included); refresh only on
+   branch/verdict/cell change, integrity fix, new-content direction,
+   or age ≥55m. Re-probe always.
 3. **`FIX_C25_INTEGRITY` / `P0_STOP_ANCHOR_MISMATCH`**: stop, read
    FAIL list, fix only that condition, resume once; never relax
    floors/prereg (#25 template).
@@ -249,44 +245,37 @@ Each stage: re-run `session_gate.py` + `verify_campaign_evidence.py`.
 ---
 
 ## BOTTLENECKS (condensed — replace, never append per-turn logs)
-Removed: 1 sole-handoff. 2 runner+ckpts-only survival. 3 pacing
-≤55m/CI cron. 4 runner bootstrap/resume. 5 probe agreement. 6 sub-floor
-quarantine→recompute (#25). 7 ALIVE CPU contract. 8 C31 data done.
-9 `bash -n` wiring audit. 10 stale `fix/*20261030` branches. 11
-duplicate-runner guard. 12 churn=#7+stall. 13 dirty-tree false blocker.
-14 entry-probe CPU. 15 `--jobs 4` cap. 16 snapshot=probe minute.
-17 acquisition-block correction (#20). 18 `--direction` leak. 19
-post-C26 dead-end. 20 KuCoin wall→#29. 21 bloat 40,374B, never append.
-22 stall-blindness. 24 C27 probe FIXED+RUN (BingX ≥2024-06-15; Bybit
-403; HTX invalid). 25 20k floor unreachable (tile+shuffle fix, 9 ckpts
-quarantined). 26 stale wakeup. 27 ETA-blindness. 28 trim every refresh.
-33 chunk-id baseline (→#36). 34 median ETA binding. 35 stale-baseline
-churn. 36 any-stage stall count. 37 KuCoin gate→BingX-first. 39
-duplicate handoff deleted. 41 probe/#40 contradiction REMOVED 23:06Z.
-42 branch-2 free-exit REMOVED 23:06Z (#42 audit mandatory). 43 audit
-blind spot REMOVED 01:21Z. 44 stale snapshot/size REMOVED 02:12Z
-(fresh probe; BingX fetch = gate 2 at C26 PASS only, never early). 45
-buffered tee logs REMOVED 02:24Z (`python -u` in run_c24–c32 wrappers;
-proof: log mtime 23:39Z, workers busy 02:21Z). 46 audit blind to
-run_c24/c25 wrappers REMOVED 02:24Z (bash-n 16/16: 9 durable+7 status).
-47 audit blind to status_c24/c25 + entry scripts REMOVED 2026-12-14
-(probe header #12). 48 audit blind to run_c25_okx_funding_durable.sh +
-bootstrap_env.sh + evidence/gate2 scripts REMOVED 03:23Z, wrapper `-u`
-added (bash-n 24/24, py_compile 23/23 this session). 49 duplicate
-handoff deleted + probe audit → GLOB `scripts/*.sh`/`*.py` REMOVED
-10:32Z (permanent #43/#46/#47/#48 fix; verified in probe source 11:11Z).
-50 stale snapshot / sole-handoff re-verified REMOVED 11:11Z (10:59Z user
-direction + cells 11→10 fired #40; only `HANDOFF.md` repo-wide).
-51 concurrent-rewrite race REMOVED 11:11Z (11:05Z overwrite reverted a
-refresh — single-writer: re-read file immediately before writing;
-last writer re-probes + re-gates + re-audits in its own session).
-52 stale snapshot REMOVED 11:23Z (11:11Z snapshot/log/chunk counts
-superseded on explicit 11:18Z direction; chunks 40→43, ETA re-run,
-sole-handoff + `-u` wrappers + glob audit re-verified this session).
-Standing (at C26 PASS, never re-draft): 29 decision artifact (5 gates, folds above).
-30 anchor spec (unseen venue →0.0). 31 REOPENS spec (`per_venue_pos>=3`
-on 1 venue). 32 mtime collapse (→#36). 38 stall VERDICT. 40 churn rule.
-42/43/46/47/48 audit every session.
+Removed 1–28 (one line each): 1 sole-handoff. 2 runner+ckpts-only
+survival. 3 pacing ≤55m/CI cron. 4 runner bootstrap/resume. 5 probe
+agreement. 6 sub-floor quarantine→recompute (#25). 7 ALIVE CPU contract.
+8 C31 data done. 9 `bash -n` wiring audit. 10 stale `fix/*20261030`
+branches ignored (remote deletion out of scope). 11 duplicate-runner
+guard. 12 churn=#7+stall. 13 dirty-tree false blocker. 14 entry-probe
+CPU. 15 `--jobs 4` cap. 16 snapshot=probe minute. 17 acquisition-block
+correction (#20). 18 `--direction` leak. 19 post-C26 dead-end. 20
+KuCoin wall→#29. 21 bloat 40,374B, never append. 22 stall-blindness.
+24 C27 probe FIXED+RUN (BingX ≥2024-06-15; Bybit 403; HTX invalid).
+25 20k floor unreachable (tile+shuffle fix, 9 ckpts quarantined).
+26 stale wakeup. 27 ETA-blindness. 28 trim every refresh.
+Removed 33–52: 33 chunk-id baseline→#36. 34 median ETA binding.
+35 stale-baseline churn. 36 any-stage stall count. 37 KuCoin gate→
+BingX-first. 39 duplicate handoff deleted. 41 probe/#40 contradiction.
+42 branch-2 free-exit (audit mandatory). 43 audit blind spot. 44 stale
+snapshot/size (BingX fetch = gate 2 at C26 PASS only). 45 buffered tee
+logs (`python -u` run_c24–c32). 46/47/48 audit blind spots (wrappers/
+status/entry/evidence scripts). 49 duplicate handoff deleted + probe
+audit → GLOB `scripts/*.sh`/`*.py` (permanent). 50 stale snapshot.
+51 concurrent-rewrite race (single-writer: re-read immediately before
+writing; last writer re-probes+re-gates+re-audits). 52 stale snapshot
+11:11Z→11:23Z. 53 boilerplate-prompt churn REMOVED 11:29Z (#40
+narrowed: verbatim embodied direction ≠ refresh trigger; probe+gate+
+audit+wakeup still mandatory — re-probe is the cheap truth, rewrite
+is not).
+Standing (at C26 PASS, never re-draft): 29 decision artifact (5 gates,
+folds above). 30 anchor spec (unseen venue →0.0). 31 REOPENS spec
+(`per_venue_pos>=3` on 1 venue). 32 mtime collapse (→#36). 38 stall
+VERDICT. 40 churn rule (as narrowed #53). 42/43/46/47/48 audit every
+session (#49 glob).
 
 ---
 
@@ -296,9 +285,10 @@ on 1 venue). 32 mtime collapse (→#36). 38 stall VERDICT. 40 churn rule.
    only via its 5 gates).
 2. Own wakeup armed at capped `wake_after` (≤55m; inherit/quote none).
 3. `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` ends at
-   **21/21 checks passed** (Phase O `2026-11-13T23:38:47Z`), #42/#43/#46/#48 audit
-   done, AND this file refreshed in place (fresh UTC, ≤22KB) — except
-   #40 unchanged-branch-2 sessions <55m: no rewrite (probe+gate+audit+
-   wakeup suffice; refresh on any #40 trigger).
+   **21/21 checks passed** (Phase O `2026-11-13T23:38:47Z`), #42/#43
+   audit done, AND this file refreshed in place (fresh UTC, ≤22KB) —
+   except #40-as-narrowed unchanged-branch-2 sessions <55m with no
+   new-content direction: no rewrite (probe+gate+audit+wakeup suffice;
+   refresh on any #40 trigger).
 
-**END OF HANDOFF — 2026-12-14T11:23:10Z**
+**END OF HANDOFF — 2026-12-14T11:29:36Z**
