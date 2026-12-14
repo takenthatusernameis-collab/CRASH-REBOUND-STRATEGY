@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-14T02:24:03Z
+**Timestamp:** 2026-12-14T02:38:16Z
 **Priority (repo name):** decision-grade evidence the crash-rebound edge
 (21h RSI<20 buys at next open, +9%/50h exits, rebound shorts after +9%
 hedged with ETH — `research_state/strategy_spec.md`) is real or provably
@@ -31,7 +31,7 @@ probe minute only. Never copy LIVE STATE numbers elsewhere.
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-14T02:24:03Z
+**Timestamp:** 2026-12-14T02:38:16Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 Do not explore or re-plan: the plan is pre-registered, the C25 battery
@@ -127,7 +127,7 @@ relabel exploratory/partial/synthetic/underpowered as evidence.
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-14T02:24:03Z
+## LIVE STATE — single snapshot, re-derived 2026-12-14T02:38:16Z
 (Probe 02:24:03Z: `NONE_RUNNER_ALIVE`, RUNNER ALIVE 4×R since 22:03Z;
 anchor OK EXACT 16/16; gate **21/21 checks passed** nice'd this session;
 C6 PASS + C26 PENDING re-run this session; #42/#43/#46 audit: bash-n
@@ -269,4 +269,4 @@ on 1 venue). 32 mtime collapse (→#36). 38 stall VERDICT. 40 churn rule.
    #40 unchanged-branch-2 sessions <55m: no rewrite (probe+gate+audit+
    wakeup suffice; refresh on any #40 trigger).
 
-**END OF HANDOFF — 2026-12-14T02:24:03Z**
+**END OF HANDOFF — 2026-12-14T02:38:16Z**
