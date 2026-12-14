@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-14T11:11:43Z
+**Timestamp:** 2026-12-14T11:23:10Z
 **Priority (repo name):** decision-grade evidence the crash-rebound edge
 (21h RSI<20 buys at next open, +9%/50h exits, rebound shorts after +9%
 hedged with ETH — `research_state/strategy_spec.md`) is real or provably
@@ -8,7 +8,7 @@ searches, not re-planning. Hyperliquid 283d is BLOCKED by API retention
 (`probe_hyperliquid_blocker.py`; `verify_campaign_evidence.py`:
 `mode: blocked`). Only path: pre-registered cascade
 **C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A→C6** (explicit directions
-PRESENT — re-checked 2026-12-14T11:11Z; no new campaign invented). C6
+PRESENT — re-checked 2026-12-14T11:23Z; no new campaign invented). C6
 (C6-T1, `campaign_results_real_okx_multiyear`) COMPLETE — keep intact
 for `verify_next_focus_campaign.py`.
 **Bottlenecks #29–#32 stand** (C27 gates, only at C26 PASS); **#33–#51
@@ -22,6 +22,11 @@ cell change 11→10 (#40); #51: concurrent-session rewrite overwrote a
 same-session refresh at 11:05Z — SINGLE-WRITER rule: re-read this file
 immediately before writing, last writer re-probes+re-gates+re-audits in
 its own session; glob bash-n 32/32 + py_compile 109/109 this session).
+#52 stale snapshot (11:11Z, chunks=40, old log name) REMOVED 11:23Z
+(explicit 11:18Z user direction fired #40; chunks 40→43 same session =
+runner progressing; sole `HANDOFF.md` re-verified repo-wide; gate/audit
+re-run nice'd this session; #29–#32 stay gated at C26 PASS, floors
+unchanged — no early C27 work, no invented campaign).
 C27 artifact: `c27_retention_decision_20261212T203544Z.{json,md}`
 (KuCoin/2023 closed, conditional BingX successor, 5 gates, zero compute).
 #25 fix intact (C24-style resampling; 9 ckpts quarantined; floor
@@ -38,7 +43,7 @@ probe minute only. Never copy LIVE STATE numbers elsewhere.
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-14T11:11:43Z
+**Timestamp:** 2026-12-14T11:23:10Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 Do not explore or re-plan: the plan is pre-registered, the C25 battery
@@ -52,16 +57,17 @@ Durable scheduler: CI `*/5 * * * *` cron (`.github/workflows/main.yml`,
 `next_c25_action.sh`; keep C25→C32-A→C6 moving SAME session** — if
 `RESUME_C25`, launch the durable runner immediately (self-bootstraps
 `.venv`, resumes from checkpoints; never end with a dead runner).
-Current branch (probe 11:11:43Z): `NONE_RUNNER_ALIVE` — branch 2 shape
+Current branch (probe 11:23:10Z): `NONE_RUNNER_ALIVE` — branch 2 shape
 (runner computes; you probe+gate+readiness-audit+wakeup, #42/#43; #40/#41:
 no probe-only rewrite while branch/verdict/cells unchanged and file
 <55m old — explicit user direction + cell change are refresh triggers;
-they fired 10:59Z + 11→10 cells (#50/#51 single-writer), hence this refresh).
-Latest probe (11:11:43Z): RUNNER: ALIVE (persistent runner since 22:03Z);
-ANCHOR: OK (C24 d15 EXACT 16/16); STALL: NOT_STALLED_WORKERS_BUSY
-(workers_busy=4, newest chunk age=3m, last_ckpt_age=31m); ACTION:
-NONE_RUNNER_ALIVE; C25 PENDING (10 cells remaining, 46/56 real complete,
-40 chunks: 40 perm/0 placebo).
+they fired 10:59Z + 11→10 cells (#50/#51 single-writer), and again
+explicit 11:18Z direction (#52), hence this refresh).
+Latest probe (11:23:10Z): RUNNER: ALIVE (persistent runner, tee log
+`c25_run_20261214T100236Z.log`); ANCHOR: OK (C24 d15 EXACT 16/16);
+STALL: NOT_STALLED_WORKERS_BUSY (workers_busy=4, newest chunk age=0m,
+last_ckpt_age=42m); ACTION: NONE_RUNNER_ALIVE; C25 PENDING (10 cells
+remaining, 46/56 real complete, 43 chunks: 43 perm/0 placebo).
 #29 drafting is DONE; ALIVE sessions owe no parallel C27 drafting.
 Branch 2 is NOT a free exit (#42): the heavy work IS the runner, and
 your session additionally owes the successor-readiness audit below —
@@ -134,27 +140,30 @@ relabel exploratory/partial/synthetic/underpowered as evidence.
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-14T11:11:43Z
-(Probe 11:11:43Z: `NONE_RUNNER_ALIVE`, RUNNER ALIVE persistent since
-22:03Z; anchor OK EXACT 16/16 re-run this session; gate **21/21 checks
-passed** nice'd this session; C6 PASS + C26 PENDING re-run this session;
-#42/#43/#46/#48/#49/#50/#51 audit: glob bash-n 32/32 + py_compile 109/109
-OK this session, glob fix verified in probe source; single-writer
-re-read done immediately before this write); stall
-`NOT_STALLED_WORKERS_BUSY` workers_busy=4 chunk age=3m
-last_ckpt_age=31m; chunks=40 (40 perm/0 placebo), in-flight
-cost_taker_funding_bitget_2025. ETA (`eta_c25.sh` 11:11Z —
-re-run, never guess): median 14.8h →~2026-12-15T01:59Z ±30%,
+## LIVE STATE — single snapshot, re-derived 2026-12-14T11:23:10Z
+(Probe 11:23:10Z: `NONE_RUNNER_ALIVE`, RUNNER ALIVE persistent (tee log
+`c25_run_20261214T100236Z.log`); anchor OK EXACT 16/16 re-run this
+session; gate **21/21 checks passed** nice'd this session; C6 PASS +
+C26 PENDING re-run this session; #42/#43/#46/#48/#49/#50/#51/#52 audit:
+glob bash-n 32/32 + py_compile 109/109 OK this session, `$PY -u` fix
+verified in wrappers, glob fix verified in probe source; sole
+`HANDOFF.md` re-verified repo-wide; single-writer re-read (md5
+a0a36f75… unchanged) done immediately before this write); stall
+`NOT_STALLED_WORKERS_BUSY` workers_busy=4 chunk age=0m
+last_ckpt_age=42m; chunks=43 (43 perm/0 placebo), in-flight
+cost_taker_funding_bitget_2025. ETA (`eta_c25.sh` 11:20Z —
+re-run, never guess): median 14.8h →~2026-12-15T02:07Z ±30%,
 ~1.48h/cell, 46/56 real complete (#34: elapsed never a stall trigger).
-Refresh trigger: explicit user direction 10:59Z + cell change 11→10
-(#40/#50/#51). Never kill on elapsed.)
+Refresh trigger: explicit user direction 11:18Z (#40/#52; chunks
+40→43 since 11:11Z snapshot proves runner progress, cells still 10).
+Never kill on elapsed.)
 
 - **C24: PASS** — d15 verdict on disk. No action.
 - **C25: RUNNER ALIVE recomputing sub-floor funding cells**
   (`C25/C26 ACCEPTANCE: PENDING`, `real_cells_remaining=10`,
   `skipped_unavailable_funding=8`, `wake_after=55m`). Log:
-  `research_state/c25_run_20261213T220338Z.log` (buffered until next
-  resume — #45; trust probe/ckpts, not log tail). 4 workers R. #25 fix
+  `research_state/c25_run_20261214T100236Z.log` (trust probe/ckpts, not
+  log tail). 4 workers R. #25 fix
   intact; do NOT re-patch. Verdicts: cost_base + cost_taker current;
   cost_taker_funding STALE pre-fix (do not quote until arm complete
   + verifier PASS); cost_stress + CONSOLIDATED missing. Cells:
@@ -175,7 +184,7 @@ Pacing: `wake_after=55m`. Arm your wakeup.
 1. **`RESUME_C25`** (runner NOT ALIVE): launch once same-session —
    `background_process start command="bash scripts/run_c25_durable.sh" persistent=true`
    — confirm via `status_c25.sh`, arm wakeup, replace LIVE STATE, end.
-2. **`NONE_RUNNER_ALIVE`** (current, probe 11:11:43Z): cheap checks only
+2. **`NONE_RUNNER_ALIVE`** (current, probe 11:23:10Z): cheap checks only
    (anchor, eta, gate nice'd), stall verdict (#38), #42/#43 audit (probe
    prints exact commands), wakeup, end. No session compute/subagents.
    #40/#41: unchanged ACTION+verdict+cells and file <55m old ⇒ NO
@@ -271,6 +280,9 @@ direction + cells 11→10 fired #40; only `HANDOFF.md` repo-wide).
 51 concurrent-rewrite race REMOVED 11:11Z (11:05Z overwrite reverted a
 refresh — single-writer: re-read file immediately before writing;
 last writer re-probes + re-gates + re-audits in its own session).
+52 stale snapshot REMOVED 11:23Z (11:11Z snapshot/log/chunk counts
+superseded on explicit 11:18Z direction; chunks 40→43, ETA re-run,
+sole-handoff + `-u` wrappers + glob audit re-verified this session).
 Standing (at C26 PASS, never re-draft): 29 decision artifact (5 gates, folds above).
 30 anchor spec (unseen venue →0.0). 31 REOPENS spec (`per_venue_pos>=3`
 on 1 venue). 32 mtime collapse (→#36). 38 stall VERDICT. 40 churn rule.
@@ -289,4 +301,4 @@ on 1 venue). 32 mtime collapse (→#36). 38 stall VERDICT. 40 churn rule.
    #40 unchanged-branch-2 sessions <55m: no rewrite (probe+gate+audit+
    wakeup suffice; refresh on any #40 trigger).
 
-**END OF HANDOFF — 2026-12-14T11:11:43Z**
+**END OF HANDOFF — 2026-12-14T11:23:10Z**
