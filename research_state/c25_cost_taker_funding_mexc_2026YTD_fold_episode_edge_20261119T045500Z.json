@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-11T10:39:14Z",
+  "generated_at_utc": "2026-12-14T10:34:46Z",
   "campaign": "C25",
   "arm": "cost_taker_funding",
   "kind": "fold_episode_edge",
@@ -1088,7 +1088,7 @@
   },
   "temporal_edge_permutation": {
     "method": "conditional permutation: crash bars redrawn from the real RSI(21)<20 census with observed per-symbol multiplicity preserved; real portfolio engine",
-    "mode": "exact_enumeration:1_draws",
+    "mode": "exact_enumeration_resampled_to_20000_from_1_draws",
     "eligible_crash_bars": 219,
     "observed_event_slots": 69,
     "observed_per_symbol": {
@@ -1102,12 +1102,12 @@
       "SOL": 16
     },
     "distinct_possible_draws": 1,
-    "draws_evaluated": 1,
+    "draws_evaluated": 20000,
     "seed": 20261201,
     "jobs": 4,
     "canonical_total_pnl": -897004.7846647153,
     "null_total_pnl": {
-      "mean": -897004.7846647153,
+      "mean": -897004.7846647154,
       "median": -897004.7846647153,
       "stdev": 0.0,
       "min": -897004.7846647153,
@@ -1120,9 +1120,12 @@
     },
     "canonical_percentile_le": 1.0,
     "p_null_ge_canonical": 1.0,
-    "n_null_ge_canonical": 1,
-    "wall_seconds": 0.4229254722595215,
-    "limitation": null
+    "n_null_ge_canonical": 20000,
+    "wall_seconds": 0.49799036979675293,
+    "limitation": "Distinct null configurations fewer than the preregistered draw floor; resampled with replacement to reach the floor (standard Monte-Carlo permutation, C24 precedent). Every draw is a real null configuration evaluated by the canonical engine.",
+    "exact_null_space_size": 1,
+    "exact_null_resampled": true,
+    "resampled_to_target_draws": 20000
   },
   "effective_independent_sample": {
     "trades": 25,
