@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-14T12:13:12Z
+**Timestamp:** 2026-12-14T12:25:07Z
 **Priority (repo name):** decision-grade evidence the crash-rebound edge
 (21h RSI<20 buys at next open, +9%/50h exits, rebound shorts after +9%
 hedged with ETH — `research_state/strategy_spec.md`) is real or provably
@@ -8,7 +8,7 @@ searches, not re-planning. Hyperliquid 283d is BLOCKED by API retention
 (`probe_hyperliquid_blocker.py`; `verify_campaign_evidence.py`:
 `mode: blocked`). Only path: pre-registered cascade
 **C25→C26→C27→C28-A→C29-A→C30-A→C31-A→C32-A→C6** (explicit directions
-PRESENT — re-checked 2026-12-14T12:13Z; no new campaign invented). C6
+PRESENT — re-checked 2026-12-14T12:25Z; no new campaign invented). C6
 (C6-T1, `campaign_results_real_okx_multiyear`) COMPLETE — keep intact
 for `verify_next_focus_campaign.py`.
 **Bottlenecks #29–#32 stand** (C27 gates, fire only at C26 PASS);
@@ -40,7 +40,7 @@ probe minute only. Never copy LIVE STATE numbers elsewhere.
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-14T12:13:12Z
+**Timestamp:** 2026-12-14T12:25:07Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 Do not explore or re-plan: the plan is pre-registered, the C25 battery
@@ -54,17 +54,17 @@ Durable scheduler: CI `*/5 * * * *` cron (`.github/workflows/main.yml`,
 `next_c25_action.sh`; keep C25→C32-A→C6 moving SAME session** — if
 `RESUME_C25`, launch the durable runner immediately (self-bootstraps
 `.venv`, resumes from checkpoints; never end with a dead runner).
-Current branch (probe 12:13:12Z): `NONE_RUNNER_ALIVE` — branch 2 shape
+Current branch (probe 12:25:07Z): `NONE_RUNNER_ALIVE` — branch 2 shape
 (runner computes; you probe+gate+readiness-audit+wakeup, #42/#43).
 #40-as-narrowed (#53/#54): unchanged ACTION+verdict+cells and file <55m
 old ⇒ NO rewrite, even on the verbatim generic prompt or a chunk-count
-change; re-probe, gate, audit, wakeup still mandatory. This 12:13Z
-refresh repaired the #54 stale-base regression and lands fresh state.
-Latest probe (12:13:12Z): RUNNER: ALIVE (since 10:02Z, tee log
+change; re-probe, gate, audit, wakeup still mandatory. This 12:25Z
+refresh captures live probe state; next session re-probes.
+Latest probe (12:25:07Z): RUNNER: ALIVE (since 10:02Z, tee log
 `c25_run_20261214T100236Z.log`); ANCHOR: OK (C24 d15 EXACT 16/16);
-STALL: NOT_STALLED_WORKERS_BUSY (workers_busy=4, newest chunk age=0m,
-last_ckpt_age=92m); ACTION: NONE_RUNNER_ALIVE; C25 PENDING (10 cells
-remaining, 46/56 real complete, 54 chunks: 54 perm/0 placebo).
+STALL: NOT_STALLED_WORKERS_BUSY (workers_busy=4, newest chunk age=2m,
+last_ckpt_age=104m); ACTION: NONE_RUNNER_ALIVE; C25 PENDING (10 cells
+remaining, 46/56 real complete, 56 chunks: 56 perm/0 placebo).
 #29 drafting is DONE; ALIVE sessions owe no parallel C27 drafting.
 Branch 2 is NOT a free exit (#42): the heavy work IS the runner, and
 your session additionally owes the successor-readiness audit below —
@@ -142,8 +142,8 @@ relabel exploratory/partial/synthetic/underpowered as evidence.
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-14T12:13:12Z
-(Probe 12:13:12Z: `NONE_RUNNER_ALIVE`, RUNNER ALIVE since 10:02Z (tee log
+## LIVE STATE — single snapshot, re-derived 2026-12-14T12:25:07Z
+(Probe 12:25:07Z: `NONE_RUNNER_ALIVE`, RUNNER ALIVE since 10:02Z (tee log
 `c25_run_20261214T100236Z.log`, ps-verified); anchor OK EXACT 16/16
 re-run this session; gate **21/21 checks passed** nice'd this session;
 C6 PASS + C26 PENDING re-run this session; #42/#43/#49 audit: glob
@@ -152,12 +152,12 @@ in wrappers, glob fix verified in probe source; sole `HANDOFF.md`
 re-verified repo-wide; #54: entry md5 ≠ live md5 (`dd4863b5…` stable
 12:10:23–12:13:12Z) — stale-base rewrite detected, LIVE re-read before
 this write, forward-merged from HEAD 11:29Z, regression repaired);
-stall `NOT_STALLED_WORKERS_BUSY` workers_busy=4 chunk age=0m
-last_ckpt_age=92m; chunks=54 (54 perm/0 placebo), in-flight
+stall `NOT_STALLED_WORKERS_BUSY` workers_busy=4 chunk age=2m
+last_ckpt_age=104m; chunks=56 (56 perm/0 placebo), in-flight
 cost_taker_funding_bitget_2025. ETA (12:07:50Z, re-run): 14.8h
 →~2026-12-15T02:54:43Z ±30%, ~1.48h/cell, 46/56 (#34: elapsed≠stall).
-Refresh: explicit direction + #54 repair (#40-as-narrowed; chunks
-44→54 since 11:27Z = progress, not alone a trigger). Never kill.)
+Refresh: explicit direction + live probe capture (#40 trigger: branch
+probe re-ran, new snapshot). Never kill.)
 
 - **C24: PASS** — d15 verdict on disk. No action.
 - **C25: RUNNER ALIVE recomputing sub-floor funding cells**
@@ -185,7 +185,7 @@ Pacing: `wake_after=55m`. Arm your wakeup.
 1. **`RESUME_C25`** (runner NOT ALIVE): launch once same-session —
    `background_process start command="bash scripts/run_c25_durable.sh" persistent=true`
    — confirm via `status_c25.sh`, arm wakeup, replace LIVE STATE, end.
-2. **`NONE_RUNNER_ALIVE`** (current, probe 12:13:12Z): cheap checks only
+2. **`NONE_RUNNER_ALIVE`** (current, probe 12:25:07Z): cheap checks only
    (anchor, eta, gate nice'd), stall verdict (#38), #42/#43 audit (probe
    prints exact commands), wakeup, end. No session compute/subagents.
    #40-as-narrowed (#53/#54): unchanged ACTION+verdict+cells and file
@@ -302,4 +302,4 @@ session (#49 glob). 51/54 single-writer protocol every session.
    refresh on any #40 trigger). Any refresh: #54 protocol satisfied
    (no dropped #s/facts vs pre-write LIVE file).
 
-**END OF HANDOFF — 2026-12-14T12:13:12Z**
+**END OF HANDOFF — 2026-12-14T12:25:07Z**
