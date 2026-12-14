@@ -63,6 +63,14 @@
 #      successor-readiness audit, so a branch-2 session cannot exit free:
 #      bash -n + py_compile the C26->C32-A chain, re-run the cheap
 #      read-only verifiers (C6 PASS, C26 PENDING), nice -n 19 throughout.
+#  10. That audit was blind to the C28-A..C32-A campaign runners (it compiled
+#      only their verifiers + the C26/C27 runners) and to every status_*.sh
+#      the cascade tells successors to run after launch (2026-12-14, #43):
+#      a syntax break there would pass the branch-2 audit and only surface
+#      at PASS->launch, forcing improvised fixes. Audit now also bash -n's
+#      status_c26..c32.sh and py_compiles run_c28..c32_campaign.py (plus the
+#      C25 runner/verifier as a sanity pair). Probe-only edit; never
+#      imported by the runner. Expanded list verified passing 2026-12-14.
 #
 # Usage: bash scripts/next_c25_action.sh
 set -uo pipefail
@@ -402,8 +410,8 @@ if [[ "$runner_line" == *"ALIVE"* ]]; then
     "  Then arm your OWN wakeup at wake_after=${wake_after} (mandatory, <=55m; CI */5 cron + successors are the durable scheduler), END cleanly. Do NOT busy-wait in-session (no 'sleep 540' loops); the persistent runner keeps computing across sessions." \
     "  HANDOFF rewrite ONLY on #40 trigger (branch/verdict/cell change, integrity fix, age >=55m) — never unconditional churn; re-probe is always mandatory." \
     "  Mandatory successor-readiness audit (nice -n 19, read-only; branch-2 is NOT a free exit — skipping it = FAILED session):" \
-    "    for f in scripts/run_c26_durable.sh scripts/run_c27_durable.sh scripts/run_c28_durable.sh scripts/run_c29_durable.sh scripts/run_c30_durable.sh scripts/run_c31_durable.sh scripts/run_c32_durable.sh; do bash -n \"\$f\" || echo \"BASHN FAIL \$f\"; done" \
-    "    nice -n 19 .venv/bin/python -m py_compile scripts/verify_c26_focus_campaign.py scripts/verify_c27_focus_campaign.py scripts/verify_c28_focus_campaign.py scripts/verify_c29_focus_campaign.py scripts/verify_c30_focus_campaign.py scripts/verify_c31_focus_campaign.py scripts/verify_c32_focus_campaign.py scripts/run_c26_path_fidelity_campaign.py scripts/run_c27_campaign.py" \
+    "    for f in scripts/run_c26_durable.sh scripts/run_c27_durable.sh scripts/run_c28_durable.sh scripts/run_c29_durable.sh scripts/run_c30_durable.sh scripts/run_c31_durable.sh scripts/run_c32_durable.sh scripts/status_c26.sh scripts/status_c27.sh scripts/status_c28.sh scripts/status_c29.sh scripts/status_c30.sh scripts/status_c31.sh scripts/status_c32.sh; do bash -n \"\$f\" || echo \"BASHN FAIL \$f\"; done" \
+    "    nice -n 19 .venv/bin/python -m py_compile scripts/verify_c25_focus_campaign.py scripts/verify_c26_focus_campaign.py scripts/verify_c27_focus_campaign.py scripts/verify_c28_focus_campaign.py scripts/verify_c29_focus_campaign.py scripts/verify_c30_focus_campaign.py scripts/verify_c31_focus_campaign.py scripts/verify_c32_focus_campaign.py scripts/run_c25_cost_fidelity_campaign.py scripts/run_c26_path_fidelity_campaign.py scripts/run_c27_campaign.py scripts/run_c28_campaign.py scripts/run_c29_campaign.py scripts/run_c30_campaign.py scripts/run_c31_campaign.py scripts/run_c32_campaign.py" \
     "    nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/verify_next_focus_campaign.py  (must print C6 ACCEPTANCE: PASS)" \
     "    nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py  (must print C26 ACCEPTANCE: PENDING while C25 PENDING)"
 fi
