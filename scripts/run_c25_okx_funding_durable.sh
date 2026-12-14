@@ -25,7 +25,7 @@ fi
 
 export PYTHONPATH=.
 set +e
-PROBE_OUT="$("$PY" scripts/probe_c25_okx_funding_retention.py 2>&1)"
+PROBE_OUT="$("$PY" -u scripts/probe_c25_okx_funding_retention.py 2>&1)"
 PROBE_RC=$?
 set -e
 echo "$PROBE_OUT"
@@ -36,4 +36,4 @@ if ! grep -q "OKX_FUNDING_HISTORY_REACHABLE" <<<"$PROBE_OUT"; then
 fi
 
 echo "[okx-funding] deep history reachable; starting acquisition"
-exec "$PY" scripts/fetch_funding_history.py --venues okx --workers 8
+exec "$PY" -u scripts/fetch_funding_history.py --venues okx --workers 8
