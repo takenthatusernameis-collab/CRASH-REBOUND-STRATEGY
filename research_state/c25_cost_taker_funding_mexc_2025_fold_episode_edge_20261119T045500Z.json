@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-11T10:25:25Z",
+  "generated_at_utc": "2026-12-14T10:20:24Z",
   "campaign": "C25",
   "arm": "cost_taker_funding",
   "kind": "fold_episode_edge",
@@ -1478,7 +1478,7 @@
   },
   "temporal_edge_permutation": {
     "method": "conditional permutation: crash bars redrawn from the real RSI(21)<20 census with observed per-symbol multiplicity preserved; real portfolio engine",
-    "mode": "deterministic_seeded_draws:4907_seed:20261201",
+    "mode": "resampled_to_20000_from_4907_draws",
     "eligible_crash_bars": 311,
     "observed_event_slots": 94,
     "observed_per_symbol": {
@@ -1494,27 +1494,30 @@
       "UNI": 12
     },
     "distinct_possible_draws": 5005,
-    "draws_evaluated": 4907,
+    "draws_evaluated": 20000,
     "seed": 20261201,
     "jobs": 4,
     "canonical_total_pnl": -1787191.9287686655,
     "null_total_pnl": {
-      "mean": -1707923.562946204,
+      "mean": -1707837.1098123582,
       "median": -1699282.498701004,
-      "stdev": 33413.28533154735,
+      "stdev": 33385.28230928798,
       "min": -1787191.9287686655,
       "max": -1655128.3172505882,
       "p05": -1754215.396344676,
       "p95": -1655128.3172505882,
-      "ci_low_pnl_2p5": -1779836.7785332287,
+      "ci_low_pnl_2p5": -1779836.7785332284,
       "ci_high_pnl_97p5": -1655128.3172505882,
       "prob_total_pnl_gt_0": 0.0
     },
-    "canonical_percentile_le": 0.011004687181577339,
+    "canonical_percentile_le": 0.0109,
     "p_null_ge_canonical": 1.0,
-    "n_null_ge_canonical": 4907,
-    "wall_seconds": 1917.4331541061401,
-    "limitation": "Exact enumeration infeasible; deterministic seeded subset with documented seed/count."
+    "n_null_ge_canonical": 20000,
+    "wall_seconds": 1043.8971421718597,
+    "limitation": "Distinct null configurations fewer than the preregistered draw floor; resampled with replacement to reach the floor (standard Monte-Carlo permutation, C24 precedent). Every draw is a real null configuration evaluated by the canonical engine.",
+    "exact_null_space_size": null,
+    "exact_null_resampled": true,
+    "resampled_to_target_draws": 20000
   },
   "effective_independent_sample": {
     "trades": 48,
