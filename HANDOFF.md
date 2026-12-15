@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-15T10:45:38Z
+**Timestamp:** 2026-12-15T11:40:06Z
 **Repo-name priority:** decision-grade evidence that the crash-rebound edge
 (21h RSI<20 buys at next open, +9%/50h exits, rebound shorts after +9%
 hedged with ETH — `research_state/strategy_spec.md`) is real, or provably
@@ -14,7 +14,7 @@ Refresh REPLACING LIVE STATE — never append logs. File <22KB, lines <140 chars
 Snapshot = probe minute only (see LIVE STATE). Never copy LIVE STATE numbers
 elsewhere in this file.
 
-**Bottlenecks REMOVED this session (2026-12-15T10:42:44Z):**
+**Bottlenecks REMOVED this session (2026-12-15T11:40:06Z):**
 - B11 Sliding retention numbers duplicated in intro/BINDING/BOTTLENECKS decay
   daily (API window slid: blocker bars fell by 10:36Z re-probe). FIXED:
   duplicated counts removed — LIVE STATE is their sole copy, re-probed every
@@ -84,7 +84,7 @@ elsewhere in this file.
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-15T10:45:38Z
+**Timestamp:** 2026-12-15T11:40:06Z
 **Do not explore, re-plan, or invent campaigns.** Follow steps 0–4 IN ORDER.
 Evidence chain is complete (`scripts/session_gate.py` → 21/21 checks passed,
 Phase O `2026-11-13T23:38:47Z`; `scripts/verify_campaign_evidence.py` →
@@ -239,25 +239,25 @@ and the step-4 pipeline on archive arrival. A plan instead = FAILED.**
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-15T10:42:44Z
-- **Probe ACTION: NONE_RUNNER_ALIVE** (2026-12-15T10:40:56Z); C25+C26 PENDING
+## LIVE STATE — single snapshot, re-derived 2026-12-15T11:40:06Z
+- **Probe ACTION: NONE_RUNNER_ALIVE** (2026-12-15T11:37:33Z); C25+C26 PENDING
 - **ANCHOR: OK** — cost_base reproduces C24 d15 exactly (16/16); C25 safe
 - **C25 progress: 7 real cells remaining** (49/56); 8 UNAVAILABLE_FUNDING skipped
-- **In-flight: cost_stress_mexc_2024**; 22 perm chunks; newest chunk age 5m
-- **STALL verdict: NOT_STALLED_WORKERS_BUSY** (workers_busy=4, last ckpt 189m)
-- **ETA at 10:41Z: ~9.8h median (→2026-12-15T20:26Z) / 22.1h conservative**
-  (→2026-12-16T08:48Z; in-flight elapsed 3.16h — variance expected, B14)
+- **In-flight: cost_stress_mexc_2024**; 27 perm chunks; newest chunk age 1m
+- **STALL verdict: NOT_STALLED_WORKERS_BUSY** (workers_busy=4, last ckpt 245m)
+- **ETA at 11:37Z: ~9.8h median (→2026-12-15T21:23Z) / 28.7h conservative**
+  (→2026-12-16T16:20Z; in-flight elapsed 4.10h — variance expected, B14)
 - **Pacing: wake_after=55m** (>6 cells left; CI cron is durable scheduler)
-- **Archive oracle 2026-12-15T10:41Z: ARCHIVE_ABSENT** — no
+- **Archive oracle 2026-12-15T11:37Z: ARCHIVE_ABSENT** — no
   `hyperliquid_1h_full_20231220_20260928` in archives/ or cache/ (B3 check run)
 - **check_archive_readiness.py: READY** — full-window C5-T2 v2 pipeline
-  scripts/flags OK, archive still ABSENT (latest artifact 2026-12-15T10:38:54Z)
-- **Successor verifiers re-run 10:38–10:41Z:** C13/C14/C19/C20/C21/C22/C23/C24
+  scripts/flags OK, archive still ABSENT (latest artifact 2026-12-15T11:39:52Z)
+- **Successor verifiers re-run 11:37–11:39Z:** C13/C14/C19/C20/C21/C22/C23/C24
   PASS; C15 BLOCKED_EVIDENCED_DATA_REQUIRED (expected, exit 0); C25 PENDING
   (7 cells); C26 PENDING-correct. PYCOMPILE_OK_ALL + bash-n glob clean (B12)
 - **session_gate.py: 21/21 checks PASS** (Phase O `2026-11-13T23:38:47Z`)
 - **verify_campaign_evidence.py: 4/4 PASS**, hyperliquid_blocker `mode: blocked`
-  (3145/6792 bars, 3647 missing, earliest served 2026-05-20T23:00:00Z) — B11
+  (3144/6792 bars, 3648 missing, earliest served 2026-05-21T00:00:00Z) — B11
 - **C5-T2 operator archive: OPEN/ABSENT** — 1,013.2d, 24,319 bars/sym, ≥24 syms
 - **C6 (C6-T1): COMPLETE** — `campaign_results_real_okx_multiyear` verifier PASS
   (re-run this session), keep `campaign_results_real_okx_multiyear` intact
@@ -298,4 +298,4 @@ oracle verdict quoted in LIVE STATE; (3) ALIVE-branch 2B pass done once (or
 step-3 launch/fix confirmed); (4) session_gate → 21/21 checks passed +
 verify_campaign_evidence → 4/4; (5) this file refreshed in-place, fresh UTC.
 
-**END OF HANDOFF — 2026-12-15T10:42:44Z**
+**END OF HANDOFF — 2026-12-15T11:40:06Z**
