@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-15T09:38:47Z
+**Timestamp:** 2026-12-15T09:42:50Z
 **Repo-name priority:** decision-grade evidence that the crash-rebound edge
 (21h RSI<20 buys at next open, +9%/50h exits, rebound shorts after +9%
 hedged with ETH — `research_state/strategy_spec.md`) is real, or provably
@@ -14,7 +14,7 @@ Refresh REPLACING LIVE STATE — never append logs. File <22KB, lines <140 chars
 Snapshot = probe minute only (see LIVE STATE). Never copy LIVE STATE numbers
 elsewhere in this file.
 
-**Bottlenecks REMOVED this session (2026-12-15T09:38:47Z):**
+**Bottlenecks REMOVED this session (2026-12-15T09:42:50Z):**
 - B6 C6-verify regression: 08:52Z rewrite dropped tokens `C6-T1` /
   `campaign_results_real_okx_multiyear`, so `verify_next_focus_campaign.py`
   FAILed `handoff_references_c6` despite C6 artifacts PASS. FIXED forward-only
@@ -47,11 +47,17 @@ elsewhere in this file.
 - B5 Trap flagged: `hyperliquid_ironflow_wide_20261115T234000Z` provenance
   (283d/6792 bars) lists pseudo-symbols `COMPLETE:`/`COUNT:`/`INCOMPLETE`;
   its `ready=True` is NOT full-window evidence. Never relabel it.
+- B10 Token presence ≠ verdict (09:42:50Z): PRESERVE tokens can survive a
+  rewrite while artifacts regress. FIXED forward-only: this session re-ran
+  C13/C14/C19/C20/C21 (+C22/C24) verifiers — all PASS, C25/C26 PENDING-correct;
+  no code/provenance change needed. `archive_readiness_*.json` stays tracked
+  provenance (never gitignore; regenerate, don't hand-edit). Verdicts only
+  from live runs — LIVE STATE numbers are probe-minute only, always re-probe.
 
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-15T09:38:47Z
+**Timestamp:** 2026-12-15T09:42:50Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 **Do not explore, re-plan, or invent campaigns.** Follow steps 0–4 IN ORDER.
@@ -191,18 +197,18 @@ and the step-4 pipeline on archive arrival. A plan instead = FAILED.**
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-15T09:38:12Z
-- **Probe ACTION: NONE_RUNNER_ALIVE** (2026-12-15T09:38:12Z); C25+C26 PENDING
+## LIVE STATE — single snapshot, re-derived 2026-12-15T09:42:50Z
+- **Probe ACTION: NONE_RUNNER_ALIVE** (2026-12-15T09:42:50Z); C25+C26 PENDING
 - **ANCHOR: OK** — cost_base reproduces C24 d15 exactly; C25 safe to continue
 - **C25 progress: 7 real cells remaining** (49/56); 8 UNAVAILABLE_FUNDING skipped
-- **In-flight: cost_stress_mexc_2024**; 17 perm chunks; newest chunk age 3m
-- **STALL verdict: NOT_STALLED_WORKERS_BUSY** (workers_busy=4, last ckpt 126m)
-- **ETA at 09:38Z: ~9.8h median / 14.8h conservative** (eta_c25.sh — re-probe)
+- **In-flight: cost_stress_mexc_2024**; 17 perm chunks; newest chunk age 7m
+- **STALL verdict: NOT_STALLED_WORKERS_BUSY** (workers_busy=4, last ckpt 131m)
+- **ETA at 09:41Z: ~9.8h median / 15.1h conservative** (eta_c25.sh — re-probe)
 - **Pacing: wake_after=55m** (>6 cells left; CI cron is durable scheduler)
-- **Archive oracle 2026-12-15T09:38Z: ARCHIVE_ABSENT** — no
+- **Archive oracle 2026-12-15T09:43Z: ARCHIVE_ABSENT** — no
   `hyperliquid_1h_full_20231220_20260928` in archives/ or cache/ (B3 check run)
 - **check_archive_readiness.py: READY** — full-window C5-T2 v2 pipeline
-  scripts/flags OK, archive still ABSENT (artifact 2026-12-15T09:37:17Z)
+  scripts/flags OK, archive still ABSENT (artifact 2026-12-15T09:42:08Z)
 - **session_gate.py: 21/21 checks PASS** (Phase O `2026-11-13T23:38:47Z`)
 - **verify_campaign_evidence.py: 4/4 PASS**, hyperliquid_blocker `mode: blocked`
   (3796/6792 bars, 2996 missing, earliest served 2026-04-23T20:00:00Z)
@@ -245,4 +251,4 @@ oracle verdict quoted in LIVE STATE; (3) ALIVE-branch 2B pass done once (or
 step-3 launch/fix confirmed); (4) session_gate → 21/21 checks passed +
 verify_campaign_evidence → 4/4; (5) this file refreshed in-place, fresh UTC.
 
-**END OF HANDOFF — 2026-12-15T09:38:47Z**
+**END OF HANDOFF — 2026-12-15T09:42:50Z**
