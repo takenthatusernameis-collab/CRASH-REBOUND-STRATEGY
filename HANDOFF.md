@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-15T09:42:50Z
+**Timestamp:** 2026-12-15T10:41:24Z
 **Repo-name priority:** decision-grade evidence that the crash-rebound edge
 (21h RSI<20 buys at next open, +9%/50h exits, rebound shorts after +9%
 hedged with ETH — `research_state/strategy_spec.md`) is real, or provably
@@ -14,7 +14,34 @@ Refresh REPLACING LIVE STATE — never append logs. File <22KB, lines <140 chars
 Snapshot = probe minute only (see LIVE STATE). Never copy LIVE STATE numbers
 elsewhere in this file.
 
-**Bottlenecks REMOVED this session (2026-12-15T09:42:50Z):**
+**Bottlenecks REMOVED this session (2026-12-15T10:41:24Z):**
+- B11 Sliding retention numbers duplicated in intro/BINDING/BOTTLENECKS decay
+  daily (API window slid: blocker bars fell by 10:36Z re-probe). FIXED:
+  duplicated counts removed — LIVE STATE is their sole copy, re-probed every
+  session. Step-2B block now also runs C13–C25 verifiers (B10 decay fix:
+  prose-only re-runs do not survive a rewrite; the command block does).
+- B12 Dead duplicate scripts removed (forward-only merge over concurrent
+  10:39:14Z writer, B8): `scripts/monitor_run_19.py`, `finalize_run_19.py`,
+  `_tmp_profile_okx.py` deleted — zero references in py/sh/yml/md/tests,
+  near-dups of base `monitor_run.py`/`finalize_run.py` (retained) pointing at
+  nonexistent `research_state/handoff.md`. Glob audits unambiguous again;
+  PYCOMPILE_OK_ALL + bash-n clean post-removal. Do not recreate `_19`/`_tmp`.
+- B13 Probe-artifact churn explained (sessions mistook it for corruption):
+  `probe_hyperliquid_blocker.py` rewrites tracked
+  `research_state/hyperliquid_retention_probe.json` every run and
+  `check_archive_readiness.py` writes a new timestamped artifact every run —
+  expected provenance outputs of mandatory steps, never hand-edit, carry them
+  with the refresh. Untracked `c25_draw_ckpts/*chunk*.json` are runner-owned
+  in-flight state: never delete/stage mid-cell (resume consumes them).
+- B14 ETA-warning trap: `eta_c25.sh` WARNING (in-flight cell > median budget,
+  conservative ETA ballooning) tempted kills. FIXED in step 2B below: only a
+  probe STALL verdict of `INVESTIGATE_*` triggers `status_c25.sh`+ps; ETA
+  elapsed/age alone NEVER does. Permutation variance across cells is expected.
+- B15 Stale branches flagged: `origin/fix/campaign-*-20261030` sit thousands
+  of checkpoint commits behind `main` — non-authoritative, never revive or
+  cherry-pick; `main` + this file are the sole line. Likewise the sole
+  `/tmp/crs-venv` grep hit in live paths is a bootstrap comment (B1), not a
+  live path — do not re-fix it.
 - B6 C6-verify regression: 08:52Z rewrite dropped tokens `C6-T1` /
   `campaign_results_real_okx_multiyear`, so `verify_next_focus_campaign.py`
   FAILed `handoff_references_c6` despite C6 artifacts PASS. FIXED forward-only
@@ -57,14 +84,15 @@ elsewhere in this file.
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-15T09:42:50Z
+**Timestamp:** 2026-12-15T10:41:24Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 **Do not explore, re-plan, or invent campaigns.** Follow steps 0–4 IN ORDER.
 Evidence chain is complete (`scripts/session_gate.py` → 21/21 checks passed,
 Phase O `2026-11-13T23:38:47Z`; `scripts/verify_campaign_evidence.py` →
-4/4 PASS; `scripts/probe_hyperliquid_blocker.py` → BLOCKED, 3,796/6,792
-bars served, 2,996 missing). Power sensitivity:
+4/4 PASS; `scripts/probe_hyperliquid_blocker.py` → BLOCKED on API
+retention — bars/missing counts live in LIVE STATE only, re-probe).
+Power sensitivity:
 `POWER_FLOOR_UNREACHABLE_ON_ACHIEVABLE_DATA` (best P(N≥target)=0.4151).
 Only path to decision-grade Hyperliquid evidence: operator archive per
 C5-T2 v2, then the pipeline in step 4. No session may relabel OKX
@@ -112,11 +140,26 @@ for f in scripts/*.sh; do bash -n "$f" || echo "BASHN FAIL $f"; done
 nice -n 19 .venv/bin/python -m py_compile scripts/*.py && echo PYCOMPILE_OK_ALL
 nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/verify_next_focus_campaign.py
 nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py
+nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/verify_c13_focus_campaign.py
+nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/verify_c14_focus_campaign.py
+nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/verify_c15_focus_campaign.py
+nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/verify_c19_focus_campaign.py
+nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/verify_c20_focus_campaign.py
+nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/verify_c21_focus_campaign.py
+nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/verify_c22_focus_campaign.py
+nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/verify_c23_focus_campaign.py
+nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/verify_c24_focus_campaign.py
+nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/verify_c25_focus_campaign.py
 nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/session_gate.py
 nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/verify_campaign_evidence.py
 ```
+Verifier expectations: C6/C13/C14/C19/C20/C21/C22/C23/C24 PASS; C15
+`BLOCKED_EVIDENCED_DATA_REQUIRED` (exit 0, expected); C25/C26 PENDING-correct
+while incomplete. Any other verdict = fix only that condition (step 3).
 Then: stall verdict from probe (only `INVESTIGATE_*` ⇒ `status_c25.sh`+ps,
-never kill on age alone); arm wakeup ≤55m (probe `wake_after`); refresh
+never kill on age/elapsed alone; the eta_c25 WARNING / conservative-ETA
+balloon is NOT an investigate trigger — B14); arm wakeup ≤55m (probe
+`wake_after`); refresh
 LIVE STATE only on branch/verdict/cell change or age ≥55m (B2 anti-churn);
 end cleanly. No busy-wait sleeps. No C26+ launch, no campaign CPU.
 
@@ -179,7 +222,8 @@ C21-T1 verify_c21_focus_campaign.py | INITIAL TASK MESSAGE session_gate.py |
 ### FORBIDDEN ESCAPES — ANY = FAILED SESSION
 - Plan-only/exploration-only session; skipping step 1 probe or 2A oracle
 - Ending ALIVE-branch session without 2A verdict quoted in LIVE STATE
-- Killing/relaunching/duplicating ALIVE runner; stealing CPU (no nice -n 19)
+- Killing/relaunching/duplicating ALIVE runner; stealing CPU (no nice -n 19);
+  deleting/staging runner-owned draw chunks mid-cell (B13)
 - Relabeling OKX/partial/ironflow-283d as Hyperliquid evidence; fabricating data
 - Lowering floors (20k bootstrap / 20k permutation / 2k placebo / 2k strata)
 - Repeated glob-audit churn with no oracle verdict, cell change, or fix (B2)
@@ -188,7 +232,7 @@ C21-T1 verify_c21_focus_campaign.py | INITIAL TASK MESSAGE session_gate.py |
 ### BINDING EVIDENCE
 - `session_gate.py` → 21/21 checks passed (Phase O `2026-11-13T23:38:47Z`)
 - `verify_campaign_evidence.py` → 4/4 evidence verified (`mode: blocked`)
-- `probe_hyperliquid_blocker.py` → BLOCKED: 3,796/6,792 bars, 2,996 missing
+- `probe_hyperliquid_blocker.py` → BLOCKED on API retention (LIVE STATE only)
 - C5-T2 v2 request OPEN: `research_state/operator_archive_request_20261114T221003Z.json`
 - Power: `POWER_FLOOR_UNREACHABLE_ON_ACHIEVABLE_DATA` (best P(N≥target)=0.4151)
 
@@ -197,24 +241,28 @@ and the step-4 pipeline on archive arrival. A plan instead = FAILED.**
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-15T09:42:50Z
-- **Probe ACTION: NONE_RUNNER_ALIVE** (2026-12-15T09:42:50Z); C25+C26 PENDING
-- **ANCHOR: OK** — cost_base reproduces C24 d15 exactly; C25 safe to continue
+## LIVE STATE — single snapshot, re-derived 2026-12-15T10:41:24Z
+- **Probe ACTION: NONE_RUNNER_ALIVE** (2026-12-15T10:40:56Z); C25+C26 PENDING
+- **ANCHOR: OK** — cost_base reproduces C24 d15 exactly (16/16); C25 safe
 - **C25 progress: 7 real cells remaining** (49/56); 8 UNAVAILABLE_FUNDING skipped
-- **In-flight: cost_stress_mexc_2024**; 17 perm chunks; newest chunk age 7m
-- **STALL verdict: NOT_STALLED_WORKERS_BUSY** (workers_busy=4, last ckpt 131m)
-- **ETA at 09:41Z: ~9.8h median / 15.1h conservative** (eta_c25.sh — re-probe)
+- **In-flight: cost_stress_mexc_2024**; 22 perm chunks; newest chunk age 5m
+- **STALL verdict: NOT_STALLED_WORKERS_BUSY** (workers_busy=4, last ckpt 189m)
+- **ETA at 10:41Z: ~9.8h median (→2026-12-15T20:26Z) / 22.1h conservative**
+  (→2026-12-16T08:48Z; in-flight elapsed 3.16h — variance expected, B14)
 - **Pacing: wake_after=55m** (>6 cells left; CI cron is durable scheduler)
-- **Archive oracle 2026-12-15T09:43Z: ARCHIVE_ABSENT** — no
+- **Archive oracle 2026-12-15T10:41Z: ARCHIVE_ABSENT** — no
   `hyperliquid_1h_full_20231220_20260928` in archives/ or cache/ (B3 check run)
 - **check_archive_readiness.py: READY** — full-window C5-T2 v2 pipeline
-  scripts/flags OK, archive still ABSENT (artifact 2026-12-15T09:42:08Z)
+  scripts/flags OK, archive still ABSENT (latest artifact 2026-12-15T10:38:54Z)
+- **Successor verifiers re-run 10:38–10:41Z:** C13/C14/C19/C20/C21/C22/C23/C24
+  PASS; C15 BLOCKED_EVIDENCED_DATA_REQUIRED (expected, exit 0); C25 PENDING
+  (7 cells); C26 PENDING-correct. PYCOMPILE_OK_ALL + bash-n glob clean (B12)
 - **session_gate.py: 21/21 checks PASS** (Phase O `2026-11-13T23:38:47Z`)
 - **verify_campaign_evidence.py: 4/4 PASS**, hyperliquid_blocker `mode: blocked`
-  (3796/6792 bars, 2996 missing, earliest served 2026-04-23T20:00:00Z)
+  (3145/6792 bars, 3647 missing, earliest served 2026-05-20T23:00:00Z) — B11
 - **C5-T2 operator archive: OPEN/ABSENT** — 1,013.2d, 24,319 bars/sym, ≥24 syms
 - **C6 (C6-T1): COMPLETE** — `campaign_results_real_okx_multiyear` verifier PASS
-  (post-B6-fix re-run this session), keep `campaign_results_real_okx_multiyear` intact
+  (re-run this session), keep `campaign_results_real_okx_multiyear` intact
 - **C26–C32: BLOCKED on C25** — strict order via probe cascade (step 3)
 - **Hyperliquid partial/ironflow-283d: NOT_EVIDENCE** — never relabel (B5)
 
@@ -240,10 +288,11 @@ substitution produces decision-grade Hyperliquid evidence. Execution table:
 
 ## BOTTLENECKS (remaining, condensed — replace, never append)
 1. **Operator archive absent** — only unblock for Hyperliquid evidence (2A).
-2. **API retention** — 3,796/6,792 bars served; 2,996 early bars missing.
+2. **API retention** — early Hyperliquid bars missing (counts: LIVE STATE only).
 3. **Power floor** — unreachable on achievable data; 1,013.2d window binds.
 4. **C25 CPU saturation** — 4 workers ~9.8h ETA; nice -n 19, never add CPU work.
 5. **Single-writer handoff** — Step-0 md5 + pre-write re-read + forward-only merge (B8).
+6. **Stale `origin/fix/*20261030` branches** — non-authoritative; ignore (B15).
 
 ## COMPLETION CONTRACT
 COMPLETE iff ALL: (1) probe run + ACTION branch executed exactly; (2) 2A
@@ -251,4 +300,4 @@ oracle verdict quoted in LIVE STATE; (3) ALIVE-branch 2B pass done once (or
 step-3 launch/fix confirmed); (4) session_gate → 21/21 checks passed +
 verify_campaign_evidence → 4/4; (5) this file refreshed in-place, fresh UTC.
 
-**END OF HANDOFF — 2026-12-15T09:42:50Z**
+**END OF HANDOFF — 2026-12-15T10:41:24Z**
