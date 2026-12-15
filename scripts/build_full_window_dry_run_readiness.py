@@ -280,31 +280,31 @@ def main() -> int:
            {"remaining": [p.name for p in STATE.glob("dryrun_fixture_*")]})
 
     operator_sequence = [
-        "test -x /tmp/crs-venv/bin/python || bash scripts/bootstrap_env.sh",
+        "test -x .venv/bin/python || bash scripts/bootstrap_env.sh",
         "# 1. operator: place verified archive at research_state/archives/hyperliquid_1h_full_20251220_20260928/ with SOURCE.md",
-        "PYTHONPATH=. /tmp/crs-venv/bin/python scripts/fetch_hyperliquid_candles.py --source archive "
+        "PYTHONPATH=. .venv/bin/python scripts/fetch_hyperliquid_candles.py --source archive "
         "--input-archive research_state/archives/hyperliquid_1h_full_20251220_20260928 "
         "--symbols <VERIFIED_SYMBOLS> --start 2025-12-20T00:00:00Z --end 2026-09-28T23:00:00Z "
         "--cache-dir research_state/cache/hyperliquid_1h_full_20251220_20260928",
-        "PYTHONPATH=. /tmp/crs-venv/bin/python scripts/derive_verified_universe.py "
+        "PYTHONPATH=. .venv/bin/python scripts/derive_verified_universe.py "
         "--manifest research_state/cache/hyperliquid_1h_full_20251220_20260928/provenance.json "
         "--cache-dir research_state/cache/hyperliquid_1h_full_20251220_20260928 "
         "--output research_state/universe_hyperliquid_full_verified.json",
-        "PYTHONPATH=. /tmp/crs-venv/bin/python scripts/run_real_campaign.py "
+        "PYTHONPATH=. .venv/bin/python scripts/run_real_campaign.py "
         "--manifest research_state/cache/hyperliquid_1h_full_20251220_20260928/provenance.json "
         "--cache-dir research_state/cache/hyperliquid_1h_full_20251220_20260928 "
         "--universe-file research_state/universe_hyperliquid_full_verified.json "
         "--output-prefix campaign_results_real_hyperliquid_full --apply-vault-fees",
-        "PYTHONPATH=. /tmp/crs-venv/bin/python scripts/run_portfolio_placebo_hyperliquid_exploratory.py "
+        "PYTHONPATH=. .venv/bin/python scripts/run_portfolio_placebo_hyperliquid_exploratory.py "
         "--cache-dir research_state/cache/hyperliquid_1h_full_20251220_20260928",
-        "PYTHONPATH=. /tmp/crs-venv/bin/python scripts/build_crash_event_census.py "
+        "PYTHONPATH=. .venv/bin/python scripts/build_crash_event_census.py "
         "--manifest research_state/cache/hyperliquid_1h_full_20251220_20260928/provenance.json "
         "--cache-dir research_state/cache/hyperliquid_1h_full_20251220_20260928 "
         "--universe-file research_state/universe_hyperliquid_full_verified.json "
         "--campaign research_state/campaign_results_real_hyperliquid_full.json "
         "--output-prefix crash_event_census_hyperliquid_full",
-        "PYTHONPATH=. /tmp/crs-venv/bin/python scripts/session_gate.py",
-        "PYTHONPATH=. /tmp/crs-venv/bin/python scripts/verify_campaign_evidence.py",
+        "PYTHONPATH=. .venv/bin/python scripts/session_gate.py",
+        "PYTHONPATH=. .venv/bin/python scripts/verify_campaign_evidence.py",
     ]
 
     artifact = {

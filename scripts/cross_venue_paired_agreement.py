@@ -323,7 +323,7 @@ def main(argv=None):
         "",
         "## Reproduction",
         "```bash",
-        f"PYTHONPATH=. /tmp/crs-venv/bin/python scripts/cross_venue_paired_agreement.py --seed {args.seed} --boot {args.boot}",
+        f"PYTHONPATH=. .venv/bin/python scripts/cross_venue_paired_agreement.py --seed {args.seed} --boot {args.boot}",
         "```",
         "",
     ]

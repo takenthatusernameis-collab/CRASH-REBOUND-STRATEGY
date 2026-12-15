@@ -24,7 +24,7 @@ set -uo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO" || exit 1
 
-PY="${CRS_PYTHON:-/tmp/crs-venv/bin/python}"
+PY="${CRS_PYTHON:-$REPO/.venv/bin/python}"
 LOG="${C20_SUPERVISOR_LOG:-/tmp/c20_supervisor.log}"
 STATUS="/tmp/c20_supervisor_status.json"
 MAX_ATTEMPTS="${C20_MAX_ATTEMPTS:-40}"
@@ -67,7 +67,7 @@ log "supervisor start pid=$$ repo=$REPO python=$PY jobs=$JOBS max_attempts=$MAX_
 
 if [ ! -x "$PY" ]; then
   log "python missing at $PY; bootstrapping venv"
-  bash scripts/bootstrap_env.sh /tmp/crs-venv >>"$LOG" 2>&1 || {
+  bash scripts/bootstrap_env.sh >>"$LOG" 2>&1 || {
     log "bootstrap failed; cannot continue"
     write_status "blocked_bootstrap" 0 "venv bootstrap failed"
     exit 1

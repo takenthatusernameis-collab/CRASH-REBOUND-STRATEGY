@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-15T12:41:19Z
+**Timestamp:** 2026-12-15T12:43:41Z
 **Repo-name priority:** decision-grade evidence that the crash-rebound edge
 (21h RSI<20 buys at next open, +9%/50h exits, rebound shorts after +9%
 hedged with ETH — `research_state/strategy_spec.md`) is real, or provably
@@ -14,7 +14,16 @@ Refresh REPLACING LIVE STATE — never append logs. File <22KB, lines <140 chars
 Snapshot = probe minute only (see LIVE STATE). Never copy LIVE STATE numbers
 elsewhere in this file.
 
-**Bottlenecks REMOVED this session (2026-12-15T12:41:19Z):**
+**Bottlenecks REMOVED this session (2026-12-15T12:43:41Z):**
+- B19 Incomplete B1 fix (found by live re-grep 12:43Z): cascade paths were clean
+  but 11 builder/runner scripts still EMITTED `/tmp/crs-venv/bin/python` in
+  `repro_cmd`/prereg templates, and `finish_c20_detached.sh` defaulted+bootstrapped
+  `/tmp/crs-venv` — any future agent copying those commands failed on fresh CI.
+  FIXED: `.venv/bin/python` in all live `scripts/*.py` emitted commands;
+  `finish_c20_detached.sh` defaults `$REPO/.venv/bin/python` + no-arg bootstrap.
+  Sole remaining `/tmp/crs-venv` hit in live paths = bootstrap comment (B15).
+  Historical `research_state/` artifacts keep provenance strings (superseded).
+  PYCOMPILE_CHANGED_OK (11 files) + `bash -n finish_c20_detached.sh` clean.
 - B11 Sliding retention numbers duplicated in intro/BINDING/BOTTLENECKS decay
   daily (API window slid: blocker bars fell by 10:36Z re-probe). FIXED:
   duplicated counts removed — LIVE STATE is their sole copy, re-probed every
@@ -102,7 +111,7 @@ elsewhere in this file.
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-15T12:41:19Z
+**Timestamp:** 2026-12-15T12:43:41Z
 **Do not explore, re-plan, or invent campaigns.** Follow steps 0–4 IN ORDER.
 Evidence chain is complete (`scripts/session_gate.py` → 21/21 checks passed,
 Phase O `2026-11-13T23:38:47Z`; `scripts/verify_campaign_evidence.py` →
@@ -259,25 +268,26 @@ and the step-4 pipeline on archive arrival. A plan instead = FAILED.**
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-15T12:41:19Z
-- **Probe ACTION: NONE_RUNNER_ALIVE** (2026-12-15T12:41:19Z); RUNNER: ALIVE;
+## LIVE STATE — single snapshot, re-derived 2026-12-15T12:43:41Z
+- **Probe ACTION: NONE_RUNNER_ALIVE** (2026-12-15T12:42:37Z); RUNNER: ALIVE;
   C25+C26 PENDING
 - **ANCHOR: OK** — cost_base reproduces C24 d15 exactly (16/16); C25 safe
 - **C25 progress: 7 real cells remaining** (49/56); 8 UNAVAILABLE_FUNDING skipped
 - **In-flight: cost_stress_mexc_2024**; 32 perm chunks (32 perm/0 placebo);
-  newest chunk age=3m; newest_chunk_cell=cost_stress_mexc_2024
+  newest chunk age=7m; newest_chunk_cell=cost_stress_mexc_2024
 - **STALL verdict: NOT_STALLED_WORKERS_BUSY** (workers_busy=4,
-  last_ckpt_age=306m; NOT_STALLED_* = proceed — chunk age alone is never a stall)
-- **ETA at 12:38Z: ~9.8h median (→2026-12-15T22:24Z) / 35.8h conservative**
-  (→2026-12-17T00:28Z; in-flight elapsed 5.12h — variance expected, B14)
+  last_ckpt_age=311m; NOT_STALLED_* = proceed — chunk age alone is never a stall)
+- **ETA at 12:43Z: ~9.8h median (→2026-12-15T22:28Z) / 36.3h conservative**
+  (→2026-12-17T01:01Z; in-flight elapsed 5.19h — variance expected, B14)
 - **Pacing: wake_after=55m** (>6 cells left; CI cron is durable scheduler)
-- **Archive oracle 2026-12-15T12:38Z: ARCHIVE_ABSENT** — no
+- **Archive oracle 2026-12-15T12:43Z: ARCHIVE_ABSENT** — no
   `hyperliquid_1h_full_20231220_20260928` in archives/ or cache/ (B3 check run)
-- **check_archive_readiness.py: READY** — full-window C5-T2 v2 pipeline
-  scripts/flags OK, archive still ABSENT (latest artifact 2026-12-15T12:40:21Z)
-- **Successor verifiers re-run 12:39–12:40Z:** C13/C14/C19/C20/C21/C22/C23/C24
-  PASS; C15 BLOCKED_EVIDENCED_DATA_REQUIRED (expected, exit 0); C25 PENDING
-  (7 cells); C26 PENDING-correct. PYCOMPILE_OK_ALL + bash-n glob clean (B12)
+- **check_archive_readiness.py: READY (12:40Z artifact)** — full-window C5-T2
+  v2 pipeline scripts/flags OK, archive still ABSENT; B19 made emitted
+  commands `.venv`-based, re-run it next session (B13: never hand-edit)
+- **Successors (this session 12:43Z):** C6 PASS; C26 PENDING-correct;
+  PYCOMPILE_CHANGED_OK + bash-n clean (B19); C13–C24 PASS at 12:39Z prior
+  session — re-run full step-2B set next session, never trust this snapshot
 - **session_gate.py: 21/21 checks PASS** (Phase O `2026-11-13T23:38:47Z`)
 - **verify_campaign_evidence.py: 4/4 PASS**, hyperliquid_blocker `mode: blocked`
   (3142/6792 bars, 3650 missing, earliest served 2026-05-21T02:00:00Z) — B11
@@ -323,4 +333,4 @@ oracle verdict quoted in LIVE STATE; (3) ALIVE-branch 2B pass done once (or
 step-3 launch/fix confirmed); (4) session_gate → 21/21 checks passed +
 verify_campaign_evidence → 4/4; (5) this file refreshed in-place, fresh UTC.
 
-**END OF HANDOFF — 2026-12-15T12:41:19Z**
+**END OF HANDOFF — 2026-12-15T12:43:41Z**

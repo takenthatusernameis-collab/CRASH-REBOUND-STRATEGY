@@ -225,7 +225,7 @@ def main() -> int:
             "method": "Poisson episode arrivals; bisection solve for duration D at target power",
             "code_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             "reproduce": (
-                "PYTHONPATH=. /tmp/crs-venv/bin/python "
+                "PYTHONPATH=. .venv/bin/python "
                 "scripts/build_multi_year_validation_protocol.py"
             ),
             "inputs": {

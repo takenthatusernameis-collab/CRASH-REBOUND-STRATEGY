@@ -434,7 +434,7 @@ def render_md(r):
     ]
     if perm.get("limitation"):
         lines.append(f"- Limitation: {perm['limitation']}")
-    lines += ["", "## Reproduction", "", "```bash", r.get("repro_cmd", "PYTHONPATH=. /tmp/crs-venv/bin/python scripts/run_episode_edge_okx_multiyear.py"), "```", ""]
+    lines += ["", "## Reproduction", "", "```bash", r.get("repro_cmd", "PYTHONPATH=. .venv/bin/python scripts/run_episode_edge_okx_multiyear.py"), "```", ""]
     return "\n".join(lines)
 
 
@@ -462,7 +462,7 @@ def run(draws, seed, out_stem, rsi_threshold=20.0, target_pct=None,
     if bt["ci_low_pnl_2p5"] > 0 and perm["p_null_ge_canonical"] < 0.05:
         verdict = "hyperliquid_native_positive" if is_native else "cross_venue_positive_not_hyperliquid"
     repro_cmd = (
-        f"PYTHONPATH=. /tmp/crs-venv/bin/python scripts/run_episode_edge_okx_multiyear.py "
+        f"PYTHONPATH=. .venv/bin/python scripts/run_episode_edge_okx_multiyear.py "
         f"--draws {draws} --seed {seed} "
         f"--cache-dir {CACHE_DIR.relative_to(REPO) if CACHE_DIR.is_relative_to(REPO) else CACHE_DIR} "
         f"--universe {UNIVERSE_PATH.relative_to(REPO) if UNIVERSE_PATH.is_relative_to(REPO) else UNIVERSE_PATH} "

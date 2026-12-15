@@ -559,7 +559,7 @@ def render_md(r: Dict[str, Any]) -> str:
         "## Reproduction",
         "",
         "```bash",
-        "PYTHONPATH=. /tmp/crs-venv/bin/python scripts/run_episode_edge_okx.py",
+        "PYTHONPATH=. .venv/bin/python scripts/run_episode_edge_okx.py",
         "```",
         "",
     ]

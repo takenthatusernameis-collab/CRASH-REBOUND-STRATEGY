@@ -279,7 +279,7 @@ def main(argv=None):
         "",
         "## Reproduction",
         "```bash",
-        f"PYTHONPATH=. /tmp/crs-venv/bin/python scripts/pooled_episode_meta_okx_binance.py --seed {args.seed} --boot {args.boot} --perm {args.perm}",
+        f"PYTHONPATH=. .venv/bin/python scripts/pooled_episode_meta_okx_binance.py --seed {args.seed} --boot {args.boot} --perm {args.perm}",
         "```",
         "",
     ]

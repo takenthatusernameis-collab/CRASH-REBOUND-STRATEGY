@@ -249,7 +249,7 @@ def run(cache_dir, universe_path, census_path, campaign_path, venue_label, draws
         "NOT Hyperliquid performance evidence."
     )
     repro = (
-        f"PYTHONPATH=. /tmp/crs-venv/bin/python scripts/run_portfolio_placebo_binance_um_multiyear.py "
+        f"PYTHONPATH=. .venv/bin/python scripts/run_portfolio_placebo_binance_um_multiyear.py "
         f"--cache-dir {cache_dir.relative_to(REPO) if cache_dir.is_relative_to(REPO) else cache_dir} "
         f"--universe {universe_path.relative_to(REPO) if universe_path.is_relative_to(REPO) else universe_path} "
         f"--census {census_path.relative_to(REPO) if census_path.is_relative_to(REPO) else census_path} "

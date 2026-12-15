@@ -360,7 +360,7 @@ def render_md(payload: Dict[str, Any]) -> str:
     lines.append("## Reproduction")
     lines.append("")
     lines.append("```bash")
-    lines.append("PYTHONPATH=. /tmp/crs-venv/bin/python scripts/build_hyperliquid_native_power_prereg.py")
+    lines.append("PYTHONPATH=. .venv/bin/python scripts/build_hyperliquid_native_power_prereg.py")
     lines.append("```")
     return "\n".join(lines) + "\n"
 

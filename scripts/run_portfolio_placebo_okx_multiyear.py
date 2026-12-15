@@ -161,7 +161,7 @@ def render_md(result):
         "", "## Limitation", "- C(55,42) is infeasible to enumerate exactly; deterministic seeded random subsets used (documented seed and count).",
         "- Tests admission/cap/occupancy selection within the observed gate-passing pool, not temporal crash timing.",
         "- CROSS-VENUE OKX; NOT Hyperliquid performance evidence.",
-        "", "## Reproduction", "```bash", f"PYTHONPATH=. /tmp/crs-venv/bin/python scripts/run_portfolio_placebo_okx_multiyear.py --draws {pl['runs']} --seed {result['seed']}", "```", ""
+        "", "## Reproduction", "```bash", f"PYTHONPATH=. .venv/bin/python scripts/run_portfolio_placebo_okx_multiyear.py --draws {pl['runs']} --seed {result['seed']}", "```", ""
     ]
     return "\n".join(lines)
 

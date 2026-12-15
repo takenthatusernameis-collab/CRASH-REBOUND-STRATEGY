@@ -237,7 +237,7 @@ def render_md(data: Dict[str, Any], seed: int, min_draws: int,
 ## Commands (run after this file exists)
 
 ```bash
-PYTHONPATH=. /tmp/crs-venv/bin/python scripts/run_episode_edge_okx_multiyear.py \\
+PYTHONPATH=. .venv/bin/python scripts/run_episode_edge_okx_multiyear.py \\
   --draws {episode_draws} --seed {seed} --rsi-threshold 25 --target-pct 9 \\
   --cache-dir {data['inputs']['cache_dir']} \\
   --universe {data['inputs']['universe_file']} \\
@@ -246,7 +246,7 @@ PYTHONPATH=. /tmp/crs-venv/bin/python scripts/run_episode_edge_okx_multiyear.py 
   --venue-label 'Hyperliquid (Ironflow node-derived, native)' \\
   --out episode_edge_hyperliquid_native_c13_<TS>Z
 
-PYTHONPATH=. /tmp/crs-venv/bin/python scripts/run_portfolio_placebo_okx.py \\
+PYTHONPATH=. .venv/bin/python scripts/run_portfolio_placebo_okx.py \\
   --draws {placebo_draws} --seed {seed} --rsi-threshold 25 --target-pct 9 \\
   --cache-dir {data['inputs']['cache_dir']} \\
   --universe {data['inputs']['universe_file']} \\
@@ -259,7 +259,7 @@ PYTHONPATH=. /tmp/crs-venv/bin/python scripts/run_portfolio_placebo_okx.py \\
 Then write `research_state/decision_verdict_hyperliquid_native_c13_<TS>Z.md` and run:
 
 ```bash
-PYTHONPATH=. /tmp/crs-venv/bin/python scripts/verify_c13_focus_campaign.py
+PYTHONPATH=. .venv/bin/python scripts/verify_c13_focus_campaign.py
 ```
 
 Do not edit this prereg after compute. If the plan must change, create a new prereg stem and document why.

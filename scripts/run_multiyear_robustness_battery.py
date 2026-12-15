@@ -28,9 +28,9 @@ Phases (selectable via --phases):
      B3 focused parameter sensitivity (rsi_threshold, target_pct, time_exit)
 
 Usage:
-  PYTHONPATH=. /tmp/crs-venv/bin/python scripts/run_multiyear_robustness_battery.py \
+  PYTHONPATH=. .venv/bin/python scripts/run_multiyear_robustness_battery.py \
       --phases A --out multiyear_robustness_battery
-  PYTHONPATH=. /tmp/crs-venv/bin/python scripts/run_multiyear_robustness_battery.py \
+  PYTHONPATH=. .venv/bin/python scripts/run_multiyear_robustness_battery.py \
       --phases A B --out multiyear_robustness_battery_20261115T011700Z
 """
 from __future__ import annotations
@@ -486,7 +486,7 @@ def render_md(result: Dict[str, Any]) -> str:
         "",
         "## Reproduction",
         "```bash",
-        result.get("repro_cmd", "PYTHONPATH=. /tmp/crs-venv/bin/python scripts/run_multiyear_robustness_battery.py --phases A"),
+        result.get("repro_cmd", "PYTHONPATH=. .venv/bin/python scripts/run_multiyear_robustness_battery.py --phases A"),
         "```",
         "",
     ]
@@ -596,7 +596,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     verdict, interp = build_verdict(a, b, is_hyperliquid_evidence=is_native)
     repro_cmd = (
-        f"PYTHONPATH=. /tmp/crs-venv/bin/python scripts/run_multiyear_robustness_battery.py "
+        f"PYTHONPATH=. .venv/bin/python scripts/run_multiyear_robustness_battery.py "
         f"--phases {' '.join(args.phases)} "
         f"--cache-dir {CACHE_DIR.relative_to(REPO) if CACHE_DIR.is_relative_to(REPO) else CACHE_DIR} "
         f"--universe {UNIVERSE_PATH.relative_to(REPO) if UNIVERSE_PATH.is_relative_to(REPO) else UNIVERSE_PATH} "
