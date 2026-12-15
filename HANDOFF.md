@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-15T10:41:24Z
+**Timestamp:** 2026-12-15T10:42:44Z
 **Repo-name priority:** decision-grade evidence that the crash-rebound edge
 (21h RSI<20 buys at next open, +9%/50h exits, rebound shorts after +9%
 hedged with ETH — `research_state/strategy_spec.md`) is real, or provably
@@ -14,7 +14,7 @@ Refresh REPLACING LIVE STATE — never append logs. File <22KB, lines <140 chars
 Snapshot = probe minute only (see LIVE STATE). Never copy LIVE STATE numbers
 elsewhere in this file.
 
-**Bottlenecks REMOVED this session (2026-12-15T10:41:24Z):**
+**Bottlenecks REMOVED this session (2026-12-15T10:42:44Z):**
 - B11 Sliding retention numbers duplicated in intro/BINDING/BOTTLENECKS decay
   daily (API window slid: blocker bars fell by 10:36Z re-probe). FIXED:
   duplicated counts removed — LIVE STATE is their sole copy, re-probed every
@@ -84,7 +84,7 @@ elsewhere in this file.
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-15T10:41:24Z
+**Timestamp:** 2026-12-15T10:42:44Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 **Do not explore, re-plan, or invent campaigns.** Follow steps 0–4 IN ORDER.
@@ -241,7 +241,7 @@ and the step-4 pipeline on archive arrival. A plan instead = FAILED.**
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-15T10:41:24Z
+## LIVE STATE — single snapshot, re-derived 2026-12-15T10:42:44Z
 - **Probe ACTION: NONE_RUNNER_ALIVE** (2026-12-15T10:40:56Z); C25+C26 PENDING
 - **ANCHOR: OK** — cost_base reproduces C24 d15 exactly (16/16); C25 safe
 - **C25 progress: 7 real cells remaining** (49/56); 8 UNAVAILABLE_FUNDING skipped
@@ -300,4 +300,4 @@ oracle verdict quoted in LIVE STATE; (3) ALIVE-branch 2B pass done once (or
 step-3 launch/fix confirmed); (4) session_gate → 21/21 checks passed +
 verify_campaign_evidence → 4/4; (5) this file refreshed in-place, fresh UTC.
 
-**END OF HANDOFF — 2026-12-15T10:41:24Z**
+**END OF HANDOFF — 2026-12-15T10:42:44Z**
