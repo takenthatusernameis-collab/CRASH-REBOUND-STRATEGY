@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-15T07:34:00Z
+**Timestamp:** 2026-12-15T07:37:05Z
 **Priority (repo name):** decision-grade evidence the crash-rebound edge
 (21h RSI<20 buys at next open, +9%/50h exits, rebound shorts after +9%
 hedged with ETH — `research_state/strategy_spec.md`) is real or provably
@@ -20,7 +20,7 @@ changed, ABANDON stale draft, re-read, merge FORWARD only (never drop
 #s/glob/newer facts), re-probe; verify md5 after write. #53/#40-as-narrowed
 stand for the NEXT session and cover the generic repo-name/"inferred
 timestamped task"/"heavy campaign" prompt verbatim: already embodied here
-⇒ NOT a refresh trigger alone. This 07:34:00Z refresh IS triggered:
+⇒ NOT a refresh trigger alone. This 07:37:05Z refresh IS triggered:
 runner was DEAD → RESUME_C25 executed this session (new-content
 direction, #40 trigger); audit #33–#54 re-verified intact (gate 21/21,
 glob bash-n 10/10 + py_compile C25→C32-A chain all OK,
@@ -42,7 +42,7 @@ probe minute only. Never copy LIVE STATE numbers elsewhere.
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-15T07:34:00Z
+**Timestamp:** 2026-12-15T07:37:05Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 Do not explore or re-plan: the plan is pre-registered, the C25 battery
@@ -56,19 +56,19 @@ Durable scheduler: CI `*/5 * * * *` cron (`.github/workflows/main.yml`,
 Your single job: **branch on `next_c25_action.sh`; keep C25→C32-A→C6
 moving SAME session** — if `RESUME_C25`, launch the durable runner
 immediately (self-bootstraps `.venv`, resumes from checkpoints; never
-end with a dead runner). Current branch (probe 07:33:26Z):
+end with a dead runner). Current branch (probe 07:35:56Z):
 `NONE_RUNNER_ALIVE` — runner ALIVE (PID ~2928,
 `run_c25_cost_fidelity_campaign.py --jobs 4 --resume`, `.venv` bootstrapped
 this session); branch 2 shape (runner computes; you probe+gate+
 readiness-audit+wakeup, #42/#43). #40-as-narrowed (#53/#54): unchanged
 ACTION+verdict+cells and file <55m old ⇒ NO rewrite, even on the
 verbatim generic prompt or a chunk-count change; re-probe, gate, audit,
-wakeup still mandatory. This 07:34:00Z refresh is a #40 trigger
+wakeup still mandatory. This 07:37:05Z refresh is a #40 trigger
 (RESUME_C25 executed + live probe capture).
-Latest probe (07:33:26Z): RUNNER: ALIVE (since 07:33Z,
+Latest probe (07:35:56Z): RUNNER: ALIVE (since 07:33Z,
 tee log `c25_run_20261214T100236Z.log` — trust probe/ckpts, not log
 tail); ANCHOR: re-verify after runner progress; STALL:
-NOT_STALLED_WORKERS_BUSY (workers_busy=1); ACTION: NONE_RUNNER_ALIVE;
+NOT_STALLED_WORKERS_BUSY (workers_busy=4); ACTION: NONE_RUNNER_ALIVE;
 C25 IN_PROGRESS (cost_base 16/16, cost_taker 16/16,
 cost_taker_funding 16/16, cost_stress 9/16; 7 draw chunks / real cells
 remaining — next cost_stress mexc→bitget 2023→2026YTD; verdicts
@@ -153,8 +153,8 @@ relabel exploratory/partial/synthetic/underpowered as evidence.
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-15T07:34:00Z
-(Probe 07:33:26Z: `NONE_RUNNER_ALIVE`, RUNNER ALIVE since 07:33Z —
+## LIVE STATE — single snapshot, re-derived 2026-12-15T07:37:05Z
+(Probe 07:35:56Z: `NONE_RUNNER_ALIVE`, RUNNER ALIVE since 07:33Z —
 launched this session via `background_process start command="bash
 scripts/run_c25_durable.sh" persistent=true`, `.venv` bootstrapped,
 ps-verified `run_c25_cost_fidelity_campaign.py --jobs 4 --resume` R);
@@ -166,10 +166,10 @@ C27 gate-2 future work), sole `HANDOFF.md` re-verified repo-wide after
 #55 removal; entry md5 STABLE at pre-write re-read — forward-merged
 from live file, no bottleneck #/fact dropped; RESUME_C25 executed +
 live probe capture = #40 trigger, verdict/cells changed (dead→alive);
-stall `NOT_STALLED_WORKERS_BUSY` workers_busy=1 last_ckpt_age=1m;
+stall `NOT_STALLED_WORKERS_BUSY` workers_busy=4 last_ckpt_age=4m;
 draw chunks=7 (perm=7 placebo=0 — in-flight cost_stress mexc→bitget
-arms producing). ETA (07:34Z, reset after restart): ~7 cells × ~1.4h
-≈9.8h → ~2026-12-15T17:00:00Z ±30%; runner restarted fresh this
+arms producing). ETA (07:37Z, reset after restart): ~7 cells × ~1.4h
+≈9.8h → ~2026-12-15T17:21:31Z ±30%; runner restarted fresh this
 session so ETA is from restart. Never kill.)
 
 - **C24: PASS** — d15 verdict on disk. No action.
@@ -198,7 +198,7 @@ Pacing: `wake_after=55m`. Arm your wakeup.
 1. **`RESUME_C25`** (runner NOT ALIVE): launch once same-session —
    `background_process start command="bash scripts/run_c25_durable.sh" persistent=true`
    — confirm via `status_c25.sh`, arm wakeup, replace LIVE STATE, end.
-2. **`NONE_RUNNER_ALIVE`** (current, probe 07:33:26Z): cheap checks only
+2. **`NONE_RUNNER_ALIVE`** (current, probe 07:35:56Z): cheap checks only
    (anchor, eta, gate nice'd), stall verdict (#38), #42/#43 audit (probe
    prints exact commands), wakeup, end. No session compute/subagents.
    #40-as-narrowed (#53/#54): unchanged ACTION+verdict+cells and file
@@ -318,4 +318,4 @@ session (#49 glob). 51/54 single-writer protocol every session.
    refresh on any #40 trigger). Any refresh: #54 protocol satisfied
    (no dropped #s/facts vs pre-write LIVE file).
 
-**END OF HANDOFF — 2026-12-15T07:34:00Z**
+**END OF HANDOFF — 2026-12-15T07:37:05Z**
