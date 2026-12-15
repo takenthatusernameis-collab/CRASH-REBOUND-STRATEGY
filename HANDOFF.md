@@ -1,12 +1,12 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-15T10:42:44Z
+**Timestamp:** 2026-12-15T10:45:38Z
 **Repo-name priority:** decision-grade evidence that the crash-rebound edge
 (21h RSI<20 buys at next open, +9%/50h exits, rebound shorts after +9%
 hedged with ETH — `research_state/strategy_spec.md`) is real, or provably
 underpowered. Binding requirement: Hyperliquid-native 1,013.2-day window
 (`research_state/operator_archive_request_20261114T221003Z.json`, C5-T2 v2).
 Public API retention blocks it; power floor unreachable on achievable data.
-C25 cross-venue cost campaign runs in background; C26→C32 cascade queued.
+C25 cross-venue cost campaign ALIVE in background (49/56 cells); C26→C32 cascade queued behind C25 PASS.
 
 **Single source of truth:** this `HANDOFF.md` only — sole `HANDOFF*.md`;
 `README.md` points here. Never create another handoff or pointerize this file.
@@ -84,9 +84,7 @@ elsewhere in this file.
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-15T10:42:44Z
-
-You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
+**Timestamp:** 2026-12-15T10:45:38Z
 **Do not explore, re-plan, or invent campaigns.** Follow steps 0–4 IN ORDER.
 Evidence chain is complete (`scripts/session_gate.py` → 21/21 checks passed,
 Phase O `2026-11-13T23:38:47Z`; `scripts/verify_campaign_evidence.py` →
