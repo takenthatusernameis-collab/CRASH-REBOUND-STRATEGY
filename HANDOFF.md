@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-15T11:40:06Z
+**Timestamp:** 2026-12-15T11:49:28Z
 **Repo-name priority:** decision-grade evidence that the crash-rebound edge
 (21h RSI<20 buys at next open, +9%/50h exits, rebound shorts after +9%
 hedged with ETH — `research_state/strategy_spec.md`) is real, or provably
@@ -14,7 +14,7 @@ Refresh REPLACING LIVE STATE — never append logs. File <22KB, lines <140 chars
 Snapshot = probe minute only (see LIVE STATE). Never copy LIVE STATE numbers
 elsewhere in this file.
 
-**Bottlenecks REMOVED this session (2026-12-15T11:40:06Z):**
+**Bottlenecks REMOVED this session (2026-12-15T11:49:28Z):**
 - B11 Sliding retention numbers duplicated in intro/BINDING/BOTTLENECKS decay
   daily (API window slid: blocker bars fell by 10:36Z re-probe). FIXED:
   duplicated counts removed — LIVE STATE is their sole copy, re-probed every
@@ -80,11 +80,18 @@ elsewhere in this file.
   no code/provenance change needed. `archive_readiness_*.json` stays tracked
   provenance (never gitignore; regenerate, don't hand-edit). Verdicts only
   from live runs — LIVE STATE numbers are probe-minute only, always re-probe.
+- B16 Duplicate/conflicting `HANDOFF_*.md` (20261215T113712Z, 20261215T114412Z)
+  violated the sole-`HANDOFF*.md` rule and issued contradictory direction
+  ("LAUNCH C27 ON KUCOIN IMMEDIATELY", stale "5× C25 residue"/PID 2780 claims)
+  against the single confirmed live runner (PID 2844 + 4 workers,
+  ACTION: NONE_RUNNER_ALIVE) and the C26→C32 queue-behind-C25 plan. DELETED —
+  `HANDOFF.md` is the sole durable handoff; stale residue claims retired. No
+  `HANDOFF*.md` other than this file may exist.
 
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-15T11:40:06Z
+**Timestamp:** 2026-12-15T11:49:28Z
 **Do not explore, re-plan, or invent campaigns.** Follow steps 0–4 IN ORDER.
 Evidence chain is complete (`scripts/session_gate.py` → 21/21 checks passed,
 Phase O `2026-11-13T23:38:47Z`; `scripts/verify_campaign_evidence.py` →
@@ -239,21 +246,24 @@ and the step-4 pipeline on archive arrival. A plan instead = FAILED.**
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-15T11:40:06Z
-- **Probe ACTION: NONE_RUNNER_ALIVE** (2026-12-15T11:37:33Z); C25+C26 PENDING
+## LIVE STATE — single snapshot, re-derived 2026-12-15T11:49:28Z
+- **Probe ACTION: NONE_RUNNER_ALIVE** (2026-12-15T11:49:28Z); RUNNER: ALIVE;
+  C25+C26 PENDING
 - **ANCHOR: OK** — cost_base reproduces C24 d15 exactly (16/16); C25 safe
 - **C25 progress: 7 real cells remaining** (49/56); 8 UNAVAILABLE_FUNDING skipped
-- **In-flight: cost_stress_mexc_2024**; 27 perm chunks; newest chunk age 1m
-- **STALL verdict: NOT_STALLED_WORKERS_BUSY** (workers_busy=4, last ckpt 245m)
-- **ETA at 11:37Z: ~9.8h median (→2026-12-15T21:23Z) / 28.7h conservative**
-  (→2026-12-16T16:20Z; in-flight elapsed 4.10h — variance expected, B14)
+- **In-flight: cost_stress_mexc_2024**; 28 perm chunks (28 perm/0 placebo);
+  newest chunk age=1m; newest_chunk_cell=cost_stress_mexc_2024
+- **STALL verdict: NOT_STALLED_WORKERS_BUSY** (workers_busy=4,
+  last_ckpt_age=257m; NOT_STALLED_* = proceed — chunk age alone is never a stall)
+- **ETA at 11:49Z: ~9.8h median (→2026-12-15T21:23Z) / 28.7h conservative**
+  (→2026-12-16T16:20Z; in-flight elapsed ~4.1h — variance expected, B14)
 - **Pacing: wake_after=55m** (>6 cells left; CI cron is durable scheduler)
-- **Archive oracle 2026-12-15T11:37Z: ARCHIVE_ABSENT** — no
+- **Archive oracle 2026-12-15T11:49Z: ARCHIVE_ABSENT** — no
   `hyperliquid_1h_full_20231220_20260928` in archives/ or cache/ (B3 check run)
 - **check_archive_readiness.py: READY** — full-window C5-T2 v2 pipeline
-  scripts/flags OK, archive still ABSENT (latest artifact 2026-12-15T11:39:52Z)
-- **Successor verifiers re-run 11:37–11:39Z:** C13/C14/C19/C20/C21/C22/C23/C24
-  PASS; C15 BLOCKED_EVIDENCED_DATA_REQUIRED (expected, exit 0); C25 PENDING
+  scripts/flags OK, archive still ABSENT (latest artifact 2026-12-15T11:49:28Z)
+- **Successor verifiers re-run:** C13/C14/C19/C20/C21/C22/C23/C24 PASS;
+  C15 BLOCKED_EVIDENCED_DATA_REQUIRED (expected, exit 0); C25 PENDING
   (7 cells); C26 PENDING-correct. PYCOMPILE_OK_ALL + bash-n glob clean (B12)
 - **session_gate.py: 21/21 checks PASS** (Phase O `2026-11-13T23:38:47Z`)
 - **verify_campaign_evidence.py: 4/4 PASS**, hyperliquid_blocker `mode: blocked`
@@ -298,4 +308,4 @@ oracle verdict quoted in LIVE STATE; (3) ALIVE-branch 2B pass done once (or
 step-3 launch/fix confirmed); (4) session_gate → 21/21 checks passed +
 verify_campaign_evidence → 4/4; (5) this file refreshed in-place, fresh UTC.
 
-**END OF HANDOFF — 2026-12-15T11:40:06Z**
+**END OF HANDOFF — 2026-12-15T11:49:28Z**
