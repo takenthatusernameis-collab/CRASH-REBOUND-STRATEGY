@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "timestamp": "20261119T045500Z",
-  "generated_at_utc": "2026-12-14T14:59:26Z",
+  "generated_at_utc": "2026-12-15T07:33:31Z",
   "run_type": "c25_cost_fidelity_fold_campaign",
   "campaign": "C25",
   "arm": "cost_stress",
@@ -1405,5 +1405,5 @@
       }
     ]
   },
-  "wall_seconds": 4.4
+  "wall_seconds": 7.9
 }
