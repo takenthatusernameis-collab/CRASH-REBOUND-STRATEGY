@@ -1,5 +1,5 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-15T08:52:00Z
+**Timestamp:** 2026-12-15T09:38:47Z
 **Repo-name priority:** decision-grade evidence that the crash-rebound edge
 (21h RSI<20 buys at next open, +9%/50h exits, rebound shorts after +9%
 hedged with ETH — `research_state/strategy_spec.md`) is real, or provably
@@ -14,7 +14,22 @@ Refresh REPLACING LIVE STATE — never append logs. File <22KB, lines <140 chars
 Snapshot = probe minute only (see LIVE STATE). Never copy LIVE STATE numbers
 elsewhere in this file.
 
-**Bottlenecks REMOVED this session (2026-12-15T08:52:00Z):**
+**Bottlenecks REMOVED this session (2026-12-15T09:38:47Z):**
+- B6 C6-verify regression: 08:52Z rewrite dropped tokens `C6-T1` /
+  `campaign_results_real_okx_multiyear`, so `verify_next_focus_campaign.py`
+  FAILed `handoff_references_c6` despite C6 artifacts PASS. FIXED forward-only
+  from live file (tokens restored in LIVE STATE); re-verify PASS post-write.
+- B7 Token-registry fragility (B6 class): verifiers C13/C14/C19/C20/C21 also
+  parse HANDOFF.md; a rewrite dropping their tokens fails them spuriously.
+  FIXED: PRESERVE-VERBATIM registry in INITIAL TASK (references, not claims).
+- B8 Concurrent writers: two sessions rewrote this file same-VM 09:34–09:37Z;
+  B6 survived only by forward-only luck. FIXED: Step-0 md5 + pre-write
+  re-read + forward-only merge is now mandatory (see write guard below).
+- B9 Step-4 ambiguity: "step 5 CPU" named no such step; commands lacked nice.
+  FIXED: CPU-heavy commands named explicitly, all `nice -n 19 env` prefixed.
+  Scope note (B1): live cascade/readiness paths re-grep clean 09:38Z;
+  historical research_state repro strings keep /tmp path as provenance —
+  superseded by .venv commands here; never execute them for new work.
 - B1 Dead env path: all commands used `/tmp/crs-venv` (wiped between sessions;
   `scripts/bootstrap_env.sh:6-10` defaults `.venv`). Every literal Step-1 run
   failed on fresh CI. FIXED: `.venv` + bootstrap everywhere below; emitted
@@ -36,7 +51,7 @@ elsewhere in this file.
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-15T08:52:00Z
+**Timestamp:** 2026-12-15T09:38:47Z
 
 You are the next agentic work session for **CRASH-REBOUND-STRATEGY**.
 **Do not explore, re-plan, or invent campaigns.** Follow steps 0–4 IN ORDER.
@@ -55,6 +70,7 @@ as Hyperliquid full-window evidence.
 test -x .venv/bin/python || bash scripts/bootstrap_env.sh
 nice -n 19 env PYTHONPATH=. .venv/bin/python -c \
   "import pytest,numpy,pandas,requests,pyarrow; print('env_ok')"
+md5sum HANDOFF.md  # record at entry; compare immediately before any write (B8)
 ```
 Never `/tmp/crs-venv` (B1). While C25 runner is ALIVE, ALL session python
 is `nice -n 19`. Never kill/relaunch/duplicate an ALIVE runner.
@@ -110,14 +126,15 @@ end cleanly. No busy-wait sleeps. No C26+ launch, no campaign CPU.
 - `CASCADE_COMPLETE_REVERIFY`: re-run session_gate + verifiers, refresh, relaunch nothing.
 
 ### STEP 4 — Archive pipeline (only if 2A = FOUND + predicates pass)
-Light steps 2–4 now; step 5 CPU only when probe ACTION ≠ NONE_RUNNER_ALIVE
-(else record `FOUND_READY_TO_RUN`, arm wakeup — B2). Fail-closed, in order:
+Ingest/provenance/universe checks may run now; CPU-heavy `run_real_campaign`
++ pytest only when probe ACTION ≠ NONE_RUNNER_ALIVE (else record
+`FOUND_READY_TO_RUN`, arm wakeup — B2/B9). Fail-closed, in order:
 ```bash
-PYTHONPATH=. .venv/bin/python scripts/fetch_hyperliquid_candles.py \
+nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/fetch_hyperliquid_candles.py \
   --source archive --input-archive <ARCHIVE_PATH> --symbols <SYMBOL_LIST> \
   --start 2023-12-20T17:19:21Z --end 2026-09-28T23:00:00Z \
   --cache-dir research_state/cache/hyperliquid_1h_full_20231220_20260928
-PYTHONPATH=. .venv/bin/python -c "
+nice -n 19 env PYTHONPATH=. .venv/bin/python -c "
 import json,sys
 m=json.load(open('research_state/cache/hyperliquid_1h_full_20231220_20260928/provenance.json'))
 ok=m.get('summary',{}).get('all_complete') is True and \
@@ -125,21 +142,33 @@ ok=m.get('summary',{}).get('all_complete') is True and \
    m.get('fabricated_data') is not True
 print(m.get('summary',{}).get('all_complete'), m.get('summary',{}).get('ready_for_real_campaign'), m.get('fabricated_data'))
 sys.exit(0 if ok else 1)"
-PYTHONPATH=. .venv/bin/python scripts/derive_verified_universe.py \
+nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/derive_verified_universe.py \
   --manifest research_state/cache/hyperliquid_1h_full_20231220_20260928/provenance.json \
   --cache-dir research_state/cache/hyperliquid_1h_full_20231220_20260928 \
   --output research_state/universe_hyperliquid_full_verified.json
-PYTHONPATH=. .venv/bin/python scripts/run_real_campaign.py \
+nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/run_real_campaign.py \
   --manifest research_state/cache/hyperliquid_1h_full_20231220_20260928/provenance.json \
   --cache-dir research_state/cache/hyperliquid_1h_full_20231220_20260928 \
   --universe-file research_state/universe_hyperliquid_full_verified.json \
   --output-prefix campaign_results_real_hyperliquid_full --apply-vault-fees
-PYTHONPATH=. .venv/bin/python -m pytest -q -rs && sha256sum \
+nice -n 19 env PYTHONPATH=. .venv/bin/python -m pytest -q -rs && sha256sum \
   research_state/campaign_results_real_hyperliquid_full*.json \
   research_state/universe_hyperliquid_full_verified.json
-PYTHONPATH=. .venv/bin/python scripts/session_gate.py && \
-PYTHONPATH=. .venv/bin/python scripts/verify_campaign_evidence.py
+nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/session_gate.py && \
+nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/verify_campaign_evidence.py
 ```
+
+### HANDOFF WRITE GUARD — B6/B7/B8, mandatory on any refresh
+Re-read file + `md5sum HANDOFF.md` immediately before writing; if hash changed
+since entry, merge forward-only from live file — NEVER overwrite with a stale
+copy. Refresh REPLACES LIVE STATE only; keep file <22KB, lines <140 chars.
+PRESERVE VERBATIM (verifier-parsed reference tokens — NOT acceptance claims;
+run each verifier for its verdict):
+C6-T1 campaign_results_real_okx_multiyear verify_next_focus_campaign.py |
+C13 verify_c13_focus_campaign.py | C14 verify_c14_focus_campaign.py 20261116T001200Z |
+C19-T1 verify_c19_focus_campaign.py | C20-T1 verify_c20_focus_campaign.py |
+C21-T1 verify_c21_focus_campaign.py | INITIAL TASK MESSAGE session_gate.py |
+21/21 checks passed probe_hyperliquid_blocker.py verify_campaign_evidence.py
 
 ### FORBIDDEN ESCAPES — ANY = FAILED SESSION
 - Plan-only/exploration-only session; skipping step 1 probe or 2A oracle
@@ -148,6 +177,7 @@ PYTHONPATH=. .venv/bin/python scripts/verify_campaign_evidence.py
 - Relabeling OKX/partial/ironflow-283d as Hyperliquid evidence; fabricating data
 - Lowering floors (20k bootstrap / 20k permutation / 2k placebo / 2k strata)
 - Repeated glob-audit churn with no oracle verdict, cell change, or fix (B2)
+- Overwriting HANDOFF from a stale copy, or dropping PRESERVE tokens (B6–B8)
 
 ### BINDING EVIDENCE
 - `session_gate.py` → 21/21 checks passed (Phase O `2026-11-13T23:38:47Z`)
@@ -161,21 +191,24 @@ and the step-4 pipeline on archive arrival. A plan instead = FAILED.**
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-15T08:51:57Z
-- **Probe ACTION: NONE_RUNNER_ALIVE** (2026-12-15T08:51:57Z); C25+C26 PENDING
+## LIVE STATE — single snapshot, re-derived 2026-12-15T09:38:12Z
+- **Probe ACTION: NONE_RUNNER_ALIVE** (2026-12-15T09:38:12Z); C25+C26 PENDING
 - **ANCHOR: OK** — cost_base reproduces C24 d15 exactly; C25 safe to continue
 - **C25 progress: 7 real cells remaining** (49/56); 8 UNAVAILABLE_FUNDING skipped
-- **In-flight: cost_stress_mexc_2024**; 13 perm chunks; newest chunk age 4m
-- **STALL verdict: NOT_STALLED_WORKERS_BUSY** (4 R-state workers); do not kill
-- **ETA at 08:51Z: ~9.8h** (median 1.39h/cell; eta_c25.sh — re-probe, don't copy)
+- **In-flight: cost_stress_mexc_2024**; 17 perm chunks; newest chunk age 3m
+- **STALL verdict: NOT_STALLED_WORKERS_BUSY** (workers_busy=4, last ckpt 126m)
+- **ETA at 09:38Z: ~9.8h median / 14.8h conservative** (eta_c25.sh — re-probe)
 - **Pacing: wake_after=55m** (>6 cells left; CI cron is durable scheduler)
-- **Archive oracle 2026-12-15T08:51Z: ARCHIVE_ABSENT** — no
+- **Archive oracle 2026-12-15T09:38Z: ARCHIVE_ABSENT** — no
   `hyperliquid_1h_full_20231220_20260928` in archives/ or cache/ (B3 check run)
+- **check_archive_readiness.py: READY** — full-window C5-T2 v2 pipeline
+  scripts/flags OK, archive still ABSENT (artifact 2026-12-15T09:37:17Z)
 - **session_gate.py: 21/21 checks PASS** (Phase O `2026-11-13T23:38:47Z`)
 - **verify_campaign_evidence.py: 4/4 PASS**, hyperliquid_blocker `mode: blocked`
   (3796/6792 bars, 2996 missing, earliest served 2026-04-23T20:00:00Z)
 - **C5-T2 operator archive: OPEN/ABSENT** — 1,013.2d, 24,319 bars/sym, ≥24 syms
-- **C6 (OKX multiyear): COMPLETE** — verifier PASS, keep intact
+- **C6 (C6-T1): COMPLETE** — `campaign_results_real_okx_multiyear` verifier PASS
+  (post-B6-fix re-run this session), keep `campaign_results_real_okx_multiyear` intact
 - **C26–C32: BLOCKED on C25** — strict order via probe cascade (step 3)
 - **Hyperliquid partial/ironflow-283d: NOT_EVIDENCE** — never relabel (B5)
 
@@ -204,7 +237,7 @@ substitution produces decision-grade Hyperliquid evidence. Execution table:
 2. **API retention** — 3,796/6,792 bars served; 2,996 early bars missing.
 3. **Power floor** — unreachable on achievable data; 1,013.2d window binds.
 4. **C25 CPU saturation** — 4 workers ~9.8h ETA; nice -n 19, never add CPU work.
-5. **Single-writer handoff** — entry md5, pre-write re-read, forward-only merge.
+5. **Single-writer handoff** — Step-0 md5 + pre-write re-read + forward-only merge (B8).
 
 ## COMPLETION CONTRACT
 COMPLETE iff ALL: (1) probe run + ACTION branch executed exactly; (2) 2A
@@ -212,4 +245,4 @@ oracle verdict quoted in LIVE STATE; (3) ALIVE-branch 2B pass done once (or
 step-3 launch/fix confirmed); (4) session_gate → 21/21 checks passed +
 verify_campaign_evidence → 4/4; (5) this file refreshed in-place, fresh UTC.
 
-**END OF HANDOFF — 2026-12-15T08:52:00Z**
+**END OF HANDOFF — 2026-12-15T09:38:47Z**
