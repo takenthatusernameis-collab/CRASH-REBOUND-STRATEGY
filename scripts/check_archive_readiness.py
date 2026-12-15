@@ -74,7 +74,7 @@ def main() -> int:
     }
     runbook = REPO / "research_state/DATA_REQUEST_283D_HYPERLIQUID.md"
     placeholder = REPO / "research_state/archives/hyperliquid_btc_eth_1h_20251220_20260928_verified.parquet"
-    full_archive_dir = REPO / "research_state/archives/hyperliquid_1h_full_20251220_20260928"
+    full_archive_dir = REPO / "research_state/archives/hyperliquid_1h_full_20231220_20260928"
 
     all_ok = all(c.get("exists") and all(c.get("flags_present", {}).values()) for c in checks.values())
 
@@ -99,11 +99,11 @@ def main() -> int:
         },
         "ingest_pipeline_ready": bool(all_ok),
         "next_step_on_operator_data": [
-            "1. Place verified Hyperliquid-native 283-day archive at research_state/archives/hyperliquid_1h_full_20251220_20260928/ with SOURCE.md sidecar",
-            "2. PYTHONPATH=. /tmp/crs-venv/bin/python scripts/fetch_hyperliquid_candles.py --source archive --input-archive research_state/archives/hyperliquid_1h_full_20251220_20260928 --symbols <verified> --start 2025-12-20T00:00:00Z --end 2026-09-28T23:00:00Z --cache-dir research_state/cache/hyperliquid_1h_full_20251220_20260928",
+            "1. Place verified Hyperliquid-native full-window archive (C5-T2 v2: 2023-12-20T17:19:21Z..2026-09-28T23:00:00Z, 24319 bars/sym) at research_state/archives/hyperliquid_1h_full_20231220_20260928/ with SOURCES.md sidecar",
+            "2. bash scripts/bootstrap_env.sh; PYTHONPATH=. .venv/bin/python scripts/fetch_hyperliquid_candles.py --source archive --input-archive research_state/archives/hyperliquid_1h_full_20231220_20260928 --symbols <verified> --start 2023-12-20T17:19:21Z --end 2026-09-28T23:00:00Z --cache-dir research_state/cache/hyperliquid_1h_full_20231220_20260928",
             "3. Verify provenance: all_complete=true, ready_for_real_campaign=true, fabricated_data=false",
-            "4. PYTHONPATH=. /tmp/crs-venv/bin/python scripts/derive_verified_universe.py --manifest research_state/cache/hyperliquid_1h_full_20251220_20260928/provenance.json --cache-dir research_state/cache/hyperliquid_1h_full_20251220_20260928 --output research_state/universe_hyperliquid_full_verified.json",
-            "5. PYTHONPATH=. /tmp/crs-venv/bin/python scripts/run_real_campaign.py --manifest research_state/cache/hyperliquid_1h_full_20251220_20260928/provenance.json --cache-dir research_state/cache/hyperliquid_1h_full_20251220_20260928 --universe-file research_state/universe_hyperliquid_full_verified.json --output-prefix campaign_results_real_hyperliquid_full --apply-vault-fees",
+            "4. PYTHONPATH=. .venv/bin/python scripts/derive_verified_universe.py --manifest research_state/cache/hyperliquid_1h_full_20231220_20260928/provenance.json --cache-dir research_state/cache/hyperliquid_1h_full_20231220_20260928 --output research_state/universe_hyperliquid_full_verified.json",
+            "5. PYTHONPATH=. .venv/bin/python scripts/run_real_campaign.py --manifest research_state/cache/hyperliquid_1h_full_20231220_20260928/provenance.json --cache-dir research_state/cache/hyperliquid_1h_full_20231220_20260928 --universe-file research_state/universe_hyperliquid_full_verified.json --output-prefix campaign_results_real_hyperliquid_full --apply-vault-fees",
             "6. Run full-portfolio placebo + episode-aware audit on the full window; update decision memo",
         ],
         "verdict": "READY" if all_ok else "NOT_READY",
