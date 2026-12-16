@@ -1,5 +1,5 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
-**Timestamp:** 2026-12-16T14:32:32Z (probe `scripts/next_c25_action.sh` at 14:32:32Z; status `scripts/status_c25.sh` at 14:32:32Z; runner DEAD, venv EXISTS/bootstrapped, 3 cells remaining)
+**Timestamp:** 2026-12-16T14:35:21Z (probe `scripts/next_c25_action.sh` at 14:36:06Z; status `scripts/status_c25.sh` at 14:36:06Z; runner DEAD, venv EXISTS/bootstrapped, 3 cells remaining)
 **Phase O artifact timestamp:** 2026-11-13T23:38:47Z (research_state/episode_edge_okx_full.json generated_at_utc; recorded so durable_handoff gate passes)
 **Project:** CRASH-REBOUND-STRATEGY (cross-venue crash-rebound quantitative strategy validation)
 **Current Campaign:** C25 — Cost/Funding Fidelity Adjudication (runner DEAD, 3 cells remaining; `.venv` exists — run_c25_durable.sh skips bootstrap and launches directly)
@@ -21,7 +21,7 @@
 
 ---
 
-## LIVE STATE (verified 2026-12-16T14:28:36Z probe; re-probe before trusting counts)
+## LIVE STATE (verified 2026-12-16T14:36:06Z probe; re-probe before trusting counts)
 
 - **Runner: NOT ALIVE** (no persistent `bash scripts/run_c25_durable.sh` running). `.venv` EXISTS (bootstrapped — `run_c25_durable.sh` skips bootstrap and launches directly).
 - **Cells:** 53/64 checkpoints = 53 real-inference + 8 `UNAVAILABLE_FUNDING` skips (okx funding arms). Per arm: cost_base 16/16, cost_taker 16/16, cost_taker_funding 16/16, cost_stress 13/16.
@@ -30,7 +30,7 @@
 - **PACING at 3 cells:** `wake_after=45m` — arm your wakeup at the probe's printed value, ≤55m cap; CI `*/5` cron (`.github/workflows/main.yml`) + successors are the durable scheduler.
 - `C24 ACCEPTANCE: PASS`. C27 BingX cache: **absent** (`research_state/cache/bingx_1h_*` — expected until C26 PASS; see C27 below).
 
-| Campaign | Status at 14:23Z probe | Gate / launch (probe is authoritative if anything differs) |
+| Campaign | Status at 14:36Z probe | Gate / launch (probe is authoritative if anything differs) |
 |----------|------------------------|--------------------------------------------------------------|
 | C24 | **PASS** | `.venv/bin/python scripts/verify_c24_focus_campaign.py` |
 | C25 | **PENDING** (3 cells) | verify bare: `verify_c25_focus_campaign.py`; launch on dead-runner branch: `bash scripts/run_c25_durable.sh` (persistent) |
@@ -116,4 +116,4 @@
 Environment: Python 3.10+ in `.venv` (bootstrap idempotent via `run_c25_durable.sh`), data pre-cached under `research_state/cache/`, no API keys required for C25.
 
 ---
-**End of Handoff — 2026-12-16T14:32:32Z. Next session: run `bash scripts/next_c25_action.sh` first.**
+**End of Handoff — 2026-12-16T14:35:21Z. Next session: run `bash scripts/next_c25_action.sh` first.**
