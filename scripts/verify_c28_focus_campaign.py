@@ -111,6 +111,7 @@ def main(argv: List[str] | None = None) -> int:
 
     # ---- checkpoints ---------------------------------------------------------
     missing_cells: List[str] = []
+    fidelity_incomplete = False
     anchor_totals: Dict[str, float] = {v: 0.0 for v in VENUES}
     anchor_ok = False
     anchor_ref: Dict[str, float] = {}
@@ -129,6 +130,8 @@ def main(argv: List[str] | None = None) -> int:
                 p = STATE / f"c28_ckpt_{direction}_{arm}_{v}_{f}_{TS}.json"
                 if not p.exists():
                     missing_cells.append(f"{direction}/{arm}/{v}/{f}")
+                    if arm == fidelity_arm:
+                        fidelity_incomplete = True
                     continue
                 ck = _load(p)
                 if ck.get("prereg_sha256") != prereg_sha:
@@ -152,7 +155,11 @@ def main(argv: List[str] | None = None) -> int:
                        f"{missing_cells[:6]}")
 
     # ---- fidelity anchor (fidelity arm reproduces C25 primary within +/-1.0) --
-    if anchor_ref and fidelity_arm:
+    # C25's cost_taker_funding verdict (anchor_ref) already exists while C28
+    # cells do not, so a partial/zero anchor sum is PENDING, never FAIL:
+    # mismatch is judged only once every fidelity-arm cell exists
+    # (unavailable_funding cells exist as files and contribute 0).
+    if anchor_ref and fidelity_arm and not fidelity_incomplete:
         anchor_ok = all(abs(anchor_totals.get(v, 0.0) - float(anchor_ref.get(v, 0.0))) <= 1.0
                         for v in VENUES)
         if not anchor_ok:
@@ -160,7 +167,8 @@ def main(argv: List[str] | None = None) -> int:
                         f"{ {v: round(anchor_totals.get(v, 0.0), 2) for v in VENUES} } "
                         f"vs { {v: round(float(anchor_ref.get(v, 0.0)), 2) for v in VENUES} }")
     elif fidelity_arm:
-        pending.append("fidelity anchor cannot be checked until C25 primary-arm venue_totals exist")
+        pending.append("fidelity anchor cannot be checked until all "
+                       f"{fidelity_arm} cells exist (C25 primary-arm venue_totals exist)")
 
     # ---- inference floors ----------------------------------------------------
     if primary_arm and not any(c.startswith(f"{direction}/{primary_arm}/") for c in missing_cells):
