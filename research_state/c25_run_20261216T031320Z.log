@@ -57,3 +57,4 @@
 [resume] cost_stress mexc 2023
 [run] cost_stress mexc 2024
 [census] MEXC: events=314 signal_pass=124 trades=54 matched=54 unexplained=55
+[episode] cost_stress mexc 2024: trades=54 pnl=-2981640.79 perm_p=0.9733
