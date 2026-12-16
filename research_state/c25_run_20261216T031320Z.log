@@ -62,3 +62,4 @@
 [battery] MEXC: total=-2981640.79 trades=54 legs=['buy'] episodes=8
 [done] cost_stress mexc 2024 pnl=-2981640.79
 [run] cost_stress mexc 2025
+[census] MEXC: events=311 signal_pass=94 trades=48 matched=48 unexplained=38
