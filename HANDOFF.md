@@ -1,8 +1,8 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
-**Timestamp:** 2026-12-16T14:23:21Z (probe `scripts/next_c25_action.sh` at 14:23:21Z; status `scripts/status_c25.sh` at 14:23:14Z; runner DEAD, venv MISSING, 3 cells remaining)
+**Timestamp:** 2026-12-16T14:28:36Z (probe `scripts/next_c25_action.sh` at 14:28:36Z; status `scripts/status_c25.sh` at 14:28:36Z; runner DEAD, venv EXISTS/bootstrapped, 3 cells remaining)
 **Phase O artifact timestamp:** 2026-11-13T23:38:47Z (research_state/episode_edge_okx_full.json generated_at_utc; recorded so durable_handoff gate passes)
 **Project:** CRASH-REBOUND-STRATEGY (cross-venue crash-rebound quantitative strategy validation)
-**Current Campaign:** C25 — Cost/Funding Fidelity Adjudication (runner DEAD, 3 cells remaining; `.venv` missing in fresh CI job)
+**Current Campaign:** C25 — Cost/Funding Fidelity Adjudication (runner DEAD, 3 cells remaining; `.venv` exists — run_c25_durable.sh skips bootstrap and launches directly)
 **Campaign chain (strictly sequential, already built — never invent a new one):** C24 PASS → C25 (resume) → C26 → C27 → C28-A → C29-A → C30-A → C31-A → C32-A
 
 > This is the **single** durable handoff. If any second `HANDOFF*.md` appears, delete it and re-run `scripts/session_gate.py`; duplicates fail the gate by design.
@@ -12,7 +12,7 @@
 ## INITIAL TASK MESSAGE — READ THIS FIRST, THEN RUN THE PROBE
 
 > **Your first command in the next session is `bash scripts/next_c25_action.sh`.**
-> Obey its single `ACTION:` line exactly. The probe reports **RUNNER DEAD** + **venv MISSING** + **3 real cells remaining** (`cost_stress/bitget/2024`, `cost_stress/bitget/2025`, `cost_stress/bitget/2026YTD`).
+> Obey its single `ACTION:` line exactly. The probe reports **RUNNER DEAD** + **venv EXISTS** + **3 real cells remaining** (`cost_stress/bitget/2024`, `cost_stress/bitget/2025`, `cost_stress/bitget/2026YTD`).
 > **ACTION: RESUME_C25** — launch **exactly one** durable resume:
 > `background_process start command="bash scripts/run_c25_durable.sh" persistent=true`
 > (bootstraps `.venv`, refuses duplicates via `runner_alive.sh`, `C25_DRAW_RESUME=1`, tees `research_state/c25_run_<ts>.log`, `--jobs 4 --resume`). Then `bash scripts/status_c25.sh`.
@@ -21,11 +21,11 @@
 
 ---
 
-## LIVE STATE (verified 2026-12-16T14:23:21Z probe; re-probe before trusting counts)
+## LIVE STATE (verified 2026-12-16T14:28:36Z probe; re-probe before trusting counts)
 
-- **Runner: NOT ALIVE** (no persistent `bash scripts/run_c25_durable.sh` running). `.venv` missing — `run_c25_durable.sh` bootstraps it on launch.
+- **Runner: NOT ALIVE** (no persistent `bash scripts/run_c25_durable.sh` running). `.venv` EXISTS (bootstrapped — `run_c25_durable.sh` skips bootstrap and launches directly).
 - **Cells:** 53/64 checkpoints = 53 real-inference + 8 `UNAVAILABLE_FUNDING` skips (okx funding arms). Per arm: cost_base 16/16, cost_taker 16/16, cost_taker_funding 16/16, cost_stress 13/16.
-- **3 real cells remaining (all `cost_stress`/bitget):** `bitget/2024` (draw chunks on disk, age 0m, transition state), `bitget/2025`, `bitget/2026YTD`.
+- **3 real cells remaining (all `cost_stress`/bitget):** `bitget/2024` (draw chunks on disk, age 6m, transition state), `bitget/2025`, `bitget/2026YTD`.
 - **ETA (±30%, re-run `bash scripts/eta_c25.sh`):** ~10–20 min per cell (one at a time; only its 20k/2k draws use the 4 workers).
 - **PACING at 3 cells:** `wake_after=45m` — arm your wakeup at the probe's printed value, ≤55m cap; CI `*/5` cron (`.github/workflows/main.yml`) + successors are the durable scheduler.
 - `C24 ACCEPTANCE: PASS`. C27 BingX cache: **absent** (`research_state/cache/bingx_1h_*` — expected until C26 PASS; see C27 below).
@@ -116,4 +116,4 @@
 Environment: Python 3.10+ in `.venv` (bootstrap idempotent via `run_c25_durable.sh`), data pre-cached under `research_state/cache/`, no API keys required for C25.
 
 ---
-**End of Handoff — 2026-12-16T14:23:21Z. Next session: run `bash scripts/next_c25_action.sh` first.**
+**End of Handoff — 2026-12-16T14:28:36Z. Next session: run `bash scripts/next_c25_action.sh` first.**
