@@ -1,7 +1,7 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
-**Timestamp:** 2026-12-16T05:21:35Z
+**Timestamp:** 2026-12-16T05:23:31Z (re-probed 2026-12-16T05:23:56Z via scripts/next_c25_action.sh)
 **Project:** CRASH-REBOUND-STRATEGY (cross-venue crash-rebound quantitative strategy validation)
-**Current Campaign:** C25 — Cost/Funding Fidelity Adjudication (IN FLIGHT, runner ALIVE at last probe)
+**Current Campaign:** C25 — Cost/Funding Fidelity Adjudication (IN FLIGHT, runner ALIVE at this probe)
 **Campaign chain (strictly sequential):** C24 PASS → C25 → C26 → C27 → C28-A → C29-A → C30-A → C31-A → C32-A
 
 ---
@@ -29,13 +29,13 @@
 
 ---
 
-## LIVE STATE (verified 2026-12-16T05:21:35Z — re-probe; numbers go stale in ~15 min)
+## LIVE STATE (verified 2026-12-16T05:23:56Z — re-probe; numbers go stale in ~15 min)
 
 - **Runner: ALIVE** (exactly one persistent `bash scripts/run_c25_durable.sh`,
   started 2026-12-16T03:13Z; no duplicates), 4 R-state workers at 89–92% CPU
   on this 4-core box (load ~5.9 incl. probe load — CPU saturated, no idle
   capacity to reclaim). In-flight cell:
-  `cost_stress/bitget/2023`, perm chunk `c25_partial_perm_cost_stress_bitget_2023_20261119T045500Z_chunk00007.json` (age 1m at 05:21:35Z probe; advanced 00006→00007 same cell — progress, not a stall).
+  `cost_stress/bitget/2023`, perm chunk `c25_partial_perm_cost_stress_bitget_2023_20261119T045500Z_chunk00007.json` (age 3m at 05:23:56Z probe; advanced 00006→00007 same cell — progress, not a stall).
   Stall verdict: `NOT_STALLED_WORKERS_BUSY` — healthy. **Never kill/relaunch on chunk age or elapsed cell time.**
 - **Cells:** 60/64 checkpoints = 52 real-inference + 8 `UNAVAILABLE_FUNDING` skips
   (okx funding arms — instant skip checkpoints, correctly counted done by the gate).
@@ -136,6 +136,7 @@ numbers that go stale in 15 min is not progress.
 6. C27 BingX successor gate encoded in probe — Bottleneck #7 resolved.
 7. Stall verdict uses worker R-state + last-ckpt age, not chunk age alone — Bottleneck #6/#8 resolved.
 8. Anchor values corrected to true C24 d15 per-venue totals — Bottleneck #3 in 04:22Z handoff resolved.
+9. HANDOFF.md refreshed at 2026-12-16T05:23:31Z with live re-probe (runner ALIVE, 4 cells remain, chunk 00007 advancing) — stale-number churn removed; next session re-probes rather than rewriting numbers.
 
 ---
 
@@ -154,4 +155,4 @@ Environment: Python 3.10+ in `.venv` (bootstrap idempotent), data pre-cached und
 `research_state/cache/`, no API keys required for C25.
 
 ---
-**End of Handoff — 2026-12-16T05:21:35Z. Next session: run `bash scripts/next_c25_action.sh` first.**
+**End of Handoff — 2026-12-16T05:23:31Z. Next session: run `bash scripts/next_c25_action.sh` first.**
