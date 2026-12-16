@@ -1,5 +1,5 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
-**Timestamp:** 2026-12-16T07:32:58Z (live re-probe `scripts/next_c25_action.sh` at 07:31:44Z; ETA `scripts/eta_c25.sh` at 07:32:02Z)
+**Timestamp:** 2026-12-16T08:13:19Z (live re-probe via `scripts/next_c25_action.sh` at 08:13:19Z; ETA via `scripts/eta_c25.sh` at 08:14:51Z; successor audit at 08:13Z)
 **Project:** CRASH-REBOUND-STRATEGY (cross-venue crash-rebound quantitative strategy validation)
 **Current Campaign:** C25 — Cost/Funding Fidelity Adjudication (IN FLIGHT, runner ALIVE at last probe)
 **Campaign chain (strictly sequential, already built — never invent a new one):** C24 PASS → C25 → C26 → C27 → C28-A → C29-A → C30-A → C31-A → C32-A
