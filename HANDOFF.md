@@ -1,5 +1,5 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
-**Timestamp:** 2026-12-16T14:28:36Z (probe `scripts/next_c25_action.sh` at 14:28:36Z; status `scripts/status_c25.sh` at 14:28:36Z; runner DEAD, venv EXISTS/bootstrapped, 3 cells remaining)
+**Timestamp:** 2026-12-16T14:32:32Z (probe `scripts/next_c25_action.sh` at 14:32:32Z; status `scripts/status_c25.sh` at 14:32:32Z; runner DEAD, venv EXISTS/bootstrapped, 3 cells remaining)
 **Phase O artifact timestamp:** 2026-11-13T23:38:47Z (research_state/episode_edge_okx_full.json generated_at_utc; recorded so durable_handoff gate passes)
 **Project:** CRASH-REBOUND-STRATEGY (cross-venue crash-rebound quantitative strategy validation)
 **Current Campaign:** C25 — Cost/Funding Fidelity Adjudication (runner DEAD, 3 cells remaining; `.venv` exists — run_c25_durable.sh skips bootstrap and launches directly)
@@ -116,4 +116,4 @@
 Environment: Python 3.10+ in `.venv` (bootstrap idempotent via `run_c25_durable.sh`), data pre-cached under `research_state/cache/`, no API keys required for C25.
 
 ---
-**End of Handoff — 2026-12-16T14:28:36Z. Next session: run `bash scripts/next_c25_action.sh` first.**
+**End of Handoff — 2026-12-16T14:32:32Z. Next session: run `bash scripts/next_c25_action.sh` first.**
