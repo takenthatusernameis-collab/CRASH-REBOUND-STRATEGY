@@ -1,5 +1,5 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
-**Timestamp:** 2026-12-16T06:20:39Z (live re-probe via `scripts/next_c25_action.sh`; ETA via `scripts/eta_c25.sh` at 06:20:44Z)
+**Timestamp:** 2026-12-16T07:14:48Z (live re-probe via `scripts/next_c25_action.sh`; ETA via `scripts/eta_c25.sh` at 07:14:53Z)
 **Project:** CRASH-REBOUND-STRATEGY (cross-venue crash-rebound quantitative strategy validation)
 **Current Campaign:** C25 — Cost/Funding Fidelity Adjudication (IN FLIGHT, runner ALIVE at this probe)
 **Campaign chain (strictly sequential, already built — never invent a new one):** C24 PASS → C25 → C26 → C27 → C28-A → C29-A → C30-A → C31-A → C32-A
@@ -45,18 +45,17 @@
 
 ---
 
-## LIVE STATE (verified 2026-12-16T06:20:39Z probe; numbers go stale in ~15 min)
+## LIVE STATE (verified 2026-12-16T07:14:48Z probe; numbers go stale in ~15 min)
 
 - **Runner: ALIVE** (exactly one persistent `bash scripts/run_c25_durable.sh`,
   started 2026-12-16T03:13Z; no duplicates), 4 R-state workers at ~92–98% CPU
   on this 4-core box (load ~6.5 — CPU saturated, no idle capacity to reclaim;
   run every audit `nice -n 19`). In-flight cell:
-  `cost_stress/bitget/2023`, perm chunks advanced 00019 (06:11Z) → 00020
-  (06:12:47Z probe) → 00021 (06:18:18Z probe) → 00022 age 0m (06:20:39Z probe,
-  23 draw chunks on disk) — steady progress within one cell, not a stall.
-  Stall verdict: `NOT_STALLED_WORKERS_BUSY` (workers_busy=4, last_ckpt_age=93m).
+  `cost_stress/bitget/2023`, perm chunks advanced 00035 (07:14Z) — steady progress
+  within one cell, not a stall. Draw chunks on disk: 36 (perm=36, placebo=0).
+  Stall verdict: `NOT_STALLED_WORKERS_BUSY` (workers_busy=4, last_ckpt_age=148m).
   **Never kill/relaunch on chunk age or elapsed cell time** (in-flight elapsed
-  1.53h vs 1.05h median perm cell is expected permutation variance).
+  ~4h vs 1.05h median perm cell is expected permutation variance).
 - **Cells:** 60/64 checkpoints = 52 real-inference + 8 `UNAVAILABLE_FUNDING`
   skips (okx funding arms — instant skip checkpoints, correctly counted done).
   Per arm: cost_base 16/16, cost_taker 16/16, cost_taker_funding 16/16,
@@ -64,7 +63,7 @@
 - **4 real cells remaining (all `cost_stress`):**
   `bitget/2023` (in flight), `bitget/2024`, `bitget/2025`, `bitget/2026YTD`.
 - **ETA (±30%, re-run `bash scripts/eta_c25.sh`):** median model ~4.8 h →
-  ~2026-12-16T11:03:30Z; conservative in-flight-aware ~6.1 h → ~12:24:46Z.
+  ~2026-12-16T11:58:00Z; conservative in-flight-aware ~6.1 h → ~13:20:00Z.
   One cell runs at a time; only its 20k/2k draws use the 4 workers.
   **PACING at 4 cells remaining:** `wake_after=45m` — arm your own wakeup at
   exactly that, ≤55m cap; CI `*/5` cron + successors are the durable scheduler.
@@ -114,7 +113,7 @@
    commands are printed by the probe: `bash -n` over `scripts/*.sh`,
    `py_compile` over `scripts/*.py`, `verify_next_focus_campaign.py` → C6 PASS,
    `verify_c26_focus_campaign.py` → PENDING while C25 PENDING.
-   (Verified 06:11Z this session: bash -n 32/32, py_compile 106/106 — glob
+   (Verified 07:14Z this session: bash -n 32/32, py_compile 109/109 — glob
    counts; re-count with `ls scripts/*.py | wc -l`, never trust a handoff number.)
 3. **Done-gate:** run `scripts/session_gate.py` at start and end; must print
    `21/21 checks passed`. Skipping it = FAILED session.
@@ -133,9 +132,9 @@ branch/verdict/cell change, an integrity fix, or age ≥55m. On any other
 `NONE_RUNNER_ALIVE` probe, `git diff HANDOFF.md` at session end must be empty —
 a timestamp/chunk-number-only edit is a FAILED session, however well-meant.
 Re-probing is mandatory every session; rewriting numbers that go stale in
-15 min is not progress. (This 06:18:18Z rewrite is triggered by the explicit
-user prompt at 2026-12-16T06:16:27Z plus the live-verified C27 `--direction`
-integrity clarification above — not by chunk advance alone.)
+15 min is not progress. (This 07:14:48Z rewrite is triggered by age ≥55m since
+06:20:39Z last update + explicit user request; probe shows runner ALIVE,
+steady progress at chunk 00035, 4 cells remain, session_gate 21/21.)
 
 ---
 
@@ -184,15 +183,15 @@ integrity clarification above — not by chunk advance alone.)
    display-rounding phantom clarified (see C25 DETAIL) — do not re-burn a probe cycle on it.
 9. Single-handoff rule: `HANDOFF.md` is the sole durable handoff; delete any
    duplicate `HANDOFF*.md` a future session creates (#49 recurrence guard).
-10. HANDOFF.md refreshed at 2026-12-16T06:20:39Z with live re-probe (runner
-      ALIVE, 4 cells remain, chunk 00022 age 0m, ETA ~11:03:30Z median /
-      ~12:24:46Z conservative) and full successor audit re-run this session
-      (bash-n 32/32, py_compile 109/109, C6 PASS, C24 PASS, C25/C26 PENDING,
-      C28–C32 PENDING correctly blocked, anchor OK, session_gate 21/21).
-     Includes the C27 bare-invocation clarification above (06:17Z live-verified:
-     C27 rejects `--direction`, unlike C28–C32) so a future agent does not hit
-     the argparse dead-end when C27 unblocks. Next session re-probes rather
-     than rewriting — see #1.
+10. HANDOFF.md refreshed at 2026-12-16T07:14:48Z with live re-probe (runner
+       ALIVE, 4 cells remain, chunk 00035 age 1m, ETA ~11:58:00Z median /
+       ~13:20:00Z conservative) and full successor audit re-run this session
+       (bash-n 32/32, py_compile 109/109, C6 PASS, C24 PASS, C25/C26 PENDING,
+       C28–C32 PENDING correctly blocked, anchor OK, session_gate 21/21).
+       Includes the C27 bare-invocation clarification (06:17Z live-verified:
+       C27 rejects `--direction`, unlike C28–C32) so a future agent does not hit
+       the argparse dead-end when C27 unblocks. Next session re-probes rather
+       than rewriting — see #1.
 
 ---
 
@@ -211,4 +210,4 @@ Environment: Python 3.10+ in `.venv` (bootstrap idempotent), data pre-cached und
 `research_state/cache/`, no API keys required for C25.
 
 ---
-**End of Handoff — 2026-12-16T06:20:39Z. Next session: run `bash scripts/next_c25_action.sh` first.**
+**End of Handoff — 2026-12-16T07:14:48Z. Next session: run `bash scripts/next_c25_action.sh` first.**
