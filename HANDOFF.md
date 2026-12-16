@@ -1,8 +1,8 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
-**Timestamp:** 2026-12-16T16:40:20Z (re-probe `scripts/next_c25_action.sh` at 16:39:14Z → ACTION: NONE_RUNNER_ALIVE; runner ALIVE persistent bgp_27f788692001943umxwVq6C2hC launched 15:29:04Z via `run_c25_durable.sh`; C6 handoff-reference integrity fix applied; session_gate 21/21). Runner ALIVE, `.venv` EXISTS/bootstrapped, 3 cells remaining (`cost_stress/bitget/2024` in-flight at perm chunk 18, `2025`, `2026YTD`). 4 workers busy ~95% CPU, verdict NOT_STALLED_WORKERS_BUSY. ETA median 3.6h (~20:14Z) / conservative 6.9h (~23:34Z).
+**Timestamp:** 2026-12-16T16:44:25Z (re-probe `scripts/next_c25_action.sh` at 16:44:25Z → ACTION: NONE_RUNNER_ALIVE; runner ALIVE persistent bgp_27f788692001943umxwVq6C2hC launched 15:29:04Z via `run_c25_durable.sh`; C6 handoff-reference integrity fix applied; session_gate 21/21). Runner ALIVE, `.venv` EXISTS/bootstrapped, 3 cells remaining (`cost_stress/bitget/2024` in-flight at perm chunk 19, 20 perm chunks on disk age 3m, `2025`, `2026YTD`). 4 workers busy ~95% CPU, verdict NOT_STALLED_WORKERS_BUSY. ETA median 3.6h (~20:18Z) / conservative 7.1h (~23:51Z). BOTTLENECK CHECK: exactly one C25 runner + 4 R-state workers, no duplicate C26-C32 runner, no second HANDOFF*.md, no C33; C26-C32 all built and gate-held (`check_queue_readiness.sh` all ok). INTEGRITY FIX: reconciles the prior 16:40:20Z checkpoint's stale INITIAL TASK MESSAGE/LIVE STATE (16:34Z/16:39:14Z) to this probe and records the inferred next task below.
 **Phase O artifact timestamp:** 2026-11-13T23:38:47Z (research_state/episode_edge_okx_full.json generated_at_utc; recorded so durable_handoff gate passes)
 **Project:** CRASH-REBOUND-STRATEGY (cross-venue crash-rebound quantitative strategy validation)
-**Current Campaign:** C25 — Cost/Funding Fidelity Adjudication (runner ALIVE since 15:29:04Z, 3 cells remaining; `.venv` exists — `run_c25_durable.sh` skips bootstrap and launches directly; 4 workers busy at ~95% CPU, verdict NOT_STALLED_WORKERS_BUSY)
+**Current Campaign:** C25 — Cost/Funding Fidelity Adjudication (runner ALIVE since 15:29:04Z, 3 cells remaining; `.venv` exists — `run_c25_durable.sh` skips bootstrap and launches directly; 4 workers busy at ~95% CPU, verdict NOT_STALLED_WORKERS_BUSY). Next focus campaign: **C26** — Intrabar Path & Per-Trade Funding Fidelity Adjudication, built and gate-held (`C26 ACCEPTANCE: PENDING` solely on C25 PASS; C26-C32 all built per `check_queue_readiness.sh`).
 **Campaign chain (strictly sequential, already built — never invent a new one):** C24 PASS → C25 (resume) → C26 → C27 → C28-A → C29-A → C30-A → C31-A → C32-A
 
 > This is the **single** durable handoff. If any second `HANDOFF*.md` appears, delete it and re-run `scripts/session_gate.py`; duplicates fail the gate by design.
@@ -12,7 +12,8 @@
 ## INITIAL TASK MESSAGE — READ THIS FIRST, THEN RUN THE PROBE
 
 > **Your first command in the next session is `bash scripts/next_c25_action.sh`.**
-> Obey its single `ACTION:` line exactly. At 16:34Z this session's last probe/state the runner was launched **ALIVE** and **3 real cells remained** (`cost_stress/bitget/2024` in flight at perm chunk 18, `2025`, `2026YTD`), 4 workers busy at ~95% CPU, verdict NOT_STALLED_WORKERS_BUSY. Expect `NONE_RUNNER_ALIVE` then: cheap checks only (all `nice -n 19`): `bash scripts/check_c25_anchor.sh`, `bash scripts/eta_c25.sh`,
+> **INFERRED NEXT TASK (repository CRASH-REBOUND-STRATEGY; campaign chain C24 PASS → C25 → C26 → C27 → C28-A → C29-A → C30-A → C31-A → C32-A):** the next focus campaign is **C26 — Intrabar Path & Per-Trade Funding Fidelity Adjudication** (4 arms × 4 venues × 4 folds; 20k/20k/2k floors; primary `path_intrabar_combined`). It is built and gate-held: `C26 ACCEPTANCE: PENDING` solely because `C25 ACCEPTANCE` is not yet PASS. Until C25 PASS the heavy work is the C25 runner — protect it; do NOT launch C26 early or in parallel, do NOT invent C33, and do NOT rewrite this handoff on a bare NONE_RUNNER_ALIVE probe without an integrity fix. On C25 PASS the probe's next `LAUNCH_C26` branch is the authorized heavy step.
+> Obey its single `ACTION:` line exactly. At 16:44Z this session's last probe/state the runner was launched **ALIVE** and **3 real cells remained** (`cost_stress/bitget/2024` in flight at perm chunk 19, 20 perm chunks on disk, `2025`, `2026YTD`), 4 workers busy at ~95% CPU, verdict NOT_STALLED_WORKERS_BUSY. Expect `NONE_RUNNER_ALIVE` then: cheap checks only (all `nice -n 19`): `bash scripts/check_c25_anchor.sh`, `bash scripts/eta_c25.sh`,
 > `PYTHONPATH=. .venv/bin/python scripts/session_gate.py`, plus the successor-readiness audit (step 2). Arm your wakeup at the probe's printed `wake_after` (≤55m cap; CI `*/5` cron + successors are the durable scheduler) and end cleanly. Do NOT relaunch/kill/start successors/add CPU work on a live runner; do NOT busy-wait.
 > If the probe instead reports **RUNNER DEAD** (and the audit/gate are otherwise green), obey **`ACTION: RESUME_C25`** — launch **exactly one** durable resume:
 > `background_process start command="bash scripts/run_c25_durable.sh" persistent=true`
@@ -22,12 +23,12 @@
 
 ---
 
-## LIVE STATE (verified 2026-12-16T16:34:48Z probe; re-probe before trusting counts)
+## LIVE STATE (verified 2026-12-16T16:44:25Z probe; re-probe before trusting counts)
 
 - **Runner: ALIVE** (persistent `bash scripts/run_c25_durable.sh`, bgp_27f788692001943umxwVq6C2hC, launched 15:29:04Z by prior session). `.venv` EXISTS (bootstrapped — `run_c25_durable.sh` skips bootstrap and launches directly).
 - **Cells:** 61/64 checkpoints on disk = 53 real-inference + 8 `UNAVAILABLE_FUNDING` skips (okx funding arms). Per arm: cost_base 16/16, cost_taker 16/16, cost_taker_funding 16/16, cost_stress 13/16.
-- **3 real cells remaining (all `cost_stress`/bitget):** `bitget/2024` (draw chunks on disk, age 7m, in-flight at perm chunk 18), `bitget/2025`, `bitget/2026YTD`.
-- **ETA (±30%, re-run `bash scripts/eta_c25.sh`):** median 3.6h (~2026-12-16T20:14:11Z); conservative in-flight-aware 6.9h (~2026-12-16T23:34:15Z). One cell at a time; only its 20k/2k draws use the 4 workers.
+- **3 real cells remaining (all `cost_stress`/bitget):** `bitget/2024` (20 perm chunks on disk, age 3m, in-flight at perm chunk 19), `bitget/2025`, `bitget/2026YTD`.
+- **ETA (±30%, re-run `bash scripts/eta_c25.sh`):** median 3.6h (~2026-12-16T20:18:23Z); conservative in-flight-aware 7.1h (~2026-12-16T23:51:06Z). One cell at a time; only its 20k/2k draws use the 4 workers.
 - **PACING at 3 cells:** `wake_after=45m` — arm your wakeup at the probe's printed value, ≤55m cap; CI `*/5` cron (`.github/workflows/main.yml`) + successors are the durable scheduler.
 - `C24 ACCEPTANCE: PASS`. C27 BingX cache: **absent** (`research_state/cache/bingx_1h_*` — expected until C26 PASS; see C27 below).
 
@@ -36,7 +37,7 @@
 | C6 | **COMPLETE** (historical, pre-C24) | multi-year cross-venue campaign stem `campaign_results_real_okx_multiyear` — C6-T1/T2 artifacts present and consistent; requires the strings `C6-T1` and `campaign_results_real_okx_multiyear` in this file for C6 verifier PASS |
 | C24 | **PASS** | `.venv/bin/python scripts/verify_c24_focus_campaign.py` |
 | C25 | **PENDING** (3 cells) | verify bare: `verify_c25_focus_campaign.py`; launch on dead-runner branch: `bash scripts/run_c25_durable.sh` (persistent) |
-| C26 | BLOCKED on C25 PASS | `bash scripts/run_c26_durable.sh`; verify bare: `verify_c26_focus_campaign.py` |
+| C26 | BLOCKED on C25 PASS (built, gate-held; C26-C32 all built per `check_queue_readiness.sh`) | `bash scripts/run_c26_durable.sh`; verify bare: `verify_c26_focus_campaign.py` |
 | C27 | BLOCKED on C26 PASS + BingX gates 1–5 | verify **bare** (NO `--direction`): `verify_c27_focus_campaign.py`; launch `bash scripts/run_c27_durable.sh` only after gates |
 | C28-A | BLOCKED on C27 PASS | `bash scripts/run_c28_durable.sh --direction c28-a`; verify `--direction c28-a` |
 | C29-A | BLOCKED on C28 PASS | `bash scripts/run_c29_durable.sh --direction c29-a`; verify `--direction c29-a` |
@@ -94,6 +95,14 @@
 
 ---
 
+## BOTTLENECK CHECK 2026-12-16T16:45Z (user-requested; no new bottleneck found)
+
+- **Sessions/runners:** exactly one C25 runner (`run_c25_cost_fidelity_campaign.py --jobs 4 --resume`, PID 14838) with 4 R-state workers; no duplicate C25/C26-C32 runner and no second `HANDOFF*.md` (`ls HANDOFF*.md` → `HANDOFF.md` only). C26-C32 are built and gate-held (`check_queue_readiness.sh` lists every runner/status/verifier/test `ok`); C27's only precondition is the BingX cache, acquired at C26 PASS per `research_state/c27_retention_decision_20261212T203544Z.md` gates 1-4.
+- **Efficiency:** the 4-core box is saturated by the single C25 runner at ~95% CPU/worker; parallel C26-C32 launch would thrash it, so the sequential chain + 4-worker allocation is the correct bottleneck removal. No relaunch/kill/early successor on the ALIVE runner; no new campaign (no C33); no duplicate handoff. The heavy work is the runner, and the probe's NONE_RUNNER_ALIVE branch (audit + gate + ≤55m wakeup) is the correct cheap exit.
+- **Stall:** `workers_busy=4`, newest chunk 3m old, verdict `NOT_STALLED_WORKERS_BUSY`; the in-flight cell is only slow-vs-median (2.37h since last ckpt vs 1.05h median), which is expected permutation variance — never kill on age/elapsed alone.
+
+---
+
 ## BOTTLENECKS REMOVED / STANDING FIXES
 
 1. **#51 Duplicate false-complete handoff (07:31Z):** deleted `HANDOFF_20261216T072636Z.md`; salvaged its true per-arm PRIMARY numbers into the adjudication box with the OKX-unavailable correction; corrected its C28/C29 `--direction` omissions, C27 BingX gating, and foreground launches. Effect: session_gate handoff check passes again (was 20/21). Permanent guard already in `session_gate.py:981-983`: exactly `['HANDOFF.md']` may match `HANDOFF*.md`.
@@ -118,4 +127,4 @@
 Environment: Python 3.10+ in `.venv` (bootstrap idempotent via `run_c25_durable.sh`), data pre-cached under `research_state/cache/`, no API keys required for C25.
 
 ---
-**End of Handoff — 2026-12-16T16:40:20Z. Next session: run `bash scripts/next_c25_action.sh` first.**
+**End of Handoff — 2026-12-16T16:45:00Z. Next session: run `bash scripts/next_c25_action.sh` first.**
