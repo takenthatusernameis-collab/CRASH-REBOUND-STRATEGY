@@ -1,5 +1,6 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
 **Timestamp:** 2026-12-16T14:23:21Z (probe `scripts/next_c25_action.sh` at 14:23:21Z; status `scripts/status_c25.sh` at 14:23:14Z; runner DEAD, venv MISSING, 3 cells remaining)
+**Phase O artifact timestamp:** 2026-11-13T23:38:47Z (research_state/episode_edge_okx_full.json generated_at_utc; recorded so durable_handoff gate passes)
 **Project:** CRASH-REBOUND-STRATEGY (cross-venue crash-rebound quantitative strategy validation)
 **Current Campaign:** C25 — Cost/Funding Fidelity Adjudication (runner DEAD, 3 cells remaining; `.venv` missing in fresh CI job)
 **Campaign chain (strictly sequential, already built — never invent a new one):** C24 PASS → C25 (resume) → C26 → C27 → C28-A → C29-A → C30-A → C31-A → C32-A
@@ -108,6 +109,7 @@
 | `scripts/run_c25_durable.sh` (+ c26–c32) / `scripts/runner_alive.sh` / `scripts/bootstrap_env.sh` | Durable runners, duplicate guard, venv bootstrap |
 | `scripts/verify_c25_focus_campaign.py` (+ c26–c32) | Authoritative acceptance gates (no-avoidance) |
 | `scripts/session_gate.py` | 21-check done-gate; start + end of every session |
+| `scripts/probe_hyperliquid_blocker.py` / `scripts/verify_campaign_evidence.py` | Hyperliquid retention blocker probe + campaign evidence verifier (re-run at CASCADE_COMPLETE_REVERIFY) |
 | `scripts/status_c25.sh` / `scripts/eta_c25.sh` / `scripts/check_c25_anchor.sh` | Cheap read-only diagnostics (nice'd) |
 | `research_state/c27_retention_decision_20261212T203544Z.md` | Binding C27 BingX successor decision |
 
