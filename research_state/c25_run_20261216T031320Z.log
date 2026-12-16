@@ -75,3 +75,4 @@
 [done] cost_stress mexc 2026YTD pnl=-900925.93
 [run] cost_stress bitget 2023
 [census] Bitget: events=348 signal_pass=108 trades=46 matched=46 unexplained=57
+[episode] cost_stress bitget 2023: trades=46 pnl=-3769635.74 perm_p=0.97815
