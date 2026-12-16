@@ -1,5 +1,5 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
-**Timestamp:** 2026-12-16T08:17:30Z (live re-probe via `scripts/next_c25_action.sh` at 08:17:30Z; ETA via `scripts/eta_c25.sh` at 08:17:30Z; successor audit at 08:17Z)
+**Timestamp:** 2026-12-16T08:25:49Z (live probe via `scripts/next_c25_action.sh` at 08:25:49Z; ETA via `scripts/eta_c25.sh` at 08:28:18Z; successor audit + gate 21/21 at 08:29Z)
 **Project:** CRASH-REBOUND-STRATEGY (cross-venue crash-rebound quantitative strategy validation)
 **Current Campaign:** C25 — Cost/Funding Fidelity Adjudication (IN FLIGHT, runner ALIVE at last probe)
 **Campaign chain (strictly sequential, already built — never invent a new one):** C24 PASS → C25 → C26 → C27 → C28-A → C29-A → C30-A → C31-A → C32-A
@@ -72,26 +72,26 @@ campaign PASS. Do not launch C26 on it.
 
 ---
 
-## LIVE STATE (verified 2026-12-16T08:17:30Z probe; re-probe before trusting counts — numbers age ~15 min)
+## LIVE STATE (verified 2026-12-16T08:25:49Z probe; re-probe before trusting counts — numbers age ~15 min)
 
 - **Runner: ALIVE** (exactly one persistent `bash scripts/run_c25_durable.sh`,
   started 2026-12-16T03:13Z; no duplicates), 4 R-state workers ~87–98% CPU on
   this 4-core box (CPU saturated; run every audit `nice -n 19`). In-flight:
-  `cost_stress/bitget/2024` (perm chunks 00000–00004 on disk, elapsed 0.49h since last ckpt); `cost_stress/bitget/2023` just completed (cell ckpt written); draw chunks on
-  disk 5 (perm=5, placebo=0). Stall verdict: `NOT_STALLED_WORKERS_BUSY`
+  `cost_stress/bitget/2024` (perm chunks 00000–00005 on disk, elapsed 0.67h since last ckpt); `cost_stress/bitget/2023` just completed (cell ckpt written); draw chunks on
+  disk 6 (perm=6, placebo=0). Stall verdict: `NOT_STALLED_WORKERS_BUSY`
   (workers_busy=4). **Never kill/relaunch on chunk age or
-  elapsed cell time** (in-flight elapsed 0.49h vs 1.05h median perm cell = expected variance).
-- **Cells:** 61/64 checkpoints = 53 real-inference + 8 `UNAVAILABLE_FUNDING`
+  elapsed cell time** (in-flight elapsed 0.67h vs 1.05h median perm cell = expected variance).
+- **Cells:** 53/64 checkpoints = 53 real-inference + 8 `UNAVAILABLE_FUNDING`
   skips (okx funding arms). Per arm: cost_base 16/16, cost_taker 16/16,
   cost_taker_funding 16/16, cost_stress 13/16.
 - **3 real cells remaining (all `cost_stress`/bitget):**
   `bitget/2024` (in flight), `bitget/2025`, `bitget/2026YTD`.
-- **ETA (±30%, re-run `bash scripts/eta_c25.sh`):** median 3.6h → ~2026-12-16T11:51:21Z; last completed `cost_stress/bitget/2023` (then `mexc/2025`, `mexc/2026YTD`).
+- **ETA (±30%, re-run `bash scripts/eta_c25.sh`):** median 3.6h → ~2026-12-16T12:02:09Z; last completed `cost_stress/bitget/2023` (then `mexc/2025`, `mexc/2026YTD`).
   One cell at a time; only its 20k/2k draws use the 4 workers.
   **PACING at 3 cells:** `wake_after=45m` — arm your wakeup at the probe's
   printed value, ≤55m cap; CI `*/5` cron (`.github/workflows/main.yml`) +
   successors are the durable scheduler.
-- `C24 ACCEPTANCE: PASS`. C27 BingX cache: **absent** at 07:32Z
+- `C24 ACCEPTANCE: PASS`. C27 BingX cache: **absent** at 08:29Z
   (`research_state/cache/bingx_1h_*` — expected until C26 PASS; see C27 below).
 
 | Campaign | Status at 07:31Z probe | Gate / launch (probe is authoritative if anything differs) |
@@ -240,4 +240,4 @@ Environment: Python 3.10+ in `.venv` (bootstrap idempotent), data pre-cached
 under `research_state/cache/`, no API keys required for C25.
 
 ---
-**End of Handoff — 2026-12-16T07:32:58Z. Next session: run `bash scripts/next_c25_action.sh` first.**
+**End of Handoff — 2026-12-16T08:29:30Z. Next session: run `bash scripts/next_c25_action.sh` first.**
