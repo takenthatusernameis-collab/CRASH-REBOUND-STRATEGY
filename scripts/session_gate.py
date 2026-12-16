@@ -974,6 +974,19 @@ def check_handoff() -> Tuple[bool, str]:
     for token in ("probe_hyperliquid_blocker.py", "verify_campaign_evidence.py"):
         if token not in text:
             return False, f"handoff must reference {token} in the initial task message"
+    # Bottleneck #49 recurrence guard (2026-12-16): a duplicate HANDOFF*.md
+    # (e.g. HANDOFF_NEXT_SESSION.md with conflicting instructions) previously
+    # passed this gate while sessions obeyed the wrong file. Fail closed if
+    # HANDOFF.md is not the sole HANDOFF*.md at the repo root.
+    handoffs = sorted(p.name for p in REPO_ROOT.glob("HANDOFF*.md"))
+    if handoffs != ["HANDOFF.md"]:
+        return False, f"single durable handoff violated: HANDOFF*.md must be exactly ['HANDOFF.md'] (got {handoffs})"
+    # The initial task message must name the entry probe and the full sequenced
+    # campaign (incl. its C32-A terminus), or a generic-template rewrite that
+    # drops the heavy chain would still pass this gate.
+    for token in ("next_c25_action.sh", "C32-A"):
+        if token not in text:
+            return False, f"handoff must reference {token} (entry probe / campaign chain terminus)"
     return True, f"{len(text)} bytes; Phase O {generated_at}"
 
 

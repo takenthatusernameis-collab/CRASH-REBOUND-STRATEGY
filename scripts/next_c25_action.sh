@@ -110,6 +110,14 @@
 #      the runner. Also #49: a duplicate HANDOFF_NEXT_SESSION.md (stale,
 #      conflicting, told sessions to launch run_c25 directly while ALIVE)
 #      was deleted — HANDOFF.md is again the sole HANDOFF*.md.
+#  15. Successor NONE branches were a free exit (2026-12-16, #50): after C25
+#      PASS, launch_or_none emitted NONE_C26..NONE_C32_RUNNER_ALIVE with one
+#      line and none of the mandatory audit/gate/wake that branch-2 (#9)
+#      imposes on NONE_RUNNER_ALIVE — so the first successor sessions could
+#      exit having done nothing verifiable while their runner computed. The
+#      NONE emit now carries the same mandatory successor-readiness audit +
+#      session_gate + <=55m wakeup (C25 wake tier is void at PASS). Probe-only
+#      edit; never imported by any runner; today's C25-PENDING path unchanged.
 #
 # Usage: bash scripts/next_c25_action.sh
 set -uo pipefail
@@ -285,7 +293,12 @@ gate_of() {  # $@ = verifier argv (after python); nice'd, read-only
 launch_or_none() {  # $1 stage, $2 runner ps pattern, $3 launch cmd, $4 status cmd
   if runner_alive "$2"; then
     emit "NONE_$1_RUNNER_ALIVE" \
-      "  Do not relaunch, do not kill, do not start the successor. Checkpoint progress is the only state."
+      "  Do not relaunch, do not kill, do not start the successor. Checkpoint progress is the only state." \
+      "  Mandatory successor-readiness audit (nice -n 19, read-only; NONE is NOT a free exit — skipping it = FAILED session):" \
+      "    for f in scripts/*.sh; do bash -n \"\$f\" || echo \"BASHN FAIL \$f\"; done" \
+      "    nice -n 19 .venv/bin/python -m py_compile scripts/*.py && echo PYCOMPILE_OK_ALL" \
+      "    nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/session_gate.py  (must end 21/21 checks passed)" \
+      "  Then arm your OWN wakeup <=55m (mandatory; CI */5 cron + successors are the durable scheduler), END cleanly. Do NOT busy-wait in-session."
   else
     emit "LAUNCH_$1" \
       "  background_process start command=\"$3\" persistent=true" \

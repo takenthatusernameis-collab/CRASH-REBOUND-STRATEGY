@@ -206,7 +206,30 @@ def test_handoff_must_record_current_phase_o_timestamp(tmp_path, monkeypatch):
         + f"\nPhase O artifact: {data['generated_at_utc']}\n"
         + "Bootstrap: run scripts/probe_hyperliquid_blocker.py then "
         "scripts/verify_campaign_evidence.py.\n"
+        + "Entry probe: bash scripts/next_c25_action.sh; chain ends at C32-A.\n"
     )
     ok, detail = session_gate.check_handoff()
     assert ok, detail
     assert data["generated_at_utc"] in detail
+
+
+def test_handoff_duplicate_handoff_file_fails_closed(tmp_path, monkeypatch):
+    monkeypatch.setattr(session_gate, "STATE", tmp_path)
+    monkeypatch.setattr(session_gate, "REPO_ROOT", tmp_path)
+    data = _valid_artifact()
+    (tmp_path / "episode_edge_okx_full.json").write_text(json.dumps(data))
+    expected = f"{len(session_gate.CHECKS)}/{len(session_gate.CHECKS)} checks passed"
+    (tmp_path / "HANDOFF.md").write_text(
+        "# Handoff\n\n## INITIAL TASK MESSAGE\n\n"
+        f"Run scripts/session_gate.py; must print {expected}.\n"
+        f"Phase O artifact: {data['generated_at_utc']}\n"
+        "scripts/probe_hyperliquid_blocker.py scripts/verify_campaign_evidence.py "
+        "bash scripts/next_c25_action.sh C32-A\n"
+    )
+    ok, detail = session_gate.check_handoff()
+    assert ok, detail
+
+    (tmp_path / "HANDOFF_NEXT_SESSION.md").write_text("conflicting duplicate\n")
+    ok, detail = session_gate.check_handoff()
+    assert not ok
+    assert "single durable handoff" in detail
