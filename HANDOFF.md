@@ -1,5 +1,5 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
-**Timestamp:** 2026-12-16T07:20:45Z (live re-probe via `scripts/next_c25_action.sh` at 07:21:10Z; ETA via `scripts/eta_c25.sh` at 07:22:12Z)
+**Timestamp:** 2026-12-16T07:25:25Z (live re-probe via `scripts/next_c25_action.sh` at 07:25:25Z; ETA via `scripts/eta_c25.sh` at 07:24:55Z; successor audit at 07:24Z)
 **Project:** CRASH-REBOUND-STRATEGY (cross-venue crash-rebound quantitative strategy validation)
 **Current Campaign:** C25 — Cost/Funding Fidelity Adjudication (IN FLIGHT, runner ALIVE at this probe)
 **Campaign chain (strictly sequential, already built — never invent a new one):** C24 PASS → C25 → C26 → C27 → C28-A → C29-A → C30-A → C31-A → C32-A
@@ -45,17 +45,18 @@
 
 ---
 
-## LIVE STATE (verified 2026-12-16T07:14:48Z probe; numbers go stale in ~15 min)
+## LIVE STATE (verified 2026-12-16T07:25:25Z probe; numbers go stale in ~15 min)
 
 - **Runner: ALIVE** (exactly one persistent `bash scripts/run_c25_durable.sh`,
   started 2026-12-16T03:13Z; no duplicates), 4 R-state workers at ~92–98% CPU
   on this 4-core box (load ~6.5 — CPU saturated, no idle capacity to reclaim;
   run every audit `nice -n 19`). In-flight cell:
-  `cost_stress/bitget/2023`, perm chunks advanced 00036 (07:21Z) — steady progress
-  within one cell, not a stall. Draw chunks on disk: 37 (perm=37, placebo=0).
-  Stall verdict: `NOT_STALLED_WORKERS_BUSY` (workers_busy=4, last_ckpt_age=154m).
+  `cost_stress/bitget/2023`, perm chunks advanced 00037 (age 3m at 07:25Z) — steady progress
+  within one cell, not a stall. Draw chunks on disk: 38 (perm=38, placebo=0).
+  Stall verdict: `NOT_STALLED_WORKERS_BUSY` (workers_busy=4, last_ckpt_age=158m).
   **Never kill/relaunch on chunk age or elapsed cell time** (in-flight elapsed
-  ~4h vs 1.05h median perm cell is expected permutation variance).
+  2.64 h at the 07:24:55Z ETA probe vs 1.05h median perm cell is expected
+  permutation variance).
 - **Cells:** 60/64 checkpoints = 52 real-inference + 8 `UNAVAILABLE_FUNDING`
   skips (okx funding arms — instant skip checkpoints, correctly counted done).
   Per arm: cost_base 16/16, cost_taker 16/16, cost_taker_funding 16/16,
@@ -63,8 +64,8 @@
 - **4 real cells remaining (all `cost_stress`):**
   `bitget/2023` (in flight), `bitget/2024`, `bitget/2025`, `bitget/2026YTD`.
 - **ETA (±30%, re-run `bash scripts/eta_c25.sh`):** median model ~4.8 h →
-  ~2026-12-16T12:07:20Z; conservative in-flight-aware ~10.4 h → ~17:43:54Z
-  (in-flight cell elapsed 2.59 h exceeds the median budget; expected permutation
+  ~2026-12-16T12:10:02Z; conservative in-flight-aware ~10.5 h → ~17:57:26Z
+  (in-flight cell elapsed 2.64 h exceeds the median budget; expected permutation
   variance — do NOT kill while RUNNER: ALIVE).
   One cell runs at a time; only its 20k/2k draws use the 4 workers.
   **PACING at 4 cells remaining:** `wake_after=45m` — arm your own wakeup at
@@ -115,8 +116,9 @@
    commands are printed by the probe: `bash -n` over `scripts/*.sh`,
    `py_compile` over `scripts/*.py`, `verify_next_focus_campaign.py` → C6 PASS,
    `verify_c26_focus_campaign.py` → PENDING while C25 PENDING.
-   (Verified 07:14Z this session: bash -n 32/32, py_compile 109/109 — glob
-   counts; re-count with `ls scripts/*.py | wc -l`, never trust a handoff number.)
+   (Verified 07:24Z this session: bash -n 32/32, py_compile 106/106 — glob
+   counts from `ls scripts/*.sh/*.py | wc -l`; re-count every session with
+   `ls scripts/*.py | wc -l`, never trust or copy a handoff count — see #11.)
 3. **Done-gate:** run `scripts/session_gate.py` at start and end; must print
    `21/21 checks passed`. Skipping it = FAILED session.
 4. **After C25 PASS only:** start C26 (`bash scripts/run_c26_durable.sh`), gate with
@@ -134,9 +136,13 @@ branch/verdict/cell change, an integrity fix, or age ≥55m. On any other
 `NONE_RUNNER_ALIVE` probe, `git diff HANDOFF.md` at session end must be empty —
 a timestamp/chunk-number-only edit is a FAILED session, however well-meant.
 Re-probing is mandatory every session; rewriting numbers that go stale in
-15 min is not progress. (This 07:14:48Z rewrite is triggered by age ≥55m since
-06:20:39Z last update + explicit user request; probe shows runner ALIVE,
-steady progress at chunk 00035, 4 cells remain, session_gate 21/21.)
+15 min is not progress. (This 07:25:25Z rewrite is an integrity fix, not churn:
+explicit user request at 07:23:25Z for a fresh timestamped handoff, plus the
+false `py_compile 109/109` claim in #10 corrected to the live glob count
+106/106 (#11), plus in-flight elapsed corrected ~4h → 2.64h per `eta_c25.sh`.
+Probe: runner ALIVE, steady progress at chunk 00037, 4 cells remain,
+session_gate 21/21. The byte-identical rule above still binds every
+`NONE_RUNNER_ALIVE` session with no integrity fix to make.)
 
 ---
 
@@ -186,15 +192,25 @@ steady progress at chunk 00035, 4 cells remain, session_gate 21/21.)
 9. Single-handoff rule: `HANDOFF.md` is the sole durable handoff; delete any
    duplicate `HANDOFF*.md` a future session creates (#49 recurrence guard).
 10. HANDOFF.md refreshed at 2026-12-16T07:20:45Z with live re-probe at
-        07:21:10Z (runner ALIVE, 4 cells remain, chunk 00036 age 3m, ETA
-        ~12:07:20Z median / ~17:43:54Z conservative) and full successor audit
-        re-run this session (bash-n 32/32, py_compile 109/109, C6 PASS,
-        C24 PASS, C25/C26 PENDING, C28–C32 PENDING correctly blocked, anchor OK,
-        session_gate 21/21).
-       Includes the C27 bare-invocation clarification (06:17Z live-verified:
-       C27 rejects `--direction`, unlike C28–C32) so a future agent does not hit
-       the argparse dead-end when C27 unblocks. Next session re-probes rather
-       than rewriting — see #1.
+         07:21:10Z (runner ALIVE, 4 cells remain, chunk 00036 age 3m, ETA
+         ~12:07:20Z median / ~17:43:54Z conservative) and full successor audit
+         re-run that session (bash-n 32/32, C6 PASS, C24 PASS, C25/C26 PENDING,
+         C28–C32 PENDING correctly blocked, anchor OK, session_gate 21/21).
+         Its `py_compile 109/109` claim was a miscount — superseded by #11.
+        Includes the C27 bare-invocation clarification (06:17Z live-verified:
+        C27 rejects `--direction`, unlike C28–C32) so a future agent does not hit
+        the argparse dead-end when C27 unblocks. Next session re-probes rather
+        than rewriting — see #1.
+11. **Stale copied counts (fixed 2026-12-16T07:25:25Z).** The 07:20Z handoff
+        claimed `py_compile 109/109`; the live glob is `ls scripts/*.py | wc -l`
+        = **106** (and `scripts/*.sh` = 32), re-verified this session:
+        bash-n 32/32, py_compile 106/106, C6 PASS, C24 PASS, C25/C26 PENDING,
+        C27–C32 PENDING correctly blocked (C27 bare, C28–C32 with
+        `--direction`), anchor OK, session_gate 21/21, ETA ~12:10:02Z median /
+        ~17:57:26Z conservative, chunk 00037 age 3m, workers_busy=4.
+        Permanent fix: never copy a count from this file — recount the glob
+        every session (the probe's glob audit already does). A copied count
+        that disagrees with the glob is a wasted probe cycle, not evidence.
 
 ---
 
@@ -213,4 +229,4 @@ Environment: Python 3.10+ in `.venv` (bootstrap idempotent), data pre-cached und
 `research_state/cache/`, no API keys required for C25.
 
 ---
-**End of Handoff — 2026-12-16T07:20:45Z. Next session: run `bash scripts/next_c25_action.sh` first.**
+**End of Handoff — 2026-12-16T07:25:25Z. Next session: run `bash scripts/next_c25_action.sh` first.**
