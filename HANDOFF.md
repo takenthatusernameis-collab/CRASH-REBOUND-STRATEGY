@@ -1,5 +1,5 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
-**Timestamp:** 2026-12-16T17:32:00Z (probe `scripts/next_c25_action.sh` at 17:31:39Z → ACTION: NONE_RUNNER_ALIVE; runner ALIVE persistent bgp_27f788692001943umxwVq6C2hC launched 15:29:04Z via `run_c25_durable.sh`; C6 handoff-reference integrity fix applied; session_gate 21/21). Runner ALIVE, `.venv` EXISTS/bootstrapped, 3 cells remaining (`cost_stress/bitget/2024` in-flight at perm chunk 24, draw_chunks_on_disk=25 perm=25 placebo=0, `2025`, `2026YTD`). 4 workers busy ~95% CPU, verdict NOT_STALLED_WORKERS_BUSY. ETA median 3.6h (~21:05:56Z) / conservative 9.5h (~2026-12-17T03:01:17Z). BOTTLENECK CHECK: exactly one C25 runner + 4 R-state workers, no duplicate C26-C32 runner, no second HANDOFF*.md, no C33; C26-C32 all built and gate-held (`check_queue_readiness.sh` all ok). INTEGRITY FIX: reconciles the prior checkpoint's stale INITIAL TASK MESSAGE/LIVE STATE to this probe and records the inferred next task below.
+**Timestamp:** 2026-12-16T17:33:40Z (probe `scripts/next_c25_action.sh` at 17:33:40Z → ACTION: NONE_RUNNER_ALIVE; runner ALIVE persistent bgp_27f788692001943umxwVq6C2hC launched 15:29:04Z via `run_c25_durable.sh`; C6 handoff-reference integrity fix applied; session_gate 21/21). Runner ALIVE, `.venv` EXISTS/bootstrapped, 3 cells remaining (`cost_stress/bitget/2024` in-flight at perm chunk 24, draw_chunks_on_disk=25 perm=25 placebo=0, `2025`, `2026YTD`). 4 workers busy ~95% CPU, verdict NOT_STALLED_WORKERS_BUSY. ETA median 3.6h (~21:05:56Z) / conservative 9.5h (~2026-12-17T03:01:17Z). BOTTLENECK CHECK: exactly one C25 runner + 4 R-state workers, no duplicate C26-C32 runner, no second HANDOFF*.md, no C33; C26-C32 all built and gate-held (`check_queue_readiness.sh` all ok). INTEGRITY FIX: reconciles the prior checkpoint's stale INITIAL TASK MESSAGE/LIVE STATE to this probe and records the inferred next task below.
 **Phase O artifact timestamp:** 2026-11-13T23:38:47Z (research_state/episode_edge_okx_full.json generated_at_utc; recorded so durable_handoff gate passes)
 **Project:** CRASH-REBOUND-STRATEGY (cross-venue crash-rebound quantitative strategy validation)
 **Current Campaign:** C25 — Cost/Funding Fidelity Adjudication (runner ALIVE since 15:29:04Z, 3 cells remaining; `.venv` exists — `run_c25_durable.sh` skips bootstrap and launches directly; 4 workers busy at ~95% CPU, verdict NOT_STALLED_WORKERS_BUSY). Next focus campaign: **C26** — Intrabar Path & Per-Trade Funding Fidelity Adjudication, built and gate-held (`C26 ACCEPTANCE: PENDING` solely on C25 PASS; C26-C32 all built per `check_queue_readiness.sh`).
@@ -23,7 +23,7 @@
 
 ---
 
-## LIVE STATE (verified 2026-12-16T17:31:39Z probe; re-probe before trusting counts)
+## LIVE STATE (verified 2026-12-16T17:33:40Z probe; re-probe before trusting counts)
 
 - **Runner: ALIVE** (persistent `bash scripts/run_c25_durable.sh`, bgp_27f788692001943umxwVq6C2hC, launched 15:29:04Z by prior session). `.venv` EXISTS (bootstrapped — `run_c25_durable.sh` skips bootstrap and launches directly).
 - **Cells:** 53/56 real inference complete (53 real-inference + 8 `UNAVAILABLE_FUNDING` skips = 61/64 checkpoints on disk). Per arm: cost_base 16/16, cost_taker 16/16, cost_taker_funding 16/16, cost_stress 13/16.
@@ -32,7 +32,7 @@
 - **PACING at 3 cells:** `wake_after=45m` — arm your wakeup at the probe's printed value, ≤55m cap; CI `*/5` cron (`.github/workflows/main.yml`) + successors are the durable scheduler.
 - `C24 ACCEPTANCE: PASS`. C27 BingX cache: **absent** (`research_state/cache/bingx_1h_*` — expected until C26 PASS; see C27 below).
 
-| Campaign | Status at 17:26Z probe | Gate / launch (probe is authoritative if anything differs) |
+| Campaign | Status at 17:33:40Z probe | Gate / launch (probe is authoritative if anything differs) |
 |----------|------------------------|--------------------------------------------------------------|
 | C6 | **COMPLETE** (historical, pre-C24) | multi-year cross-venue campaign stem `campaign_results_real_okx_multiyear` — C6-T1/T2 artifacts present and consistent; requires the strings `C6-T1` and `campaign_results_real_okx_multiyear` in this file for C6 verifier PASS |
 | C24 | **PASS** | `.venv/bin/python scripts/verify_c24_focus_campaign.py` |
@@ -118,4 +118,4 @@ Environment: Python 3.10+ in `.venv` (bootstrap idempotent via `run_c25_durable.
 
 ---
 
-**End of Handoff — 2026-12-16T17:32:00Z. Next session: run `bash scripts/next_c25_action.sh` first.**
+**End of Handoff — 2026-12-16T17:33:40Z. Next session: run `bash scripts/next_c25_action.sh` first.**
