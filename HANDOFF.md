@@ -1,5 +1,5 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
-**Timestamp:** 2026-12-16T14:35:21Z (probe `scripts/next_c25_action.sh` at 14:36:06Z; status `scripts/status_c25.sh` at 14:36:06Z; runner DEAD, venv EXISTS/bootstrapped, 3 cells remaining)
+**Timestamp:** 2026-12-16T14:38:26Z (probe `scripts/next_c25_action.sh` at 14:38:26Z; status `scripts/status_c25.sh` at 14:38:26Z; runner DEAD, venv EXISTS/bootstrapped, 3 cells remaining)
 **Phase O artifact timestamp:** 2026-11-13T23:38:47Z (research_state/episode_edge_okx_full.json generated_at_utc; recorded so durable_handoff gate passes)
 **Project:** CRASH-REBOUND-STRATEGY (cross-venue crash-rebound quantitative strategy validation)
 **Current Campaign:** C25 — Cost/Funding Fidelity Adjudication (runner DEAD, 3 cells remaining; `.venv` exists — run_c25_durable.sh skips bootstrap and launches directly)
@@ -21,11 +21,11 @@
 
 ---
 
-## LIVE STATE (verified 2026-12-16T14:36:06Z probe; re-probe before trusting counts)
+## LIVE STATE (verified 2026-12-16T14:38:26Z probe; re-probe before trusting counts)
 
 - **Runner: NOT ALIVE** (no persistent `bash scripts/run_c25_durable.sh` running). `.venv` EXISTS (bootstrapped — `run_c25_durable.sh` skips bootstrap and launches directly).
 - **Cells:** 53/64 checkpoints = 53 real-inference + 8 `UNAVAILABLE_FUNDING` skips (okx funding arms). Per arm: cost_base 16/16, cost_taker 16/16, cost_taker_funding 16/16, cost_stress 13/16.
-- **3 real cells remaining (all `cost_stress`/bitget):** `bitget/2024` (draw chunks on disk, age 6m, transition state), `bitget/2025`, `bitget/2026YTD`.
+- **3 real cells remaining (all `cost_stress`/bitget):** `bitget/2024` (draw chunks on disk, age 16m, transition state), `bitget/2025`, `bitget/2026YTD`.
 - **ETA (±30%, re-run `bash scripts/eta_c25.sh`):** ~10–20 min per cell (one at a time; only its 20k/2k draws use the 4 workers).
 - **PACING at 3 cells:** `wake_after=45m` — arm your wakeup at the probe's printed value, ≤55m cap; CI `*/5` cron (`.github/workflows/main.yml`) + successors are the durable scheduler.
 - `C24 ACCEPTANCE: PASS`. C27 BingX cache: **absent** (`research_state/cache/bingx_1h_*` — expected until C26 PASS; see C27 below).
