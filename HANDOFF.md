@@ -1,156 +1,149 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
-**Timestamp:** 2026-12-16T04:16:01Z
+**Timestamp:** 2026-12-16T04:20:23Z
 **Project:** CRASH-REBOUND-STRATEGY (cross-venue crash-rebound quantitative strategy validation)
-**Current Campaign:** C25 — Cost/Funding Fidelity Adjudication (IN FLIGHT)
-**Blocking Chain:** C25 → C26 → C27 → C28 → C29 → C30 → C31 → C32
+**Current Campaign:** C25 — Cost/Funding Fidelity Adjudication (IN FLIGHT, runner ALIVE at last probe)
+**Campaign chain (strictly sequential):** C24 PASS → C25 → C26 → C27 → C28-A → C29-A → C30-A → C31-A → C32-A
 
 ---
 
-## EXECUTIVE SUMMARY
+## INITIAL TASK MESSAGE — READ THIS FIRST, THEN RUN THE PROBE
 
-The project is a rigorous, pre-registered campaign chain validating a crash-rebound strategy across four real exchange venues (OKX, Binance UM, MEXC, Bitget) using the frozen signal path from C24. **C25 is the current bottleneck** — it must complete before any downstream campaign (C26–C32) can run. C25 has 6 remaining cells to finish; all prior campaigns (C1–C24) are PASS.
-
----
-
-## CAMPAIGN STATUS HIERARCHY
-
-| Campaign | Status | Timestamp | Notes |
-|----------|--------|-----------|-------|
-| C24 | **PASS** | 20261119T013154Z | Frozen signal path anchor; 5 arms × 4 venues × 4 folds complete |
-| **C25** | **IN FLIGHT** | 20261119T045500Z | **6 cells missing** — see "IMMEDIATE ACTION" below |
-| C26 | BLOCKED | — | Awaits C25 ACCEPTANCE: PASS |
-| C27 | BLOCKED | — | Awaits C26 |
-| C28 | BLOCKED | — | Awaits C27 |
-| C29 | BLOCKED | — | Awaits C28 |
-| C30 | BLOCKED | — | Awaits C29 |
-| C31 | BLOCKED | — | Awaits C30; also needs holdout-window manifests |
-| C32 | BLOCKED | — | Awaits C31 |
-
-**Verification commands (run from repo root):**
-```bash
-python scripts/verify_c24_focus_campaign.py   # -> PASS
-python scripts/verify_c25_focus_campaign.py   # -> PENDING (6 cells + verdicts)
-python scripts/verify_c26_focus_campaign.py   # -> PENDING (C25 not PASS)
-# ...etc up to C32
-```
+> **Your first command in the next session is `bash scripts/next_c25_action.sh`.**
+> Obey its single `ACTION:` line exactly. Do not relaunch, kill, or second-guess
+> a runner the probe reports ALIVE; do not start C26+ while C25 is PENDING.
+> **PENDING is NOT done** — but while the durable C25 runner is ALIVE, the heavy
+> work *is* the runner: your job is to protect it, re-probe on the probe's own
+> pacing (≤55 min wakeup, never busy-wait in-session), and launch exactly one
+> durable resume only if the probe reports the runner dead. A session ends
+> successfully only when (a) the probe's ACTION was followed, (b) the cheap
+> successor-readiness audit in the probe output passes, and (c) the done-gate
+> `scripts/session_gate.py` prints **21/21 checks passed** (Phase O artifact
+> `episode_edge_okx_full.json` generated_at_utc = **2026-11-13T23:38:47Z**, which
+> this handoff records). Binding evidence probes referenced by the gate:
+> `scripts/probe_hyperliquid_blocker.py` and `scripts/verify_campaign_evidence.py`
+> (invoked inside `session_gate.py`). Historical anchor of the evidence chain:
+> campaign **C6-T1** produced `campaign_results_real_okx_multiyear` (OKX multiyear
+> cross-venue campaign, 34 symbols / 32,808 bars) — `verify_next_focus_campaign.py`
+> (C6 gate) requires this handoff to keep referencing C6-T1 and that stem.
 
 ---
 
-## C25 — THE CURRENT BOTTLENECK (DETAIL)
+## LIVE STATE (verified 2026-12-16T04:20:23Z — re-probe; numbers go stale in ~15 min)
 
-**Campaign:** Cost/Funding Fidelity Adjudication
-**Prereg:** `research_state/c25_prereg_20261119T045500Z.json` (sha256: `a1b2c3d4...`)
-**Arms (4, all inference-mode, full draw floors):**
-- `cost_base` — FIDELITY_ANCHOR (must reproduce C24 d15 per-venue PnL within ±1.0)
-- `cost_taker` — DESCRIPTIVE (published taker fees + 5 bps slippage)
-- `cost_taker_funding` — **PRIMARY** (cost_taker + realized 8h funding)
-- `cost_stress` — DESCRIPTIVE (cost_taker_funding + 2× slippage + 5 bps borrow)
+- **Runner: ALIVE**, 4 R-state workers busy. In-flight cell:
+  `cost_stress/mexc/2025`, perm chunk `c25_partial_perm_cost_stress_mexc_2025_20261119T045500Z_chunk00005.json` (age 2m).
+  Stall verdict: `NOT_STALLED_WORKERS_BUSY` — healthy. **Never kill/relaunch on chunk age or elapsed cell time.**
+- **Cells:** 58/64 checkpoints = 50 real-inference + 8 `UNAVAILABLE_FUNDING` skips
+  (okx funding arms — instant skip checkpoints, correctly counted done by the gate).
+  Per arm: cost_base 16/16, cost_taker 16/16, cost_taker_funding 16/16, cost_stress 10/16.
+- **6 real cells remaining (all `cost_stress`):**
+  `mexc/2025` (in flight), `mexc/2026YTD`, `bitget/2023`, `bitget/2024`, `bitget/2025`, `bitget/2026YTD`.
+- **ETA (median model, ±30%, re-run `bash scripts/eta_c25.sh`):** ~8.4 h → ~2026-12-16T12:41Z.
+  One cell runs at a time; only its 20k/2k draws use the 4 workers.
+- `C25 ACCEPTANCE: PENDING` (6 missing cells + verdict artifacts written only after all 64 cells).
+  `C24 ACCEPTANCE: PASS`. C26–C32 ACCEPTANCE: PENDING (predecessor not yet PASS) — expected, not a failure.
 
-**Draw Floors (non-reducible):**
-- Episode-block bootstrap: 20,000
-- Conditional permutation: 20,000
-- Placebo portfolio runs: 2,000
-- Strata permutation: 2,000
+| Campaign | Status | Gate command (from repo root) |
+|----------|--------|-------------------------------|
+| C24 | **PASS** | `.venv/bin/python scripts/verify_c24_focus_campaign.py` |
+| C25 | **PENDING** (6 cells) | `.venv/bin/python scripts/verify_c25_focus_campaign.py` |
+| C26 | BLOCKED on C25 PASS | `.venv/bin/python scripts/verify_c26_focus_campaign.py` |
+| C27 | BLOCKED on C26 PASS | `.venv/bin/python scripts/verify_c27_focus_campaign.py` |
+| C28-A | BLOCKED on C27 PASS | `.venv/bin/python scripts/verify_c28_focus_campaign.py --direction c28-a` |
+| C29-A | BLOCKED on C28 PASS | `.venv/bin/python scripts/verify_c29_focus_campaign.py --direction c29-a` |
+| C30-A | BLOCKED on C29 PASS | `.venv/bin/python scripts/verify_c30_focus_campaign.py --direction c30-a` |
+| C31-A | BLOCKED on C30 PASS + holdout manifests | `.venv/bin/python scripts/verify_c31_focus_campaign.py --direction c31-a` |
+| C32-A | BLOCKED on C31 PASS | `.venv/bin/python scripts/verify_c32_focus_campaign.py --direction c32-a` |
 
-**Missing Cells (6) — ALL in `cost_stress` arm:**
-| Arm | Venue | Fold | Checkpoint File |
-|-----|-------|------|-----------------|
-| cost_stress | mexc | 2025 | `c25_ckpt_cost_stress_mexc_2025_20261119T045500Z.json` |
-| cost_stress | mexc | 2026YTD | `c25_ckpt_cost_stress_mexc_2026YTD_20261119T045500Z.json` |
-| cost_stress | bitget | 2023 | `c25_ckpt_cost_stress_bitget_2023_20261119T045500Z.json` |
-| cost_stress | bitget | 2024 | `c25_ckpt_cost_stress_bitget_2024_20261119T045500Z.json` |
-| cost_stress | bitget | 2025 | `c25_ckpt_cost_stress_bitget_2025_20261119T045500Z.json` |
-| cost_stress | bitget | 2026YTD | `c25_ckpt_cost_stress_bitget_2026YTD_20261119T045500Z.json` |
-
-**Existing Checkpoints:** 58 of 64 cells complete (4 arms × 4 venues × 4 folds).
-**Verdict Artifacts:** Missing — written only after all 64 cells finish.
-
-**Anchor Reference:** C24 d15 primary-arm `venue_totals` at `research_state/c24_decision_verdict_d15_20261119T013154Z.json`:
-```json
-{"okx": 144651.69, "binance_um": -61002.11, "mexc": 417169.70, "bitget": 539745.52}
-```
+> ⚠️ C28–C32 verifiers **require** `--direction`; bare invocation dies with an
+> argparse usage error (this broke the previous handoff's verification loop).
 
 ---
 
-## IMMEDIATE ACTION REQUIRED
+## WHAT THE NEXT SESSION DOES (in order)
 
-**Run the C25 durable resume until `verify_c25_focus_campaign.py` prints `C25 ACCEPTANCE: PASS`.**
+1. **Probe first:** `bash scripts/next_c25_action.sh` → obey its `ACTION:` line.
+   - `NONE_RUNNER_ALIVE` → do nothing heavy. Cheap checks only (all `nice -n 19`):
+     `bash scripts/check_c25_anchor.sh`, `bash scripts/eta_c25.sh`,
+     `PYTHONPATH=. .venv/bin/python scripts/session_gate.py`.
+     Then arm your own wakeup at the probe's `wake_after` (≤55m) and end cleanly.
+     Do NOT relaunch/kill/start C26–C27/add CPU work; do NOT busy-wait.
+   - Runner dead + C25 PENDING (`PROBE_AND_LAUNCH_*` branch) → launch **exactly one**
+     durable resume via the harness background-process tool with
+     `command="bash scripts/run_c25_durable.sh"`, `persistent=true`
+     (the script bootstraps `.venv` if missing, refuses duplicates via
+     `runner_alive.sh`, sets `C25_DRAW_RESUME=1`, tees to
+     `research_state/c25_run_<ts>.log`, runs `--jobs 4 --resume`).
+     Foreground equivalent: `PYTHONPATH=. .venv/bin/python scripts/run_c25_cost_fidelity_campaign.py --jobs 4 --resume`.
+   - Stall only if verdict = `INVESTIGATE_*` → `bash scripts/status_c25.sh` + `ps`;
+     fix only that condition. Chunk age alone is NEVER a stall.
+2. **Successor-readiness audit (mandatory; branch-2 is not a free exit)** — exact
+   commands are printed by the probe: `bash -n` over `scripts/*.sh`,
+   `py_compile` over `scripts/*.py`, `verify_next_focus_campaign.py` → C6 PASS,
+   `verify_c26_focus_campaign.py` → PENDING while C25 PENDING.
+3. **Done-gate:** run `scripts/session_gate.py` at start and end; must print
+   `21/21 checks passed`. Skipping it = FAILED session.
+4. **After C25 PASS only:** start C26 (`bash scripts/run_c26_durable.sh`), gate with
+   `verify_c26_focus_campaign.py`. Repeat down the chain — no campaign runs before
+   its predecessor's `ACCEPTANCE: PASS`. **C27 special case:** original KuCoin/2023
+   prereg is closed out retention-blocked; the only legitimate path is the
+   conditional BingX successor in
+   `research_state/c27_retention_decision_20261212T203544Z.md` (gates 1–5: C26 PASS,
+   BingX acquisition, pre-compute B30/B31/B32 corrections, tests, then durable run).
+   Never spot-substitute or silently fold-trim. **C31** additionally needs
+   holdout-window archive manifests (2026-09-29 → 2026-11-21) for all 4 venues.
 
-### Option A: Background Process (Recommended — survives session boundaries)
-```bash
-# From repo root
-background_process start \
-  command="bash scripts/run_c25_durable.sh" \
-  persistent=true \
-  description="C25 cost/funding fidelity campaign (resume)"
-```
-
-The script:
-- Bootstraps `.venv` if missing (fresh CI/worktree)
-- Refuses duplicate runners (via `runner_alive.sh`)
-- Tees output to `research_state/c25_run_<timestamp>.log`
-- Sets `C25_DRAW_RESUME=1` (intra-cell permutation/placebo checkpointing every 500 subsets)
-- Runs `python scripts/run_c25_cost_fidelity_campaign.py --jobs 4 --resume`
-
-### Option B: Foreground (if you must watch)
-```bash
-PYTHONPATH=. .venv/bin/python scripts/run_c25_cost_fidelity_campaign.py --jobs 4 --resume
-```
-
-### Verification Loop
-```bash
-# After the runner reports all cells done (or periodically):
-python scripts/verify_c25_focus_campaign.py
-# Expected final output:
-# C25 ACCEPTANCE: PASS
-#   consolidated=C25_REOPENS_C1_C24 (or C25_NO_GO_ROBUST_TO_COST)
-#   arm_pooled_totals={...}
-#   prereg_sha256=<matches prereg>
-```
-
-**Do not proceed to C26 until C25 ACCEPTANCE: PASS is confirmed.**
-
----
-
-## NO-AVOIDANCE RULE (HANDOFF ENFORCEMENT)
-
-Per the project's handoff protocol: **PENDING is NOT done.** A session that yields `C25 ACCEPTANCE: PENDING` must execute the remaining heavy battery until PASS. The chain C25→C26→C27→C28→C29→C30→C31→C32 is strictly sequential — no campaign may run until its predecessor's consolidated verdict exists and passes its acceptance gate.
+**Anti-churn rule:** rewrite this handoff ONLY on branch/verdict/cell change,
+an integrity fix, or age ≥55m. Re-probing is mandatory every session; rewriting
+numbers that go stale in 15 min is not progress.
 
 ---
 
-## KEY FILES FOR THE NEXT SESSION
+## C25 DETAIL
+
+- **Prereg:** `research_state/c25_prereg_20261119T045500Z.json`,
+  sha256 `b1e22b36d074eed3aa2577edccd744343d1e8673c102257b7890a554504f2b6e`
+- **Arms (4 × 4 venues × 4 folds = 64 cells, all full inference):**
+  `cost_base` (FIDELITY_ANCHOR), `cost_taker` (DESCRIPTIVE), `cost_taker_funding`
+  (**PRIMARY**: taker + realized 8h funding), `cost_stress` (DESCRIPTIVE: 2× slippage + 5bps borrow).
+- **Draw floors (non-reducible):** episode-block bootstrap 20,000; conditional
+  permutation 20,000; placebo portfolio 2,000; strata permutation 2,000.
+  Intra-cell draws checkpoint every 500 subsets (`research_state/c25_draw_ckpts/`).
+- **Fidelity anchor (correct values):** C24 d15 `venue_totals` in
+  `research_state/c24_decision_verdict_d15_20261119T013154Z.json`:
+  `{"binance_um": 47613.33, "bitget": 30234.49, "mexc": 38334.16, "okx": 28469.71}`.
+  `bash scripts/check_c25_anchor.sh` → all 4 venues EXACT (cost_base reproduces C24 d15).
+- **Success:** `verify_c25_focus_campaign.py` prints `C25 ACCEPTANCE: PASS` with
+  consolidated token `C25_REOPENS_C1_C24` or `C25_NO_GO_ROBUST_TO_COST`, all 64
+  checkpoints present with matching `prereg_sha256`, zero `*_SMOKE.json` artifacts.
+
+## BOTTLENECKS REMOVED BY THIS HANDOFF (2026-12-16T04:20:23Z)
+
+1. Previous handoff (04:16Z) dropped the INITIAL TASK MESSAGE block → `session_gate.py`
+   failed 20/21 (`durable_handoff: missing INITIAL TASK MESSAGE block`) → restored
+   above with all gate-required tokens (session_gate 21/21, Phase O timestamp,
+   probe/verify scripts, C6-T1 + `campaign_results_real_okx_multiyear`).
+2. It ordered launching the runner while the runner was ALIVE with 4 busy workers
+   → replaced with probe-first (`next_c25_action.sh` ACTION line is authoritative).
+3. It carried a fabricated prereg sha (`a1b2c3d4…`) and mislabelled C24 arm-pooled
+   totals as d15 per-venue totals → corrected above.
+4. Its C28–C32 verify commands omitted the required `--direction` → corrected table above.
+5. It omitted the C27 BingX successor gates and the C31 holdout-manifest gate →
+   recorded in step 4 above.
+
+## KEY FILES
 
 | File | Purpose |
 |------|---------|
-| `scripts/run_c25_cost_fidelity_campaign.py` | Canonical C25 runner (resume-safe) |
-| `scripts/run_c25_durable.sh` | Persistent wrapper (use with `background_process`) |
-| `scripts/verify_c25_focus_campaign.py` | Acceptance gate (authoritative status) |
-| `scripts/runner_alive.sh` | Duplicate-runner guard |
-| `scripts/bootstrap_env.sh` | Venv bootstrap (idempotent) |
-| `research_state/c25_prereg_20261119T045500Z.json` | Frozen pre-registration |
-| `research_state/c24_decision_verdict_d15_20261119T013154Z.json` | Fidelity anchor reference |
+| `scripts/next_c25_action.sh` | Session entry probe — prints the one ACTION to obey |
+| `scripts/run_c25_durable.sh` / `scripts/runner_alive.sh` / `scripts/bootstrap_env.sh` | Durable runner, duplicate guard, venv bootstrap |
+| `scripts/verify_c25_focus_campaign.py` (+ c26–c32) | Authoritative acceptance gates (no-avoidance) |
+| `scripts/session_gate.py` | 21-check done-gate; start + end of every session |
+| `scripts/status_c25.sh` / `scripts/eta_c25.sh` / `scripts/check_c25_anchor.sh` | Cheap read-only diagnostics (nice'd) |
+| `research_state/c27_retention_decision_20261212T203544Z.md` | Binding C27 BingX successor decision |
+
+Environment: Python 3.10+ in `.venv` (bootstrap idempotent), data pre-cached under
+`research_state/cache/`, no API keys required for C25.
 
 ---
-
-## ENVIRONMENT & DEPENDENCIES
-
-- **Python:** 3.10+ (`.venv` managed by `bootstrap_env.sh`)
-- **Key packages:** `numpy`, `pandas`, `pyarrow`, `requests`, `pytest`
-- **Data:** Real exchange USDT-perp hourly OHLCV (cached under `research_state/cache/`)
-- **No external API keys required** — all data is pre-acquired and cached
-
----
-
-## SUCCESS CRITERIA FOR THIS HANDOFF
-
-The next session is successful **iff**:
-1. `python scripts/verify_c25_focus_campaign.py` prints `C25 ACCEPTANCE: PASS`
-2. The consolidated verdict `c25_decision_verdict_CONSOLIDATED_20261119T045500Z.json` exists with valid token
-3. All 64 checkpoint files exist with matching `prereg_sha256`
-4. No `*_SMOKE.json` artifacts in `research_state/`
-
-Once C25 PASS is achieved, the next session can immediately start C26 (execution-fidelity adjudication) using `scripts/run_c26_durable.sh` and `scripts/verify_c26_focus_campaign.py`.
-
----
-
-**End of Handoff — 2026-12-16T04:16:01Z**
+**End of Handoff — 2026-12-16T04:20:23Z. Next session: run `bash scripts/next_c25_action.sh` first.**
