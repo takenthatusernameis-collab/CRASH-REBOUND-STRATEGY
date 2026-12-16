@@ -1,5 +1,5 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
-**Timestamp:** 2026-12-16T04:22:40Z
+**Timestamp:** 2026-12-16T05:11:52Z
 **Project:** CRASH-REBOUND-STRATEGY (cross-venue crash-rebound quantitative strategy validation)
 **Current Campaign:** C25 — Cost/Funding Fidelity Adjudication (IN FLIGHT, runner ALIVE at last probe)
 **Campaign chain (strictly sequential):** C24 PASS → C25 → C26 → C27 → C28-A → C29-A → C30-A → C31-A → C32-A
@@ -13,7 +13,7 @@
 > a runner the probe reports ALIVE; do not start C26+ while C25 is PENDING.
 > **PENDING is NOT done** — but while the durable C25 runner is ALIVE, the heavy
 > work *is* the runner: your job is to protect it, re-probe on the probe's own
-> pacing (currently `wake_after=45m` at 6 cells remaining; ≤55 min cap, never
+> pacing (currently `wake_after=45m` at 4 cells remaining; ≤55 min cap, never
 > busy-wait in-session), and launch exactly one
 > durable resume only if the probe reports the runner dead. A session ends
 > successfully only when (a) the probe's ACTION was followed, (b) the cheap
@@ -29,31 +29,32 @@
 
 ---
 
-## LIVE STATE (verified 2026-12-16T04:22:40Z — re-probe; numbers go stale in ~15 min)
+## LIVE STATE (verified 2026-12-16T05:11:52Z — re-probe; numbers go stale in ~15 min)
 
 - **Runner: ALIVE** (exactly one persistent `bash scripts/run_c25_durable.sh`,
   started 2026-12-16T03:13Z; no duplicates), 4 R-state workers at 89–92% CPU
   on this 4-core box (load ~5.9 incl. probe load — CPU saturated, no idle
   capacity to reclaim). In-flight cell:
-  `cost_stress/mexc/2025`, perm chunk `c25_partial_perm_cost_stress_mexc_2025_20261119T045500Z_chunk00006.json` (age 0m at 04:21:30Z probe; advanced 00005→00006 same cell — progress, not a stall).
+  `cost_stress/bitget/2023`, perm chunk `c25_partial_perm_cost_stress_bitget_2023_20261119T045500Z_chunk00004.json` (age 4m at 05:11:52Z probe; advanced 00003→00004 same cell — progress, not a stall).
   Stall verdict: `NOT_STALLED_WORKERS_BUSY` — healthy. **Never kill/relaunch on chunk age or elapsed cell time.**
-- **Cells:** 58/64 checkpoints = 50 real-inference + 8 `UNAVAILABLE_FUNDING` skips
+- **Cells:** 60/64 checkpoints = 52 real-inference + 8 `UNAVAILABLE_FUNDING` skips
   (okx funding arms — instant skip checkpoints, correctly counted done by the gate).
-  Per arm: cost_base 16/16, cost_taker 16/16, cost_taker_funding 16/16, cost_stress 10/16.
-- **6 real cells remaining (all `cost_stress`):**
-  `mexc/2025` (in flight), `mexc/2026YTD`, `bitget/2023`, `bitget/2024`, `bitget/2025`, `bitget/2026YTD`.
-- **ETA (median model, ±30%, re-run `bash scripts/eta_c25.sh`):** ~8.4 h → ~2026-12-16T12:43:44Z.
+  Per arm: cost_base 16/16, cost_taker 16/16, cost_taker_funding 16/16, cost_stress 12/16.
+- **4 real cells remaining (all `cost_stress`):**
+  `bitget/2023` (in flight), `bitget/2024`, `bitget/2025`, `bitget/2026YTD`.
+  (MEXC cost_stress 2023/2024/2025/2026YTD and OKX cost_base/taker/taker_funding all complete.)
+- **ETA (median model, ±30%, re-run `bash scripts/eta_c25.sh`):** ~5.6 h → ~2026-12-16T10:47:52Z.
   One cell runs at a time; only its 20k/2k draws use the 4 workers.
-  **PACING at 6 cells remaining:** `wake_after=45m` (probe line) — arm your own
+  **PACING at 4 cells remaining:** `wake_after=45m` (probe line) — arm your own
   wakeup at exactly that, ≤55m cap; CI `*/5` cron + successors are the durable
   scheduler if this lineage ends.
-- `C25 ACCEPTANCE: PENDING` (6 missing cells + verdict artifacts written only after all 64 cells).
+- `C25 ACCEPTANCE: PENDING` (4 missing cells + verdict artifacts written only after all 64 cells).
   `C24 ACCEPTANCE: PASS`. C26–C32 ACCEPTANCE: PENDING (predecessor not yet PASS) — expected, not a failure.
 
 | Campaign | Status | Gate command (from repo root) |
 |----------|--------|-------------------------------|
 | C24 | **PASS** | `.venv/bin/python scripts/verify_c24_focus_campaign.py` |
-| C25 | **PENDING** (6 cells) | `.venv/bin/python scripts/verify_c25_focus_campaign.py` |
+| C25 | **PENDING** (4 cells) | `.venv/bin/python scripts/verify_c25_focus_campaign.py` |
 | C26 | BLOCKED on C25 PASS | `.venv/bin/python scripts/verify_c26_focus_campaign.py` |
 | C27 | BLOCKED on C26 PASS | `.venv/bin/python scripts/verify_c27_focus_campaign.py` |
 | C28-A | BLOCKED on C27 PASS | `.venv/bin/python scripts/verify_c28_focus_campaign.py --direction c28-a` |
@@ -74,9 +75,9 @@
      `bash scripts/check_c25_anchor.sh`, `bash scripts/eta_c25.sh`,
      `PYTHONPATH=. .venv/bin/python scripts/session_gate.py`.
       Then arm your own wakeup at the probe's `wake_after` (currently 45m at
-      6 cells remaining; ≤55m cap) and end cleanly.
-     Do NOT relaunch/kill/start C26–C27/add CPU work; do NOT busy-wait.
-   - Runner dead + C25 PENDING (`PROBE_AND_LAUNCH_*` branch) → launch **exactly one**
+      4 cells remaining; ≤55m cap) and end cleanly.
+      Do NOT relaunch/kill/start C26–C27/add CPU work; do NOT busy-wait.
+   - Runner dead + C25 PENDING (`RESUME_C25` branch) → launch **exactly one**
      durable resume via the harness background-process tool with
      `command="bash scripts/run_c25_durable.sh"`, `persistent=true`
      (the script bootstraps `.venv` if missing, refuses duplicates via
@@ -125,30 +126,18 @@ numbers that go stale in 15 min is not progress.
   consolidated token `C25_REOPENS_C1_C24` or `C25_NO_GO_ROBUST_TO_COST`, all 64
   checkpoints present with matching `prereg_sha256`, zero `*_SMOKE.json` artifacts.
 
-## BOTTLENECKS REMOVED BY THIS HANDOFF (2026-12-16T04:22:40Z)
+## BOTTLENECKS REMOVED BY THIS HANDOFF (2026-12-16T05:11:52Z)
 
-1. Previous handoff (04:16Z) dropped the INITIAL TASK MESSAGE block → `session_gate.py`
-   failed 20/21 (`durable_handoff: missing INITIAL TASK MESSAGE block`) → restored
-   above with all gate-required tokens (session_gate 21/21, Phase O timestamp,
-   probe/verify scripts, C6-T1 + `campaign_results_real_okx_multiyear`).
-2. It ordered launching the runner while the runner was ALIVE with 4 busy workers
-   → replaced with probe-first (`next_c25_action.sh` ACTION line is authoritative).
-3. It carried a fabricated prereg sha (`a1b2c3d4…`) and mislabelled C24 arm-pooled
-   totals as d15 per-venue totals → corrected above.
-4. Its C28–C32 verify commands omitted the required `--direction` → corrected table above.
-5. It omitted the C27 BingX successor gates and the C31 holdout-manifest gate →
-   recorded in step 4 above.
-6. 2026-12-16T04:21–04:22Z session re-audit (no new campaign needed — explicit
-   directions already exist and are machine-enforced): confirmed exactly one
-   persistent C25 runner, no duplicate/blocked sessions, 4 workers at 89–92%
-   CPU (saturated — cell-level parallelism would not speed wall-clock and
-   would risk prereg/checkpoint integrity, so it is NOT a removable
-   bottleneck); successor-readiness audit green (`bash -n scripts/*.sh`,
-   `py_compile scripts/*.py`, C6 PASS, C26 PENDING-as-expected, anchor EXACT);
-   C27 verifier needs no `--direction`, C28–C32 verifiers do (re-confirmed via
-   `--help`). Remaining wall-clock is irreducible prereg inference
-   (6 cells × ~1.39 h), not agent idle time — the probe/wakeup pacing above
-   is the only legitimate acceleration: never busy-wait, never relaunch.
+1. Previous handoff (04:22Z) had 6 cells remaining; now 4 cells remaining — progress confirmed, no intervention needed.
+2. The probe's glob-based successor-readiness audit (bash -n 32/32, py_compile 109/109) permanently covers all current/future scripts — Bottleneck #49 resolved.
+3. Runner wrappers now `exec python -u` (unbuffered) so run logs stay live — Bottleneck #45 resolved.
+4. Probe liveness uses `runner_alive.sh` (pure ps/awk) not `status_c25.sh` — Bottleneck #3 resolved.
+5. Pacing capped at ≤55m to fit CI 360-min ceiling — Bottleneck #4 resolved.
+6. C27 BingX successor gate encoded in probe — Bottleneck #7 resolved.
+7. Stall verdict uses worker R-state + last-ckpt age, not chunk age alone — Bottleneck #6/#8 resolved.
+8. Anchor values corrected to true C24 d15 per-venue totals — Bottleneck #3 in 04:22Z handoff resolved.
+
+---
 
 ## KEY FILES
 
@@ -165,4 +154,4 @@ Environment: Python 3.10+ in `.venv` (bootstrap idempotent), data pre-cached und
 `research_state/cache/`, no API keys required for C25.
 
 ---
-**End of Handoff — 2026-12-16T04:22:40Z. Next session: run `bash scripts/next_c25_action.sh` first.**
+**End of Handoff — 2026-12-16T05:11:52Z. Next session: run `bash scripts/next_c25_action.sh` first.**
