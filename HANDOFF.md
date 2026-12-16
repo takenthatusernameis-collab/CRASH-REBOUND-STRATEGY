@@ -1,5 +1,5 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
-**Timestamp:** 2026-12-16T05:19:43Z
+**Timestamp:** 2026-12-16T05:21:35Z
 **Project:** CRASH-REBOUND-STRATEGY (cross-venue crash-rebound quantitative strategy validation)
 **Current Campaign:** C25 — Cost/Funding Fidelity Adjudication (IN FLIGHT, runner ALIVE at last probe)
 **Campaign chain (strictly sequential):** C24 PASS → C25 → C26 → C27 → C28-A → C29-A → C30-A → C31-A → C32-A
@@ -29,13 +29,13 @@
 
 ---
 
-## LIVE STATE (verified 2026-12-16T05:19:43Z — re-probe; numbers go stale in ~15 min)
+## LIVE STATE (verified 2026-12-16T05:21:35Z — re-probe; numbers go stale in ~15 min)
 
 - **Runner: ALIVE** (exactly one persistent `bash scripts/run_c25_durable.sh`,
   started 2026-12-16T03:13Z; no duplicates), 4 R-state workers at 89–92% CPU
   on this 4-core box (load ~5.9 incl. probe load — CPU saturated, no idle
   capacity to reclaim). In-flight cell:
-  `cost_stress/bitget/2023`, perm chunk `c25_partial_perm_cost_stress_bitget_2023_20261119T045500Z_chunk00006.json` (age 3m at 05:19:43Z probe; advanced 00005→00006 same cell — progress, not a stall).
+  `cost_stress/bitget/2023`, perm chunk `c25_partial_perm_cost_stress_bitget_2023_20261119T045500Z_chunk00007.json` (age 1m at 05:21:35Z probe; advanced 00006→00007 same cell — progress, not a stall).
   Stall verdict: `NOT_STALLED_WORKERS_BUSY` — healthy. **Never kill/relaunch on chunk age or elapsed cell time.**
 - **Cells:** 60/64 checkpoints = 52 real-inference + 8 `UNAVAILABLE_FUNDING` skips
   (okx funding arms — instant skip checkpoints, correctly counted done by the gate).
@@ -43,7 +43,7 @@
 - **4 real cells remaining (all `cost_stress`):**
   `bitget/2023` (in flight), `bitget/2024`, `bitget/2025`, `bitget/2026YTD`.
   (MEXC cost_stress 2023/2024/2025/2026YTD and OKX cost_base/taker/taker_funding all complete.)
-- **ETA (median model, ±30%, re-run `bash scripts/eta_c25.sh`):** ~5.6 h → ~2026-12-16T10:52:25Z.
+- **ETA (median model, ±30%, re-run `bash scripts/eta_c25.sh`):** ~4.8 h → ~2026-12-16T10:06:52Z.
   One cell runs at a time; only its 20k/2k draws use the 4 workers.
   **PACING at 4 cells remaining:** `wake_after=45m` (probe line) — arm your own
   wakeup at exactly that, ≤55m cap; CI `*/5` cron + successors are the durable
@@ -126,9 +126,9 @@ numbers that go stale in 15 min is not progress.
   consolidated token `C25_REOPENS_C1_C24` or `C25_NO_GO_ROBUST_TO_COST`, all 64
   checkpoints present with matching `prereg_sha256`, zero `*_SMOKE.json` artifacts.
 
-## BOTTLENECKS REMOVED BY THIS HANDOFF (2026-12-16T05:19:43Z)
+## BOTTLENECKS REMOVED BY THIS HANDOFF (2026-12-16T05:21:35Z)
 
-1. Previous handoff (05:14Z) had 4 cells remaining; chunk advanced 00005→00006 in same cell — progress confirmed, no intervention needed.
+1. Previous handoff (05:19:43Z) had 4 cells remaining; chunk advanced 00006→00007 in same cell — progress confirmed, no intervention needed.
 2. The probe's glob-based successor-readiness audit (bash -n 32/32, py_compile 109/109) permanently covers all current/future scripts — Bottleneck #49 resolved.
 3. Runner wrappers now `exec python -u` (unbuffered) so run logs stay live — Bottleneck #45 resolved.
 4. Probe liveness uses `runner_alive.sh` (pure ps/awk) not `status_c25.sh` — Bottleneck #3 resolved.
@@ -154,4 +154,4 @@ Environment: Python 3.10+ in `.venv` (bootstrap idempotent), data pre-cached und
 `research_state/cache/`, no API keys required for C25.
 
 ---
-**End of Handoff — 2026-12-16T05:19:43Z. Next session: run `bash scripts/next_c25_action.sh` first.**
+**End of Handoff — 2026-12-16T05:21:35Z. Next session: run `bash scripts/next_c25_action.sh` first.**
