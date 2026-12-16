@@ -1,5 +1,5 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
-**Timestamp:** 2026-12-16T16:34:48Z (re-probe `scripts/next_c25_action.sh` at 16:34:48Z → ACTION: NONE_RUNNER_ALIVE; runner ALIVE persistent bgp_27f788692001943umxwVq6C2hC launched 15:29:04Z via `run_c25_durable.sh`; C6 handoff-reference integrity fix applied; session_gate 21/21). Runner ALIVE, `.venv` EXISTS/bootstrapped, 3 cells remaining (`cost_stress/bitget/2024` in-flight at perm chunk 18, `2025`, `2026YTD`). 4 workers busy ~95% CPU, verdict NOT_STALLED_WORKERS_BUSY. ETA median 3.6h (~20:04Z) / conservative 6.4h (~22:53Z).
+**Timestamp:** 2026-12-16T16:40:20Z (re-probe `scripts/next_c25_action.sh` at 16:39:14Z → ACTION: NONE_RUNNER_ALIVE; runner ALIVE persistent bgp_27f788692001943umxwVq6C2hC launched 15:29:04Z via `run_c25_durable.sh`; C6 handoff-reference integrity fix applied; session_gate 21/21). Runner ALIVE, `.venv` EXISTS/bootstrapped, 3 cells remaining (`cost_stress/bitget/2024` in-flight at perm chunk 18, `2025`, `2026YTD`). 4 workers busy ~95% CPU, verdict NOT_STALLED_WORKERS_BUSY. ETA median 3.6h (~20:14Z) / conservative 6.9h (~23:34Z).
 **Phase O artifact timestamp:** 2026-11-13T23:38:47Z (research_state/episode_edge_okx_full.json generated_at_utc; recorded so durable_handoff gate passes)
 **Project:** CRASH-REBOUND-STRATEGY (cross-venue crash-rebound quantitative strategy validation)
 **Current Campaign:** C25 — Cost/Funding Fidelity Adjudication (runner ALIVE since 15:29:04Z, 3 cells remaining; `.venv` exists — `run_c25_durable.sh` skips bootstrap and launches directly; 4 workers busy at ~95% CPU, verdict NOT_STALLED_WORKERS_BUSY)
@@ -26,8 +26,8 @@
 
 - **Runner: ALIVE** (persistent `bash scripts/run_c25_durable.sh`, bgp_27f788692001943umxwVq6C2hC, launched 15:29:04Z by prior session). `.venv` EXISTS (bootstrapped — `run_c25_durable.sh` skips bootstrap and launches directly).
 - **Cells:** 61/64 checkpoints on disk = 53 real-inference + 8 `UNAVAILABLE_FUNDING` skips (okx funding arms). Per arm: cost_base 16/16, cost_taker 16/16, cost_taker_funding 16/16, cost_stress 13/16.
-- **3 real cells remaining (all `cost_stress`/bitget):** `bitget/2024` (draw chunks on disk, age 2m, in-flight at perm chunk 18), `bitget/2025`, `bitget/2026YTD`.
-- **ETA (±30%, re-run `bash scripts/eta_c25.sh`):** median 3.6h (~2026-12-16T20:04:00Z); conservative in-flight-aware 6.4h (~2026-12-16T22:53:32Z). One cell at a time; only its 20k/2k draws use the 4 workers.
+- **3 real cells remaining (all `cost_stress`/bitget):** `bitget/2024` (draw chunks on disk, age 7m, in-flight at perm chunk 18), `bitget/2025`, `bitget/2026YTD`.
+- **ETA (±30%, re-run `bash scripts/eta_c25.sh`):** median 3.6h (~2026-12-16T20:14:11Z); conservative in-flight-aware 6.9h (~2026-12-16T23:34:15Z). One cell at a time; only its 20k/2k draws use the 4 workers.
 - **PACING at 3 cells:** `wake_after=45m` — arm your wakeup at the probe's printed value, ≤55m cap; CI `*/5` cron (`.github/workflows/main.yml`) + successors are the durable scheduler.
 - `C24 ACCEPTANCE: PASS`. C27 BingX cache: **absent** (`research_state/cache/bingx_1h_*` — expected until C26 PASS; see C27 below).
 
@@ -118,4 +118,4 @@
 Environment: Python 3.10+ in `.venv` (bootstrap idempotent via `run_c25_durable.sh`), data pre-cached under `research_state/cache/`, no API keys required for C25.
 
 ---
-**End of Handoff — 2026-12-16T16:34:48Z. Next session: run `bash scripts/next_c25_action.sh` first.**
+**End of Handoff — 2026-12-16T16:40:20Z. Next session: run `bash scripts/next_c25_action.sh` first.**
