@@ -1,13 +1,13 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-16T03:13:59Z
+**Timestamp:** 2026-12-16T03:18:08Z
 **Repo-name priority:** decision-grade evidence that the crash-rebound edge
 (21h RSI<20 buys at next open, +9%/50h exits, rebound shorts after +9%
 hedged with ETH — `research_state/strategy_spec.md`) is real, or provably
 underpowered. Binding requirement: Hyperliquid-native 1,013.2-day window
 (`research_state/operator_archive_request_20261114T221003Z.json`, C5-T2 v2).
 Public API retention blocks it; power floor unreachable on achievable data.
-C25 runner RELAUNCHED this session (persistent, ALIVE at 03:13Z, anchor OK);
-7 real cells remaining (49/56). C26→C32 cascade queued behind C25 PASS.
+C25 runner re-confirmed ALIVE this session (B21 persistent relaunch, anchor OK
+03:16Z); 7 real cells remaining (49/56). C26→C32 cascade queued behind C25 PASS.
 
 **Single source of truth:** this `HANDOFF.md` only — sole `HANDOFF*.md`;
 `README.md` points here. Never create another handoff or pointerize this file.
@@ -15,7 +15,13 @@ Refresh REPLACING LIVE STATE — never append logs. File <22KB, lines <140 chars
 Snapshot = probe minute only (see LIVE STATE). Never copy LIVE STATE numbers
 elsewhere in this file.
 
-**Bottlenecks REMOVED this session (2026-12-16T03:13:59Z; prior 2026-12-15):**
+**Bottlenecks REMOVED this session (2026-12-16T03:18:08Z; prior 2026-12-15):**
+- B22 Runner ALIVE, correctly left alone (entry probe 03:16:02Z:
+  NONE_RUNNER_ALIVE, 4 workers busy, NOT_STALLED_WORKERS_BUSY, anchor OK
+  16/16). No relaunch/duplication invented; archive oracle re-run ABSENT
+  (03:16Z) + readiness re-run READY (`archive_readiness_20261216T031750Z.json`,
+  full-window pipeline OK, archive still absent). Next session: probe→2A→2B→
+  branch only (steps 0–4); a fresh plan or second runner = FAILED (B21/B2).
 - B21 Dead runner relaunched (entry probe 03:12:50Z: RUNNER NOT ALIVE,
   `.venv` missing on fresh CI, ACTION RESUME_C25, anchor OK). FIXED same
   session, not deferred: bootstrapped `.venv` (`env_ok`), re-ran full
@@ -45,18 +51,16 @@ elsewhere in this file.
   near-dups of base `monitor_run.py`/`finalize_run.py` (retained) pointing at
   nonexistent `research_state/handoff.md`. Glob audits unambiguous again;
   PYCOMPILE_OK_ALL + bash-n clean post-removal. Do not recreate `_19`/`_tmp`.
-- B13 Probe-artifact churn is expected, not corruption: blocker probe
-  rewrites `hyperliquid_retention_probe.json`; readiness writes a new
-  timestamped artifact each run — never hand-edit. Untracked
+- B13 Probe-artifact churn is expected, not corruption: readiness writes a
+  new timestamped artifact each run — never hand-edit. Untracked
   `c25_draw_ckpts/*chunk*.json` are runner-owned: never delete/stage mid-cell.
 - B14 ETA-warning trap: `eta_c25.sh` WARNING tempted kills. FIXED in step 2B:
   only a probe STALL verdict of `INVESTIGATE_*` triggers `status_c25.sh`+ps;
   ETA elapsed/age alone NEVER does. Permutation variance is expected.
-- B15 Stale branches flagged: `origin/fix/campaign-*-20261030` sit thousands
-  of checkpoint commits behind `main` — non-authoritative, never revive or
-  cherry-pick; `main` + this file are the sole line. Likewise the sole
-  `/tmp/crs-venv` grep hit in live paths is a bootstrap comment (B1), not a
-  live path — do not re-fix it.
+- B15 Stale branches flagged: `origin/fix/campaign-*-20261030` lag `main` by
+  thousands of commits — non-authoritative, never revive/cherry-pick; `main` +
+  this file are the sole line. Sole live `/tmp/crs-venv` hit = bootstrap
+  comment (B1) — do not re-fix it.
 - B6 C6-verify regression: 08:52Z rewrite dropped tokens `C6-T1` /
   `campaign_results_real_okx_multiyear`, so `verify_next_focus_campaign.py`
   FAILed `handoff_references_c6` despite C6 artifacts PASS. FIXED forward-only
@@ -67,11 +71,10 @@ elsewhere in this file.
 - B8 Concurrent writers: two sessions rewrote this file same-VM 09:34–09:37Z;
   B6 survived only by forward-only luck. FIXED: Step-0 md5 + pre-write
   re-read + forward-only merge is now mandatory (see write guard below).
-- B9 Step-4 ambiguity: "step 5 CPU" named no such step; commands lacked nice.
-  FIXED: CPU-heavy commands named explicitly, all `nice -n 19 env` prefixed.
-  Scope note (B1): live cascade/readiness paths re-grep clean 09:38Z;
-  historical research_state repro strings keep /tmp path as provenance —
-  superseded by .venv commands here; never execute them for new work.
+- B9 Step-4 ambiguity fixed: CPU-heavy commands named explicitly, all
+  `nice -n 19 env` prefixed. Historical research_state repro strings keep
+  the /tmp path as provenance — superseded by .venv commands here; never
+  execute them for new work.
 - B1 Dead env path: all commands used `/tmp/crs-venv` (wiped between sessions;
   `scripts/bootstrap_env.sh:6-10` defaults `.venv`). Every literal Step-1 run
   failed on fresh CI. FIXED: `.venv` + bootstrap everywhere below; emitted
@@ -99,14 +102,13 @@ elsewhere in this file.
   live runs — LIVE STATE numbers are probe-minute only, always re-probe.
 - B16 Duplicate/conflicting `HANDOFF_*.md` contradicted the single-runner
   plan. DELETED — `HANDOFF.md` is the sole durable handoff. None may exist.
-- B20 Runner dead between sessions (03:10Z: no process, `.venv` wiped).
-  Superseded by B21: this session relaunched+verified ALIVE. Re-probe
-  every session; never trust stale LIVE STATE counts. See B21 lesson.
+- B20 Runner dead between sessions — superseded by B21 (below). Re-probe every
+  session; never trust stale LIVE STATE counts.
 
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-16T03:13:59Z
+**Timestamp:** 2026-12-16T03:18:08Z
 **Do not explore, re-plan, or invent campaigns.** Follow steps 0–4 IN ORDER.
 Evidence chain is complete (`scripts/session_gate.py` → 21/21 checks passed,
 Phase O `2026-11-13T23:38:47Z`; `scripts/verify_campaign_evidence.py` →
@@ -126,8 +128,8 @@ nice -n 19 env PYTHONPATH=. .venv/bin/python -c \
   "import pytest,numpy,pandas,requests,pyarrow; print('env_ok')"
 md5sum HANDOFF.md  # record at entry; compare immediately before any write (B8)
 ```
-Never `/tmp/crs-venv` (B1). Runner was ALIVE at handoff (03:13Z, relaunched
-B21) — but a fresh-CI session starts with no `.venv`/process: trust ONLY
+Never `/tmp/crs-venv` (B1). Runner was ALIVE at handoff (03:16Z probe, B21
+relaunch) — but a fresh-CI session starts with no `.venv`/process: trust ONLY
 the step-1 probe. If `RESUME_C25`, launch in THIS session (step 3) and
 verify ALIVE before ending; ending on a dead runner = FAILED (B21). Never
 kill/relaunch/duplicate an ALIVE runner. All session python is `nice -n 19`.
@@ -272,27 +274,25 @@ and the step-4 pipeline on archive arrival. A plan instead = FAILED.**
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-16T03:13:40Z
-- **Probe ACTION: NONE_RUNNER_ALIVE** (2026-12-16T03:13:40Z, after B21
-  relaunch); entry probe 03:12:50Z was RESUME_C25. C25+C26 PENDING
-- **RUNNER: ALIVE** — relaunched this session, persistent
-  (bgp_27cd7147d001mu4FXuiNuyKz2e; main PID 4685 + 4 workers at 03:13Z —
-  PIDs are probe-minute only, re-probe). `.venv` bootstrapped this session
+## LIVE STATE — single snapshot, re-derived 2026-12-16T03:16:02Z
+- **Probe ACTION: NONE_RUNNER_ALIVE** (2026-12-16T03:16:02Z); no relaunch
+  needed this session (B22). C25+C26 PENDING
+- **RUNNER: ALIVE** — B21 persistent relaunch still running (main + 4 workers
+  busy at 03:16Z — PIDs are probe-minute only, re-probe). `.venv` present
 - **ANCHOR: OK** — cost_base reproduces C24 d15 exactly (16/16 cells)
 - **C25 progress: 7 real cells remaining** (49/56); 8 UNAVAILABLE_FUNDING skipped
 - **In-flight: cost_stress_mexc_2024**; 35 perm chunks (35 perm/0 placebo);
-  newest chunk is a stale future-cell leftover; workers_busy=4 at relaunch
-- **STALL verdict: NOT_STALLED_WORKERS_BUSY** (03:13:40Z; entry was
-  RUNNER_DEAD — resolved by B21 relaunch, not an investigation)
-- **ETA at 03:12Z: ~9.8h median (→2026-12-16T12:58Z) / conservative longer**
+  newest chunk is a stale future-cell leftover; workers_busy=4 at probe
+- **STALL verdict: NOT_STALLED_WORKERS_BUSY** (03:16:02Z)
+- **ETA at 03:16Z: ~9.8h median (→2026-12-16T13:01Z) / conservative longer**
   (360-min job ceiling << ETA: resume-across-sessions is normal, B21)
 - **Pacing: wake_after=55m** (>6 cells left; CI cron is durable scheduler)
-- **Archive oracle 2026-12-16T03:13Z: ARCHIVE_ABSENT** — no
+- **Archive oracle 2026-12-16T03:16Z: ARCHIVE_ABSENT** — no
   `hyperliquid_1h_full_20231220_20260928` in archives/ or cache/ (B3 check run)
 - **check_archive_readiness.py: READY** — artifact
-  `archive_readiness_20261216T031309Z.json`; full-window C5-T2 v2 pipeline
+  `archive_readiness_20261216T031750Z.json`; full-window C5-T2 v2 pipeline
   scripts/flags OK, archive still ABSENT; re-run next session (B13)
-- **Successors (re-run this session 03:13Z):** C6/C13/C14/C19/C20/C21/C22/
+- **Successors (re-run this session 03:16–03:17Z):** C6/C13/C14/C19/C20/C21/C22/
   C23/C24 PASS; C15 BLOCKED_EVIDENCED_DATA_REQUIRED (expected); C25/C26
   PENDING-correct; PYCOMPILE_OK_ALL + bash-n clean; `/tmp/crs-venv` grep =
   bootstrap comment only. Never trust this snapshot — re-run step 2B.
@@ -342,4 +342,4 @@ verdict quoted in LIVE STATE; (3) step-2B successor pass done once;
 (4) session_gate → 21/21 checks passed + verify_campaign_evidence → 4/4;
 (5) this file refreshed in-place, fresh UTC.
 
-**END OF HANDOFF — 2026-12-16T03:13:59Z**
+**END OF HANDOFF — 2026-12-16T03:18:08Z**
