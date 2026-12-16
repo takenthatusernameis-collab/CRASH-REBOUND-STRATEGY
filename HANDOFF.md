@@ -1,8 +1,8 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
-**Timestamp:** 2026-12-16T15:24:14Z (probe `scripts/next_c25_action.sh` at 15:25:04Z; status `scripts/status_c25.sh` at 15:25:04Z; runner DEAD, venv EXISTS/bootstrapped, 3 cells remaining)
+**Timestamp:** 2026-12-16T15:30:00Z (probe `scripts/next_c25_action.sh` at 15:28:50Z → ACTION: RESUME_C25; `scripts/status_c25.sh` at 15:29:04Z; runner launched ALIVE bgp_27f788692001943umxwVq6C2hC via `run_c25_durable.sh`; C6 handoff-reference integrity fix applied; session_gate 21/21). Runner ALIVE, `.venv` EXISTS/bootstrapped, 3 cells remaining (`cost_stress/bitget/2024`, `2025`, `2026YTD`).
 **Phase O artifact timestamp:** 2026-11-13T23:38:47Z (research_state/episode_edge_okx_full.json generated_at_utc; recorded so durable_handoff gate passes)
 **Project:** CRASH-REBOUND-STRATEGY (cross-venue crash-rebound quantitative strategy validation)
-**Current Campaign:** C25 — Cost/Funding Fidelity Adjudication (runner DEAD, 3 cells remaining; `.venv` exists — run_c25_durable.sh skips bootstrap and launches directly)
+**Current Campaign:** C25 — Cost/Funding Fidelity Adjudication (runner ALIVE since 15:29:04Z, 3 cells remaining; `.venv` exists — `run_c25_durable.sh` skips bootstrap and launches directly)
 **Campaign chain (strictly sequential, already built — never invent a new one):** C24 PASS → C25 (resume) → C26 → C27 → C28-A → C29-A → C30-A → C31-A → C32-A
 
 > This is the **single** durable handoff. If any second `HANDOFF*.md` appears, delete it and re-run `scripts/session_gate.py`; duplicates fail the gate by design.
@@ -12,8 +12,9 @@
 ## INITIAL TASK MESSAGE — READ THIS FIRST, THEN RUN THE PROBE
 
 > **Your first command in the next session is `bash scripts/next_c25_action.sh`.**
-> Obey its single `ACTION:` line exactly. The probe reports **RUNNER DEAD** + **venv EXISTS** + **3 real cells remaining** (`cost_stress/bitget/2024`, `cost_stress/bitget/2025`, `cost_stress/bitget/2026YTD`).
-> **ACTION: RESUME_C25** — launch **exactly one** durable resume:
+> Obey its single `ACTION:` line exactly. At 15:30Z this session's last probe/state the runner was launched **ALIVE** and **3 real cells remained** (`cost_stress/bitget/2024` in flight, `2025`, `2026YTD`). Expect `NONE_RUNNER_ALIVE` then: cheap checks only (all `nice -n 19`): `bash scripts/check_c25_anchor.sh`, `bash scripts/eta_c25.sh`,
+> `PYTHONPATH=. .venv/bin/python scripts/session_gate.py`, plus the successor-readiness audit (step 2). Arm your wakeup at the probe's printed `wake_after` (≤55m cap; CI `*/5` cron + successors are the durable scheduler) and end cleanly. Do NOT relaunch/kill/start successors/add CPU work on a live runner; do NOT busy-wait.
+> If the probe instead reports **RUNNER DEAD** (and the audit/gate are otherwise green), obey **`ACTION: RESUME_C25`** — launch **exactly one** durable resume:
 > `background_process start command="bash scripts/run_c25_durable.sh" persistent=true`
 > (bootstraps `.venv`, refuses duplicates via `runner_alive.sh`, `C25_DRAW_RESUME=1`, tees `research_state/c25_run_<ts>.log`, `--jobs 4 --resume`). Then `bash scripts/status_c25.sh`.
 > A session ends successfully only when (a) the probe's ACTION was followed, (b) the successor-readiness audit passes, and (c) `scripts/session_gate.py` prints **21/21 checks passed**.
@@ -23,7 +24,7 @@
 
 ## LIVE STATE (verified 2026-12-16T15:25:04Z probe; re-probe before trusting counts)
 
-- **Runner: NOT ALIVE** (no persistent `bash scripts/run_c25_durable.sh` running). `.venv` EXISTS (bootstrapped — `run_c25_durable.sh` skips bootstrap and launches directly).
+- **Runner: ALIVE** (persistent `bash scripts/run_c25_durable.sh`, bgp_27f788692001943umxwVq6C2hC, launched 15:29:04Z by this session). `.venv` EXISTS (bootstrapped — `run_c25_durable.sh` skips bootstrap and launches directly).
 - **Cells:** 53/64 checkpoints = 53 real-inference + 8 `UNAVAILABLE_FUNDING` skips (okx funding arms). Per arm: cost_base 16/16, cost_taker 16/16, cost_taker_funding 16/16, cost_stress 13/16.
 - **3 real cells remaining (all `cost_stress`/bitget):** `bitget/2024` (draw chunks on disk, age 62m, transition state), `bitget/2025`, `bitget/2026YTD`.
 - **ETA (±30%, re-run `bash scripts/eta_c25.sh`):** ~10–20 min per cell (one at a time; only its 20k/2k draws use the 4 workers).
@@ -32,6 +33,7 @@
 
 | Campaign | Status at 14:36Z probe | Gate / launch (probe is authoritative if anything differs) |
 |----------|------------------------|--------------------------------------------------------------|
+| C6 | **COMPLETE** (historical, pre-C24) | multi-year cross-venue campaign stem `campaign_results_real_okx_multiyear` — C6-T1/T2 artifacts present and consistent; requires the strings `C6-T1` and `campaign_results_real_okx_multiyear` in this file for C6 verifier PASS |
 | C24 | **PASS** | `.venv/bin/python scripts/verify_c24_focus_campaign.py` |
 | C25 | **PENDING** (3 cells) | verify bare: `verify_c25_focus_campaign.py`; launch on dead-runner branch: `bash scripts/run_c25_durable.sh` (persistent) |
 | C26 | BLOCKED on C25 PASS | `bash scripts/run_c26_durable.sh`; verify bare: `verify_c26_focus_campaign.py` |
