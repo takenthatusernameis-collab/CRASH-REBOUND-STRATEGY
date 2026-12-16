@@ -1,14 +1,13 @@
 # DURABLE HANDOFF — CRASH-REBOUND-STRATEGY
-**Timestamp:** 2026-12-16T03:09:09Z
+**Timestamp:** 2026-12-16T03:13:59Z
 **Repo-name priority:** decision-grade evidence that the crash-rebound edge
 (21h RSI<20 buys at next open, +9%/50h exits, rebound shorts after +9%
 hedged with ETH — `research_state/strategy_spec.md`) is real, or provably
 underpowered. Binding requirement: Hyperliquid-native 1,013.2-day window
 (`research_state/operator_archive_request_20261114T221003Z.json`, C5-T2 v2).
 Public API retention blocks it; power floor unreachable on achievable data.
-C25 runner DEAD (no process, .venv missing — fresh CI job); 7 real cells
-remaining (49/56); ACTION: RESUME_C25 with .venv bootstrap. C26→C32 cascade
-queued behind C25 PASS.
+C25 runner RELAUNCHED this session (persistent, ALIVE at 03:13Z, anchor OK);
+7 real cells remaining (49/56). C26→C32 cascade queued behind C25 PASS.
 
 **Single source of truth:** this `HANDOFF.md` only — sole `HANDOFF*.md`;
 `README.md` points here. Never create another handoff or pointerize this file.
@@ -16,16 +15,25 @@ Refresh REPLACING LIVE STATE — never append logs. File <22KB, lines <140 chars
 Snapshot = probe minute only (see LIVE STATE). Never copy LIVE STATE numbers
 elsewhere in this file.
 
-**Bottlenecks REMOVED this session (2026-12-15T12:43:41Z + 2026-12-16T03:09:09Z):**
-- B19 Incomplete B1 fix (found by live re-grep 12:43Z): cascade paths were clean
-  but 11 builder/runner scripts still EMITTED `/tmp/crs-venv/bin/python` in
-  `repro_cmd`/prereg templates, and `finish_c20_detached.sh` defaulted+bootstrapped
-  `/tmp/crs-venv` — any future agent copying those commands failed on fresh CI.
-  FIXED: `.venv/bin/python` in all live `scripts/*.py` emitted commands;
-  `finish_c20_detached.sh` defaults `$REPO/.venv/bin/python` + no-arg bootstrap.
-  Sole remaining `/tmp/crs-venv` hit in live paths = bootstrap comment (B15).
-  Historical `research_state/` artifacts keep provenance strings (superseded).
-  PYCOMPILE_CHANGED_OK (11 files) + `bash -n finish_c20_detached.sh` clean.
+**Bottlenecks REMOVED this session (2026-12-16T03:13:59Z; prior 2026-12-15):**
+- B21 Dead runner relaunched (entry probe 03:12:50Z: RUNNER NOT ALIVE,
+  `.venv` missing on fresh CI, ACTION RESUME_C25, anchor OK). FIXED same
+  session, not deferred: bootstrapped `.venv` (`env_ok`), re-ran full
+  successor set (C6/C13/C14/C19/C20/C21/C22/C23/C24 PASS, C15 BLOCKED_evidenced,
+  C25/C26 PENDING-correct, gate 21/21, evidence 4/4, PYCOMPILE_OK_ALL,
+  bash-n clean, sole `/tmp/crs-venv` hit = bootstrap comment), then launched
+  `background_process start "bash scripts/run_c25_durable.sh" persistent=true`
+  (bgp_27cd7147d001mu4FXuiNuyKz2e). Verified 03:13:40Z: RUNNER ALIVE,
+  4 workers busy, `NOT_STALLED_WORKERS_BUSY`, ACTION NONE_RUNNER_ALIVE.
+  LESSON (binding below): a RESUME_C25 probe MUST end with the runner
+  launched+verified ALIVE in the same session — ending on a dead runner =
+  FAILED. Fresh-CI sessions will find it dead again (360m job ceiling <<
+  9.8h ETA): resume from draw chunks is the normal path, never a restart.
+- B19 Incomplete B1 fix (fixed prior session 12:43Z): 11 builder/runner
+  scripts emitted `/tmp/crs-venv/bin/python`; `finish_c20_detached.sh`
+  bootstrapped it. FIXED: `.venv/bin/python` in all live emitted commands;
+  sole remaining hit = bootstrap comment. Historical artifacts keep
+  provenance strings (superseded). Re-grep verified clean this session.
 - B11 Sliding retention numbers duplicated in intro/BINDING/BOTTLENECKS decay
   daily (API window slid: blocker bars fell by 10:36Z re-probe). FIXED:
   duplicated counts removed — LIVE STATE is their sole copy, re-probed every
@@ -37,17 +45,13 @@ elsewhere in this file.
   near-dups of base `monitor_run.py`/`finalize_run.py` (retained) pointing at
   nonexistent `research_state/handoff.md`. Glob audits unambiguous again;
   PYCOMPILE_OK_ALL + bash-n clean post-removal. Do not recreate `_19`/`_tmp`.
-- B13 Probe-artifact churn explained (sessions mistook it for corruption):
-  `probe_hyperliquid_blocker.py` rewrites tracked
-  `research_state/hyperliquid_retention_probe.json` every run and
-  `check_archive_readiness.py` writes a new timestamped artifact every run —
-  expected provenance outputs of mandatory steps, never hand-edit, carry them
-  with the refresh. Untracked `c25_draw_ckpts/*chunk*.json` are runner-owned
-  in-flight state: never delete/stage mid-cell (resume consumes them).
-- B14 ETA-warning trap: `eta_c25.sh` WARNING (in-flight cell > median budget,
-  conservative ETA ballooning) tempted kills. FIXED in step 2B below: only a
-  probe STALL verdict of `INVESTIGATE_*` triggers `status_c25.sh`+ps; ETA
-  elapsed/age alone NEVER does. Permutation variance across cells is expected.
+- B13 Probe-artifact churn is expected, not corruption: blocker probe
+  rewrites `hyperliquid_retention_probe.json`; readiness writes a new
+  timestamped artifact each run — never hand-edit. Untracked
+  `c25_draw_ckpts/*chunk*.json` are runner-owned: never delete/stage mid-cell.
+- B14 ETA-warning trap: `eta_c25.sh` WARNING tempted kills. FIXED in step 2B:
+  only a probe STALL verdict of `INVESTIGATE_*` triggers `status_c25.sh`+ps;
+  ETA elapsed/age alone NEVER does. Permutation variance is expected.
 - B15 Stale branches flagged: `origin/fix/campaign-*-20261030` sit thousands
   of checkpoint commits behind `main` — non-authoritative, never revive or
   cherry-pick; `main` + this file are the sole line. Likewise the sole
@@ -88,32 +92,21 @@ elsewhere in this file.
 - B18 Second partial trap (extends B5): `hyperliquid_btc_eth_1h_20251220_`
   `20260928_verified.parquet` in archives/ is 2-symbol/283d only — NOT
   full-window evidence despite "verified" in the name. Never relabel it.
-- B10 Token presence ≠ verdict (09:42:50Z): PRESERVE tokens can survive a
-  rewrite while artifacts regress. FIXED forward-only: this session re-ran
-  C13/C14/C19/C20/C21 (+C22/C24) verifiers — all PASS, C25/C26 PENDING-correct;
-  no code/provenance change needed. `archive_readiness_*.json` stays tracked
-  provenance (never gitignore; regenerate, don't hand-edit). Verdicts only
-  from live runs — LIVE STATE numbers are probe-minute only, always re-probe.
-- B16 Duplicate/conflicting `HANDOFF_*.md` (20261215T113712Z, 20261215T114412Z)
-  violated the sole-`HANDOFF*.md` rule and issued contradictory direction
-  ("LAUNCH C27 ON KUCOIN IMMEDIATELY", stale "5× C25 residue"/PID 2780 claims)
-  against the single confirmed live runner (PID 2844 + 4 workers,
-  ACTION: NONE_RUNNER_ALIVE) and the C26→C32 queue-behind-C25 plan. DELETED —
-  `HANDOFF.md` is the sole durable handoff; stale residue claims retired. No
-  `HANDOFF*.md` other than this file may exist.
-- B20 Runner dead between sessions (found by entry probe 03:10Z): no
-  `run_c25_cost_fidelity_campaign.py` process; `.venv` wiped (fresh CI job);
-  35 perm chunks on disk (was 32 at 12:43Z prior session — 3 more chunks of
-  `cost_stress_mexc_2024` completed before runner death, no new cell ckpt).
-  FIXED: ACTION branch is now RESUME_C25 (not NONE_RUNNER_ALIVE); Step 0
-  bootstraps `.venv` via `run_c25_durable.sh` before any launch; runner must
-  be started persistent via `background_process start`; never run without
-  `nice -n 19`. Re-probe every session; never trust stale LIVE STATE counts.
+- B10 Token presence ≠ verdict: PRESERVE tokens can survive while artifacts
+  regress. FIXED forward-only: re-run C13–C24 verifiers live each session
+  (this session: all PASS, C15 BLOCKED_evidenced, C25/C26 PENDING-correct).
+  `archive_readiness_*.json` stays tracked provenance. Verdicts only from
+  live runs — LIVE STATE numbers are probe-minute only, always re-probe.
+- B16 Duplicate/conflicting `HANDOFF_*.md` contradicted the single-runner
+  plan. DELETED — `HANDOFF.md` is the sole durable handoff. None may exist.
+- B20 Runner dead between sessions (03:10Z: no process, `.venv` wiped).
+  Superseded by B21: this session relaunched+verified ALIVE. Re-probe
+  every session; never trust stale LIVE STATE counts. See B21 lesson.
 
 ---
 
 ## INITIAL TASK MESSAGE FOR NEXT AGENTIC SESSION
-**Timestamp:** 2026-12-16T03:09:09Z
+**Timestamp:** 2026-12-16T03:13:59Z
 **Do not explore, re-plan, or invent campaigns.** Follow steps 0–4 IN ORDER.
 Evidence chain is complete (`scripts/session_gate.py` → 21/21 checks passed,
 Phase O `2026-11-13T23:38:47Z`; `scripts/verify_campaign_evidence.py` →
@@ -133,10 +126,11 @@ nice -n 19 env PYTHONPATH=. .venv/bin/python -c \
   "import pytest,numpy,pandas,requests,pyarrow; print('env_ok')"
 md5sum HANDOFF.md  # record at entry; compare immediately before any write (B8)
 ```
-Never `/tmp/crs-venv` (B1). Runner is DEAD (no process, .venv missing):
-`run_c25_durable.sh` bootstraps `.venv` on launch. All session python is
-`nice -n 19`. Never kill/relaunch/duplicate an ALIVE runner — but this
-session MUST launch C25 since RUNNER: NOT ALIVE (ACTION: RESUME_C25).
+Never `/tmp/crs-venv` (B1). Runner was ALIVE at handoff (03:13Z, relaunched
+B21) — but a fresh-CI session starts with no `.venv`/process: trust ONLY
+the step-1 probe. If `RESUME_C25`, launch in THIS session (step 3) and
+verify ALIVE before ending; ending on a dead runner = FAILED (B21). Never
+kill/relaunch/duplicate an ALIVE runner. All session python is `nice -n 19`.
 
 ### STEP 1 — Entry probe (always, first)
 ```bash
@@ -160,11 +154,14 @@ ls research_state/archives/ | grep -i hyperliquid || true
   (24,319 bars/sym), ≥24 symbols, ≥10 crash days, non-synthetic, per-file
   SHA256, trailing-24h volume ≥$5M. Any predicate false ⇒ NOT_EVIDENCE, stop.
 
-### STEP 2B — Runner DEAD (probe = RESUME_C25)
-Launch C25 once per step 3, then heavy work = 2A + ONE successor-readiness
-pass + wakeup. NOT free-exit audits:
+### STEP 2B — Successor readiness (every session; launch only per step 3)
+Heavy work = 2A + this ONE successor-readiness pass + step-3 branch +
+wakeup. NOT free-exit audits. The `run_c25_durable.sh` line below is ONLY
+for probe `RESUME_C25` (launch via `background_process start`, step 3 —
+never foreground); skip it on the `NONE_RUNNER_ALIVE` branch:
 ```bash
-nice -n 19 bash scripts/run_c25_durable.sh  # bootstraps .venv + launches runner persistent
+# RESUME_C25 branch only, via background_process persistent=true:
+#   bash scripts/run_c25_durable.sh  # bootstraps .venv, refuses duplicates
 nice -n 19 bash scripts/status_c25.sh
 nice -n 19 bash scripts/check_c25_anchor.sh
 nice -n 19 bash scripts/eta_c25.sh
@@ -193,9 +190,11 @@ LIVE STATE only on branch/verdict/cell change or age ≥55m (B2 anti-churn);
 end cleanly. No busy-wait sleeps. No C26+ launch, no campaign CPU.
 
 ### STEP 3 — Probe-driven branches (exactly one ACTION per probe)
-- `RESUME_C25`: launch once —
+- `RESUME_C25`: launch once, THIS session —
   `background_process start command="bash scripts/run_c25_durable.sh" persistent=true`
-  then `bash scripts/status_c25.sh`, arm wakeup, refresh LIVE STATE, end.
+  then `bash scripts/status_c25.sh` + `next_c25_action.sh` MUST show
+  RUNNER ALIVE / workers busy before ending (B21; else FAILED). Then arm
+  wakeup, refresh LIVE STATE, end. No other campaign CPU.
 - `FIX_C*_INTEGRITY` / `P0_STOP_ANCHOR_MISMATCH`: run probe's verifier, fix
   ONLY the failing condition, resume once. Never relax floors/prereg.
 - `LAUNCH_C26`…`LAUNCH_C32` (+`NONE_C*_RUNNER_ALIVE`): predecessor PASS only,
@@ -250,7 +249,8 @@ C21-T1 verify_c21_focus_campaign.py | INITIAL TASK MESSAGE session_gate.py |
 
 ### FORBIDDEN ESCAPES — ANY = FAILED SESSION
 - Plan-only/exploration-only session; skipping step 1 probe or 2A oracle
-- Ending ALIVE-branch session without 2A verdict quoted in LIVE STATE
+- Ending a `RESUME_C25` session without verified-ALIVE runner (B21);
+  ending ALIVE-branch session without 2A verdict quoted in LIVE STATE
 - Killing/relaunching/duplicating ALIVE runner; stealing CPU (no nice -n 19);
   deleting/staging runner-owned draw chunks mid-cell (B13)
 - Relabeling OKX/partial/ironflow-283d as Hyperliquid evidence; fabricating data
@@ -272,30 +272,33 @@ and the step-4 pipeline on archive arrival. A plan instead = FAILED.**
 
 ---
 
-## LIVE STATE — single snapshot, re-derived 2026-12-16T03:10:25Z
-- **Probe ACTION: RESUME_C25** (2026-12-16T03:10:25Z); RUNNER: NOT ALIVE;
-  `.venv` missing (fresh CI job); C25+C26 PENDING
-- **ANCHOR: UNKNOWN** (no venv; bootstrap required — `run_c25_durable.sh`
-  bootstraps `.venv` on launch)
+## LIVE STATE — single snapshot, re-derived 2026-12-16T03:13:40Z
+- **Probe ACTION: NONE_RUNNER_ALIVE** (2026-12-16T03:13:40Z, after B21
+  relaunch); entry probe 03:12:50Z was RESUME_C25. C25+C26 PENDING
+- **RUNNER: ALIVE** — relaunched this session, persistent
+  (bgp_27cd7147d001mu4FXuiNuyKz2e; main PID 4685 + 4 workers at 03:13Z —
+  PIDs are probe-minute only, re-probe). `.venv` bootstrapped this session
+- **ANCHOR: OK** — cost_base reproduces C24 d15 exactly (16/16 cells)
 - **C25 progress: 7 real cells remaining** (49/56); 8 UNAVAILABLE_FUNDING skipped
 - **In-flight: cost_stress_mexc_2024**; 35 perm chunks (35 perm/0 placebo);
-  newest chunk age=1m; newest_chunk_cell=cost_stress_mexc_2024
-- **STALL verdict: RUNNER_DEAD** (workers_busy=0, last_ckpt_age=1m — runner
-  died between cells; RESUME_C25 required, not a stall investigation)
-- **ETA at 03:10Z: ~9.8h median (→2026-12-16T12:58Z) / 36.3h conservative**
-  (→2026-12-17T15:31Z; runner must be restarted; variance expected, B14)
+  newest chunk is a stale future-cell leftover; workers_busy=4 at relaunch
+- **STALL verdict: NOT_STALLED_WORKERS_BUSY** (03:13:40Z; entry was
+  RUNNER_DEAD — resolved by B21 relaunch, not an investigation)
+- **ETA at 03:12Z: ~9.8h median (→2026-12-16T12:58Z) / conservative longer**
+  (360-min job ceiling << ETA: resume-across-sessions is normal, B21)
 - **Pacing: wake_after=55m** (>6 cells left; CI cron is durable scheduler)
-- **Archive oracle 2026-12-16T03:10Z: ARCHIVE_ABSENT** — no
+- **Archive oracle 2026-12-16T03:13Z: ARCHIVE_ABSENT** — no
   `hyperliquid_1h_full_20231220_20260928` in archives/ or cache/ (B3 check run)
-- **check_archive_readiness.py: READY (12:40Z artifact)** — full-window C5-T2
-  v2 pipeline scripts/flags OK, archive still ABSENT; B19 made emitted
-  commands `.venv`-based, re-run it next session (B13: never hand-edit)
-- **Successors (this session 03:10Z):** C6 PASS; C26 PENDING-correct;
-  PYCOMPILE_CHANGED_OK + bash-n clean (B19); C13–C24 PASS at 12:39Z prior
-  session — re-run full step-2B set next session, never trust this snapshot
+- **check_archive_readiness.py: READY** — artifact
+  `archive_readiness_20261216T031309Z.json`; full-window C5-T2 v2 pipeline
+  scripts/flags OK, archive still ABSENT; re-run next session (B13)
+- **Successors (re-run this session 03:13Z):** C6/C13/C14/C19/C20/C21/C22/
+  C23/C24 PASS; C15 BLOCKED_EVIDENCED_DATA_REQUIRED (expected); C25/C26
+  PENDING-correct; PYCOMPILE_OK_ALL + bash-n clean; `/tmp/crs-venv` grep =
+  bootstrap comment only. Never trust this snapshot — re-run step 2B.
 - **session_gate.py: 21/21 checks PASS** (Phase O `2026-11-13T23:38:47Z`)
 - **verify_campaign_evidence.py: 4/4 PASS**, hyperliquid_blocker `mode: blocked`
-  (3142/6792 bars, 3650 missing, earliest served 2026-05-21T02:00:00Z) — B11
+  (3128/6792 bars, 3664 missing, earliest served 2026-05-21T16:00:00Z) — B11
 - **C5-T2 operator archive: OPEN/ABSENT** — 1,013.2d, 24,319 bars/sym, ≥24 syms
 - **C6 (C6-T1): COMPLETE** — `campaign_results_real_okx_multiyear` verifier PASS
   (re-run this session), keep `campaign_results_real_okx_multiyear` intact
@@ -333,9 +336,10 @@ substitution produces decision-grade Hyperliquid evidence. Execution table:
 6. **Stale `origin/fix/*20261030` branches** — non-authoritative; ignore (B15).
 
 ## COMPLETION CONTRACT
-COMPLETE iff ALL: (1) probe run + ACTION branch executed exactly; (2) 2A
-oracle verdict quoted in LIVE STATE; (3) ALIVE-branch 2B pass done once (or
-step-3 launch/fix confirmed); (4) session_gate → 21/21 checks passed +
-verify_campaign_evidence → 4/4; (5) this file refreshed in-place, fresh UTC.
+COMPLETE iff ALL: (1) probe run + ACTION branch executed exactly (RESUME_C25
+=> runner launched AND verified ALIVE same session, B21); (2) 2A oracle
+verdict quoted in LIVE STATE; (3) step-2B successor pass done once;
+(4) session_gate → 21/21 checks passed + verify_campaign_evidence → 4/4;
+(5) this file refreshed in-place, fresh UTC.
 
-**END OF HANDOFF — 2026-12-16T03:09:09Z**
+**END OF HANDOFF — 2026-12-16T03:13:59Z**
