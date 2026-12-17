@@ -137,6 +137,7 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO"
 PY="$REPO/.venv/bin/python"
 TS="20261119T045500Z"
+C26_TS="20261119T121500Z"  # C26 prereg/checkpoint TS (run_c26_path_fidelity_campaign.py:80); do NOT reuse C25's TS here
 
 echo "UTC: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
@@ -195,7 +196,7 @@ c26_remaining=0
 for arm in path_base path_funding_trade path_intrabar_adverse_first path_intrabar_combined; do
   for v in okx binance_um mexc bitget; do
     for f in 2023 2024 2025 2026YTD; do
-      [ -f "research_state/c26_ckpt_${arm}_${v}_${f}_${TS}.json" ] || c26_remaining=$((c26_remaining + 1))
+      [ -f "research_state/c26_ckpt_${arm}_${v}_${f}_${C26_TS}.json" ] || c26_remaining=$((c26_remaining + 1))
     done
   done
 done
@@ -210,7 +211,7 @@ if [ -n "$c26_newest_chunk" ]; then
   c26_chunk_mtime="$(stat -c %Y "research_state/c25_draw_ckpts/$c26_newest_chunk" 2>/dev/null || true)"
   case "$c26_chunk_mtime" in *[!0-9]*|'') c26_chunk_mtime=0 ;; *) c26_chunk_age_min=$(( ($(date +%s) - c26_chunk_mtime) / 60 )) ;; esac
 fi
-c26_last_ckpt="$(ls -t research_state/c26_ckpt_*_${TS}.json 2>/dev/null | head -1 || true)"
+c26_last_ckpt="$(ls -t research_state/c26_ckpt_*_${C26_TS}.json 2>/dev/null | head -1 || true)"
 c26_ckpt_age_min="unknown"
 c26_ckpt_mtime=0
 if [ -n "$c26_last_ckpt" ]; then
