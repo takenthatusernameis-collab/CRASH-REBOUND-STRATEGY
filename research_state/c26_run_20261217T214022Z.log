@@ -6,3 +6,8 @@
 [run] path_base binance_um 2024
 [census] Binance UM: events=312 signal_pass=140 trades=33 matched=33 unexplained=51
 [episode] path_base binance_um 2024: trades=33 pnl=-15387.90 perm_p=0.7191508627194527
+[placebo] path_base binance_um 2024: pool=140 choose=33 runs=2000 p_ge=0.745
+[battery] Binance UM: total=-15387.90 trades=33 legs=['buy', 'short'] episodes=8
+[done] path_base binance_um 2024 pnl=-15387.9
+[run] path_base binance_um 2025
+[census] Binance UM: events=324 signal_pass=115 trades=34 matched=34 unexplained=31
