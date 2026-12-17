@@ -2,26 +2,37 @@
 """C27 — NEXT INDEPENDENT USDT-PERP VENUE REPLICATION of the frozen crash-rebound edge.
 
 C27-T1 is the mandatory successor to C26 in the `C24 -> C25 -> C26 -> C27+` heavy queue.
-It asks whether the unchanged spec-literal edge replicates on a NEVER-USED USDT-perp
-venue (kucoin, per stage-0 probe ACQUISITION_VIABLE_KUCOIN_MULTIYEAR), using the C25/C26
-fidelity apparatus (cost_taker_funding primary arm). This is new data + a frozen spec,
-not a same-data rerun and not a parameter search.
+The original C27 KuCoin/2023-2026 prereg (TS 20261119T215721Z) is CLOSED OUT as
+C27_FUTURES_RETENTION_BLOCKED_NO_2023_PERP: no probed USDT-perp venue serves the
+preregistered 2023 fold (KuCoin futures returns latest bars only; Bybit 403; Gate caps
+recent bars; HTX latest-only). This runner implements the conditional BingX successor
+recorded in research_state/c27_retention_decision_20261212T203544Z.*: real BingX swap
+data only, folds 2024PARTIAL [first_continuous_bar, 2024-12-31] / 2025 / 2026YTD, with
+the B30 corrected anchor (no C26 venue_totals comparison for a venue C26 never ran),
+the B31 corrected primary rule (>=2 EVALUABLE folds positive, >=1 BH survivor, pooled
+CI95 > 0, single venue positive; <2 evaluable folds -> C27_UNDERPOWERED), and the B32
+stale-reference fix. This is new data + a frozen spec, not a same-data rerun and not a
+parameter search.
 
-C27 may NOT launch until C26 ACCEPTANCE: PASS (sequential adjudication chain).
-This runner warns and refuses heavy compute until that gate exists.
+C27 may NOT launch until C26 ACCEPTANCE: PASS and the acquisition/pre-compute change-set
+conditions in the prereg are met (BingX cache + provenance with first_continuous_bar and
+recorded taker bps, verified universe, tests, zero C27 cells). This runner refuses heavy
+compute until the C26 consolidated verdict and the BingX provenance exist.
 
 Arms (pre-registered; ONLY intrabar_adverse_first / per_trade_funding / commission vary;
 signal path, liquidation distance, cost model frozen at C24/C25 sentinel;
 liquidation distance fixed at C24 primary = 15%: maint=14, buffer=1):
   path_base            : FIDELITY_ANCHOR. C25 primary-arm model on the new venue;
-                         establishes the kucoin baseline (PATH_ANCHOR_REPRODUCED).
+                         establishes the BingX baseline via a same-seed/same-cache-SHA
+                         determinism re-run (PATH_ANCHOR_REPRODUCED).
   cost_taker_funding   : PRIMARY. venue taker bps + venue-mean funding scalar;
-                         the C27 adjudication arm on kucoin (C27_REOPENS_C1_C26 /
-                         C27_NO_GO_ROBUST_TO_VENUE).
+                         the C27 adjudication arm on BingX (B31-corrected
+                         C27_REOPENS_C1_C26 / C27_NO_GO_ROBUST_TO_VENUE /
+                         C27_UNDERPOWERED).
   path_intrabar_combined: DESCRIPTIVE. per-trade realized funding + intrabar
-                         adverse-first sequencing on kucoin (DESCRIPTIVE_ONLY).
+                         adverse-first sequencing on BingX (DESCRIPTIVE_ONLY).
 
-Run (from repo root, after C26 ACCEPTANCE: PASS):
+Run (from repo root, after C26 ACCEPTANCE: PASS and the acquisition/change-set gates):
   PYTHONPATH=. .venv/bin/python scripts/run_c27_campaign.py --jobs 4 --resume
   PYTHONPATH=. .venv/bin/python scripts/verify_c27_focus_campaign.py   # -> C27 ACCEPTANCE: PASS
   bash scripts/status_c27.sh
@@ -49,22 +60,26 @@ from scripts import draw_checkpoint  # noqa: E402
 from scripts.run_portfolio import run_portfolio_simulation  # noqa: E402
 from src.strategy.config import StrategyConfig  # noqa: E402
 
-TS = "20261119T215721Z"
+TS = "20261217T034500Z"
 STATE = REPO / "research_state"
 PREREG = STATE / f"c27_prereg_{TS}.json"
 SEED = 20261201
 
-FOLDS: List[Dict[str, str]] = [
-    {"id": "2023", "start": "2023-01-01T00:00:00Z", "end": "2023-12-31T23:00:00Z"},
-    {"id": "2024", "start": "2024-01-01T00:00:00Z", "end": "2024-12-31T23:00:00Z"},
+FOLD_IDS = ["2024PARTIAL", "2025", "2026YTD"]
+FOLDS_RAW: List[Dict[str, str]] = [
+    {"id": "2024PARTIAL", "start": "RESOLVED_FROM_PROVENANCE", "end": "2024-12-31T23:00:00Z"},
     {"id": "2025", "start": "2025-01-01T00:00:00Z", "end": "2025-12-31T23:00:00Z"},
     {"id": "2026YTD", "start": "2026-01-01T00:00:00Z", "end": "2026-09-28T23:00:00Z"},
 ]
+# Resolved at runtime from the BingX cache provenance (first_continuous_bar). The
+# 2024PARTIAL start is an acquisition-gate output from coverage/provenance only;
+# it is never PnL-derived and never guessed.
+FOLDS: List[Dict[str, str]] = list(FOLDS_RAW)
 
-# C27 runs on the new venue (kucoin) only; the C24-C26 venues are NOT re-scored.
-KUCOIN_CACHE_DIR = REPO / "research_state/cache/kucoin_1h_multiyear_20230101_20260928"
-KUCOIN_UNIVERSE_PATH = REPO / "research_state/universe_kucoin_multiyear_verified.json"
-VENUES = ["kucoin"]
+# C27 runs on the new venue (bingx) only; the C24-C26 venues are NOT re-scored.
+BINGX_CACHE_DIR = REPO / "research_state/cache/bingx_1h_20240101_20260928"
+BINGX_UNIVERSE_PATH = REPO / "research_state/universe_bingx_verified.json"
+VENUES = ["bingx"]
 
 # Liquidation distance fixed at the C24 primary arm (d15): maint=14, buffer=1 => 15%.
 LIQ_MAINT = 14.0
@@ -104,7 +119,6 @@ ARMS: Dict[str, Dict[str, Any]] = {
     },
 }
 
-TAKER_BPS = {"kucoin": 6.0}
 REFERENCE_PX = 60000.0
 
 # All arms run the full inference battery (no smoke, no reduced floors).
@@ -124,22 +138,70 @@ def sha256(path: Path) -> str:
     return c20.sha256_file(path)
 
 
-def load_kucoin_venue() -> Dict[str, Any]:
-    """Load the kucoin venue data cache into the same contract as c20.load_venue.
+def _bingx_provenance() -> Optional[Dict[str, Any]]:
+    p = BINGX_CACHE_DIR / "provenance.json"
+    if not p.exists():
+        return None
+    try:
+        return json.loads(p.read_text())
+    except Exception:  # noqa: BLE001
+        return None
 
-    Raises SystemExit (never fabricates data) if the kucoin cache or universe
-    is missing — acquisition must precede any C27 compute.
+
+def _resolve_folds() -> Optional[List[Dict[str, str]]]:
+    """Resolve the pre-registered folds from the BingX acquisition provenance.
+
+    The 2024PARTIAL start is the provenance-recorded first_continuous_bar (coverage
+    only). Returns None when the acquisition gate has not recorded it, so the runner
+    fails closed instead of guessing a fold boundary.
     """
-    cache_dir = KUCOIN_CACHE_DIR
-    universe_path = KUCOIN_UNIVERSE_PATH
+    prov = _bingx_provenance()
+    if not prov:
+        return None
+    start = prov.get("first_continuous_bar")
+    if not start:
+        return None
+    folds = []
+    for raw in FOLDS_RAW:
+        fold = dict(raw)
+        if fold["id"] == "2024PARTIAL":
+            fold["start"] = str(start)
+        folds.append(fold)
+    return folds
+
+
+def load_bingx_venue() -> Dict[str, Any]:
+    """Load the BingX venue data cache into the same contract as c20.load_venue.
+
+    Raises SystemExit (never fabricates data) if the BingX cache, universe,
+    provenance, first_continuous_bar, or recorded taker bps is missing — acquisition
+    must precede any C27 compute.
+    """
+    cache_dir = BINGX_CACHE_DIR
+    universe_path = BINGX_UNIVERSE_PATH
     if not cache_dir.is_dir():
         raise SystemExit(
-            f"kucoin cache dir not found: {cache_dir}. Acquire the kucoin multiyear "
-            f"1h archive first (never fabricate data).")
+            f"BingX cache dir not found: {cache_dir}. Run the acquisition gate "
+            f"(scripts/fetch_bingx_perp_archive.py) first (never fabricate data).")
     if not universe_path.exists():
         raise SystemExit(
-            f"kucoin universe file not found: {universe_path}. "
-            f"Run scripts/derive_verified_universe.py first.")
+            f"BingX universe file not found: {universe_path}. "
+            f"Run scripts/derive_verified_universe.py --require-complete-manifest first.")
+    prov_path = cache_dir / "provenance.json"
+    if not prov_path.exists():
+        raise SystemExit(
+            f"BingX provenance not found: {prov_path}. The acquisition gate must record "
+            f"first_continuous_bar and the recorded taker bps (never guess).")
+    provenance = json.loads(prov_path.read_text())
+    if not provenance.get("first_continuous_bar"):
+        raise SystemExit(
+            "BingX provenance lacks first_continuous_bar; the acquisition gate must "
+            "resolve the 2024PARTIAL start from coverage/provenance only.")
+    taker_bps = provenance.get("taker_bps")
+    if taker_bps is None:
+        raise SystemExit(
+            "BingX provenance lacks recorded taker_bps; the acquisition gate must record "
+            "the fee schedule (never guess).")
     universe = json.loads(universe_path.read_text())
     symbols = [str(s).upper() for s in (universe.get("selected_symbols") or universe.get("symbols") or [])]
     candles: Dict[str, List[Dict[str, Any]]] = {}
@@ -151,24 +213,27 @@ def load_kucoin_venue() -> Dict[str, Any]:
             continue
         candles[sym] = c20.load_candles(p)
     return {
-        "venue": "kucoin",
-        "venue_label": "Kucoin",
+        "venue": "bingx",
+        "venue_label": "BingX",
         "cache_dir": cache_dir,
         "universe_path": universe_path,
         "universe": universe,
         "symbols": symbols,
         "candles": candles,
         "missing": missing,
-        "manifest_sha256": c20.sha256_file(cache_dir / "provenance.json"),
+        "manifest_sha256": c20.sha256_file(prov_path),
         "universe_sha256": c20.sha256_file(universe_path),
+        "taker_bps": float(taker_bps),
+        "taker_bps_source": provenance.get("taker_bps_source"),
+        "provenance": provenance,
     }
 
 
-VENUE_LOADERS = {"kucoin": load_kucoin_venue}
+VENUE_LOADERS = {"bingx": load_bingx_venue}
 
 
-def _taker_commission_per_share(venue: str) -> float:
-    return round(REFERENCE_PX * TAKER_BPS[venue] / 10000.0, 6)
+def _taker_commission_per_share(taker_bps: float) -> float:
+    return round(REFERENCE_PX * float(taker_bps) / 10000.0, 6)
 
 
 # ---- per-trade realized funding acquisition (shared with C25/C26) ------------
@@ -227,23 +292,13 @@ def _enrich_candles_with_funding(candles: Dict[str, List[Dict[str, Any]]],
     return enriched
 
 
-def _c26_primary_reference() -> Optional[Dict[str, float]]:
-    """C26 primary-arm (path_intrabar_combined) venue_totals, used as the path_base fidelity anchor."""
-    p = STATE / f"c26_decision_verdict_{PRIMARY_ARM}_{_C26_PRIMARY_TS}.json"
-    if not p.exists():
-        return None
-    try:
-        return json.loads(p.read_text()).get("venue_totals") or {}
-    except Exception:  # noqa: BLE001
-        return None
-
-
 def _cfg(arm: str, venue: str,
-         funding_lookup: Optional[Dict[Tuple[str, int], float]]) -> StrategyConfig:
+         funding_lookup: Optional[Dict[Tuple[str, int], float]],
+         taker_bps: float) -> StrategyConfig:
     spec = ARMS[arm]
     comm = spec["commission_per_share"]
     if comm is None:
-        comm = _taker_commission_per_share(venue)
+        comm = _taker_commission_per_share(taker_bps)
     funding = spec["funding_rate_pct_per_hour"]
     if funding is None and funding_lookup is not None:
         funding = 0.0  # per-bar override active; config value unused
@@ -358,7 +413,7 @@ def _fold(venue: str, arm: str, fid: str, jobs: int,
     if needs_funding and funding_available:
         candles = _enrich_candles_with_funding(candles, funding_lookup)
 
-    cfg = _cfg(arm, venue, funding_lookup)
+    cfg = _cfg(arm, venue, funding_lookup, vd.get("taker_bps"))
 
     t0 = time.time()
     eth = sv["candles"].get("ETH")
@@ -624,11 +679,125 @@ def _venue_blocked_bootstrap(cells: Sequence[float], venues: Sequence[str],
             "observed_total": round(sum(cells), 2)}
 
 
+def _floors_ok(ck: Dict[str, Any]) -> bool:
+    ep = ck.get("episode") or {}
+    pl = ck.get("placebo") or {}
+    boot = (ep.get("episode_block_bootstrap") or {}).get("resamples")
+    perm = (ep.get("temporal_edge_permutation") or {}).get("draws_evaluated")
+    runs = (pl.get("placebo") or {}).get("runs")
+    return (boot is not None and int(boot) >= DRAWS_FULL["episode_block_bootstrap"]
+            and perm is not None and int(perm) >= DRAWS_FULL["permutation"]
+            and runs is not None and int(runs) >= DRAWS_FULL["placebo_portfolio_runs"])
+
+
+def _fold_evaluable(row: Dict[str, Any]) -> bool:
+    return (int(row.get("num_trades") or 0) >= 10
+            and int(row.get("episodes") or 0) >= 5
+            and int(row.get("distinct_crash_days") or 0) >= 5)
+
+
+def _primary_reopens_ok(pooled: Dict[str, Any], bh_survivors: int,
+                       fold_rows: List[Dict[str, Any]],
+                       per_venue_pos: int) -> Tuple[bool, str, int, int]:
+    """B31-corrected primary rule.
+
+    C27_REOPENS_C1_C26 iff pooled CI95 excludes 0 and is positive AND >=1 BH survivor
+    AND >=2 of EVALUABLE folds positive AND the single venue positive (per_venue_pos>=1).
+    Fewer than 2 evaluable folds -> C27_UNDERPOWERED (non-evaluable folds excluded from
+    the >=2 denominator, never silently trimmed).
+    """
+    evaluable = [r for r in fold_rows if _fold_evaluable(r)]
+    n_eval = len(evaluable)
+    pos_eval = sum(1 for r in evaluable if r["total_pnl"] > 0)
+    if n_eval < 2:
+        return False, "C27_UNDERPOWERED", n_eval, pos_eval
+    ok = (pooled["observed_total"] > 0
+          and pooled["ci95"][0] > 0
+          and bh_survivors >= 1
+          and pos_eval >= 2
+          and per_venue_pos >= 1)
+    return ok, ("C27_REOPENS_C1_C26" if ok else "C27_NO_GO_ROBUST_TO_VENUE"), n_eval, pos_eval
+
+
+def _path_anchor_token(determinism: Optional[Dict[str, Any]]) -> str:
+    if not determinism:
+        return "PATH_ANCHOR_UNDETERMINED_C27_DETERMINISM_MISSING"
+    if determinism.get("token") == "PATH_ANCHOR_REPRODUCED":
+        return "PATH_ANCHOR_REPRODUCED"
+    return "PATH_ANCHOR_MISMATCH"
+
+
+def _path_base_determinism(ckpts: Dict[Tuple[str, str], Dict[str, Any]],
+                          draws: Dict[str, Any]) -> Dict[str, Any]:
+    """B30 corrected anchor: same-seed/same-cache-SHA canonical re-run of each
+    path_base fold total. There is NO C26 venue_totals comparison (C26 never ran
+    BingX). Writes c27_path_base_determinism_<TS>.json before the fidelity verdict
+    is trusted.
+    """
+    rows = []
+    all_ok = True
+    vd = None
+    for f in FOLDS:
+        ck = ckpts.get(("bingx", f["id"]))
+        if not ck or ck.get("unavailable_funding"):
+            all_ok = False
+            rows.append({"fold": f["id"], "status": "MISSING_OR_UNAVAILABLE"})
+            continue
+        if not _floors_ok(ck):
+            all_ok = False
+            rows.append({"fold": f["id"], "status": "DRAW_FLOORS"})
+            continue
+        try:
+            if vd is None:
+                vd = load_bingx_venue()
+            spec_fold = next(x for x in FOLDS if x["id"] == f["id"])
+            sv = c23._slice_venue(vd, spec_fold)
+            cfg = _cfg("path_base", "bingx", None, vd.get("taker_bps"))
+            eth = sv["candles"].get("ETH")
+            res = run_portfolio_simulation(
+                sv["candles"], config=cfg, capital=100_000.0,
+                eth_candles={"ETH": eth} if eth else None,
+                require_eth_hedge=bool(cfg.enable_eth_hedge),
+            )
+            rerun = float(res.get("total_pnl", 0.0))
+            cell = float(ck["campaign_artifact"]["results"]["total_pnl"])
+            delta = abs(rerun - cell)
+            within = delta <= 1.0
+            all_ok = all_ok and within
+            rows.append({
+                "fold": f["id"], "status": "OK",
+                "cell_total_pnl": round(cell, 2),
+                "rerun_total_pnl": round(rerun, 2),
+                "delta": round(delta, 6), "within_1": within,
+            })
+        except Exception as exc:  # noqa: BLE001
+            all_ok = False
+            rows.append({"fold": f["id"], "status": "ERROR",
+                         "error": f"{type(exc).__name__}: {exc}"})
+    artifact = {
+        "schema_version": 1,
+        "campaign": "C27",
+        "kind": "path_base_determinism",
+        "generated_at_utc": iso_now(),
+        "prereg": f"research_state/c27_prereg_{TS}.json",
+        "prereg_sha256": sha256(PREREG),
+        "seed": SEED,
+        "cache_sha256": vd.get("manifest_sha256") if vd else None,
+        "universe_sha256": vd.get("universe_sha256") if vd else None,
+        "folds": rows,
+        "token": "PATH_ANCHOR_REPRODUCED" if all_ok else "PATH_ANCHOR_MISMATCH",
+        "note": ("B30 corrected anchor: same-seed/same-cache-SHA canonical re-run of each "
+                 "path_base fold total; no C26 venue_totals comparison (C26 never ran BingX)."),
+    }
+    _save(f"c27_path_base_determinism_{TS}", artifact)
+    return artifact
+
+
 def _arm_verdict(arm: str, ckpts: Dict[Tuple[str, str], Dict[str, Any]],
-                 draws: Dict[str, Any]) -> Dict[str, Any]:
+                 draws: Dict[str, Any],
+                 determinism: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     venues = sorted({v for v, _ in ckpts})
-    cells, cell_venues, rows = [], [], []
-    fold_rows = []
+    cells, cell_venues, rows, fold_rows = [], [], [], []
     unavailable = [f"{v}/{f['id']}" for v in venues for f in FOLDS
                    if ckpts.get((v, f["id"]), {}).get("unavailable_funding")]
     for v in venues:
@@ -642,6 +811,7 @@ def _arm_verdict(arm: str, ckpts: Dict[Tuple[str, str], Dict[str, Any]],
             battery = ck.get("battery") or {}
             ep = ck.get("episode") or {}
             pl = ck.get("placebo") or {}
+            eff = ep.get("effective_independent_sample") or {}
             cells.append(camp["total_pnl"])
             cell_venues.append(v)
             fold_rows.append({
@@ -650,6 +820,8 @@ def _arm_verdict(arm: str, ckpts: Dict[Tuple[str, str], Dict[str, Any]],
                 "total_pnl": round(camp["total_pnl"], 2),
                 "perm_p": (ep.get("temporal_edge_permutation") or {}).get("p_null_ge_canonical"),
                 "placebo_p_ge_canonical": pl.get("p_ge_canonical"),
+                "episodes": eff.get("episodes"),
+                "distinct_crash_days": eff.get("distinct_crash_days"),
                 "per_leg": (battery.get("A1_per_leg") or {}),
                 "components": (battery.get("A1_components") or {}),
                 "exit_reasons": (battery.get("A2_exit_reason") or {}),
@@ -670,22 +842,15 @@ def _arm_verdict(arm: str, ckpts: Dict[Tuple[str, str], Dict[str, Any]],
                     for v in venues}
     pos_folds = sum(1 for r in fold_rows if r["total_pnl"] > 0)
     per_venue_pos = sum(1 for v in venues if venue_totals.get(v, 0) > 0)
+    evaluable = [r for r in fold_rows if _fold_evaluable(r)]
+    n_eval = len(evaluable)
+    pos_eval = sum(1 for r in evaluable if r["total_pnl"] > 0)
 
     if arm == FIDELITY_ARM:
-        ref = _c26_primary_reference()
-        anchor_ok = False
-        if ref:
-            anchor_ok = all(abs(venue_totals.get(v, 0.0) - float(ref.get(v, 0.0))) <= 1.0
-                            for v in venues)
-        token = "PATH_ANCHOR_REPRODUCED" if (ref and anchor_ok) else (
-            "PATH_ANCHOR_MISMATCH" if ref else "PATH_ANCHOR_UNDETERMINED_C26_PENDING")
+        token = _path_anchor_token(determinism)
     elif arm == PRIMARY_ARM:
-        ok = (pooled["observed_total"] > 0
-              and pooled["ci95"][0] > 0
-              and bh_survivors >= 1
-              and pos_folds >= 3
-              and per_venue_pos >= 3)
-        token = "C27_REOPENS_C1_C26" if ok else "C27_NO_GO_ROBUST_TO_VENUE"
+        _, token, n_eval, pos_eval = _primary_reopens_ok(
+            pooled, bh_survivors, fold_rows, per_venue_pos)
     else:
         token = "DESCRIPTIVE_ONLY"
 
@@ -700,14 +865,24 @@ def _arm_verdict(arm: str, ckpts: Dict[Tuple[str, str], Dict[str, Any]],
         "pooled": pooled,
         "positive_folds": pos_folds,
         "positive_venues": per_venue_pos,
+        "evaluable_folds": n_eval,
+        "positive_evaluable_folds": pos_eval,
+        "determinism": determinism,
         "bh_family": f"{PRIMARY_ARM}_folds" if arm == PRIMARY_ARM else None,
         "bh_survivors": bh_survivors,
         "bh_qvalues": bh_q,
     }
 
 
-def _arm_summary(arm: str, ckpts, draws) -> Dict[str, Any]:
-    verdict = _arm_verdict(arm, ckpts, draws)
+def _arm_summary(arm: str, ckpts, draws) -> Optional[Dict[str, Any]]:
+    required = [(v, f["id"]) for v in VENUES for f in FOLDS]
+    missing = [k for k in required if k not in ckpts or ckpts[k].get("unavailable_funding")]
+    if arm in (PRIMARY_ARM, FIDELITY_ARM) and missing:
+        print(f"[incomplete] {arm}: missing/unavailable {missing[:6]}; no verdict yet",
+              flush=True)
+        return None
+    determinism = _path_base_determinism(ckpts, draws) if arm == FIDELITY_ARM else None
+    verdict = _arm_verdict(arm, ckpts, draws, determinism=determinism)
     payload = {
         "schema_version": 1,
         "campaign": "C27",
@@ -737,17 +912,35 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--arms", default=",".join(ARMS))
     ap.add_argument("--venues", default=",".join(VENUE_LOADERS))
-    ap.add_argument("--folds", default=",".join(f["id"] for f in FOLDS))
+    ap.add_argument("--folds", default=",".join(FOLD_IDS))
     ap.add_argument("--smoke", action="store_true",
                     help="tiny draws for wiring validation only; artifacts are NOT acceptable evidence")
     args = ap.parse_args(argv)
 
     if not PREREG.exists():
-        raise SystemExit(f"missing prereg {PREREG}; run scripts/build_c27_prereg.py first")
+        raise SystemExit(f"missing prereg {PREREG}; the new BingX C27 successor prereg must be "
+                         f"present (do not run the closed KuCoin prereg TS 20261119T215721Z)")
 
     prereg = json.loads(PREREG.read_text())
     if prereg.get("prereg_status") != "PRE_REGISTERED_BEFORE_COMPUTE":
         raise SystemExit("C27 prereg is not PRE_REGISTERED_BEFORE_COMPUTE; refusing to run")
+    if prereg.get("campaign") != "C27" or "bingx" not in str(prereg.get("new_venue", "")).lower():
+        raise SystemExit("C27 runner requires the new BingX successor prereg; the old "
+                         "KuCoin/2023 prereg is closed out and must not be computed")
+    if list(prereg.get("folds") or []) != FOLD_IDS:
+        raise SystemExit(f"C27 prereg folds {prereg.get('folds')} != required {FOLD_IDS}; "
+                         f"the 2024PARTIAL/2025/2026YTD BingX successor prereg is required")
+
+    resolved_folds = _resolve_folds()
+    if resolved_folds is None:
+        raise SystemExit(
+            "BingX acquisition provenance is missing first_continuous_bar; run the acquisition "
+            "gate (scripts/fetch_bingx_perp_archive.py + derive_verified_universe.py) before any "
+            "C27 compute. Never guess the 2024PARTIAL fold start.")
+    global FOLDS
+    FOLDS = resolved_folds
+    print("[c27] resolved folds: "
+          + ", ".join(f"{f['id']}[{f['start']}..{f['end']}]" for f in FOLDS), flush=True)
 
     # C27 is blocked on C26 completion (primary-arm anchor must exist).
     c26_passed = (STATE / f"c26_decision_verdict_CONSOLIDATED_{_C26_PRIMARY_TS}.json").exists()
@@ -759,6 +952,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     arms = [a for a in args.arms.split(",") if a]
     venues = [v for v in args.venues.split(",") if v]
     fold_ids = [f for f in args.folds.split(",") if f]
+    unknown_folds = [f for f in fold_ids if f not in {x["id"] for x in FOLDS}]
+    if unknown_folds:
+        raise SystemExit(f"unknown C27 fold(s) {unknown_folds}; valid: {FOLD_IDS}")
     global SMOKE
     SMOKE = bool(args.smoke)
     draws = DRAWS_FULL
