@@ -145,9 +145,21 @@ def main(argv: List[str] | None = None) -> int:
 
     # ---- path anchor (path_base vs C25 primary-arm venue_totals) -------------
     ref_path = STATE / f"c25_decision_verdict_cost_taker_funding_{_C25_PRIMARY_TS}.json"
-    ref = _load(ref_path).get("venue_totals") if ref_path.exists() else None
+    ref_verdict = _load(ref_path) if ref_path.exists() else None
+    ref = ref_verdict.get("venue_totals") if ref_verdict else None
     if ref:
+        # Venues C25 excluded due to unavailable funding carry placeholder venue_totals=0;
+        # path_base legitimately computes them without funding, so there is no like-for-like
+        # anchor target. Skip them so the anchor compares venues both arms actually computed.
+        c25_unavailable = ref_verdict.get("unavailable_funding", [])
+        unavailable_venues = {
+            entry.split("/")[0]
+            for entry in c25_unavailable
+            if all(f"{entry.split('/')[0]}/{f}" in c25_unavailable for f in FOLDS)
+        }
         for v, expected in ref.items():
+            if v in unavailable_venues:
+                continue
             if missing_cells and any(c.startswith(f"{FIDELITY_ARM}/{v}/") for c in missing_cells):
                 continue
             if abs(anchor_totals.get(v, 0.0) - float(expected)) > 1.0:
