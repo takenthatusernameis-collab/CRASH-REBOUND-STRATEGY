@@ -119,6 +119,17 @@
 #      session_gate + <=55m wakeup (C25 wake tier is void at PASS). Probe-only
 #      edit; never imported by any runner; today's C25-PENDING path unchanged.
 #
+#  16. The NONE/pacing path was still C25-only (2026-12-17, #52): while C26 was the
+#      active campaign (0/64 cells, first cell in perm with 2 chunks flushed) the
+#      probe counted C25 cells/chunks/workers, so it printed remaining=0,
+#      RUNNER_DEAD and wake_after=0s and could tell a future agent the heavy
+#      campaign was finished or dead. Fixed by counting C26 ckpts
+#      (c26_ckpt_*_20261119T121500Z.json) and c26_partial_* chunks in
+#      research_state/c25_draw_ckpts/ and selecting the active campaign (C26 when
+#      C25 PASS and C26 not PASS) for RUNNER/PROGRESS/STALL/PACING. Verified:
+#      remaining=64, workers_busy=4, NOT_STALLED_WORKERS_BUSY, wake_after=55m.
+#      Probe-only edit; never imported by the runner.
+#
 # Usage: bash scripts/next_c25_action.sh
 set -uo pipefail
 
@@ -174,6 +185,61 @@ for arm in cost_base cost_taker cost_taker_funding cost_stress; do
   done
 done
 
+# C26 active-campaign counts (4 arms x 4 venues x 4 folds = 64 cells).
+# Fixed 2026-12-17: the probe derived pacing/workers/STALL from C25, so while
+# C26 ran (0/64 cells, first cell in perm) it printed remaining=0 +
+# RUNNER_DEAD + wake_after=0s and could tell a future agent the heavy campaign
+# was finished. C26 cell ckpts and c26_partial_* draw chunks live in the same
+# research_state/c25_draw_ckpts/ dir (draw_checkpoint.py always writes there).
+c26_remaining=0
+for arm in path_base path_funding_trade path_intrabar_adverse_first path_intrabar_combined; do
+  for v in okx binance_um mexc bitget; do
+    for f in 2023 2024 2025 2026YTD; do
+      [ -f "research_state/c26_ckpt_${arm}_${v}_${f}_${TS}.json" ] || c26_remaining=$((c26_remaining + 1))
+    done
+  done
+done
+c26_perm_chunks="$(ls research_state/c25_draw_ckpts/ 2>/dev/null | grep -c 'c26_partial_perm_' || true)"
+c26_placebo_chunks="$(ls research_state/c25_draw_ckpts/ 2>/dev/null | grep -c 'c26_partial_placebo_' || true)"
+c26_inflight_chunks=$(( ${c26_perm_chunks:-0} + ${c26_placebo_chunks:-0} ))
+c26_newest_chunk="$(ls -t research_state/c25_draw_ckpts/ 2>/dev/null | grep -m1 'c26_partial_' || true)"
+c26_chunk_cell="$(printf '%s' "$c26_newest_chunk" | grep -o 'c26_partial_[a-z]*_[a-z_]*_[a-z_]*_[0-9]*' | sed 's/^c26_partial_[a-z]*_//')"
+c26_chunk_age_min="unknown"
+c26_chunk_mtime=0
+if [ -n "$c26_newest_chunk" ]; then
+  c26_chunk_mtime="$(stat -c %Y "research_state/c25_draw_ckpts/$c26_newest_chunk" 2>/dev/null || true)"
+  case "$c26_chunk_mtime" in *[!0-9]*|'') c26_chunk_mtime=0 ;; *) c26_chunk_age_min=$(( ($(date +%s) - c26_chunk_mtime) / 60 )) ;; esac
+fi
+c26_last_ckpt="$(ls -t research_state/c26_ckpt_*_${TS}.json 2>/dev/null | head -1 || true)"
+c26_ckpt_age_min="unknown"
+c26_ckpt_mtime=0
+if [ -n "$c26_last_ckpt" ]; then
+  c26_ckpt_mtime="$(stat -c %Y "$c26_last_ckpt" 2>/dev/null || true)"
+  case "$c26_ckpt_mtime" in *[!0-9]*|'') c26_ckpt_mtime=0 ;; *) c26_ckpt_age_min=$(( ($(date +%s) - c26_ckpt_mtime) / 60 )) ;; esac
+fi
+if [ -n "$c26_chunk_cell" ] && [ "$c26_chunk_mtime" -gt "$c26_ckpt_mtime" ]; then
+  c26_inflight_cell="$c26_chunk_cell"
+else
+  c26_inflight_cell="transition(first_chunk_pending_or_stale_chunks_only)"
+fi
+c26_workers_busy="$(ps -eww -o stat=,comm=,args= 2>/dev/null \
+  | awk -v pat="run_c26_path_fidelity_campaign.py" \
+      '$2 ~ /^python/ && index($0, pat) && $1 ~ /^R/ {n++} END {print n+0}')"
+if runner_alive "run_c26_path_fidelity_campaign.py --jobs"; then
+  c26_runner_line="ALIVE"
+else
+  c26_runner_line="NOT ALIVE"
+fi
+if [ "$c26_runner_line" != "ALIVE" ]; then
+  c26_stall_verdict="RUNNER_DEAD"
+elif [ "${c26_workers_busy:-0}" -ge 1 ]; then
+  c26_stall_verdict="NOT_STALLED_WORKERS_BUSY"
+elif [ "$c26_chunk_age_min" != "unknown" ] && [ "$c26_chunk_age_min" -le 25 ]; then
+  c26_stall_verdict="NOT_STALLED_CHUNK_FRESH"
+else
+  c26_stall_verdict="INVESTIGATE_ALIVE_BUT_NO_BUSY_WORKERS_AND_CHUNK_STALE"
+fi
+
 # In-flight draw chunks (research_state/c25_draw_ckpts/) are a finer progress
 # signal than cell checkpoints: a cell mid-permutation has no cell ckpt yet.
 # Fixed 2026-12-13 (#36, header item 6): count chunks of ANY stage (perm +
@@ -228,7 +294,27 @@ else
   stall_verdict="INVESTIGATE_ALIVE_BUT_NO_BUSY_WORKERS_AND_CHUNK_STALE"
 fi
 
-echo "RUNNER: ${runner_line:-UNKNOWN}"
+# Active campaign for the RUNNER/PROGRESS/STALL/PACING display: C26 once C25
+# has PASSed and C26 is not yet PASS (the heavy current campaign); otherwise C25.
+# Fixed 2026-12-17 so the probe cannot print remaining=0 / RUNNER_DEAD while
+# C26 is 0/64 and progressing.
+if [[ "$gate_c25" == *"ACCEPTANCE: PASS"* && "$gate_c26" != *"ACCEPTANCE: PASS"* ]]; then
+  active_campaign="C26"
+  active_runner="$c26_runner_line"; active_workers="$c26_workers_busy"
+  active_remaining="$c26_remaining"; active_chunks="$c26_inflight_chunks"
+  active_newest="$c26_newest_chunk"; active_chunk_age="$c26_chunk_age_min"
+  active_last_ckpt_age="$c26_ckpt_age_min"; active_inflight="$c26_inflight_cell"
+  active_stall="$c26_stall_verdict"
+else
+  active_campaign="C25"
+  active_runner="$runner_line"; active_workers="$workers_busy"
+  active_remaining="$real_remaining"; active_chunks="$inflight_chunks"
+  active_newest="$newest_chunk"; active_chunk_age="$chunk_age_min"
+  active_last_ckpt_age="$ckpt_age_min"; active_inflight="$inflight_cell"
+  active_stall="$stall_verdict"
+fi
+
+echo "RUNNER: ${active_runner:-UNKNOWN} (active campaign ${active_campaign})"
 echo "GATE:   ${gate_c25:-C25 ACCEPTANCE: UNKNOWN$([ "$have_venv" -eq 1 ] || echo ' (no venv)')}"
 echo "GATE:   ${gate_c26:-C26 ACCEPTANCE: UNKNOWN}"
 if [ -n "$anchor" ]; then
@@ -238,8 +324,8 @@ elif [ "$have_venv" -eq 1 ]; then
 else
   echo "ANCHOR: UNKNOWN (no venv; bootstrap to enable the anchor check)"
 fi
-echo "PROGRESS: real_cells_remaining=${real_remaining} skipped_unavailable_funding=${skipped} draw_chunks_on_disk=${inflight_chunks} (perm=${perm_chunks:-0} placebo=${placebo_chunks:-0}) in_flight=${inflight_cell:-none} newest_chunk_cell=${chunk_cell:-none}"
-echo "STALL: newest_chunk=${newest_chunk:-none} age=${chunk_age_min}m last_ckpt_age=${ckpt_age_min}m workers_busy=${workers_busy:-0} verdict=${stall_verdict} (same-VM mtimes; verdict=INVESTIGATE_* + ALIVE => status_c25.sh/ps, never kill on age/elapsed alone; NOT_STALLED_* = proceed)"
+echo "PROGRESS: remaining=${active_remaining} skipped_unavailable_funding=${skipped} draw_chunks_on_disk=${active_chunks} (c25_perm=${perm_chunks:-0} c25_placebo=${placebo_chunks:-0} c26_perm=${c26_perm_chunks:-0} c26_placebo=${c26_placebo_chunks:-0}) in_flight=${active_inflight:-none} newest_chunk_cell=${c26_chunk_cell:-${chunk_cell:-none}} (basis ${active_campaign})"
+echo "STALL: newest_chunk=${active_newest:-none} age=${active_chunk_age}m last_ckpt_age=${active_last_ckpt_age}m workers_busy=${active_workers:-0} verdict=${active_stall} (basis ${active_campaign}; same-VM mtimes; verdict=INVESTIGATE_* + ALIVE => status_c26.sh/ps, never kill on age/elapsed alone; NOT_STALLED_* = proceed)"
 
 # --- pacing -------------------------------------------------------------------
 # The tier is derived from ground truth (remaining cells), never from a guess.
@@ -250,18 +336,18 @@ echo "STALL: newest_chunk=${newest_chunk:-none} age=${chunk_age_min}m last_ckpt_
 # same-session courtesy and must stay well inside the remaining job budget.
 wake_after="55m"
 wake_why=">6 cells left; re-check <=55m (360-min job ceiling caps pacing; CI cron is the durable scheduler)"
-if [ "$real_remaining" -eq 0 ]; then
+if [ "$active_remaining" -eq 0 ]; then
   wake_after="0s"
-  wake_why="no real cells left; act in this turn, do not suspend"
-elif [ "$real_remaining" -le 2 ]; then
+  wake_why="no real cells left in ${active_campaign}; act in this turn, do not suspend"
+elif [ "$active_remaining" -le 2 ]; then
   wake_after="30m"
-  wake_why="<=2 cells left; re-check <=30m to catch the C25 gate near PASS (CI cron is the durable scheduler)"
-elif [ "$real_remaining" -le 6 ]; then
+  wake_why="<=2 cells left in ${active_campaign}; re-check <=30m to catch the gate near PASS (CI cron is the durable scheduler)"
+elif [ "$active_remaining" -le 6 ]; then
   wake_after="45m"
-  wake_why="<=6 cells left; re-check <=45m (CI cron is the durable scheduler)"
+  wake_why="<=6 cells left in ${active_campaign}; re-check <=45m (CI cron is the durable scheduler)"
 fi
 
-echo "PACING: remaining=${real_remaining} draw_chunks=${inflight_chunks} wake_after=${wake_after} (${wake_why})"
+echo "PACING: remaining=${active_remaining} draw_chunks=${active_chunks} wake_after=${wake_after} (${wake_why})"
 
 emit() {
   echo "ACTION: $1"
