@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "campaign": "C25",
+  "arm": "cost_stress",
+  "generated_at_utc": "2026-12-17T01:49:13Z",
+  "prereg": "research_state/c25_prereg_20261119T045500Z.json",
+  "prereg_sha256": "b1e22b36d074eed3aa2577edccd744343d1e8673c102257b7890a554504f2b6e",
+  "real_market_data": true,
+  "fabricated_data": false,
+  "synthetic_data": false,
+  "cross_venue": true,
+  "is_hyperliquid_venue_data": false,
+  "provenance_caveat": "Real exchange USDT-perp data, non-synthetic, CROSS-VENUE vs the Hyperliquid spec; NOT Hyperliquid performance evidence and must never be relabelled as such.",
+  "draws": {
+    "episode_block_bootstrap": 20000,
+    "permutation": 20000,
+    "placebo_portfolio_runs": 2000,
+    "strata_permutation": 2000
+  },
+  "role": "DESCRIPTIVE",
+  "token": "DESCRIPTIVE_ONLY",
+  "venues": [
+    "binance_um",
+    "bitget",
+    "mexc",
+    "okx"
+  ],
+  "unavailable_funding": [
+    "okx/2023",
+    "okx/2024",
+    "okx/2025",
+    "okx/2026YTD"
+  ],
+  "folds": [
+    {
+      "venue": "binance_um",
+      "fold": "2023",
+      "num_trades": 61,
+      "total_pnl": -3865484.84,
+      "perm_p": 1.0,
+      "placebo_p_ge_canonical": 1.0,
+      "per_leg": {},
+      "components": {},
+      "exit_reasons": {}
+    },
+    {
+      "venue": "binance_um",
+      "fold": "2024",
+      "num_trades": 55,
+      "total_pnl": -2644707.39,
+      "perm_p": 0.9544242668142261,
+      "placebo_p_ge_canonical": 0.996,
+      "per_leg": {},
+      "components": {},
+      "exit_reasons": {}
+    },
+    {
+      "venue": "binance_um",
+      "fold": "2025",
+      "num_trades": 55,
+      "total_pnl": -1884590.35,
+      "perm_p": 1.0,
+      "placebo_p_ge_canonical": 0.997,
+      "per_leg": {},
+      "components": {},
+      "exit_reasons": {}
+    },
+    {
+      "venue": "binance_um",
+      "fold": "2026YTD",
+      "num_trades": 32,
+      "total_pnl": -1715603.03,
+      "perm_p": 1.0,
+      "placebo_p_ge_canonical": 1.0,
+      "per_leg": {},
+      "components": {},
+      "exit_reasons": {}
+    },
+    {
+      "venue": "bitget",
+      "fold": "2023",
+      "num_trades": 46,
+      "total_pnl": -3769635.74,
+      "perm_p": 0.97815,
+      "placebo_p_ge_canonical": 1.0,
+      "per_leg": {},
+      "components": {},
+      "exit_reasons": {}
+    },
+    {
+      "venue": "bitget",
+      "fold": "2024",
+      "num_trades": 45,
+      "total_pnl": -2179861.88,
+      "perm_p": 0.9621,
+      "placebo_p_ge_canonical": 0.984,
+      "per_leg": {},
+      "components": {},
+      "exit_reasons": {}
+    },
+    {
+      "venue": "bitget",
+      "fold": "2025",
+      "num_trades": 50,
+      "total_pnl": -1857515.64,
+      "perm_p": 1.0,
+      "placebo_p_ge_canonical": 0.9955,
+      "per_leg": {},
+      "components": {},
+      "exit_reasons": {}
+    },
+    {
+      "venue": "bitget",
+      "fold": "2026YTD",
+      "num_trades": 23,
+      "total_pnl": -862956.6,
+      "perm_p": 1.0,
+      "placebo_p_ge_canonical": 0.9865,
+      "per_leg": {},
+      "components": {},
+      "exit_reasons": {}
+    },
+    {
+      "venue": "mexc",
+      "fold": "2023",
+      "num_trades": 49,
+      "total_pnl": -4054754.49,
+      "perm_p": 0.97395,
+      "placebo_p_ge_canonical": 1.0,
+      "per_leg": {},
+      "components": {},
+      "exit_reasons": {}
+    },
+    {
+      "venue": "mexc",
+      "fold": "2024",
+      "num_trades": 54,
+      "total_pnl": -2981640.79,
+      "perm_p": 0.9733,
+      "placebo_p_ge_canonical": 0.998,
+      "per_leg": {},
+      "components": {},
+      "exit_reasons": {}
+    },
+    {
+      "venue": "mexc",
+      "fold": "2025",
+      "num_trades": 48,
+      "total_pnl": -1791454.29,
+      "perm_p": 1.0,
+      "placebo_p_ge_canonical": 0.9645,
+      "per_leg": {},
+      "components": {},
+      "exit_reasons": {}
+    },
+    {
+      "venue": "mexc",
+      "fold": "2026YTD",
+      "num_trades": 25,
+      "total_pnl": -900925.93,
+      "perm_p": 1.0,
+      "placebo_p_ge_canonical": 0.993,
+      "per_leg": {},
+      "components": {},
+      "exit_reasons": {}
+    }
+  ],
+  "venue_totals": {
+    "binance_um": -10110385.61,
+    "bitget": -8669969.86,
+    "mexc": -9728775.5,
+    "okx": 0
+  },
+  "pooled": {
+    "draws": 20000,
+    "ci95": [
+      -30331156.87,
+      -26009909.58
+    ],
+    "prob_total_gt_0": 0.0,
+    "observed_total": -28509130.98
+  },
+  "positive_folds": 0,
+  "positive_venues": 0,
+  "bh_family": null,
+  "bh_survivors": 0,
+  "bh_qvalues": []
+}

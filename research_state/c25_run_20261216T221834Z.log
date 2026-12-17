@@ -74,3 +74,7 @@
 [run] cost_stress bitget 2026YTD
 [census] Bitget: events=218 signal_pass=70 trades=23 matched=23 unexplained=31
 [episode] cost_stress bitget 2026YTD: trades=23 pnl=-862956.60 perm_p=1.0
+[placebo] cost_stress bitget 2026YTD: pool=70 choose=23 runs=2000 p_ge=0.9865
+[battery] Bitget: total=-862956.60 trades=23 legs=['buy'] episodes=8
+[done] cost_stress bitget 2026YTD pnl=-862956.6
+consolidated: C25_NO_GO_ROBUST_TO_COST
