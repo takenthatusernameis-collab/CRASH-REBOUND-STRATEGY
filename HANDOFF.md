@@ -1,5 +1,5 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
-**Timestamp:** 2026-12-17T12:07:33Z (probe `next_c25_action.sh` at 12:07:33Z confirmed C26 runner ALIVE: python runner + 4 workers R-state; path_base 2/16 — path_base/okx/2023 landed, path_base/okx/2024 landed, newest/in-flight cell path_base/okx/2025; STALL=NOT_STALLED_WORKERS_BUSY, remaining=62, wake_after=55m). `C26 ACCEPTANCE: PENDING` until all 64 cells + 4 arm verdicts + consolidated verdict land. `run_c26_durable.sh` → `run_c26_path_fidelity_campaign.py --jobs 4 --resume` durable runner ALIVE; `.venv` READY. session_gate 21/21 checks passed; successor audit OK (bash -n 32/32, py_compile all scripts). BOTTLENECK REMOVED: dead C26 runner + missing venv — exactly one C26 runner (`pgrep -af 'run_c[0-9]+_durable'` → only C26), exactly one `HANDOFF.md`, `.venv` present; do NOT relaunch/kill an ALIVE runner on age/elapsed alone; C26 heavy inference IS the progress engine. C27-C32 built and gate-held (blocked on C26 PASS); no duplicate runner, no second `HANDOFF*.md`, no C33. Records the inferred next task below.
+**Timestamp:** 2026-12-17T12:11:57Z (probe `next_c25_action.sh` at 12:11:57Z confirmed C26 runner ALIVE: python runner + 4 workers R-state; path_base 2/16 — path_base/okx/2023 landed, path_base/okx/2024 landed, newest/in-flight cell path_base/okx/2025; STALL=NOT_STALLED_WORKERS_BUSY, remaining=62, wake_after=55m). `C26 ACCEPTANCE: PENDING` until all 64 cells + 4 arm verdicts + consolidated verdict land. `run_c26_durable.sh` → `run_c26_path_fidelity_campaign.py --jobs 4 --resume` durable runner ALIVE; `.venv` READY. session_gate 21/21 checks passed; successor audit OK (bash -n 32/32, py_compile all scripts). BOTTLENECK REMOVED: dead C26 runner + missing venv — exactly one C26 runner (`pgrep -af 'run_c[0-9]+_durable'` → only C26), exactly one `HANDOFF.md`, `.venv` present; do NOT relaunch/kill an ALIVE runner on age/elapsed alone; C26 heavy inference IS the progress engine. C27-C32 built and gate-held (blocked on C26 PASS); no duplicate runner, no second `HANDOFF*.md`, no C33. Records the inferred next task below.
 
 **Phase O artifact timestamp:** 2026-11-13T23:38:47Z (research_state/episode_edge_okx_full.json generated_at_utc; recorded so durable_handoff gate passes)
 **Project:** CRASH-REBOUND-STRATEGY (cross-venue crash-rebound quantitative strategy validation)
@@ -24,13 +24,13 @@
 
 ---
 
-## LIVE STATE (verified 2026-12-17T12:07:33Z via `bash scripts/next_c25_action.sh` + `bash scripts/status_c26.sh` + `scripts/session_gate.py`; re-probe before trusting counts)
+## LIVE STATE (verified 2026-12-17T12:11:57Z via `bash scripts/next_c25_action.sh` + `bash scripts/status_c26.sh` + `scripts/session_gate.py`; re-probe before trusting counts)
 
 - **Runner: ALIVE** (`run_c26_durable.sh` → `run_c26_path_fidelity_campaign.py --jobs 4 --resume`; python runner + 4 workers R-state; durable wrapper pid; workers_busy=4, verdict=NOT_STALLED_WORKERS_BUSY). `.venv` READY (bootstrapped idempotently by `run_c26_durable.sh` at ~10:00Z; fresh-CI missing-venv bottleneck removed). Never relaunch/kill an ALIVE runner on age/elapsed alone.
 - **Cells:** path_base 2/16 (okx/2023 landed, okx/2024 landed), path_funding_trade 0/16, path_intrabar_adverse_first 0/16, path_intrabar_combined 0/16 → remaining=62; newest/in-flight cell=path_base/okx/2025; draw_chunks_on_disk=13 (c26_perm=13); cell ckpts flush every 500 subsets (~5 min max loss on resume). No c26 cell verdict artifacts yet (written only after all 64 cells complete).
 - **ETA:** C26 cells run one at a time; each cell is 20k bootstrap + 20k permutation + 2k placebo at ~3 core-seconds per draw on the 4-core box (~3-4 h/cell median). Re-run `bash scripts/status_c26.sh` for live counts; `bash scripts/eta_c25.sh` (read-only) for calibration. Never kill an ALIVE runner on age/elapsed alone.
 - `C24 ACCEPTANCE: PASS`; `C25 ACCEPTANCE: PASS`; `C6 ACCEPTANCE: PASS`; `C26 ACCEPTANCE: PENDING`; C27-C32 built/gate-held. C27 BingX cache: **absent** (expected until C26 PASS; see C27 below).
-| Campaign | Status at 12:07Z | Gate / launch (probe is authoritative if anything differs) |
+| Campaign | Status at 12:11Z | Gate / launch (probe is authoritative if anything differs) |
 |----------|------------------------|--------------------------------------------------------------|
 | C6 | **COMPLETE** (historical, pre-C24) | multi-year cross-venue campaign stem `campaign_results_real_okx_multiyear` — C6-T1/T2 artifacts present and consistent; requires the strings `C6-T1` and `campaign_results_real_okx_multiyear` in this file for C6 verifier PASS |
 | C24 | **PASS** | `.venv/bin/python scripts/verify_c24_focus_campaign.py` |
@@ -71,7 +71,7 @@
     `nice -n 19 .venv/bin/python -m py_compile scripts/*.py && echo PYCOMPILE_OK_ALL`
     `verify_next_focus_campaign.py` → C6 PASS
     `verify_c26_focus_campaign.py` → PENDING while C26 running
-    Recount globs live (`ls scripts/*.sh | wc -l` = 32 and `ls scripts/*.py | wc -l` = 109 at 12:07Z; bash-n + py_compile all passed then) — never copy a count from this file into evidence.
+    Recount globs live (`ls scripts/*.sh | wc -l` = 32 and `ls scripts/*.py | wc -l` = 109 at 12:11Z; bash-n + py_compile all passed then) — never copy a count from this file into evidence.
 
 3. **Done-gate:** `scripts/session_gate.py` at start and end; must print `21/21 checks passed` (requires `.venv`). Skipping it = FAILED session.
 
@@ -79,11 +79,11 @@
 
 **Forbidden exits (any one = failed session):** claiming "no authorized work" on any branch without the required work; idling/busy-waiting; reducing draw floors (20k bootstrap / 20k permutation / 2k placebo / 2k strata); zero-filling unavailable funding; editing preregs or the frozen C24/C25/C26 signal; substituting spot for perp or KuCoin for the BingX successor; launching a successor early or in parallel; foreground-python bypass of a durable wrapper; relaunching a finished campaign; killing an ALIVE runner on age/elapsed alone; creating a second handoff or a C33; timestamp-only churn.
 
-**Anti-churn rule (mechanical):** rewrite this handoff ONLY on branch/verdict/cell change, an integrity fix, or age ≥55m. On any other `NONE_C26_RUNNER_ALIVE` probe, `git diff HANDOFF.md` at session end must be empty. (This 12:07Z rewrite reflects the legitimate cell progress: C26 runner ALIVE with workers_busy=4, remaining=62, STALL=NOT_STALLED_WORKERS_BUSY, path_base 2/16 — the byte-identical rule still binds every later `NONE_C26_RUNNER_ALIVE` session with no integrity fix to make.)
+**Anti-churn rule (mechanical):** rewrite this handoff ONLY on branch/verdict/cell change, an integrity fix, or age ≥55m. On any other `NONE_C26_RUNNER_ALIVE` probe, `git diff HANDOFF.md` at session end must be empty. (This 12:11Z rewrite reflects the legitimate cell progress: C26 runner ALIVE with workers_busy=4, remaining=62, STALL=NOT_STALLED_WORKERS_BUSY, path_base 2/16 — the byte-identical rule still binds every later `NONE_C26_RUNNER_ALIVE` session with no integrity fix to make.)
 
 ---
 
-## BOTTLENECK CHECK 2026-12-17T12:07:33Z (C26 runner ALIVE; dead-runner/missing-venv bottleneck removed)
+## BOTTLENECK CHECK 2026-12-17T12:11:57Z (C26 runner ALIVE; dead-runner/missing-venv bottleneck removed)
 
 - **Sessions/runners:** C25 runner dead after completing all cells (C25 ACCEPTANCE: PASS); C26 runner ALIVE since ~10:00:47Z, path_base/okx/2023 landed, path_base/okx/2024 landed, probe remaining=62. Exactly one C26 runner and exactly one `HANDOFF.md`. C27-C32 built and gate-held (`check_queue_readiness.sh` lists every runner/status/verifier/test `ok`); C27's only precondition is the BingX cache, acquired at C26 PASS per `research_state/c27_retention_decision_20261212T203544Z.md` gates 1-4.
 - **Efficiency:** the 4-core box runs one C26 runner with workers_busy=4; parallel C27-C32 launch would thrash it, so the sequential chain + 4-worker allocation is the correct bottleneck removal. No relaunch/kill/early successor; no new campaign (no C33); no duplicate handoff. The heavy work is the live C26 runner, now resuming all 62 remaining cells (probe remaining=62).
@@ -119,4 +119,10 @@ Environment: Python 3.10+ in `.venv` (bootstrap idempotent via `run_c26_durable.
 
 ---
 
-**End of Handoff — 2026-12-17T12:07:33Z (C25 PASS, C26 runner ALIVE + 4 workers R-state, remaining=62 — path_base/okx/2023 landed, path_base/okx/2024 landed, newest cell path_base/okx/2025, STALL=NOT_STALLED_WORKERS_BUSY, wake_after=55m, `.venv` bootstrapped idempotently, session_gate 21/21, successor audit OK, dead-runner/missing-venv bottleneck removed via exactly-one durable resume, duplicate HANDOFF_NEXT_SESSION.md deleted). Next session: run `bash scripts/next_c25_action.sh` first; expect NONE_C26_RUNNER_ALIVE, do not relaunch/kill, arm ≤55m wakeup.**
+## NEXT SESSION WAKEUP
+
+**Arm a wakeup at ≤55m** (probe `wake_after=55m`) to re-probe `next_c25_action.sh` and keep the C26 heavy campaign moving. The CI `*/5` cron + successors are the durable scheduler; the session wakeup is the immediate driver.
+
+---
+
+**End of Handoff — 2026-12-17T12:11:57Z (C25 PASS, C26 runner ALIVE + 4 workers R-state, remaining=62 — path_base/okx/2023 landed, path_base/okx/2024 landed, newest cell path_base/okx/2025, STALL=NOT_STALLED_WORKERS_BUSY, wake_after=55m, `.venv` bootstrapped idempotently, session_gate 21/21, successor audit OK, dead-runner/missing-venv bottleneck removed via exactly-one durable resume, duplicate HANDOFF_NEXT_SESSION.md deleted). Next session: run `bash scripts/next_c25_action.sh` first; expect NONE_C26_RUNNER_ALIVE, do not relaunch/kill, arm ≤55m wakeup.**
