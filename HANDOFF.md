@@ -1,8 +1,8 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
 
-**Timestamp:** 2026-12-18T09:32:58Z
+**Timestamp:** 2026-12-18T09:37:46Z
 **Repository:** CRASH-REBOUND-STRATEGY
-**Pipeline Stage:** C26 Path & Per-Trade Funding Fidelity (BLOCKED — bottleneck)
+**Pipeline Stage:** C26 Path & Per-Trade Funding Fidelity (RUNNING — bottleneck actively processing)
 
 ---
 
@@ -11,7 +11,7 @@
 | Campaign | Status | Blocking Reason |
 |----------|--------|-----------------|
 | **C25** Cost Stress | **PASS** ✓ | `C25_NO_GO_ROBUST_TO_COST` |
-| **C26** Path/Funding Fidelity | **PENDING** ← **BOTTLENECK** | 55 missing (arm, venue, fold) cells |
+| **C26** Path/Funding Fidelity | **RUNNING** ← **ACTIVE BOTTLENECK** | 55 missing (arm, venue, fold) cells; persistent runner alive |
 | **C27** BingX Extension | **PENDING** | Blocked on C26 PASS |
 | **C28** Allocation Sensitivity | **PENDING** | Blocked on C27 PASS |
 | **C29** Holdout Validation | **PENDING** | Blocked on C28 PASS |
@@ -19,11 +19,11 @@
 | **C31** Holdout Primary | **PENDING** | Blocked on C30 PASS + archive manifests missing |
 | **C32** Venue Base | **PENDING** | Blocked on C31 PASS |
 
-**Chain:** C25 ✓ → C26 ✗ → C27 ✗ → C28 ✗ → C29 ✗ → C30 ✗ → C31 ✗ → C32 ✗
+**Chain:** C25 ✓ → C26 🔄 → C27 ✗ → C28 ✗ → C29 ✗ → C30 ✗ → C31 ✗ → C32 ✗
 
 ---
 
-## C26 — The Bottleneck (MUST CLEAR FIRST)
+## C26 — The Active Bottleneck (MUST COMPLETE FIRST)
 
 **Verification output:**
 ```
@@ -43,14 +43,30 @@ C26 ACCEPTANCE: PENDING
 - **Per-cell inference floor:** 20k bootstrap draws + 20k permutation draws + 2k placebo runs
 - **Estimated compute:** ~3.2 hours per primary-arm cell × 4 venues × 4 folds = ~51 hours wall-time (4 parallel jobs)
 
-**Launch command (durable, survives session boundaries):**
+**Current Progress (live status):**
+- **Runner:** ALIVE — persistent background process `bgp_28876359b00187AsY46GL4dcbq` (PID 2916)
+- **path_base:** 9/16 cells done (okx: 4/4, binance_um: 4/4, mexc: 1/4, bitget: 0/4)
+- **path_funding_trade:** 0/16 cells done
+- **path_intrabar_adverse_first:** 0/16 cells done
+- **path_intrabar_combined:** 0/16 cells done
+- **Currently processing:** `path_base/mexc/2024` (census: events=314, signal_pass=124, trades=31)
+
+**Launch command (already running, persistent):**
 ```bash
+# Already running as persistent background process:
 background_process start command="bash scripts/run_c26_durable.sh" persistent=true
 ```
 
-Or direct foreground (for monitoring):
+**To monitor:**
 ```bash
-PYTHONPATH=. .venv/bin/python scripts/run_c26_path_fidelity_campaign.py --jobs 4 --resume
+# Check runner status
+bash scripts/status_c26.sh
+
+# Tail live logs
+tail -f research_state/c26_run_*.log
+
+# Verify progress (repeat until PASS)
+python3 scripts/verify_c26_focus_campaign.py
 ```
 
 ---
@@ -60,10 +76,10 @@ PYTHONPATH=. .venv/bin/python scripts/run_c26_path_fidelity_campaign.py --jobs 4
 **PENDING ≠ DONE.** Per the handoff protocol, any `PENDING` gate output means the session **must execute the heavy battery** until the gate prints `PASS`. The verify scripts are the authoritative progress check — they cannot be bypassed, stubbed, or "acknowledged away."
 
 **Next session MUST:**
-1. Launch C26 durable runner (persistent background process)
-2. Monitor progress via `scripts/status_c26.sh` or log tail
-3. Re-run `verify_c26_focus_campaign.py` until it prints `C26 ACCEPTANCE: PASS`
-4. Only then proceed to C27 → C28 → C29 → C30 → C31 → C32 in sequence
+1. **Confirm C26 runner is still alive** (persistent process survives session boundaries)
+2. **Monitor progress** via `scripts/status_c26.sh` or log tail
+3. **Re-run `verify_c26_focus_campaign.py`** until it prints `C26 ACCEPTANCE: PASS`
+4. **Only then proceed** to C27 → C28 → C29 → C30 → C31 → C32 in sequence
 
 ---
 
@@ -79,8 +95,8 @@ This is a **quantitative crash-rebound trading strategy validation pipeline** fo
 
 Each campaign (C20–C32) adds a validation dimension:
 - C24: Margin fidelity (liquidation, funding, slippage)
-- C25: Cost stress (taker fees, funding, slippage multipliers)
-- C26: **Intrabar path ordering + per-trade funding fidelity** ← CURRENT BLOCKER
+- C25: Cost stress (taker fees, funding, slippage multipliers) ✓
+- C26: **Intrabar path ordering + per-trade funding fidelity** ← CURRENT BLOCKER 🔄
 - C27: BingX venue extension
 - C28: Allocation sensitivity
 - C29: Holdout window (2026-09-29 → 2026-11-21)
@@ -93,13 +109,13 @@ Each campaign (C20–C32) adds a validation dimension:
 ## Immediate Action for Next Session
 
 ```bash
-# 1. Ensure venv exists (bootstrap if needed)
-bash scripts/bootstrap_env.sh
+# 1. Verify runner is alive (persistent=true survives session/turn boundaries)
+bash scripts/status_c26.sh
 
-# 2. Launch C26 durable runner (persistent=true survives session/turn boundaries)
-background_process start command="bash scripts/run_c26_durable.sh" persistent=true
+# 2. If runner died, relaunch durable runner
+# background_process start command="bash scripts/run_c26_durable.sh" persistent=true
 
-# 3. Monitor
+# 3. Monitor progress
 background_process logs <c26_process_id>
 # or
 tail -f research_state/c26_run_*.log
@@ -116,4 +132,4 @@ python3 scripts/verify_c26_focus_campaign.py
 
 This handoff is written to `HANDOFF.md` in the repository root. The next agentic session **must** read this file first and resume from the C26 bottleneck. No session may claim progress without the verify gate printing `PASS`.
 
-**Next focus campaign:** C26 Path & Per-Trade Funding Fidelity — 55 cells, ~51 hours compute, zero avoidance.
+**Next focus campaign:** C26 Path & Per-Trade Funding Fidelity — 55 cells remaining, ~51 hours compute, zero avoidance. **Runner is LIVE and processing.**
