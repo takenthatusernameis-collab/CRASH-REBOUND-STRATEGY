@@ -1,13 +1,13 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
 
-**Timestamp:** 2026-12-18T18:46:58Z (refreshed; supersedes 2026-12-18T18:44:37Z)
+**Timestamp:** 2026-12-18T18:49:24Z (refreshed; supersedes 2026-12-18T18:46:58Z)
 **Repository:** CRASH-REBOUND-STRATEGY
 **Pipeline Stage:** C26 Path & Per-Trade Funding Fidelity — RUNNING, 13/64 cells DONE, 51 remaining, persistent runner ALIVE and computing (4/4 workers R-state ~92-98% CPU; single persistent runner `bgp_289cb9f34001FHP8hJ41FofSF1` → supervisor 7269 → PID 7276 + 4 workers, launched 2026-12-18T15:35:53Z after this fresh CI job had no `.venv` and the prior runner had died); 28 c26_perm draw chunks on disk (`path_base_bitget_2024` perm advancing, newest chunk age ~3m, last completed-cell ckpt ~196m)
 **Single durable handoff:** this file is the only `HANDOFF*.md` at the repo root; `README.md` points here. Do not create a second handoff file.
 
 ---
 
-## INITIAL TASK MESSAGE — 2026-12-18T18:46:58Z (inferred, binding; refreshed at this timestamp with live state: runner ALIVE, 13/64 cells DONE, 51 remaining, 28 draw chunks on disk, no duplicate/stale sessions, gate 21/21 DONE)
+## INITIAL TASK MESSAGE — 2026-12-18T18:49:24Z (inferred, binding; refreshed at this timestamp with live state: runner ALIVE, 13/64 cells DONE, 51 remaining, 28 draw chunks on disk, no duplicate/stale sessions, gate 21/21 DONE)
 
 **Inferred task (from repository name CRASH-REBOUND-STRATEGY and the C25→C32 gate chain):** The repository name is the priority: this is a crash-rebound strategy validation pipeline, so the deliverable is an authoritative strategy verdict — not a partial backtest or a status narrative. The strategy's last unfalsified axis is C26 intrabar path ordering + per-trade funding fidelity. The next session's initial task is to carry C26 to the authoritative `C26 ACCEPTANCE: PASS` by executing the heavy pre-registered battery — full floors (20k bootstrap / 20k permutation / 2k placebo / 2k strata permutation) on every one of the 64 cells, with durable 500-draw checkpoint/resume — and only then cascade C27 → C28-A → C29-A → C30-A → C31-A → C32-A. `PENDING` is not DONE. A session that claims progress without the done-gate, runs `--smoke` or a stub, substitutes/trims folds, treats a runner checkpoint as a verdict, or "acknowledges PENDING away" is a FAILED session, not an efficient one. This campaign is designed so no future agent can legitimately avoid the heavy work: the only acceptable exit is `C26 ACCEPTANCE: PASS` (or an explicit `INVESTIGATE_*` that names a blocking defect and still runs the done-gate/audit).
 
