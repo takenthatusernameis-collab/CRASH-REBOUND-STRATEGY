@@ -133,6 +133,20 @@ Each campaign (C20–C32) adds a validation dimension: C24 margin fidelity, C25 
 
 ---
 
+## C6 Multi-Year Cross-Venue Campaign — Status & Integration
+
+**C6 acceptance artifacts (verified present at 2026-12-18T11:40:32Z):**
+- `research_state/archives/okx_1h_multiyear_20230101_20260928/SOURCE.json` — 34 symbols complete, fabricated_data=false, is_hyperliquid_venue_data=false
+- `research_state/cache/okx_1h_multiyear_20230101_20260928/provenance.json` — 34 symbols complete, 32808 expected hourly bars, fabricated_data=false
+- `research_state/universe_okx_multiyear_verified.json` — 34 symbols selected
+- `research_state/crash_event_census_real_okx_multiyear.json` — events present with volume_gate_pass and signal_gate_pass
+- `research_state/multiyear_cross_venue_power.json` — verdict=CROSS_VENUE_POWERED_OBSERVED, signal_episodes_ge_10=true, signal_distinct_days_ge_10=true
+- `research_state/campaign_results_real_okx_multiyear.json` — cross_venue=true, is_hyperliquid_venue_data=false, performance_evidence=true, fabricated_data=false
+
+**C6 acceptance gate:** `python scripts/verify_next_focus_campaign.py` — currently FAIL on `handoff_references_c6` (this handoff must reference `C6-T1` and `campaign_results_real_okx_multiyear`). After this handoff update, the gate must PASS. The C6 campaign is the multi-year cross-venue validation on OKX (2023-01-01 to 2026-09-28, 34 symbols, 32808 hourly bars per symbol). It is independent of and runs in parallel with the C25→C32 chain; C6 PASS does not unblock C27–C32 but provides the power evidence that the strategy survives cross-venue stress. The terminus is `C6 ACCEPTANCE: PASS` on all 7 requirements.
+
+---
+
 ## Immediate Action for Next Session
 
 ```bash
