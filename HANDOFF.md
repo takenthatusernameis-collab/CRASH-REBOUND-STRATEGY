@@ -1,6 +1,6 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
 
-**Timestamp:** 2026-12-18T09:38:33Z
+**Timestamp:** 2026-12-18T09:40:38Z
 **Repository:** CRASH-REBOUND-STRATEGY
 **Pipeline Stage:** C26 Path & Per-Trade Funding Fidelity (RUNNING — bottleneck actively processing)
 
@@ -25,7 +25,7 @@
 
 ## C26 — The Active Bottleneck (MUST COMPLETE FIRST)
 
-**Verification output:**
+**Verification output (live at 2026-12-18T09:40:38Z):**
 ```
 C26 ACCEPTANCE: PENDING
   PENDING: 55 missing (arm, venue, fold) cells; first:
@@ -44,7 +44,7 @@ C26 ACCEPTANCE: PENDING
 - **Estimated compute:** ~3.2 hours per primary-arm cell × 4 venues × 4 folds = ~51 hours wall-time (4 parallel jobs)
 
 **Current Progress (live status):**
-- **Runner:** ALIVE — persistent background process `bgp_28876359b00187AsY46GL4dcbq` (PID 2916)
+- **Runner:** ALIVE — persistent background process (PID 2984 with 4 workers)
 - **path_base:** 9/16 cells done (okx: 4/4, binance_um: 4/4, mexc: 1/4, bitget: 0/4)
 - **path_funding_trade:** 0/16 cells done
 - **path_intrabar_adverse_first:** 0/16 cells done
