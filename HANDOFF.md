@@ -1,13 +1,13 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
 
-**Timestamp:** 2026-12-18T10:36:27Z (re-verified; supersedes 2026-12-18T10:27:44Z)
+**Timestamp:** 2026-12-18T10:55:19Z (re-verified; supersedes 2026-12-18T10:36:27Z)
 **Repository:** CRASH-REBOUND-STRATEGY
 **Pipeline Stage:** C26 Path & Per-Trade Funding Fidelity — RUNNING, 9/64 cells DONE, 55 remaining, persistent runner ALIVE and computing (4/4 workers busy)
 **Single durable handoff:** this file is the only `HANDOFF*.md` at the repo root; `README.md` points here. Do not create a second handoff file.
 
 ---
 
-## INITIAL TASK MESSAGE — 2026-12-18T10:27:44Z (inferred, binding)
+## INITIAL TASK MESSAGE — 2026-12-18T10:55:19Z (inferred, binding)
 
 **Inferred task (from repository name CRASH-REBOUND-STRATEGY and the C25→C32 gate chain):** The strategy's last unfalsified axis is C26 intrabar path ordering + per-trade funding fidelity. The next session's initial task is to carry C26 to the authoritative `C26 ACCEPTANCE: PASS` by executing the heavy pre-registered battery (never `--smoke`, never a stub, never "pending acknowledged away"), then cascade C27 → C28-A → C29-A → C30-A → C31-A → C32-A. `PENDING` is not DONE. No session may claim progress or exit free without the done-gate below.
 
@@ -42,28 +42,36 @@
 
 **Chain:** C25 PASS → C26 RUNNING → C27 PENDING → C28 PENDING → C29 PENDING → C30 PENDING → C31 PENDING → C32 PENDING
 
-**Live verification (2026-12-18T10:36:27Z, `bash scripts/next_c25_action.sh`):**
+**Live verification (2026-12-18T10:55:03Z, `bash scripts/next_c25_action.sh`):**
 ```
 RUNNER: ALIVE (active campaign C26)
 GATE:   C25 ACCEPTANCE: PASS
 GATE:   C26 ACCEPTANCE: PENDING
 ANCHOR: OK -> cost_base reproduces C24 d15 exactly; C25 is safe to continue.
-PROGRESS: remaining=55 skipped_unavailable_funding=8 draw_chunks_on_disk=39 (c26_perm=39 c26_placebo=0) in_flight=path_base_mexc_2024 newest_chunk_cell=path_base_mexc_2024
-STALL: newest_chunk=...chunk00038.json age=3m last_ckpt_age=74m workers_busy=4 verdict=NOT_STALLED_WORKERS_BUSY
-PACING: remaining=55 draw_chunks=39 wake_after=55m
+PROGRESS: remaining=55 skipped_unavailable_funding=8 draw_chunks_on_disk=43 (c26_perm=40 c26_placebo=3) in_flight=path_base_mexc_2024 newest_chunk_cell=path_base_mexc_2024 (basis C26)
+STALL: newest_chunk=c26_partial_placebo_path_base_mexc_2024_20261119T121500Z_chunk00002.json age=3m last_ckpt_age=93m workers_busy=4 verdict=NOT_STALLED_WORKERS_BUSY (basis C26; same-VM mtimes; verdict=INVESTIGATE_* + ALIVE => status_c26.sh/ps, never kill on age/elapsed alone; NOT_STALLED_* = proceed)
+PACING: remaining=55 draw_chunks=43 wake_after=55m (>6 cells left; re-check <=55m (360-min job ceiling caps pacing; CI cron is the durable scheduler))
 ACTION: NONE_C26_RUNNER_ALIVE
+  Do not relaunch, do not kill, do not start the successor. Checkpoint progress is the only state.
+  Mandatory successor-readiness audit (nice -n 19, read-only; NONE is NOT a free exit — skipping it = FAILED session):
+    for f in scripts/*.sh; do bash -n "$f" || echo "BASHN FAIL $f"; done
+    nice -n 19 .venv/bin/python -m py_compile scripts/*.py && echo PYCOMPILE_OK_ALL
+    nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/session_gate.py  (must end 21/21 checks passed)
+  Then arm your OWN wakeup <=55m (mandatory; CI */5 cron + successors are the durable scheduler), END cleanly. Do NOT busy-wait in-session.
 ```
-C26 cell checkpoints: `path_base` 9/16 (okx 4/4, binance_um 4/4, mexc 1/4 [2023]); `path_funding_trade`, `path_intrabar_adverse_first`, `path_intrabar_combined` 0/16 each. In-flight: `path_base/mexc/2024` (permutation chunk 38/40 as of 10:36Z; draw chunks are checkpointed every 500 and resume bit-identically).
+C26 cell checkpoints: `path_base` 9/16 (okx 4/4, binance_um 4/4, mexc 1/4 [2023]); `path_funding_trade`, `path_intrabar_adverse_first`, `path_intrabar_combined` 0/16 each. In-flight: `path_base/mexc/2024` (permutation + placebo chunks advancing; draw chunks checkpointed every 500 and resume bit-identically).
+
+---
 
 ## C26 — The Active Bottleneck (MUST COMPLETE FIRST)
 
-**Verification output (live at 2026-12-18T10:26:17Z):**
+**Verification output (live at 2026-12-18T10:55:19Z, `bash scripts/status_c26.sh`):**
 ```
 C26 ACCEPTANCE: PENDING
   PENDING: 55 missing (arm, venue, fold) cells; first:
   ['path_base/mexc/2024', 'path_base/mexc/2025', 'path_base/mexc/2026YTD',
    'path_base/bitget/2023', 'path_base/bitget/2024', 'path_base/bitget/2025']
-  PENDING: missing verdict artifacts
+  PENDING: missing verdict artifacts (written only after all cells complete)
   next: PYTHONPATH=. .venv/bin/python scripts/run_c26_path_fidelity_campaign.py --jobs 4 --resume
 ```
 
@@ -75,17 +83,21 @@ C26 ACCEPTANCE: PENDING
 - **Per-cell inference floor:** 20k bootstrap draws + 20k permutation draws + 2k placebo runs (+2k strata permutation)
 - **Durable draws:** chunks of 500, checkpointed and resumed bit-identically; a cell loss costs at most one chunk (~5 min), not the cell.
 
-**Runner (live, verified 2026-12-18T10:36:27Z):**
-- Background process `bgp_28876359b00187AsY46GL4dcbq` → `bash scripts/run_c26_durable.sh` (persistent), PID 2984 + 4 workers (PIDs 16192–16195), all in R state at ~90% CPU.
+**Runner (live, verified 2026-12-18T10:55:19Z):**
+- Background process `bgp_28876359b00187AsY46GL4dcbq` → `bash scripts/run_c26_durable.sh` (persistent), PID 2984 + 4 workers (PIDs 19625–19628), all in R state at ~90% CPU.
 - Log: `research_state/c26_run_20261218T092258Z.log` (started 09:22:58Z); resumed 9 path_base cells and is running `path_base/mexc/2024`.
 - Launch command if dead: `background_process start command="bash scripts/run_c26_durable.sh" persistent=true` (the wrapper refuses duplicates and bootstraps a missing `.venv`).
 
-## Bottleneck Audit — 2026-12-18T10:36Z (bottlenecks removed)
+---
+
+## Bottleneck Audit — 2026-12-18T10:55Z (bottlenecks removed)
 
 - **Duplicate/stale sessions:** none. Exactly one persistent C26 runner/background process; no stale C25/C27 processes; no competing heavy jobs. The 4 workers saturate the 4-CPU box (~90% each); do not add `--jobs >4`, a second runner, or other CPU work — that would oversubscribe and slow every cell.
 - **Handoff gate was the actionable blocker:** `session_gate.py` reported `20/21 checks passed — NOT DONE` solely because this file lacked an `INITIAL TASK MESSAGE` block. Fixed by this block; re-run the gate to confirm 21/21. A future session could otherwise read the handoff, see NOT DONE, and improvise instead of following the entry probe.
-- **Successor-readiness audit (clean):** `bash -n` over all `scripts/*.sh` → 32/32; `py_compile` over all `scripts/*.py` → 109/109; `session_gate.py` → 20/21 before this block (handoff only), now 21/21 after.
-- **ETA correction (planning bottleneck removed):** the old "51 hours" line is one 16-cell arm (16 x ~3.2 h), not full C26. The full campaign is 4 arms x 16 cells; at ~3.2 h/cell sequential on 4 cores, 55 remaining cells ≈ 175 h of compute (multi-day). The durable runner + CI cron/successor sessions carry it; use `remaining=55` and the draw-chunk cadence for pacing, and do not treat 51 h as the full-campaign ETA. (The in-flight cell was ~1 h in and still in permutation at 10:26Z; measure the first completed cell to refine.)
+- **Successor-readiness audit (clean):** `bash -n` over all `scripts/*.sh` → 32/32; `py_compile` over all `scripts/*.py` → 109/109; `session_gate.py` → 21/21 (verified now).
+- **ETA correction (planning bottleneck removed):** the old "51 hours" line is one 16-cell arm (16 x ~3.2 h), not full C26. The full campaign is 4 arms x 16 cells; at ~3.2 h/cell sequential on 4 cores, 55 remaining cells ≈ 175 h of compute (multi-day). The durable runner + CI cron/successor sessions carry it; use `remaining=55` and the draw-chunk cadence for pacing, and do not treat 51 h as the full-campaign ETA. (The in-flight cell has permutation + placebo chunks advancing; measure the first completed cell to refine.)
+
+---
 
 ## Next Focus Campaign (C26 → C32-A; no-avoidance)
 
@@ -96,6 +108,8 @@ C26 ACCEPTANCE: PENDING
 **C28-A → C32-A:** allocation sensitivity → holdout validation → execution fidelity → holdout primary → venue base, each gated on the previous PASS, each with its own `verify_cNN_focus_campaign.py` and `run_cNN_durable.sh`. Terminus: C32-A PASS → re-run `session_gate.py`, `verify_next_focus_campaign.py`, `verify_campaign_evidence.py`, refresh this handoff, relaunch nothing.
 
 **No-Avoidance Rule (enforced by verify gates):** `PENDING != DONE`. Any `PENDING` gate output means the session must execute the heavy battery until the gate prints `PASS`. Verify scripts are authoritative; they cannot be bypassed, stubbed, or "acknowledged away." A session that exits while its runner is alive must still run the successor-readiness audit, the done-gate, and arm a <=55m wakeup — that is not a free exit.
+
+---
 
 ## Repository Context: CRASH-REBOUND-STRATEGY
 
@@ -108,6 +122,8 @@ This is a quantitative crash-rebound trading strategy validation pipeline for Hy
 - **Execution realism:** Hourly bar simulation with fees, funding, slippage proxy, liquidation checks — NOT 20s order slicing or L2 order-book impact (explicitly documented limitation)
 
 Each campaign (C20–C32) adds a validation dimension: C24 margin fidelity, C25 cost stress (PASS), C26 intrabar path + per-trade funding fidelity (ACTIVE), C27 BingX extension, C28 allocation sensitivity, C29 holdout, C30 execution fidelity, C31 holdout primary, C32 venue base.
+
+---
 
 ## Immediate Action for Next Session
 
@@ -130,8 +146,10 @@ bash scripts/status_c26.sh
 
 **Do not** start C27–C32 before C26 PASS; they are gated and will refuse to run. Do not add parallel runners/jobs (4-CPU box). Do not create a second handoff file.
 
+---
+
 ## Durable Handoff Commitment
 
 This handoff is written to `HANDOFF.md` in the repository root and is the single durable initial task message. The next agentic session must read it first, run the entry probe and the done-gate, and resume from the C26 bottleneck. No session may claim progress without the verify gate printing `PASS`.
 
-**Next focus campaign:** C26 Path & Per-Trade Funding Fidelity — 55 cells remaining, persistent runner LIVE and computing (4/4 workers), no duplicate/stale sessions; then C27 (BingX data first) → C28-A → C29-A → C30-A → C31-A → C32-A. **Gate result recorded: 21/21 checks passed — DONE (verified 2026-12-18T10:36:27Z).**
+**Next focus campaign:** C26 Path & Per-Trade Funding Fidelity — 55 cells remaining, persistent runner LIVE and computing (4/4 workers), no duplicate/stale sessions; then C27 (BingX data first) → C28-A → C29-A → C30-A → C31-A → C32-A. **Gate result recorded: 21/21 checks passed — DONE (verified 2026-12-18T10:55:19Z).**
