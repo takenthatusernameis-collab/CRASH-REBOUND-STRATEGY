@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "timestamp": "20261119T121500Z",
-  "generated_at_utc": "2026-12-18T15:36:02Z",
+  "generated_at_utc": "2026-12-18T21:20:59Z",
   "run_type": "c26_path_fidelity_fold_campaign",
   "campaign": "C26",
   "arm": "path_base",
@@ -855,5 +855,5 @@
       }
     ]
   },
-  "wall_seconds": 6.4
+  "wall_seconds": 6.3
 }

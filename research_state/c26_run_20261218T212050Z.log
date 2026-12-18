@@ -1,0 +1,16 @@
+[resume] path_base okx 2023
+[resume] path_base okx 2024
+[resume] path_base okx 2025
+[resume] path_base okx 2026YTD
+[resume] path_base binance_um 2023
+[resume] path_base binance_um 2024
+[resume] path_base binance_um 2025
+[resume] path_base binance_um 2026YTD
+[resume] path_base mexc 2023
+[resume] path_base mexc 2024
+[resume] path_base mexc 2025
+[resume] path_base mexc 2026YTD
+[resume] path_base bitget 2023
+[run] path_base bitget 2024
+[census] Bitget: events=311 signal_pass=116 trades=31 matched=31 unexplained=32
+[episode] path_base bitget 2024: trades=31 pnl=-29720.46 perm_p=0.6564
