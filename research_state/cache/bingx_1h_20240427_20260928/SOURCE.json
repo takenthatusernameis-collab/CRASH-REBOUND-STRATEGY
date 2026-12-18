@@ -1,0 +1,1072 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-18T05:55:05.526205+00:00",
+  "run_type": "data_acquisition_provenance",
+  "real_market_data_intended": true,
+  "fabricated_data": false,
+  "real_market_data": true,
+  "performance_evidence": false,
+  "is_hyperliquid_venue_data": false,
+  "source": {
+    "kind": "external_exchange",
+    "venue": "bingx",
+    "market_type": "perpetual_swap",
+    "endpoint": "https://open-api.bingx.com/openApi/swap/v2/quote/klines",
+    "source_label": "bingx_public_swap_v2_quote_klines_1h"
+  },
+  "request_params": {
+    "interval": "1h",
+    "start_ms": 1714212000000,
+    "end_ms": 1790636400000,
+    "symbols": [
+      "AAVE",
+      "ADA",
+      "ALGO",
+      "APT",
+      "ATOM",
+      "AVAX",
+      "BAT",
+      "BCH",
+      "COMP",
+      "CRV",
+      "DOGE",
+      "DOT",
+      "ETC",
+      "ETH",
+      "FIL",
+      "GRT",
+      "KSM",
+      "LINK",
+      "LTC",
+      "MANA",
+      "MINA",
+      "NEAR",
+      "OP",
+      "SAND",
+      "SHIB",
+      "SNX",
+      "SOL",
+      "SUSHI",
+      "THETA",
+      "TRX",
+      "UNI",
+      "XLM",
+      "XRP",
+      "XTZ"
+    ],
+    "window_hours": 900,
+    "taker_bps": 5.0,
+    "taker_bps_source": "BingX official Perpetual Futures fee schedule: taker 0.050% (5 bps), regular user; https://bingx.com/en/support/articles/360046487573-perpetual%20futures%20%7C%20fee%20schedule (retrieved 2026-12-18T05:45Z)"
+  },
+  "venue_note": "REAL BingX perpetual-swap USDT-quoted 1h OHLCV, non-synthetic, cross-venue vs the Hyperliquid spec. NOT Hyperliquid candles and must never be relabelled as Hyperliquid performance evidence (is_hyperliquid_venue_data=false). BingX retention begins ~2024-04-27; 2023 is unavailable by exchange retention, so the C27 2024PARTIAL fold starts at first_continuous_bar (coverage only).",
+  "target_window": {
+    "start": "2024-04-27T10:00:00+00:00",
+    "end": "2026-09-28T23:00:00+00:00",
+    "expected_hourly_bars": 21230
+  },
+  "first_continuous_bar": "2024-04-27T10:00:00+00:00",
+  "taker_bps": 5.0,
+  "taker_bps_source": "BingX official Perpetual Futures fee schedule: taker 0.050% (5 bps), regular user; https://bingx.com/en/support/articles/360046487573-perpetual%20futures%20%7C%20fee%20schedule (retrieved 2026-12-18T05:45Z)",
+  "symbols": {
+    "AAVE": {
+      "symbol": "AAVE",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "AAVE-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "56eab458131924361fc3d8f5c5ae8474c29b5c83a886f84efaf70738d0383b04",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/AAVE.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:45:51.314746+00:00",
+      "retrieval_seconds": 17.7,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "ADA": {
+      "symbol": "ADA",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "ADA-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "860688133c8ab68521c225ed375f24f9b7edd447977f3be52127d74d3ea05255",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/ADA.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:46:08.625345+00:00",
+      "retrieval_seconds": 17.31,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "ALGO": {
+      "symbol": "ALGO",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "ALGO-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "b5b282c7d85dbb122a9ebd469d5ae6a3b3b562e322b3b0305b3086c87af1f213",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/ALGO.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:46:25.282801+00:00",
+      "retrieval_seconds": 16.66,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "APT": {
+      "symbol": "APT",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "APT-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "cb1637a4e37fb52aad6e4f909751acca6df49a6021483213ee46c1a73bfd3a5e",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/APT.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:46:51.546781+00:00",
+      "retrieval_seconds": 26.26,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "ATOM": {
+      "symbol": "ATOM",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "ATOM-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "b31a9e23b49e38aab83d37af2a66472385195c3b93950a8d31002261c396b2bc",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/ATOM.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:47:06.931750+00:00",
+      "retrieval_seconds": 15.38,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "AVAX": {
+      "symbol": "AVAX",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "AVAX-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "8434dfdbd07b42a8dc943f360c8854e14f142bb63b08c6f7d5644b79ec585175",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/AVAX.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:47:23.549749+00:00",
+      "retrieval_seconds": 16.62,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "BAT": {
+      "symbol": "BAT",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "BAT-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "e183795b5217292be68cee5f8672ba947c9d43e08b37866c518dfb0c20300f6d",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/BAT.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:47:45.763520+00:00",
+      "retrieval_seconds": 22.21,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "BCH": {
+      "symbol": "BCH",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "BCH-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "2de25df80d64147d634b04d79dc4dedf926ea44ffca6af612bef914a6a29fa96",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/BCH.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:48:02.808444+00:00",
+      "retrieval_seconds": 17.04,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "COMP": {
+      "symbol": "COMP",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "COMP-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "a868a987fb032d1eeef8ab4381db167fac3a76ace6902a9bb2cd58951938ff68",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/COMP.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:48:19.595912+00:00",
+      "retrieval_seconds": 16.79,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "CRV": {
+      "symbol": "CRV",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "CRV-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "5915d6ad89caaba4cd17e9985bebab38031608f32322e784880f8cef44ec5b3b",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/CRV.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:48:36.859211+00:00",
+      "retrieval_seconds": 17.26,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "DOGE": {
+      "symbol": "DOGE",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "DOGE-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "7430874d7fc0b098c164e64aeb0faf6490c93a4be45effc05463aa64081bc862",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/DOGE.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:48:53.284613+00:00",
+      "retrieval_seconds": 16.43,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "DOT": {
+      "symbol": "DOT",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "DOT-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "73bfb28c54863bdef942300adb79814adac6b29bf1598c68afdf43c8b8f8c4b3",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/DOT.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:49:09.840698+00:00",
+      "retrieval_seconds": 16.56,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "ETC": {
+      "symbol": "ETC",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "ETC-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "e552472b22161254190bcee877c80abf4a5b89cc7de24d1b0c70c16190b66350",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/ETC.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:49:31.373606+00:00",
+      "retrieval_seconds": 21.53,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "ETH": {
+      "symbol": "ETH",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "ETH-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "d845079cbb4baa7f6eee18f931f58833eb3a6f622a7cc97973116344446f38e7",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/ETH.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:49:48.734231+00:00",
+      "retrieval_seconds": 17.36,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "FIL": {
+      "symbol": "FIL",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "FIL-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "e6f1046897a72c08541f09c5e1fdea6214d94d4b4fcd0fdb8180bb264a08a199",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/FIL.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:50:04.736812+00:00",
+      "retrieval_seconds": 16.0,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "GRT": {
+      "symbol": "GRT",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "GRT-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "1f0f1a115c6a480bc58ee1c43d728e3556d17f36e6418c63090d65cda3b303e6",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/GRT.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:50:20.979554+00:00",
+      "retrieval_seconds": 16.24,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "KSM": {
+      "symbol": "KSM",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "KSM-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "1bf8af499f62cfea1fd399e1e08696cf95ba5e6d0ee84ac76240a94d2115a4cc",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/KSM.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:50:37.766086+00:00",
+      "retrieval_seconds": 16.79,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "LINK": {
+      "symbol": "LINK",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "LINK-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "0dd4c26b5e893ae3bd9008e110164eedffe94a78bc555525c02a150c328e16f9",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/LINK.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:50:53.857904+00:00",
+      "retrieval_seconds": 16.09,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "LTC": {
+      "symbol": "LTC",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "LTC-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "c3fe41d6d2813cfd92498ce2e6610e9aa4acd5e59c250c25b907fd57b8131f12",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/LTC.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:51:08.860229+00:00",
+      "retrieval_seconds": 15.0,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "MANA": {
+      "symbol": "MANA",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "MANA-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "388b24d804714d27b9edbf8594b1f53ecb408b001602acc48b14673d75826233",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/MANA.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:51:25.399352+00:00",
+      "retrieval_seconds": 16.54,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "MINA": {
+      "symbol": "MINA",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "MINA-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "98ddf4fe5f27d01c07aee7cc76c69a2c6ea7b91fb1a8738a3b01aee414901f8d",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/MINA.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:51:43.411222+00:00",
+      "retrieval_seconds": 18.01,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "NEAR": {
+      "symbol": "NEAR",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "NEAR-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "aff5985fe37b736d2ba067a68ebfdfbbdcb2552e6fb1326708d5f69ce00a60b5",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/NEAR.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:51:59.533083+00:00",
+      "retrieval_seconds": 16.12,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "OP": {
+      "symbol": "OP",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "OP-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "a98e6c3c904425a3615f1e33ca2441dd88a4a975c802856b0e5bca9f27511df6",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/OP.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:52:18.086545+00:00",
+      "retrieval_seconds": 18.55,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "SAND": {
+      "symbol": "SAND",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "SAND-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "456a85e1332f81c82895eb728eb8db1432a4204c3f338f2ca30340a76a2623d4",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/SAND.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:52:34.539211+00:00",
+      "retrieval_seconds": 16.45,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "SHIB": {
+      "symbol": "SHIB",
+      "status": "error",
+      "error": "RuntimeError: BingX page fetch failed for SHIB [1714212000000,1717448400000]: BingX code=109418 msg=SHIB-USDT is currently offline. Check active symbols via /openApi/swap/v2/quote/contracts."
+    },
+    "SNX": {
+      "symbol": "SNX",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "SNX-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "8e5be11393addb9ab81c787a1da6ce818f578a9c12da649b4653c96d8d46f4bc",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/SNX.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:53:01.435317+00:00",
+      "retrieval_seconds": 15.95,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "SOL": {
+      "symbol": "SOL",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "SOL-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "33903bfe0f4d4ff7cf7a0deec1e15f7ccb335bc7998001f1d139e7465eee4f45",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/SOL.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:53:18.411425+00:00",
+      "retrieval_seconds": 16.98,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "SUSHI": {
+      "symbol": "SUSHI",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "SUSHI-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "6c9af544c2a107ff38c851315987132b3f95ab7fd562623b2477154fb827db1d",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/SUSHI.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:53:34.565214+00:00",
+      "retrieval_seconds": 16.15,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "THETA": {
+      "symbol": "THETA",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "THETA-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "dbe406473262be82360607495c35f8096a8800db9b6592c122639dda5cce31d9",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/THETA.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:53:50.700169+00:00",
+      "retrieval_seconds": 16.13,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "TRX": {
+      "symbol": "TRX",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "TRX-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "dde21196777a187fa6edb7547f4c0db84a5a1d6679a17ae119c70ac109ff28eb",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/TRX.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:54:06.424769+00:00",
+      "retrieval_seconds": 15.72,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "UNI": {
+      "symbol": "UNI",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "UNI-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "5eaf9b84a5ee3b07449c3c9e08f7de2edb9086b15fe72f7784541c881a64112e",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/UNI.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:54:22.274662+00:00",
+      "retrieval_seconds": 15.85,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "XLM": {
+      "symbol": "XLM",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "XLM-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "307e44496bf4fcc12bf721ec73cad5e653fa6a64d7760c6e9d1b23a4e360df9a",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/XLM.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:54:39.089649+00:00",
+      "retrieval_seconds": 16.81,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "XRP": {
+      "symbol": "XRP",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "XRP-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 0,
+      "rows_written": 21207,
+      "sha256": "ae2ae11643352c89587c33bb72a930f6db0af4053b966f1c514b99719b2b8237",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/XRP.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:54:54.736219+00:00",
+      "retrieval_seconds": 15.65,
+      "coverage": {
+        "observed_in_window_bars": 21207,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 23,
+        "first_timestamp": "2024-04-27T10:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1714212000000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    },
+    "XTZ": {
+      "symbol": "XTZ",
+      "status": "incomplete",
+      "venue": "bingx",
+      "instrument": "XTZ-USDT",
+      "endpoint": "GET https://open-api.bingx.com/openApi/swap/v2/quote/klines (interval=1h, startTime/endTime ms, limit=1000)",
+      "bar": "1H",
+      "pages_fetched": 24,
+      "empty_windows": 23,
+      "rows_written": 453,
+      "sha256": "53d0b06be2e65837f007e9db85cbb544b88d6f290b3308ba9f87e05a98e6f8cb",
+      "cache_path": "research_state/cache/bingx_1h_20240427_20260928/candles/XTZ.json",
+      "source": "bingx_public_swap_v2_quote_klines_1h",
+      "retrieved_at_utc": "2026-12-18T05:55:05.526140+00:00",
+      "retrieval_seconds": 10.79,
+      "coverage": {
+        "observed_in_window_bars": 453,
+        "expected_hourly_bars": 21230,
+        "complete_for_target_window": false,
+        "gap_count": 0,
+        "first_timestamp": "2026-09-10T03:00:00+00:00",
+        "last_timestamp": "2026-09-28T23:00:00+00:00",
+        "first_timestamp_ms": 1789009200000,
+        "last_timestamp_ms": 1790636400000
+      },
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      }
+    }
+  },
+  "summary": {
+    "symbols_requested": 34,
+    "symbols_complete": 0,
+    "all_complete": false
+  }
+}

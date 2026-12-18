@@ -46,7 +46,16 @@ DRAW_FLOORS = {
     "placebo_portfolio_runs": 2000,
 }
 
-BINGX_CACHE_DIR = REPO / "research_state/cache/bingx_1h_20240101_20260928"
+def _resolve_bingx_cache_dir() -> Path:
+    """Resolve the acquired BingX cache by its resolved window (2024 retention start)."""
+    matches = sorted((STATE / "cache").glob("bingx_1h_*_20260928"))
+    for cand in reversed(matches):
+        if (cand / "provenance.json").exists():
+            return cand
+    return REPO / "research_state/cache/bingx_1h_20240101_20260928"
+
+
+BINGX_CACHE_DIR = _resolve_bingx_cache_dir()
 BINGX_UNIVERSE_PATH = REPO / "research_state/universe_bingx_verified.json"
 REFERENCE_PX = 60000.0
 
