@@ -1,6 +1,6 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
 
-**Timestamp:** 2026-12-18T10:27:44Z (re-verified; supersedes 2026-12-18T09:40:38Z)
+**Timestamp:** 2026-12-18T10:36:27Z (re-verified; supersedes 2026-12-18T10:27:44Z)
 **Repository:** CRASH-REBOUND-STRATEGY
 **Pipeline Stage:** C26 Path & Per-Trade Funding Fidelity — RUNNING, 9/64 cells DONE, 55 remaining, persistent runner ALIVE and computing (4/4 workers busy)
 **Single durable handoff:** this file is the only `HANDOFF*.md` at the repo root; `README.md` points here. Do not create a second handoff file.
@@ -42,18 +42,18 @@
 
 **Chain:** C25 PASS → C26 RUNNING → C27 PENDING → C28 PENDING → C29 PENDING → C30 PENDING → C31 PENDING → C32 PENDING
 
-**Live verification (2026-12-18T10:26:17Z, `bash scripts/next_c25_action.sh`):**
+**Live verification (2026-12-18T10:36:27Z, `bash scripts/next_c25_action.sh`):**
 ```
 RUNNER: ALIVE (active campaign C26)
 GATE:   C25 ACCEPTANCE: PASS
 GATE:   C26 ACCEPTANCE: PENDING
 ANCHOR: OK -> cost_base reproduces C24 d15 exactly; C25 is safe to continue.
-PROGRESS: remaining=55 skipped_unavailable_funding=8 draw_chunks_on_disk=37 (c26_perm=37 c26_placebo=0) in_flight=path_base_mexc_2024 newest_chunk_cell=path_base_mexc_2024
-STALL: newest_chunk=...chunk00036.json age=2m last_ckpt_age=64m workers_busy=4 verdict=NOT_STALLED_WORKERS_BUSY
-PACING: remaining=55 draw_chunks=37 wake_after=55m
+PROGRESS: remaining=55 skipped_unavailable_funding=8 draw_chunks_on_disk=39 (c26_perm=39 c26_placebo=0) in_flight=path_base_mexc_2024 newest_chunk_cell=path_base_mexc_2024
+STALL: newest_chunk=...chunk00038.json age=3m last_ckpt_age=74m workers_busy=4 verdict=NOT_STALLED_WORKERS_BUSY
+PACING: remaining=55 draw_chunks=39 wake_after=55m
 ACTION: NONE_C26_RUNNER_ALIVE
 ```
-C26 cell checkpoints: `path_base` 9/16 (okx 4/4, binance_um 4/4, mexc 1/4 [2023]); `path_funding_trade`, `path_intrabar_adverse_first`, `path_intrabar_combined` 0/16 each. In-flight: `path_base/mexc/2024` (permutation chunk 36/40 as of 10:23Z; draw chunks are checkpointed every 500 and resume bit-identically).
+C26 cell checkpoints: `path_base` 9/16 (okx 4/4, binance_um 4/4, mexc 1/4 [2023]); `path_funding_trade`, `path_intrabar_adverse_first`, `path_intrabar_combined` 0/16 each. In-flight: `path_base/mexc/2024` (permutation chunk 38/40 as of 10:36Z; draw chunks are checkpointed every 500 and resume bit-identically).
 
 ## C26 — The Active Bottleneck (MUST COMPLETE FIRST)
 
@@ -75,12 +75,12 @@ C26 ACCEPTANCE: PENDING
 - **Per-cell inference floor:** 20k bootstrap draws + 20k permutation draws + 2k placebo runs (+2k strata permutation)
 - **Durable draws:** chunks of 500, checkpointed and resumed bit-identically; a cell loss costs at most one chunk (~5 min), not the cell.
 
-**Runner (live):**
-- Background process `bgp_28876359b00187AsY46GL4dcbq` → `bash scripts/run_c26_durable.sh` (persistent), PID 2984 + 4 workers (PIDs 14307–14310), all in R state at ~90% CPU.
+**Runner (live, verified 2026-12-18T10:36:27Z):**
+- Background process `bgp_28876359b00187AsY46GL4dcbq` → `bash scripts/run_c26_durable.sh` (persistent), PID 2984 + 4 workers (PIDs 16192–16195), all in R state at ~90% CPU.
 - Log: `research_state/c26_run_20261218T092258Z.log` (started 09:22:58Z); resumed 9 path_base cells and is running `path_base/mexc/2024`.
 - Launch command if dead: `background_process start command="bash scripts/run_c26_durable.sh" persistent=true` (the wrapper refuses duplicates and bootstraps a missing `.venv`).
 
-## Bottleneck Audit — 2026-12-18T10:27Z (bottlenecks removed)
+## Bottleneck Audit — 2026-12-18T10:36Z (bottlenecks removed)
 
 - **Duplicate/stale sessions:** none. Exactly one persistent C26 runner/background process; no stale C25/C27 processes; no competing heavy jobs. The 4 workers saturate the 4-CPU box (~90% each); do not add `--jobs >4`, a second runner, or other CPU work — that would oversubscribe and slow every cell.
 - **Handoff gate was the actionable blocker:** `session_gate.py` reported `20/21 checks passed — NOT DONE` solely because this file lacked an `INITIAL TASK MESSAGE` block. Fixed by this block; re-run the gate to confirm 21/21. A future session could otherwise read the handoff, see NOT DONE, and improvise instead of following the entry probe.
@@ -134,4 +134,4 @@ bash scripts/status_c26.sh
 
 This handoff is written to `HANDOFF.md` in the repository root and is the single durable initial task message. The next agentic session must read it first, run the entry probe and the done-gate, and resume from the C26 bottleneck. No session may claim progress without the verify gate printing `PASS`.
 
-**Next focus campaign:** C26 Path & Per-Trade Funding Fidelity — 55 cells remaining, persistent runner LIVE and computing (4/4 workers), no duplicate/stale sessions; then C27 (BingX data first) → C28-A → C29-A → C30-A → C31-A → C32-A. **Gate result recorded: 21/21 checks passed — DONE (after this block).**
+**Next focus campaign:** C26 Path & Per-Trade Funding Fidelity — 55 cells remaining, persistent runner LIVE and computing (4/4 workers), no duplicate/stale sessions; then C27 (BingX data first) → C28-A → C29-A → C30-A → C31-A → C32-A. **Gate result recorded: 21/21 checks passed — DONE (verified 2026-12-18T10:36:27Z).**
