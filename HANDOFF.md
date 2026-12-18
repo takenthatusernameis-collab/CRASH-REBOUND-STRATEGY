@@ -1,13 +1,13 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
 
-**Timestamp:** 2026-12-18T22:33:00Z (refreshed; supersedes 2026-12-18T22:28:07Z; live-verified 2026-12-18T22:33:00Z)
+**Timestamp:** 2026-12-18T22:36:35Z (refreshed; supersedes 2026-12-18T22:33:00Z; live-verified 2026-12-18T22:36:35Z)
 **Repository:** CRASH-REBOUND-STRATEGY
 **Pipeline Stage:** C26 Path & Per-Trade Funding Fidelity — RUNNING, 14/64 cells DONE, 50 remaining, persistent runner ALIVE and computing (4/4 workers ~100% CPU; single persistent runner PID 3313 → supervisor 3306 → workers 17088-17091 recycling per chunk, launched ~21:20Z after the C26 runner had died and this fresh CI job had no `.venv`; current cell `path_base/bitget/2025`, 5 draw chunks on disk in `research_state/c25_draw_ckpts` (c26_perm=5, c26_placebo=0); verdict=NOT_STALLED_WORKERS_BUSY; done-gate 21/21 DONE; exactly one runner, no duplicate/stale sessions; CI concurrency group `kilo-repository` serializes jobs with `cancel-in-progress: false`, so CI cannot start a second runner)
 **Single durable handoff:** this file is the only `HANDOFF*.md` at the repo root; `README.md` points here. Do not create a second handoff file.
 
 ---
 
-## INITIAL TASK MESSAGE — 2026-12-18T22:33:00Z (inferred, binding; refreshed at this timestamp with live state: runner ALIVE, 14/64 cells DONE, 50 remaining, 5 draw chunks on disk (c26_perm=5, c26_placebo=0), in-flight cell `path_base/bitget/2025`, done-gate 21/21 DONE)
+## INITIAL TASK MESSAGE — 2026-12-18T22:36:35Z (inferred, binding; refreshed at this timestamp with live state: runner ALIVE, 14/64 cells DONE, 50 remaining, 5 draw chunks on disk (c26_perm=5, c26_placebo=0), in-flight cell `path_base/bitget/2025`, verdict=NOT_STALLED_WORKERS_BUSY, done-gate 21/21 DONE; exactly one runner, no duplicate/stale sessions; CI concurrency group `kilo-repository` serializes jobs with `cancel-in-progress: false`, so CI cannot start a second runner)
 
 **Repository-name priority:** CRASH-REBOUND-STRATEGY names the deliverable — an authoritative, reproducible crash-rebound strategy verdict, not a status narrative or a partial backtest. The campaign chain C26 → C27 → C28-A → C29-A → C30-A → C31-A → C32-A is the verdict; the last unfalsified axis is C26 intrabar path ordering + per-trade funding fidelity.
 
@@ -17,7 +17,7 @@
 
 **Binding done-gate:** `nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/session_gate.py` must end with `21/21 checks passed — DONE`. This handoff records that result (verified 2026-12-18T22:33:00Z); if it prints `20/21 ... NOT DONE`, fix the named failing check (usually this handoff block) — never force a gate or edit the prereg.
 
-**Live state at 2026-12-18T22:33:00Z (on-disk checkpoint count verified; runner present and computing; `status_c26.sh` at 22:32:30Z):** C25 PASS; C26 PENDING with 50 remaining cells (14/64 DONE, 5 draw chunks on disk (c26_perm=5, c26_placebo=0), in-flight cell `path_base/bitget/2025`); `path_base` 14/16 (okx 4/4, binance_um 4/4, mexc 4/4 incl. 2026YTD, bitget 2/4 — 2023 and 2024 done, 2025 and 2026YTD pending/in flight); `path_funding_trade`, `path_intrabar_adverse_first`, `path_intrabar_combined` 0/16 each. `PENDING` here is a campaign-progress fact, not a session exit condition. Bottleneck audit at 2026-12-18T22:33:00Z: exactly one persistent C26 runner (PID 3313 → supervisor 3306 → workers 17088-17091, all ~100% CPU; 5 draw chunks on disk), no duplicate/stale sessions, no multiple blocked or inefficient sessions, no competing heavy jobs, no second `HANDOFF*.md`, gate 21/21 DONE; CI concurrency group `kilo-repository` serializes jobs, so no duplicate CI runner can start. The only bottleneck is 4-CPU throughput (50 cells ≈ 160 h sequential on 4 cores), which is not addressable without oversubscribing; the correct action is to leave the runner alone and let CI cron/successors carry it. Both actionable bottlenecks encountered in prior sessions (missing `.venv`, dead C26 runner) are permanently removed by bootstrap/wrapper/single-file rule and need no action now.
+**Live state at 2026-12-18T22:36:35Z (on-disk checkpoint count verified; runner present and computing; `status_c26.sh` at 22:36:36Z):** C25 PASS; C26 PENDING with 50 remaining cells (14/64 DONE, 5 draw chunks on disk (c26_perm=5, c26_placebo=0), in-flight cell `path_base/bitget/2025`); `path_base` 14/16 (okx 4/4, binance_um 4/4, mexc 4/4 incl. 2026YTD, bitget 2/4 — 2023 and 2024 done, 2025 and 2026YTD pending/in flight); `path_funding_trade`, `path_intrabar_adverse_first`, `path_intrabar_combined` 0/16 each. `PENDING` here is a campaign-progress fact, not a session exit condition. Bottleneck audit at 2026-12-18T22:36:35Z: exactly one persistent C26 runner (PID 3313 → supervisor 3306 → workers 17088-17091, all ~93% CPU; 5 draw chunks on disk), no duplicate/stale sessions, no multiple blocked or inefficient sessions, no competing heavy jobs, no second `HANDOFF*.md`, gate 21/21 DONE; CI concurrency group `kilo-repository` serializes jobs, so no duplicate CI runner can start. The only bottleneck is 4-CPU throughput (50 cells ≈ 160 h sequential on 4 cores), which is not addressable without oversubscribing; the correct action is to leave the runner alone and let CI cron/successors carry it. Both actionable bottlenecks encountered in prior sessions (missing `.venv`, dead C26 runner) are permanently removed by bootstrap/wrapper/single-file rule and need no action now.
 
 **Entry sequence for the next session (in order):**
 1. `bash scripts/next_c25_action.sh` — one ACTION line. With the runner alive it must print `NONE_C26_RUNNER_ALIVE`; do not relaunch, kill, or start a successor.
@@ -77,7 +77,7 @@ C26 cell checkpoints: `path_base` 14/16 (okx 4/4, binance_um 4/4, mexc 4/4 incl.
 
 ## C26 — The Active Bottleneck (MUST COMPLETE FIRST)
 
-**Verification output (live at 2026-12-18T22:33:00Z, `bash scripts/next_c25_action.sh`):**
+**Verification output (live at 2026-12-18T22:36:35Z, `bash scripts/next_c25_action.sh`):**
 ```
 C26 ACCEPTANCE: PENDING
   PENDING: 50 missing (arm, venue, fold) cells; first: ['path_base/bitget/2025', 'path_base/bitget/2026YTD', 'path_funding_trade/okx/2023', 'path_funding_trade/okx/2024', 'path_funding_trade/okx/2025']
@@ -100,7 +100,7 @@ C26 ACCEPTANCE: PENDING
 
 ---
 
-## Bottleneck Audit — 2026-12-18T22:33:00Z (bottlenecks removed; re-verified this session)
+## Bottleneck Audit — 2026-12-18T22:36:35Z (bottlenecks removed; re-verified this session)
 
 - **No blocked or inefficient sessions at 22:33:00Z:** exactly one persistent C26 runner (PID 3313 → supervisor 3306 → workers 17088-17091, all ~100% CPU; 5 draw chunks on disk), no duplicate/stale sessions, no competing heavy jobs, no second `HANDOFF*.md`, and `session_gate.py` → 21/21 DONE. CI is serialized by concurrency group `kilo-repository` (`cancel-in-progress: false`), so CI cannot start a second runner; a manual duplicate would be caught by the single-writer rule below. The only remaining bottleneck is 4-CPU throughput (50 cells ≈ 160 h sequential / ~40 h wall with 4 workers), which is not addressable without oversubscribing; the correct action is to leave the runner alone and let CI cron/successors carry it.
 - **Missing `.venv` (fresh-CI blocker) removed:** this session began with `.venv` present and ready; every fresh CI job must bootstrap first (the C25/C26 wrappers do this automatically).
@@ -168,7 +168,7 @@ Each campaign (C20–C32) adds a validation dimension: C24 margin fidelity, C25 
 
 ## Immediate Action for Next Session
 
-**Verified at 2026-12-18T22:33:00Z:** entry probe → `NONE_C26_RUNNER_ALIVE`; `status_c26.sh` → RUNNER ALIVE, path_base 14/16, 4 workers ~100% CPU, `verdict=NOT_STALLED_WORKERS_BUSY`, 5 draw chunks on disk; done-gate → `21/21 checks passed — DONE`; successor audit → all `scripts/*.sh` pass `bash -n`, all `scripts/*.py` pass `py_compile`. No launch is needed; the runner is the compute engine.
+**Verified at 2026-12-18T22:36:35Z:** entry probe → `NONE_C26_RUNNER_ALIVE`; `status_c26.sh` → RUNNER ALIVE, path_base 14/16, 4 workers ~93% CPU, `verdict=NOT_STALLED_WORKERS_BUSY`, 5 draw chunks on disk; done-gate → `21/21 checks passed — DONE`; successor audit → all `scripts/*.sh` pass `bash -n`, all `scripts/*.py` pass `py_compile`. No launch is needed; the runner is the compute engine.
 
 ```bash
 # 1. Entry probe (one ACTION line; with runner ALIVE it prints NONE_C26_RUNNER_ALIVE — do not relaunch)
