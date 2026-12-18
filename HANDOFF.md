@@ -1,6 +1,6 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
 
-**Timestamp:** 2026-12-18T22:21:00Z (refreshed; supersedes 2026-12-18T21:39:54Z; live-verified 2026-12-18T22:21:00Z)
+**Timestamp:** 2026-12-18T22:22:57Z (refreshed; supersedes 2026-12-18T22:21:00Z; live-verified 2026-12-18T22:22:57Z)
 **Repository:** CRASH-REBOUND-STRATEGY
 **Pipeline Stage:** C26 Path & Per-Trade Funding Fidelity — RUNNING, 14/64 cells DONE, 50 remaining, persistent runner ALIVE and computing (4/4 workers ~100% CPU; single persistent runner PID 3313 → supervisor 3306 → workers 13828-13831 recycling per chunk, launched ~21:20Z after the C26 runner had died and this fresh CI job had no `.venv`; current cell `path_base/bitget/2025`, 4 draw chunks on disk in `research_state/c25_draw_ckpts` (c26_perm=4, c26_placebo=0); verdict=NOT_STALLED_WORKERS_BUSY)
 **Single durable handoff:** this file is the only `HANDOFF*.md` at the repo root; `README.md` points here. Do not create a second handoff file.
