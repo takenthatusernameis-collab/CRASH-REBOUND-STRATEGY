@@ -1,8 +1,8 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
 
-**Timestamp:** 2026-12-18T13:30:21Z (re-verified; supersedes 2026-12-18T13:27:41Z)
+**Timestamp:** 2026-12-18T13:34:42Z (re-verified; supersedes 2026-12-18T13:30:21Z)
 **Repository:** CRASH-REBOUND-STRATEGY
-**Pipeline Stage:** C26 Path & Per-Trade Funding Fidelity — RUNNING, 12/64 cells DONE, 52 remaining, persistent runner ALIVE and computing (4/4 workers at ~92% CPU); 30 c26_perm draw chunks on disk (bitget/2023 perm ~half done), newest cell ckpt age ~109m
+**Pipeline Stage:** C26 Path & Per-Trade Funding Fidelity — RUNNING, 12/64 cells DONE, 52 remaining, persistent runner ALIVE and computing (4/4 workers at ~92% CPU); 32 c26_perm draw chunks on disk (bitget/2023 perm advancing), newest cell ckpt age ~116m
 **Single durable handoff:** this file is the only `HANDOFF*.md` at the repo root; `README.md` points here. Do not create a second handoff file.
 
 ---
@@ -13,7 +13,7 @@
 
 **Binding done-gate:** `nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/session_gate.py` must end with `21/21 checks passed — DONE`. This handoff records that result (verified 2026-12-18T13:30:21Z); if it prints `20/21 ... NOT DONE`, fix the named failing check (usually this handoff block) — never force a gate or edit the prereg.
 
-**Live state at 2026-12-18T13:30:21Z (from `next_c25_action.sh` / `status_c26.sh`):** runner ALIVE (supervisor PID 2984; current workers recycle per chunk at ~92% CPU); C25 PASS; C26 PENDING with 12/64 cells DONE and 52 remaining; draw chunks rotate after each cell completion (partials cleared on finish; newest cell ckpt age ~109m); in-flight transition between cells (newest chunk cell `path_base_bitget_2023` not yet flushed); `path_base` 12/16 (okx 4/4, binance_um 4/4, mexc 4/4 incl. 2026YTD just completed); `path_funding_trade`, `path_intrabar_adverse_first`, `path_intrabar_combined` 0/16 each. `PENDING` here is a campaign-progress fact, not a session exit condition.
+**Live state at 2026-12-18T13:34:42Z (from `next_c25_action.sh` / `status_c26.sh`):** runner ALIVE (supervisor PID 2984; current workers recycle per chunk at ~92% CPU); C25 PASS; C26 PENDING with 12/64 cells DONE and 52 remaining; draw chunks rotate after each cell completion (partials cleared on finish; newest cell ckpt age ~116m); in-flight transition between cells (newest chunk cell `path_base_bitget_2023` not yet flushed); `path_base` 12/16 (okx 4/4, binance_um 4/4, mexc 4/4 incl. 2026YTD just completed); `path_funding_trade`, `path_intrabar_adverse_first`, `path_intrabar_combined` 0/16 each. `PENDING` here is a campaign-progress fact, not a session exit condition.
 
 **Entry sequence for the next session (in order):**
 1. `bash scripts/next_c25_action.sh` — one ACTION line. With the runner alive it must print `NONE_C26_RUNNER_ALIVE`; do not relaunch, kill, or start any successor.
@@ -47,15 +47,15 @@
 
 **Chain:** C25 PASS → C26 RUNNING → C27 PENDING → C28 PENDING → C29 PENDING → C30 PENDING → C31 PENDING → C32 PENDING
 
-**Live verification (2026-12-18T13:30:21Z, `bash scripts/next_c25_action.sh`; re-confirmed 2026-12-18T13:30:21Z by `status_c26.sh`):**
+**Live verification (2026-12-18T13:34:42Z, `bash scripts/next_c25_action.sh`; re-confirmed 2026-12-18T13:34:42Z by `status_c26.sh`):**
 ```
 RUNNER: ALIVE (active campaign C26; supervisor 2984; 4 workers recycling per chunk @~92% CPU)
 GATE:   C25 ACCEPTANCE: PASS
 GATE:   C26 ACCEPTANCE: PENDING
 ANCHOR: OK -> cost_base reproduces C24 d15 exactly; C25 is safe to continue.
-PROGRESS: remaining=52 skipped_unavailable_funding=8 draw_chunks_on_disk=30 (c25_perm=0 c25_placebo=0 c26_perm=30 c26_placebo=0) in_flight=path_base_bitget_2023 newest_chunk_cell=path_base_bitget_2023 (basis C26)
-STALL: newest_chunk=c26_partial_perm_path_base_bitget_2023_20261119T121500Z_chunk00029.json age=0m last_ckpt_age=109m workers_busy=4 verdict=NOT_STALLED_WORKERS_BUSY (basis C26; same-VM mtimes; verdict=INVESTIGATE_* + ALIVE => status_c26.sh/ps, never kill on age/elapsed alone; NOT_STALLED_* = proceed)
-PACING: remaining=52 draw_chunks=30 wake_after=55m (>6 cells left; re-check <=55m (360-min job ceiling caps pacing; CI cron is the durable scheduler))
+PROGRESS: remaining=52 skipped_unavailable_funding=8 draw_chunks_on_disk=32 (c25_perm=0 c25_placebo=0 c26_perm=32 c26_placebo=0) in_flight=path_base_bitget_2023 newest_chunk_cell=path_base_bitget_2023 (basis C26)
+STALL: newest_chunk=c26_partial_perm_path_base_bitget_2023_20261119T121500Z_chunk00031.json age=0m last_ckpt_age=116m workers_busy=4 verdict=NOT_STALLED_WORKERS_BUSY (basis C26; same-VM mtimes; verdict=INVESTIGATE_* + ALIVE => status_c26.sh/ps, never kill on age/elapsed alone; NOT_STALLED_* = proceed)
+PACING: remaining=52 draw_chunks=32 wake_after=55m (>6 cells left; re-check <=55m (360-min job ceiling caps pacing; CI cron is the durable scheduler))
 ACTION: NONE_C26_RUNNER_ALIVE
   Do not relaunch, do not kill, do not start the successor. Checkpoint progress is the only state.
   Mandatory successor-readiness audit (nice -n 19, read-only; NONE is NOT a free exit — skipping it = FAILED session):
@@ -73,7 +73,7 @@ C26 cell checkpoints: `path_base` 12/16 (okx 4/4, binance_um 4/4, mexc 4/4 incl.
 
 ## C26 — The Active Bottleneck (MUST COMPLETE FIRST)
 
-**Verification output (live at 2026-12-18T13:30:21Z, `bash scripts/status_c26.sh`):**
+**Verification output (live at 2026-12-18T13:34:42Z, `bash scripts/status_c26.sh`):**
 ```
 C26 ACCEPTANCE: PENDING
   PENDING: 52 missing (arm, venue, fold) cells; first: ['path_base/bitget/2023', 'path_base/bitget/2024', 'path_base/bitget/2025', 'path_base/bitget/2026YTD', 'path_funding_trade/okx/2023', 'path_funding_trade/okx/2024']
@@ -89,14 +89,14 @@ C26 ACCEPTANCE: PENDING
 - **Per-cell inference floor:** 20k bootstrap draws + 20k permutation draws + 2k placebo runs (+2k strata permutation)
 - **Durable draws:** chunks of 500, checkpointed and resumed bit-identically; a cell loss costs at most one chunk (~5 min), not the cell.
 
-**Runner (live, verified 2026-12-18T13:30:21Z):**
+**Runner (live, verified 2026-12-18T13:34:42Z):**
 - Background process `bgp_28876359b00187AsY46GL4dcbq` → `bash scripts/run_c26_durable.sh` (persistent), supervisor PID 2984 + 4 workers (they recycle per 500-draw chunk under the same supervisor), all in R state at ~92% CPU.
 - Log: `research_state/c26_run_20261218T092258Z.log` (started 09:22:58Z); resumed 12 path_base cells (path_base complete: okx 4/4, binance_um 4/4, mexc 4/4 incl. 2026YTD just finished); in-flight transition between cells.
 - Launch command if dead: `background_process start command="bash scripts/run_c26_durable.sh" persistent=true` (the wrapper refuses duplicates and bootstraps a missing `.venv`).
 
 ---
 
-## Bottleneck Audit — 2026-12-18T12:45Z (bottlenecks removed; re-verified 2026-12-18T12:45:48Z; current session re-verified 2026-12-18T13:30:21Z)
+## Bottleneck Audit — 2026-12-18T12:45Z (bottlenecks removed; re-verified 2026-12-18T12:45:48Z; current session re-verified 2026-12-18T13:34:42Z)
 
 - **Duplicate/stale sessions:** none. Exactly one persistent C26 runner/background process; no stale C25/C27 processes; no competing heavy jobs. The 4 workers saturate the 4-CPU box (~92% each); do not add `--jobs >4`, a second runner, or other CPU work — that would oversubscribe and slow every cell.
 - **Duplicate handoff file removed:** `HANDOFF_20261218T112500Z.md` was a second `HANDOFF*.md` at the repo root, violating the single-handoff rule. Deleted it; `HANDOFF.md` is now the sole durable handoff (re-verified: only `./HANDOFF.md` exists at repo root).
@@ -172,6 +172,6 @@ bash scripts/status_c26.sh
 
 ## Durable Handoff Commitment
 
-This handoff is written to `HANDOFF.md` in the repository root and is the single durable initial task message (2026-12-18T13:30:21Z). The next agentic session must read it first, run the entry probe, run the successor-readiness audit, and re-run the done-gate; it then resumes C26 from the live status (`remaining=52`, 12/64 cells DONE, 30 draw chunks on disk (c26_perm=30, c26_placebo=0), in-flight `path_base_bitget_2023`, runner ALIVE with 4 workers recycling per chunk). No session may claim progress or exit free without the verify gate printing `21/21 checks passed — DONE`; PENDING is not DONE and smoke/stub/pending-acknowledgement is not progress.
+This handoff is written to `HANDOFF.md` in the repository root and is the single durable initial task message (2026-12-18T13:34:42Z). The next agentic session must read it first, run the entry probe, run the successor-readiness audit, and re-run the done-gate; it then resumes C26 from the live status (`remaining=52`, 12/64 cells DONE, 32 draw chunks on disk (c26_perm=32, c26_placebo=0), in-flight `path_base_bitget_2023`, runner ALIVE with 4 workers recycling per chunk). No session may claim progress or exit free without the verify gate printing `21/21 checks passed — DONE`; PENDING is not DONE and smoke/stub/pending-acknowledgement is not progress.
 
-**Next focus campaign:** C26 Path & Per-Trade Funding Fidelity — 52 cells remaining, persistent runner LIVE and computing (4/4 workers, ~92% CPU), no duplicate/stale sessions; then C27 (BingX data first) → C28-A → C29-A → C30-A → C31-A → C32-A. The campaign is no-avoidance: heavy pre-registered floors only, full floors per cell, no smoke/stub/substitution, and the terminus C32-A must be re-verified. **Gate result recorded: 21/21 checks passed — DONE (verified 2026-12-18T13:30:21Z).**
+**Next focus campaign:** C26 Path & Per-Trade Funding Fidelity — 52 cells remaining, persistent runner LIVE and computing (4/4 workers, ~92% CPU), no duplicate/stale sessions; then C27 (BingX data first) → C28-A → C29-A → C30-A → C31-A → C32-A. The campaign is no-avoidance: heavy pre-registered floors only, full floors per cell, no smoke/stub/substitution, and the terminus C32-A must be re-verified. **Gate result recorded: 21/21 checks passed — DONE (verified 2026-12-18T13:34:42Z).**
