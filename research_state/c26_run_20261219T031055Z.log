@@ -34,3 +34,4 @@
 [done] path_funding_trade okx 2026YTD UNAVAILABLE_FUNDING
 [run] path_funding_trade binance_um 2023
 [census] Binance UM: events=342 signal_pass=143 trades=61 matched=61 unexplained=77
+[episode] path_funding_trade binance_um 2023: trades=61 pnl=-3857227.02 perm_p=1.0
