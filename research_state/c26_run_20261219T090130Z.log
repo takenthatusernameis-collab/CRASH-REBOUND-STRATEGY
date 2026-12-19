@@ -1,0 +1,28 @@
+[resume] path_base okx 2023
+[resume] path_base okx 2024
+[resume] path_base okx 2025
+[resume] path_base okx 2026YTD
+[resume] path_base binance_um 2023
+[resume] path_base binance_um 2024
+[resume] path_base binance_um 2025
+[resume] path_base binance_um 2026YTD
+[resume] path_base mexc 2023
+[resume] path_base mexc 2024
+[resume] path_base mexc 2025
+[resume] path_base mexc 2026YTD
+[resume] path_base bitget 2023
+[resume] path_base bitget 2024
+[resume] path_base bitget 2025
+[resume] path_base bitget 2026YTD
+[run] path_funding_trade okx 2023
+Traceback (most recent call last):
+  File "/home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY/scripts/run_c26_path_fidelity_campaign.py", line 839, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY/scripts/run_c26_path_fidelity_campaign.py", line 791, in main
+    ckpts[key] = _fold(venue, arm, fid, args.jobs,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY/scripts/run_c26_path_fidelity_campaign.py", line 364, in _fold
+    "prereg_sha256": _sha(STATE / f"c26_prereg_{TS}.json"),
+                     ^^^^
+NameError: name '_sha' is not defined
