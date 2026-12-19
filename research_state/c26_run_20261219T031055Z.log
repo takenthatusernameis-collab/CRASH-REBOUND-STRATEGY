@@ -14,3 +14,4 @@
 [resume] path_base bitget 2024
 [run] path_base bitget 2025
 [census] Bitget: events=323 signal_pass=105 trades=31 matched=31 unexplained=23
+[episode] path_base bitget 2025: trades=31 pnl=21116.87 perm_p=0.2513002600520104
