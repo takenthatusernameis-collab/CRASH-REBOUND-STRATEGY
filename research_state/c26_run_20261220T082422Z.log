@@ -28,3 +28,4 @@
 [resume] path_funding_trade mexc 2026YTD
 [run] path_funding_trade bitget 2023
 [census] Bitget: events=348 signal_pass=108 trades=46 matched=46 unexplained=57
+[episode] path_funding_trade bitget 2023: trades=46 pnl=-3762221.25 perm_p=0.9781
