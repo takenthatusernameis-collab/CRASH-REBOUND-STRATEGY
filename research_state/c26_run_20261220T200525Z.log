@@ -30,3 +30,4 @@
 [resume] path_funding_trade bitget 2024
 [run] path_funding_trade bitget 2025
 [census] Bitget: events=323 signal_pass=105 trades=50 matched=50 unexplained=47
+[episode] path_funding_trade bitget 2025: trades=50 pnl=-1852970.28 perm_p=1.0
