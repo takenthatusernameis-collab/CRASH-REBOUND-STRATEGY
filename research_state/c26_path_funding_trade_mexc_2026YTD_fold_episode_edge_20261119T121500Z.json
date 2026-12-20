@@ -1,0 +1,1134 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-20T05:38:28Z",
+  "campaign": "C26",
+  "arm": "path_funding_trade",
+  "kind": "fold_episode_edge",
+  "prereg": "research_state/c26_prereg_20261119T121500Z.json",
+  "prereg_sha256": "15f122d29f8c29ba7dad7c436ef596740a178023b9a0801e1552af55b5d0207d",
+  "real_market_data": true,
+  "fabricated_data": false,
+  "synthetic_data": false,
+  "cross_venue": true,
+  "is_hyperliquid_venue_data": false,
+  "venue": "mexc",
+  "fold": "2026YTD",
+  "provenance_caveat": "Real exchange USDT-perp data, non-synthetic, CROSS-VENUE vs the Hyperliquid spec; NOT Hyperliquid performance evidence and must never be relabelled as such.",
+  "entry_rule": "SPEC_LITERAL_NEXT_OPEN",
+  "method": "Fold episode-block bootstrap + conditional temporal-edge permutation on the real portfolio engine; 98h single-linkage episode clustering.",
+  "seed": 20261201,
+  "canonical_replay": {
+    "trades": [
+      {
+        "symbol": "SOL",
+        "entry_timestamp": "1768784400000",
+        "exit_timestamp": "1768784400000",
+        "total_pnl": -55166.205313361344,
+        "pnl": -51829.0845121937,
+        "hedge_pnl": -3337.1208011676435,
+        "rebound_short_pnl": 0.0,
+        "rebound_hedge_pnl": 0.0,
+        "exit_reason": "liquidated",
+        "leg": "buy"
+      },
+      {
+        "symbol": "SOL",
+        "entry_timestamp": "1768791600000",
+        "exit_timestamp": "1768791600000",
+        "total_pnl": -55703.988659750874,
+        "pnl": -51735.29618302067,
+        "hedge_pnl": -3968.6924767302035,
+        "rebound_short_pnl": 0.0,
+        "rebound_hedge_pnl": 0.0,
+        "exit_reason": "liquidated",
+        "leg": "buy"
+      },
+      {
+        "symbol": "SOL",
+        "entry_timestamp": "1768798800000",
+        "exit_timestamp": "1768798800000",
+        "total_pnl": -55005.802311680665,
+        "pnl": -51891.543686309036,
+        "hedge_pnl": -3114.2586253716267,
+        "rebound_short_pnl": 0.0,
+        "rebound_hedge_pnl": 0.0,
+        "exit_reason": "liquidated",
+        "leg": "buy"
+      },
+      {
+        "symbol": "SOL",
+        "entry_timestamp": "1768806000000",
+        "exit_timestamp": "1768806000000",
+        "total_pnl": -55995.926397392584,
+        "pnl": -51831.32892790516,
+        "hedge_pnl": -4164.597469487423,
+        "rebound_short_pnl": 0.0,
+        "rebound_hedge_pnl": 0.0,
+        "exit_reason": "liquidated",
+        "leg": "buy"
+      },
+      {
+        "symbol": "ETH",
+        "entry_timestamp": "1768924800000",
+        "exit_timestamp": "1769101200000",
+        "total_pnl": -5867.6524478867905,
+        "pnl": -5700.753297760098,
+        "hedge_pnl": -166.899150126693,
+        "rebound_short_pnl": 0.0,
+        "rebound_hedge_pnl": 0.0,
+        "exit_reason": "time_exit",
+        "leg": "buy"
+      },
+      {
+        "symbol": "SOL",
+        "entry_timestamp": "1769371200000",
+        "exit_timestamp": "1769371200000",
+        "total_pnl": -20161.953063059413,
+        "pnl": -19078.219354925055,
+        "hedge_pnl": -1083.733708134358,
+        "rebound_short_pnl": 0.0,
+        "rebound_hedge_pnl": 0.0,
+        "exit_reason": "liquidated",
+        "leg": "buy"
+      },
+      {
+        "symbol": "LINK",
+        "entry_timestamp": "1769371200000",
+        "exit_timestamp": "1769371200000",
+        "total_pnl": -62100.129342246924,
+        "pnl": -60987.03562134858,
+        "hedge_pnl": -1113.0937208983473,
+        "rebound_short_pnl": 0.0,
+        "rebound_hedge_pnl": 0.0,
+        "exit_reason": "liquidated",
+        "leg": "buy"
+      },
+      {
+        "symbol": "AAVE",
+        "entry_timestamp": "1769371200000",
+        "exit_timestamp": "1769371200000",
+        "total_pnl": -17436.27357729947,
+        "pnl": -16172.91451700066,
+        "hedge_pnl": -1263.3590602988127,
+        "rebound_short_pnl": 0.0,
+        "rebound_hedge_pnl": 0.0,
+        "exit_reason": "liquidated",
+        "leg": "buy"
+      },
+      {
+        "symbol": "AVAX",
+        "entry_timestamp": "1769713200000",
+        "exit_timestamp": "1769713200000",
+        "total_pnl": -191111.27485093172,
+        "pnl": -185206.9822071836,
+        "hedge_pnl": -5904.29264374812,
+        "rebound_short_pnl": 0.0,
+        "rebound_hedge_pnl": 0.0,
+        "exit_reason": "liquidated",
+        "leg": "buy"
+      },
+      {
+        "symbol": "ETH",
+        "entry_timestamp": "1769878800000",
+        "exit_timestamp": "1769882400000",
+        "total_pnl": -6676.758169050476,
+        "pnl": -7351.546363228985,
+        "hedge_pnl": 674.7881941785085,
+        "rebound_short_pnl": 0.0,
+        "rebound_hedge_pnl": 0.0,
+        "exit_reason": "stopped",
+        "leg": "buy"
+      },
+      {
+        "symbol": "BCH",
+        "entry_timestamp": "1769878800000",
+        "exit_timestamp": "1769878800000",
+        "total_pnl": -9541.6316752443,
+        "pnl": -9642.447828813574,
+        "hedge_pnl": 100.81615356927367,
+        "rebound_short_pnl": 0.0,
+        "rebound_hedge_pnl": 0.0,
+        "exit_reason": "stopped",
+        "leg": "buy"
+      },
+      {
+        "symbol": "BCH",
+        "entry_timestamp": "1769889600000",
+        "exit_timestamp": "1770066000000",
+        "total_pnl": -1615.0871775840671,
+        "pnl": -1253.5867627984583,
+        "hedge_pnl": -361.50041478560894,
+        "rebound_short_pnl": 0.0,
+        "rebound_hedge_pnl": 0.0,
+        "exit_reason": "time_exit",
+        "leg": "buy"
+      },
+      {
+        "symbol": "ETH",
+        "entry_timestamp": "1769889600000",
+        "exit_timestamp": "1770066000000",
+        "total_pnl": -1851.3489651266652,
+        "pnl": -1425.7720347816044,
+        "hedge_pnl": -425.5769303450609,
+        "rebound_short_pnl": 0.0,
+        "rebound_hedge_pnl": 0.0,
+        "exit_reason": "time_exit",
+        "leg": "buy"
+      },
+      {
+        "symbol": "SOL",
+        "entry_timestamp": "1769889600000",
+        "exit_timestamp": "1769889600000",
+        "total_pnl": -17148.233908617683,
+        "pnl": -16158.972274023796,
+        "hedge_pnl": -989.2616345938869,
+        "rebound_short_pnl": 0.0,
+        "rebound_hedge_pnl": 0.0,
+        "exit_reason": "liquidated",
+        "leg": "buy"
+      },
+      {
+        "symbol": "AAVE",
+        "entry_timestamp": "1769889600000",
+        "exit_timestamp": "1769889600000",
+        "total_pnl": -14970.05446272729,
+        "pnl": -13885.982101042708,
+        "hedge_pnl": -1084.0723616845835,
+        "rebound_short_pnl": 0.0,
+        "rebound_hedge_pnl": 0.0,
+        "exit_reason": "liquidated",
+        "leg": "buy"
+      },
+      {
+        "symbol": "SOL",
+        "entry_timestamp": "1771819200000",
+        "exit_timestamp": "1771819200000",
+        "total_pnl": -82376.05381896082,
+        "pnl": -77256.43768357372,
+        "hedge_pnl": -5119.616135387099,
+        "rebound_short_pnl": 0.0,
+        "rebound_hedge_pnl": 0.0,
+        "exit_reason": "liquidated",
+        "leg": "buy"
+      },
+      {
+        "symbol": "BCH",
+        "entry_timestamp": "1771880400000",
+        "exit_timestamp": "1771948800000",
+        "total_pnl": -26872.493264396307,
+        "pnl": -21826.54976370853,
+        "hedge_pnl": -5045.94350068778,
+        "rebound_short_pnl": 0.0,
+        "rebound_hedge_pnl": 0.0,
+        "exit_reason": "stopped",
+        "leg": "buy"
+      },
+      {
+        "symbol": "BCH",
+        "entry_timestamp": "1775397600000",
+        "exit_timestamp": "1775397600000",
+        "total_pnl": -18460.51900548851,
+        "pnl": -14821.831227817616,
+        "hedge_pnl": -3638.6877776708916,
+        "rebound_short_pnl": 0.0,
+        "rebound_hedge_pnl": 0.0,
+        "exit_reason": "stopped",
+        "leg": "buy"
+      },
+      {
+        "symbol": "BCH",
+        "entry_timestamp": "1775404800000",
+        "exit_timestamp": "1775404800000",
+        "total_pnl": -19102.45063434173,
+        "pnl": -15643.89175073793,
+        "hedge_pnl": -3458.5588836038,
+        "rebound_short_pnl": 0.0,
+        "rebound_hedge_pnl": 0.0,
+        "exit_reason": "stopped",
+        "leg": "buy"
+      },
+      {
+        "symbol": "BCH",
+        "entry_timestamp": "1779069600000",
+        "exit_timestamp": "1779069600000",
+        "total_pnl": -24853.776497506857,
+        "pnl": -19784.52398400435,
+        "hedge_pnl": -5069.252513502507,
+        "rebound_short_pnl": 0.0,
+        "rebound_hedge_pnl": 0.0,
+        "exit_reason": "stopped",
+        "leg": "buy"
+      },
+      {
+        "symbol": "BCH",
+        "entry_timestamp": "1779076800000",
+        "exit_timestamp": "1779076800000",
+        "total_pnl": -26602.88547020193,
+        "pnl": -21046.216985956755,
+        "hedge_pnl": -5556.668484245175,
+        "rebound_short_pnl": 0.0,
+        "rebound_hedge_pnl": 0.0,
+        "exit_reason": "stopped",
+        "leg": "buy"
+      },
+      {
+        "symbol": "BCH",
+        "entry_timestamp": "1779084000000",
+        "exit_timestamp": "1779084000000",
+        "total_pnl": -29204.79357788349,
+        "pnl": -23824.729096936775,
+        "hedge_pnl": -5380.064480946717,
+        "rebound_short_pnl": 0.0,
+        "rebound_hedge_pnl": 0.0,
+        "exit_reason": "stopped",
+        "leg": "buy"
+      },
+      {
+        "symbol": "BCH",
+        "entry_timestamp": "1779091200000",
+        "exit_timestamp": "1779267600000",
+        "total_pnl": -26730.57071057812,
+        "pnl": -20621.23501495839,
+        "hedge_pnl": -6109.3356956197285,
+        "rebound_short_pnl": 0.0,
+        "rebound_hedge_pnl": 0.0,
+        "exit_reason": "time_exit",
+        "leg": "buy"
+      },
+      {
+        "symbol": "BCH",
+        "entry_timestamp": "1779969600000",
+        "exit_timestamp": "1780146000000",
+        "total_pnl": -34904.96558970986,
+        "pnl": -24388.18681018059,
+        "hedge_pnl": -10516.77877952927,
+        "rebound_short_pnl": 0.0,
+        "rebound_hedge_pnl": 0.0,
+        "exit_reason": "time_exit",
+        "leg": "buy"
+      },
+      {
+        "symbol": "BCH",
+        "entry_timestamp": "1789056000000",
+        "exit_timestamp": "1789056000000",
+        "total_pnl": -37571.044145195745,
+        "pnl": -31032.68537038964,
+        "hedge_pnl": -6538.358774806102,
+        "rebound_short_pnl": 0.0,
+        "rebound_hedge_pnl": 0.0,
+        "exit_reason": "stopped",
+        "leg": "buy"
+      }
+    ],
+    "num_trades": 25
+  },
+  "episodes": [
+    {
+      "start": "2026-01-19T00:00:00Z",
+      "end": "2026-01-20T23:00:00Z",
+      "keys": [
+        [
+          "SOL",
+          432
+        ],
+        [
+          "SOL",
+          433
+        ],
+        [
+          "SOL",
+          434
+        ],
+        [
+          "SOL",
+          435
+        ],
+        [
+          "SOL",
+          436
+        ],
+        [
+          "SOL",
+          437
+        ],
+        [
+          "SOL",
+          438
+        ],
+        [
+          "SOL",
+          439
+        ],
+        [
+          "ETH",
+          471
+        ],
+        [
+          "ETH",
+          472
+        ],
+        [
+          "ETH",
+          473
+        ],
+        [
+          "ETH",
+          474
+        ],
+        [
+          "ETH",
+          475
+        ],
+        [
+          "ETH",
+          478
+        ],
+        [
+          "ETH",
+          479
+        ]
+      ],
+      "episode_id": 0,
+      "size": 15,
+      "events": 15,
+      "symbols": [
+        "ETH",
+        "SOL"
+      ],
+      "distinct_days": 2
+    },
+    {
+      "start": "2026-01-25T19:00:00Z",
+      "end": "2026-01-29T18:00:00Z",
+      "keys": [
+        [
+          "AAVE",
+          595
+        ],
+        [
+          "LINK",
+          595
+        ],
+        [
+          "SOL",
+          595
+        ],
+        [
+          "SOL",
+          596
+        ],
+        [
+          "AVAX",
+          690
+        ]
+      ],
+      "episode_id": 1,
+      "size": 5,
+      "events": 5,
+      "symbols": [
+        "AAVE",
+        "AVAX",
+        "LINK",
+        "SOL"
+      ],
+      "distinct_days": 2
+    },
+    {
+      "start": "2026-01-31T16:00:00Z",
+      "end": "2026-01-31T21:00:00Z",
+      "keys": [
+        [
+          "BCH",
+          736
+        ],
+        [
+          "ETH",
+          736
+        ],
+        [
+          "AAVE",
+          737
+        ],
+        [
+          "AVAX",
+          737
+        ],
+        [
+          "BCH",
+          737
+        ],
+        [
+          "ETC",
+          737
+        ],
+        [
+          "ETH",
+          737
+        ],
+        [
+          "LINK",
+          737
+        ],
+        [
+          "LTC",
+          737
+        ],
+        [
+          "SOL",
+          737
+        ],
+        [
+          "AAVE",
+          738
+        ],
+        [
+          "AVAX",
+          738
+        ],
+        [
+          "BCH",
+          738
+        ],
+        [
+          "ETC",
+          738
+        ],
+        [
+          "ETH",
+          738
+        ],
+        [
+          "LINK",
+          738
+        ],
+        [
+          "LTC",
+          738
+        ],
+        [
+          "SOL",
+          738
+        ],
+        [
+          "AAVE",
+          739
+        ],
+        [
+          "BCH",
+          739
+        ],
+        [
+          "ETH",
+          739
+        ],
+        [
+          "SOL",
+          739
+        ],
+        [
+          "BCH",
+          740
+        ],
+        [
+          "ETH",
+          740
+        ],
+        [
+          "SOL",
+          740
+        ],
+        [
+          "BCH",
+          741
+        ]
+      ],
+      "episode_id": 2,
+      "size": 26,
+      "events": 26,
+      "symbols": [
+        "AAVE",
+        "AVAX",
+        "BCH",
+        "ETC",
+        "ETH",
+        "LINK",
+        "LTC",
+        "SOL"
+      ],
+      "distinct_days": 1
+    },
+    {
+      "start": "2026-02-23T03:00:00Z",
+      "end": "2026-02-23T20:00:00Z",
+      "keys": [
+        [
+          "SOL",
+          1275
+        ],
+        [
+          "SOL",
+          1276
+        ],
+        [
+          "BCH",
+          1292
+        ]
+      ],
+      "episode_id": 3,
+      "size": 3,
+      "events": 3,
+      "symbols": [
+        "BCH",
+        "SOL"
+      ],
+      "distinct_days": 1
+    },
+    {
+      "start": "2026-04-05T13:00:00Z",
+      "end": "2026-04-05T15:00:00Z",
+      "keys": [
+        [
+          "BCH",
+          2269
+        ],
+        [
+          "BCH",
+          2270
+        ],
+        [
+          "BCH",
+          2271
+        ]
+      ],
+      "episode_id": 4,
+      "size": 3,
+      "events": 3,
+      "symbols": [
+        "BCH"
+      ],
+      "distinct_days": 1
+    },
+    {
+      "start": "2026-05-18T01:00:00Z",
+      "end": "2026-05-18T11:00:00Z",
+      "keys": [
+        [
+          "BCH",
+          3289
+        ],
+        [
+          "BCH",
+          3290
+        ],
+        [
+          "BCH",
+          3291
+        ],
+        [
+          "BCH",
+          3292
+        ],
+        [
+          "BCH",
+          3293
+        ],
+        [
+          "BCH",
+          3294
+        ],
+        [
+          "BCH",
+          3295
+        ],
+        [
+          "BCH",
+          3296
+        ],
+        [
+          "BCH",
+          3297
+        ],
+        [
+          "BCH",
+          3298
+        ],
+        [
+          "BCH",
+          3299
+        ]
+      ],
+      "episode_id": 5,
+      "size": 11,
+      "events": 11,
+      "symbols": [
+        "BCH"
+      ],
+      "distinct_days": 1
+    },
+    {
+      "start": "2026-05-28T11:00:00Z",
+      "end": "2026-05-28T15:00:00Z",
+      "keys": [
+        [
+          "BCH",
+          3539
+        ],
+        [
+          "BCH",
+          3540
+        ],
+        [
+          "BCH",
+          3541
+        ],
+        [
+          "BCH",
+          3542
+        ],
+        [
+          "BCH",
+          3543
+        ]
+      ],
+      "episode_id": 6,
+      "size": 5,
+      "events": 5,
+      "symbols": [
+        "BCH"
+      ],
+      "distinct_days": 1
+    },
+    {
+      "start": "2026-09-10T15:00:00Z",
+      "end": "2026-09-10T15:00:00Z",
+      "keys": [
+        [
+          "BCH",
+          6063
+        ]
+      ],
+      "episode_id": 7,
+      "size": 1,
+      "events": 1,
+      "symbols": [
+        "BCH"
+      ],
+      "distinct_days": 1
+    }
+  ],
+  "episode_block_bootstrap": {
+    "resamples": 20000,
+    "seed": 20261201,
+    "episode_blocks": 8,
+    "episode_trade_counts": {
+      "0": 5,
+      "1": 4,
+      "2": 6,
+      "3": 2,
+      "4": 2,
+      "5": 4,
+      "6": 1,
+      "7": 1
+    },
+    "observed_total_pnl": -897031.8730362237,
+    "observed_episode_totals": {
+      "0": -227739.58,
+      "1": -290809.63,
+      "2": -51803.11,
+      "3": -109248.55,
+      "4": -37562.97,
+      "5": -107392.03,
+      "6": -34904.97,
+      "7": -37571.04
+    },
+    "bootstrap_total_pnl": {
+      "mean": -896104.9624715454,
+      "median": -885750.2727406761,
+      "p05": -1335631.999964648,
+      "p95": -503041.16937078,
+      "ci_low_pnl_2p5": -1443896.4653200684,
+      "ci_high_pnl_97p5": -446436.0774248469,
+      "prob_total_pnl_gt_0": 0.0
+    },
+    "power_curve": {
+      "grid": [
+        {
+          "n_episodes": 2,
+          "ci_low": -518549.21,
+          "ci_high": -72467.94,
+          "excludes_zero": true,
+          "mean": -224094.67
+        },
+        {
+          "n_episodes": 3,
+          "ci_low": -683218.73,
+          "ci_high": -110038.98,
+          "excludes_zero": true,
+          "mean": -336232.63
+        },
+        {
+          "n_episodes": 4,
+          "ci_low": -855537.33,
+          "ci_high": -159184.09,
+          "excludes_zero": true,
+          "mean": -450574.53
+        },
+        {
+          "n_episodes": 5,
+          "ci_low": -1011677.56,
+          "ci_high": -216311.29,
+          "excludes_zero": true,
+          "mean": -561897.31
+        },
+        {
+          "n_episodes": 6,
+          "ci_low": -1135384.37,
+          "ci_high": -301480.88,
+          "excludes_zero": true,
+          "mean": -674956.68
+        },
+        {
+          "n_episodes": 7,
+          "ci_low": -1284614.81,
+          "ci_high": -358600.0,
+          "excludes_zero": true,
+          "mean": -780010.0
+        },
+        {
+          "n_episodes": 8,
+          "ci_low": -1438021.55,
+          "ci_high": -439376.54,
+          "excludes_zero": true,
+          "mean": -891155.47
+        },
+        {
+          "n_episodes": 9,
+          "ci_low": -1562600.11,
+          "ci_high": -517747.2,
+          "excludes_zero": true,
+          "mean": -998056.36
+        },
+        {
+          "n_episodes": 10,
+          "ci_low": -1726101.36,
+          "ci_high": -597750.16,
+          "excludes_zero": true,
+          "mean": -1114097.02
+        },
+        {
+          "n_episodes": 11,
+          "ci_low": -1841158.71,
+          "ci_high": -684806.43,
+          "excludes_zero": true,
+          "mean": -1230981.03
+        },
+        {
+          "n_episodes": 12,
+          "ci_low": -2006023.72,
+          "ci_high": -764157.66,
+          "excludes_zero": true,
+          "mean": -1349928.5
+        },
+        {
+          "n_episodes": 13,
+          "ci_low": -2150311.18,
+          "ci_high": -867104.78,
+          "excludes_zero": true,
+          "mean": -1466350.49
+        },
+        {
+          "n_episodes": 14,
+          "ci_low": -2262539.12,
+          "ci_high": -951359.86,
+          "excludes_zero": true,
+          "mean": -1567142.47
+        },
+        {
+          "n_episodes": 15,
+          "ci_low": -2382324.95,
+          "ci_high": -1044789.22,
+          "excludes_zero": true,
+          "mean": -1682779.09
+        },
+        {
+          "n_episodes": 16,
+          "ci_low": -2570088.9,
+          "ci_high": -1139258.54,
+          "excludes_zero": true,
+          "mean": -1791546.47
+        },
+        {
+          "n_episodes": 17,
+          "ci_low": -2646811.95,
+          "ci_high": -1199858.1,
+          "excludes_zero": true,
+          "mean": -1896065.02
+        },
+        {
+          "n_episodes": 18,
+          "ci_low": -2818926.79,
+          "ci_high": -1307421.03,
+          "excludes_zero": true,
+          "mean": -2020301.62
+        },
+        {
+          "n_episodes": 19,
+          "ci_low": -2916652.98,
+          "ci_high": -1388868.51,
+          "excludes_zero": true,
+          "mean": -2122372.94
+        },
+        {
+          "n_episodes": 20,
+          "ci_low": -3076951.59,
+          "ci_high": -1477908.55,
+          "excludes_zero": true,
+          "mean": -2237891.86
+        },
+        {
+          "n_episodes": 21,
+          "ci_low": -3200418.88,
+          "ci_high": -1578045.36,
+          "excludes_zero": true,
+          "mean": -2351795.23
+        },
+        {
+          "n_episodes": 22,
+          "ci_low": -3344826.25,
+          "ci_high": -1671658.28,
+          "excludes_zero": true,
+          "mean": -2470253.63
+        },
+        {
+          "n_episodes": 23,
+          "ci_low": -3450526.74,
+          "ci_high": -1790764.13,
+          "excludes_zero": true,
+          "mean": -2582991.17
+        },
+        {
+          "n_episodes": 24,
+          "ci_low": -3619715.64,
+          "ci_high": -1846159.76,
+          "excludes_zero": true,
+          "mean": -2696492.11
+        },
+        {
+          "n_episodes": 25,
+          "ci_low": -3717304.28,
+          "ci_high": -1936649.6,
+          "excludes_zero": true,
+          "mean": -2804662.14
+        },
+        {
+          "n_episodes": 26,
+          "ci_low": -3833682.06,
+          "ci_high": -2065405.18,
+          "excludes_zero": true,
+          "mean": -2901496.24
+        },
+        {
+          "n_episodes": 27,
+          "ci_low": -3988698.53,
+          "ci_high": -2149793.94,
+          "excludes_zero": true,
+          "mean": -3033458.06
+        },
+        {
+          "n_episodes": 28,
+          "ci_low": -4130393.65,
+          "ci_high": -2249469.48,
+          "excludes_zero": true,
+          "mean": -3149569.75
+        },
+        {
+          "n_episodes": 29,
+          "ci_low": -4242075.3,
+          "ci_high": -2328047.31,
+          "excludes_zero": true,
+          "mean": -3249017.17
+        },
+        {
+          "n_episodes": 30,
+          "ci_low": -4343332.55,
+          "ci_high": -2413572.2,
+          "excludes_zero": true,
+          "mean": -3342175.82
+        },
+        {
+          "n_episodes": 31,
+          "ci_low": -4548998.51,
+          "ci_high": -2556527.37,
+          "excludes_zero": true,
+          "mean": -3477395.56
+        },
+        {
+          "n_episodes": 32,
+          "ci_low": -4649286.26,
+          "ci_high": -2637721.71,
+          "excludes_zero": true,
+          "mean": -3588501.71
+        },
+        {
+          "n_episodes": 33,
+          "ci_low": -4725564.44,
+          "ci_high": -2727211.52,
+          "excludes_zero": true,
+          "mean": -3703254.54
+        },
+        {
+          "n_episodes": 34,
+          "ci_low": -4876768.12,
+          "ci_high": -2834488.16,
+          "excludes_zero": true,
+          "mean": -3812139.74
+        },
+        {
+          "n_episodes": 35,
+          "ci_low": -4989511.68,
+          "ci_high": -2890538.61,
+          "excludes_zero": true,
+          "mean": -3905731.56
+        },
+        {
+          "n_episodes": 36,
+          "ci_low": -5126106.76,
+          "ci_high": -2972178.11,
+          "excludes_zero": true,
+          "mean": -4029635.18
+        },
+        {
+          "n_episodes": 37,
+          "ci_low": -5272825.03,
+          "ci_high": -3121969.9,
+          "excludes_zero": true,
+          "mean": -4155404.14
+        },
+        {
+          "n_episodes": 38,
+          "ci_low": -5388620.04,
+          "ci_high": -3188344.84,
+          "excludes_zero": true,
+          "mean": -4263611.43
+        },
+        {
+          "n_episodes": 39,
+          "ci_low": -5503930.49,
+          "ci_high": -3327029.48,
+          "excludes_zero": true,
+          "mean": -4378241.69
+        },
+        {
+          "n_episodes": 40,
+          "ci_low": -5687689.62,
+          "ci_high": -3406548.64,
+          "excludes_zero": true,
+          "mean": -4495113.1
+        },
+        {
+          "n_episodes": 50,
+          "ci_low": -6895581.88,
+          "ci_high": -4434631.49,
+          "excludes_zero": true,
+          "mean": -5607226.35
+        },
+        {
+          "n_episodes": 60,
+          "ci_low": -8161696.11,
+          "ci_high": -5390417.09,
+          "excludes_zero": true,
+          "mean": -6740716.29
+        },
+        {
+          "n_episodes": 80,
+          "ci_low": -10541074.58,
+          "ci_high": -7418560.97,
+          "excludes_zero": true,
+          "mean": -8956011.59
+        },
+        {
+          "n_episodes": 100,
+          "ci_low": -13003260.06,
+          "ci_high": -9512311.51,
+          "excludes_zero": true,
+          "mean": -11214406.34
+        },
+        {
+          "n_episodes": 150,
+          "ci_low": -19077133.58,
+          "ci_high": -14670983.46,
+          "excludes_zero": true,
+          "mean": -16823981.01
+        },
+        {
+          "n_episodes": 200,
+          "ci_low": -24943016.56,
+          "ci_high": -20034856.18,
+          "excludes_zero": true,
+          "mean": -22451079.66
+        },
+        {
+          "n_episodes": 300,
+          "ci_low": -36672939.54,
+          "ci_high": -30661998.4,
+          "excludes_zero": true,
+          "mean": -33632479.91
+        },
+        {
+          "n_episodes": 500,
+          "ci_low": -59983284.61,
+          "ci_high": -52093851.76,
+          "excludes_zero": true,
+          "mean": -56063692.84
+        }
+      ],
+      "observed_episodes": 8,
+      "first_size_excluding_zero": 2
+    }
+  },
+  "temporal_edge_permutation": {
+    "method": "conditional permutation: crash bars redrawn from the real RSI(21)<20 census with observed per-symbol multiplicity preserved; real portfolio engine",
+    "mode": "exact_enumeration:1_draws",
+    "eligible_crash_bars": 219,
+    "observed_event_slots": 69,
+    "observed_per_symbol": {
+      "AAVE": 4,
+      "AVAX": 3,
+      "BCH": 27,
+      "ETC": 2,
+      "ETH": 12,
+      "LINK": 3,
+      "LTC": 2,
+      "SOL": 16
+    },
+    "distinct_possible_draws": 1,
+    "draws_evaluated": 1,
+    "seed": 20261201,
+    "jobs": 4,
+    "canonical_total_pnl": -897031.8730362236,
+    "null_total_pnl": {
+      "mean": -897029.99272111,
+      "median": -897029.99272111,
+      "stdev": 0.0,
+      "min": -897029.99272111,
+      "max": -897029.99272111,
+      "p05": -897029.99272111,
+      "p95": -897029.99272111,
+      "ci_low_pnl_2p5": -897029.99272111,
+      "ci_high_pnl_97p5": -897029.99272111,
+      "prob_total_pnl_gt_0": 0.0
+    },
+    "canonical_percentile_le": 0.0,
+    "p_null_ge_canonical": 1.0,
+    "n_null_ge_canonical": 1,
+    "wall_seconds": 0.6820404529571533,
+    "limitation": null
+  },
+  "effective_independent_sample": {
+    "trades": 25,
+    "symbols": 8,
+    "episodes": 8,
+    "distinct_crash_days": 10
+  },
+  "perm_p": 1.0
+}
