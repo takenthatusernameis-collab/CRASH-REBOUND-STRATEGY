@@ -30,3 +30,8 @@
 [run] path_funding_trade bitget 2024
 [census] Bitget: events=311 signal_pass=116 trades=45 matched=45 unexplained=53
 [episode] path_funding_trade bitget 2024: trades=45 pnl=-2175755.66 perm_p=0.96225
+[placebo] path_funding_trade bitget 2024: pool=116 choose=45 runs=2000 p_ge=0.984
+[battery] Bitget: total=-2175755.66 trades=45 legs=['buy'] episodes=8
+[done] path_funding_trade bitget 2024 pnl=-2175755.66
+[run] path_funding_trade bitget 2025
+[census] Bitget: events=323 signal_pass=105 trades=50 matched=50 unexplained=47
