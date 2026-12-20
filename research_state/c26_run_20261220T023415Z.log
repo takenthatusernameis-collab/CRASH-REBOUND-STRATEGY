@@ -26,3 +26,7 @@
 [run] path_funding_trade mexc 2024
 [census] MEXC: events=314 signal_pass=124 trades=50 matched=50 unexplained=58
 [episode] path_funding_trade mexc 2024: trades=50 pnl=-2817759.72 perm_p=0.9686484324216211
+[placebo] path_funding_trade mexc 2024: pool=124 choose=50 runs=2000 p_ge=0.9995
+[battery] MEXC: total=-2817759.72 trades=50 legs=['buy'] episodes=8
+[done] path_funding_trade mexc 2024 pnl=-2817759.72
+[run] path_funding_trade mexc 2025
