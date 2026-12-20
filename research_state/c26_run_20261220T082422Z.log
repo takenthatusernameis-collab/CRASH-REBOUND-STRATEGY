@@ -34,3 +34,4 @@
 [done] path_funding_trade bitget 2023 pnl=-3762221.25
 [run] path_funding_trade bitget 2024
 [census] Bitget: events=311 signal_pass=116 trades=45 matched=45 unexplained=53
+[episode] path_funding_trade bitget 2024: trades=45 pnl=-2175755.66 perm_p=0.96225
