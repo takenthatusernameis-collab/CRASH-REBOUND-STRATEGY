@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-21T19:07:51Z",
+  "generated_at_utc": "2026-12-21T19:17:35Z",
   "run_type": "hyperliquid_api_retention_probe",
   "provenance_caveat": "Live Hyperliquid public API probe; non-synthetic; records only what the public candleSnapshot endpoint served. Not performance evidence.",
   "endpoint": {
@@ -61,7 +61,7 @@
       "bars_returned": 2990,
       "first_bar_utc": "2026-05-27T10:00:00Z",
       "last_bar_utc": "2026-09-28T23:00:00Z",
-      "day_volume_usd": 3239403499.79
+      "day_volume_usd": 3248356310.05
     },
     {
       "symbol": "ETH",
@@ -69,7 +69,7 @@
       "bars_returned": 2990,
       "first_bar_utc": "2026-05-27T10:00:00Z",
       "last_bar_utc": "2026-09-28T23:00:00Z",
-      "day_volume_usd": 630784516.64
+      "day_volume_usd": 632973226.15
     },
     {
       "symbol": "HYPE",
@@ -77,7 +77,7 @@
       "bars_returned": 2992,
       "first_bar_utc": "2026-05-27T08:00:00Z",
       "last_bar_utc": "2026-09-28T23:00:00Z",
-      "day_volume_usd": 299595388.33
+      "day_volume_usd": 303388024.65
     },
     {
       "symbol": "SOL",
@@ -85,7 +85,7 @@
       "bars_returned": 2990,
       "first_bar_utc": "2026-05-27T10:00:00Z",
       "last_bar_utc": "2026-09-28T23:00:00Z",
-      "day_volume_usd": 107535966.87
+      "day_volume_usd": 107637169.55
     },
     {
       "symbol": "ZEC",
@@ -93,7 +93,7 @@
       "bars_returned": 2990,
       "first_bar_utc": "2026-05-27T10:00:00Z",
       "last_bar_utc": "2026-09-28T23:00:00Z",
-      "day_volume_usd": 101248721.75
+      "day_volume_usd": 101785209.55
     },
     {
       "symbol": "ONDO",
@@ -101,7 +101,7 @@
       "bars_returned": 2990,
       "first_bar_utc": "2026-05-27T10:00:00Z",
       "last_bar_utc": "2026-09-28T23:00:00Z",
-      "day_volume_usd": 49577105.19
+      "day_volume_usd": 49777795.24
     },
     {
       "symbol": "XRP",
@@ -109,7 +109,7 @@
       "bars_returned": 2989,
       "first_bar_utc": "2026-05-27T11:00:00Z",
       "last_bar_utc": "2026-09-28T23:00:00Z",
-      "day_volume_usd": 23719436.02
+      "day_volume_usd": 23754244.83
     },
     {
       "symbol": "NEAR",
@@ -117,7 +117,7 @@
       "bars_returned": 2991,
       "first_bar_utc": "2026-05-27T09:00:00Z",
       "last_bar_utc": "2026-09-28T23:00:00Z",
-      "day_volume_usd": 22267386.47
+      "day_volume_usd": 22305432.09
     },
     {
       "symbol": "ENA",
@@ -125,7 +125,7 @@
       "bars_returned": 2989,
       "first_bar_utc": "2026-05-27T11:00:00Z",
       "last_bar_utc": "2026-09-28T23:00:00Z",
-      "day_volume_usd": 18547118.14
+      "day_volume_usd": 18576759.59
     },
     {
       "symbol": "XMR",
@@ -133,7 +133,7 @@
       "bars_returned": 2989,
       "first_bar_utc": "2026-05-27T11:00:00Z",
       "last_bar_utc": "2026-09-28T23:00:00Z",
-      "day_volume_usd": 18082955.82
+      "day_volume_usd": 18250764.63
     },
     {
       "symbol": "VVV",
@@ -141,7 +141,7 @@
       "bars_returned": 2991,
       "first_bar_utc": "2026-05-27T09:00:00Z",
       "last_bar_utc": "2026-09-28T23:00:00Z",
-      "day_volume_usd": 15712355.92
+      "day_volume_usd": 15828834.49
     },
     {
       "symbol": "STRK",
@@ -149,7 +149,7 @@
       "bars_returned": 2990,
       "first_bar_utc": "2026-05-27T10:00:00Z",
       "last_bar_utc": "2026-09-28T23:00:00Z",
-      "day_volume_usd": 15501074.16
+      "day_volume_usd": 15510863.73
     },
     {
       "symbol": "INIT",
@@ -157,7 +157,7 @@
       "bars_returned": 2990,
       "first_bar_utc": "2026-05-27T10:00:00Z",
       "last_bar_utc": "2026-09-28T23:00:00Z",
-      "day_volume_usd": 14210576.39
+      "day_volume_usd": 14392875.84
     },
     {
       "symbol": "PUMP",
@@ -165,7 +165,7 @@
       "bars_returned": 2990,
       "first_bar_utc": "2026-05-27T10:00:00Z",
       "last_bar_utc": "2026-09-28T23:00:00Z",
-      "day_volume_usd": 8566195.08
+      "day_volume_usd": 8599960.01
     },
     {
       "symbol": "ADA",
@@ -173,7 +173,7 @@
       "bars_returned": 2992,
       "first_bar_utc": "2026-05-27T08:00:00Z",
       "last_bar_utc": "2026-09-28T23:00:00Z",
-      "day_volume_usd": 6874750.77
+      "day_volume_usd": 6878055.1
     },
     {
       "symbol": "UNI",
@@ -181,7 +181,7 @@
       "bars_returned": 2989,
       "first_bar_utc": "2026-05-27T11:00:00Z",
       "last_bar_utc": "2026-09-28T23:00:00Z",
-      "day_volume_usd": 6682640.2
+      "day_volume_usd": 6689102.48
     },
     {
       "symbol": "TAO",
@@ -189,7 +189,7 @@
       "bars_returned": 2989,
       "first_bar_utc": "2026-05-27T11:00:00Z",
       "last_bar_utc": "2026-09-28T23:00:00Z",
-      "day_volume_usd": 6529831.7
+      "day_volume_usd": 6539343.62
     },
     {
       "symbol": "WLD",
@@ -197,7 +197,7 @@
       "bars_returned": 2989,
       "first_bar_utc": "2026-05-27T11:00:00Z",
       "last_bar_utc": "2026-09-28T23:00:00Z",
-      "day_volume_usd": 6425794.54
+      "day_volume_usd": 6440478.83
     },
     {
       "symbol": "DOGE",
@@ -205,14 +205,14 @@
       "bars_returned": 2990,
       "first_bar_utc": "2026-05-27T10:00:00Z",
       "last_bar_utc": "2026-09-28T23:00:00Z",
-      "day_volume_usd": 6417346.8
+      "day_volume_usd": 6422008.88
     },
     {
       "symbol": "KPEPE",
       "status": "error",
       "error": "Hyperliquid info request failed after 3 attempts: HTTP Error 500: Internal Server Error",
       "bars_returned": 0,
-      "day_volume_usd": 5539384.23
+      "day_volume_usd": 5553394.17
     },
     {
       "symbol": "AAVE",
@@ -220,7 +220,7 @@
       "bars_returned": 2989,
       "first_bar_utc": "2026-05-27T11:00:00Z",
       "last_bar_utc": "2026-09-28T23:00:00Z",
-      "day_volume_usd": 5454301.61
+      "day_volume_usd": 5458865.45
     },
     {
       "symbol": "LIT",
@@ -228,7 +228,7 @@
       "bars_returned": 2989,
       "first_bar_utc": "2026-05-27T11:00:00Z",
       "last_bar_utc": "2026-09-28T23:00:00Z",
-      "day_volume_usd": 5262634.22
+      "day_volume_usd": 5306741.83
     }
   ],
   "verdict": "FULL_283D_BLOCKED_BY_API_RETENTION;UNPROBEABLE_SYMBOLS:1",
