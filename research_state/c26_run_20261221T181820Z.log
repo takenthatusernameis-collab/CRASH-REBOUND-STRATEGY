@@ -43,3 +43,4 @@
 [done] path_intrabar_adverse_first binance_um 2024 pnl=-2639924.52
 [run] path_intrabar_adverse_first binance_um 2025
 [census] Binance UM: events=324 signal_pass=115 trades=55 matched=55 unexplained=53
+[episode] path_intrabar_adverse_first binance_um 2025: trades=55 pnl=-1879586.99 perm_p=1.0
