@@ -54,3 +54,8 @@
 [run] path_intrabar_adverse_first mexc 2026YTD
 [census] MEXC: events=219 signal_pass=69 trades=25 matched=25 unexplained=27
 [episode] path_intrabar_adverse_first mexc 2026YTD: trades=25 pnl=-896479.75 perm_p=1.0
+[placebo] path_intrabar_adverse_first mexc 2026YTD: pool=69 choose=25 runs=2000 p_ge=0.9925
+[battery] MEXC: total=-896479.75 trades=25 legs=['buy'] episodes=8
+[done] path_intrabar_adverse_first mexc 2026YTD pnl=-896479.75
+[run] path_intrabar_adverse_first bitget 2023
+[census] Bitget: events=348 signal_pass=108 trades=46 matched=46 unexplained=57
