@@ -130,6 +130,16 @@
 #      remaining=64, workers_busy=4, NOT_STALLED_WORKERS_BUSY, wake_after=55m.
 #      Probe-only edit; never imported by the runner.
 #
+#  17. Fresh CI jobs start without .venv, so the probe could not run the
+#      verifiers and fell through to RESUME_C25 even when C25 was complete
+#      (64/64 ckpts incl. the 8 okx funding skips) and C26 was the active
+#      campaign — a successor could relaunch a finished campaign and waste
+#      the job window (2026-12-22). The dead-runner fallback now selects C26
+#      when real_remaining==0 and c26_remaining>0 without a venv, counting
+#      ckpts/skips in pure bash; verified in a copy with no .venv and with
+#      the live repo (LAUNCH_C26/NONE_C26_RUNNER_ALIVE). Probe-only;
+#      never imported by any runner.
+#
 # Usage: bash scripts/next_c25_action.sh
 set -uo pipefail
 
@@ -300,6 +310,16 @@ fi
 # Fixed 2026-12-17 so the probe cannot print remaining=0 / RUNNER_DEAD while
 # C26 is 0/64 and progressing.
 if [[ "$gate_c25" == *"ACCEPTANCE: PASS"* && "$gate_c26" != *"ACCEPTANCE: PASS"* ]]; then
+  active_campaign="C26"
+  active_runner="$c26_runner_line"; active_workers="$c26_workers_busy"
+  active_remaining="$c26_remaining"; active_chunks="$c26_inflight_chunks"
+  active_newest="$c26_newest_chunk"; active_chunk_age="$c26_chunk_age_min"
+  active_last_ckpt_age="$c26_ckpt_age_min"; active_inflight="$c26_inflight_cell"
+  active_stall="$c26_stall_verdict"
+elif [ "$have_venv" -eq 0 ] && [ "$real_remaining" -eq 0 ] && [ "$c26_remaining" -gt 0 ]; then
+  # Fresh job without .venv: C25 checkpoints cover all 64 cells (okx funding
+  # arms are the 8 recorded skips) and C26 is still PENDING, so C26 is the
+  # active campaign for display/pacing even though the verifier cannot run.
   active_campaign="C26"
   active_runner="$c26_runner_line"; active_workers="$c26_workers_busy"
   active_remaining="$c26_remaining"; active_chunks="$c26_inflight_chunks"
@@ -529,16 +549,36 @@ fi
 
 # Dead runner first: "NOT ALIVE" contains the substring "ALIVE", so the old
 # ordering silently swallowed every resume.
+if [[ "$runner_line" == *"NOT ALIVE"* && "$have_venv" -eq 0 && "$real_remaining" -eq 0 && "$c26_remaining" -gt 0 ]]; then
+  # Fresh job without .venv, C25 complete (64/64 ckpts or okx funding skips),
+  # C26 still PENDING: the active campaign is C26. Do not relaunch C25.
+  if runner_alive "run_c26_path_fidelity_campaign.py --jobs"; then
+    emit "NONE_C26_RUNNER_ALIVE" \
+      "  Do not relaunch, do not kill, do not start C27-C32. Checkpoint progress is the only state." \
+      "  Bootstrap .venv if absent, then run the mandatory successor-readiness audit" \
+      "    for f in scripts/*.sh; do bash -n \"\$f\" || echo \"BASHN FAIL \$f\"; done" \
+      "    nice -n 19 .venv/bin/python -m py_compile scripts/*.py && echo PYCOMPILE_OK_ALL" \
+      "    nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/session_gate.py  (must end 21/21 checks passed)" \
+      "  Then arm your OWN wakeup <=55m (mandatory; CI */5 cron + successors are the durable scheduler), END cleanly."
+  else
+    emit "LAUNCH_C26" \
+      "  background_process start command=\"bash scripts/run_c26_durable.sh\" persistent=true" \
+      "  then: bash scripts/status_c26.sh"
+  fi
+fi
+
 if [[ "$runner_line" == *"NOT ALIVE"* ]]; then
   if [ "$have_venv" -eq 0 ]; then
     emit "RESUME_C25" \
       "  .venv is missing (fresh CI job). run_c25_durable.sh now bootstraps it:" \
       "  background_process start command=\"bash scripts/run_c25_durable.sh\" persistent=true" \
-      "  then: bash scripts/status_c25.sh"
+      "  then: bash scripts/status_c25.sh" \
+      "  NOTE: if C25 is complete (64/64 ckpts or okx funding skips) and C26 is PENDING, use the C26 branch above / bootstrap .venv first; this RESUME_C25 line is the stale-campaign fallback."
   fi
   emit "RESUME_C25" \
     "  background_process start command=\"bash scripts/run_c25_durable.sh\" persistent=true" \
-    "  then: bash scripts/status_c25.sh"
+    "  then: bash scripts/status_c25.sh" \
+    "  NOTE: if C25 is complete (64/64 ckpts or okx funding skips) and C26 is PENDING, bootstrap .venv and use the C26 branch above."
 fi
 
 if [[ "$runner_line" == *"ALIVE"* ]]; then
