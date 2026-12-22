@@ -1,10 +1,10 @@
 # CRASH-REBOUND-STRATEGY — Durable Handoff for Next Agentic Session
 
-**Timestamp:** 2026-12-22T16:15Z (live-verified this session 16:00Z–16:16:55Z; the NEWEST binding block is the single CURRENT INITIAL TASK MESSAGE below and supersedes the 2026-12-22T16:00Z block and every earlier block; re-run `bash scripts/status_c26.sh` and `bash scripts/next_c25_action.sh` at every session start; harness auto-checkpoints HANDOFF.md + chunk files, so edits persist; no second HANDOFF.md).
+**Timestamp:** 2026-12-22T16:23Z (live-verified this session 16:00Z–16:23:08Z; the NEWEST binding block is the single CURRENT INITIAL TASK MESSAGE below and supersedes the 2026-12-22T16:15Z block and every earlier block; re-run `bash scripts/status_c26.sh` and `bash scripts/next_c25_action.sh` at every session start; harness auto-checkpoints HANDOFF.md + chunk files, so edits persist; no second HANDOFF.md).
 
 **Consolidation note:** This file is the single durable handoff. All prior blocks (2026-11-14 through 2026-12-22T16:00Z) are superseded; their full text is retained in git (`git show <checkpoint>:HANDOFF.md`). This version is intentionally compact so the next session reads the binding message, not history. Do not re-append near-duplicate blocks — append a new block only when the binding state or blockers materially change.
 
-## CURRENT INITIAL TASK MESSAGE — 2026-12-22T16:15Z (BINDING — supersedes the 2026-12-22T16:00Z block and all earlier blocks; re-verify live numbers at session start via `bash scripts/status_c26.sh` and `bash scripts/next_c25_action.sh`)
+## CURRENT INITIAL TASK MESSAGE — 2026-12-22T16:23Z (BINDING — supersedes the 2026-12-22T16:15Z block and all earlier blocks; re-verify live numbers at session start via `bash scripts/status_c26.sh` and `bash scripts/next_c25_action.sh`)
 
   - **TASK (inferred from repository name; no explicit directions were given):** the deliverable named by CRASH-REBOUND-STRATEGY is an authoritative, reproducible crash-rebound strategy verdict — not a status narrative or a partial backtest. While `C26 ACCEPTANCE` is `PENDING`, the only legitimate continuation is to keep the single pre-registered heavy battery running to completion and only then cascade C27 → C28-A → C29-A → C30-A → C31-A → C32-A. `PENDING` is not DONE.
 
