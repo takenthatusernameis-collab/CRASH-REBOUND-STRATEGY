@@ -45,3 +45,4 @@
 [resume] path_intrabar_adverse_first bitget 2023
 [run] path_intrabar_adverse_first bitget 2024
 [census] Bitget: events=311 signal_pass=116 trades=45 matched=45 unexplained=53
+[episode] path_intrabar_adverse_first bitget 2024: trades=45 pnl=-2175656.35 perm_p=0.9623
