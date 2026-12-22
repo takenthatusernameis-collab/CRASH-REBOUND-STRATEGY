@@ -47,3 +47,4 @@
 [done] path_intrabar_adverse_first mexc 2024 pnl=-2817699.62
 [run] path_intrabar_adverse_first mexc 2025
 [census] MEXC: events=311 signal_pass=94 trades=48 matched=48 unexplained=38
+[episode] path_intrabar_adverse_first mexc 2025: trades=48 pnl=-1787069.53 perm_p=1.0
