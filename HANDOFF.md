@@ -1,4 +1,4 @@
-## CURRENT INITIAL TASK MESSAGE — 2026-12-22T22:02:31Z (BINDING — supersedes the 2026-12-22T22:02:00Z block and all earlier blocks; re-verify live numbers at session start via `bash scripts/status_c26.sh` and `bash scripts/next_c25_action.sh`)
+## CURRENT INITIAL TASK MESSAGE — 2026-12-22T22:44:57Z (BINDING — supersedes all earlier blocks; re-verify live numbers at session start via `bash scripts/status_c26.sh` and `bash scripts/next_c25_action.sh`)
 
   - **TASK (inferred from repository name; no explicit directions were given):** CRASH-REBOUND-STRATEGY's deliverable is an authoritative, reproducible crash-rebound strategy verdict. While `C26 ACCEPTANCE` is `PENDING`, the only legitimate continuation is to keep the single pre-registered heavy battery running to completion, then cascade C27 → C28-A → C29-A → C30-A → C31-A → C32-A. `PENDING` is not DONE.
 
