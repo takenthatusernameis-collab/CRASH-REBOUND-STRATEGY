@@ -1,4 +1,4 @@
-## INITIAL TASK MESSAGE — 2026-12-23T15:30Z (BINDING SINGLE DURABLE HANDOFF; supersedes every prior block; always re-verify live numbers at session start via `bash scripts/next_c25_action.sh` and `bash scripts/status_c26.sh`; never carry an old block's numbers forward; this refresh reflects RUNNER ALIVE at 15:26Z, C26 PENDING with 10 cells, 3 of 4 arm verdicts present, C27 data gate satisfied, done-gate 21/21)
+## INITIAL TASK MESSAGE — 2026-12-23T15:32Z (BINDING SINGLE DURABLE HANDOFF; supersedes every prior block; always re-verify live numbers at session start via `bash scripts/next_c25_action.sh` and `bash scripts/status_c26.sh`; never carry an old block's numbers forward; this refresh reflects RUNNER ALIVE at 15:32Z, C26 PENDING with 10 cells, 3 of 4 arm verdicts present, C27 data gate satisfied, done-gate 21/21)
 
 ## NEXT SESSION MANDATE (read before any other action; this file is the single durable handoff)
 
