@@ -1,15 +1,19 @@
 #!/usr/bin/env bash
 # One-shot, read-only C27 status probe. Never launches, never kills, never blocks.
 # Usage: bash scripts/status_c27.sh
+#
+# Reports the CURRENT BingX successor prereg (TS 20261217T034500Z). The original
+# KuCoin prereg (TS 20261119T215721Z) is CLOSED OUT as
+# C27_FUTURES_RETENTION_BLOCKED_NO_2023_PERP and is not a launch target.
 set -uo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO"
 PY="$REPO/.venv/bin/python"
-TS="20261119T215721Z"
+TS="20261217T034500Z"
 
 echo "UTC: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-echo "C27 campaign: next independent USDT-perp venue replication (venue: kucoin) (ts=$TS)"
+echo "C27 campaign: next independent USDT-perp venue replication (venue: bingx successor) (ts=$TS)"
 
 echo "--- prereg ---"
 PREREG="research_state/c27_prereg_${TS}.json"
@@ -17,16 +21,21 @@ if [ -f "$PREREG" ]; then
   echo "  present: $PREREG"
   "$PY" -c "import json,sys; p=json.load(open('$PREREG')); print('  status:', p.get('prereg_status')); print('  campaign:', p.get('campaign')); print('  title:', p.get('title'))" 2>/dev/null || echo "  (unreadable)"
 else
-  echo "  missing: $PREREG  -> run: PYTHONPATH=. .venv/bin/python scripts/build_c27_prereg.py"
+  echo "  missing: $PREREG  -> restore the preregistered BingX successor prereg before compute"
 fi
 
-echo "--- acquisition probe ---"
-PROBE="research_state/c27_venue_acquisition_probe_${TS}.json"
-if [ -f "$PROBE" ]; then
-  echo "  present: $PROBE"
-  "$PY" -c "import json,sys; p=json.load(open('$PROBE')); print('  status:', p.get('c27_data_status')); print('  primary:', p.get('recommendation',{}).get('primary_new_venue'))" 2>/dev/null || echo "  (unreadable)"
+echo "--- acquisition gate (BingX cache + verified universe + recorded taker bps) ---"
+BINGX_CACHE="$(ls -d research_state/cache/bingx_1h_* 2>/dev/null | head -1)"
+if [ -n "${BINGX_CACHE:-}" ] && [ -f "${BINGX_CACHE}/provenance.json" ]; then
+  echo "  present: ${BINGX_CACHE}/provenance.json"
+  "$PY" -c "import json; p=json.load(open('${BINGX_CACHE}/provenance.json')); print('  first_continuous_bar:', p.get('first_continuous_bar')); print('  taker_bps:', p.get('taker_bps'))" 2>/dev/null || echo "  (unreadable)"
 else
-  echo "  missing: $PROBE  -> run: PYTHONPATH=. .venv/bin/python scripts/probe_c27_venue_acquisition.py"
+  echo "  missing: BingX cache provenance -> run: PYTHONPATH=. .venv/bin/python scripts/fetch_bingx_perp_archive.py (modeled on fetch_mexc_perp_archive.py)"
+fi
+if [ -f research_state/universe_bingx_verified.json ]; then
+  echo "  present: research_state/universe_bingx_verified.json"
+else
+  echo "  missing: research_state/universe_bingx_verified.json -> run: .venv/bin/python scripts/derive_verified_universe.py --require-complete-manifest"
 fi
 
 echo "--- gate dependency (C26 must PASS before any C27 cell) ---"
@@ -54,8 +63,8 @@ else
   for arm in $(echo "$ARMS" | tr ',' ' '); do
     done=0
     total=0
-    for v in kucoin; do
-      for f in 2023 2024 2025 2026YTD; do
+    for v in bingx; do
+      for f in 2024PARTIAL 2025 2026YTD; do
         total=$((total + 1))
         [ -f "research_state/c27_ckpt_${arm}_${v}_${f}_${TS}.json" ] && done=$((done + 1))
       done
