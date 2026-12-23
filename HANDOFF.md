@@ -1,4 +1,4 @@
-## INITIAL TASK MESSAGE — 2026-12-23T16:41Z (BINDING SINGLE DURABLE HANDOFF; supersedes every prior block; always re-verify live numbers at session start via `bash scripts/next_c25_action.sh` and `bash scripts/status_c26.sh`; never carry an old block's numbers forward; this refresh reflects RUNNER ALIVE at 16:41Z, C26 PENDING with 10 missing full-compute cells, all five verdict artifacts missing, C27 data gate satisfied, done-gate 21/21; runner advancing with 27 perm chunks 00000–00026 (newest chunk `c26_partial_perm_path_intrabar_combined_binance_um_2025_20261119T121500Z_chunk00026.json`, age 0m; active cell 26/40) and 4/4 R-state workers)
+## INITIAL TASK MESSAGE — 2026-12-23T17:30Z (BINDING SINGLE DURABLE HANDOFF; supersedes every prior block; always re-verify live numbers at session start via `bash scripts/next_c25_action.sh` and `bash scripts/status_c26.sh`; never carry an old block's numbers forward; this refresh reflects RUNNER ALIVE at 17:30Z, C26 PENDING with 9 missing full-compute cells, all five verdict artifacts missing, C27 data gate satisfied, done-gate 21/21; runner advancing with active cell path_intrabar_combined/binance_um/2026, 3 chunks on disk (newest placebo chunk00001, age 2m) and 4/4 R-state workers)
 
 ## NEXT SESSION MANDATE (read before any other action; this file is the single durable handoff)
 
@@ -75,7 +75,16 @@ The environment's `kilo-idle-timeout.py` terminates the invocation after 900s (1
 - Updated this single durable handoff to the 16:41Z refresh (header, inferred initial task message, live state, triage, done-gate, build record, action log); no second `HANDOFF*.md` was created.
 - Arm a ≤12m (≤55m) wakeup and end cleanly; the next session must re-verify live numbers before acting.
 
-## ENTRY SEQUENCE FOR THE NEXT SESSION (IN ORDER)
+## THIS SESSION ACTION LOG — 2026-12-23T17:30Z (refresh; live numbers re-verified, no carried-forward counts)
+
+- Re-verified `next_c25_action.sh` at 2026-12-23T17:30:09Z: RUNNER ALIVE (active campaign C26), C25 ACCEPTANCE PASS, C26 ACCEPTANCE PENDING, remaining=9, skipped_unavailable_funding=8, draw_chunks_on_disk=3 (c26_perm=1 c26_placebo=2), in_flight=path_intrabar_combined_binance_um_2026, newest chunk `c26_partial_placebo_path_intrabar_combined_binance_um_2026YTD_20261119T121500Z_chunk00001.json` age=2m, last_ckpt_age=6m, workers_busy=4, NOT_STALLED_WORKERS_BUSY, ACTION NONE_C26_RUNNER_ALIVE, wake_after=55m.
+- Re-verified `status_c26.sh`: runner alive; path_base/path_funding_trade/path_intrabar_adverse_first 16/16 each; path_intrabar_combined 7/16; all five verdict artifacts missing; gate PENDING with 9 missing cells.
+- Ran `session_gate.py` → `21/21 checks passed — DONE`; successor-readiness audit (`bash -n` all scripts/*.sh + `py_compile scripts/*.py`) → `PYCOMPILE_OK_ALL`.
+- Ran `verify_c26_focus_campaign.py` → `C26 ACCEPTANCE: PENDING` (9 missing cells + missing verdict artifacts); `verify_c27_focus_campaign.py` → `C27 ACCEPTANCE: PENDING` only on C26 PASS + 8 not-yet-written C27 cells; `verify_next_focus_campaign.py` → `C6 ACCEPTANCE: PASS`.
+- Bottleneck triage: board shows only the single main session; no peer/sibling sessions, no C27–C32 process, no duplicate campaign/second scheduler. Single C26 runner ALIVE, 4/4 workers R-state, chunks advancing (active cell binance_um/2026, placebo chunk 1/...). No blocked or inefficient session to remove; did not relaunch, kill, add a runner, raise jobs, or start C27.
+- Updated this single durable handoff to the 17:30Z refresh; no second `HANDOFF*.md` was created.
+- Arm a ≤12m (≤55m) wakeup and end cleanly; the next session must re-verify live numbers before acting.
+
 
 0. Confirm `.venv/bin/python` exists (if missing: `bash scripts/bootstrap_env.sh`).
 1. `bash scripts/next_c25_action.sh` (must show RUNNER ALIVE / `ACTION: NONE_C26_RUNNER_ALIVE`; if it ever says `LAUNCH_C26` with no runner alive, launch exactly once via `background_process start command="bash scripts/run_c26_durable.sh" persistent=true`, then re-check — never relaunch/kill/start successor while alive).
