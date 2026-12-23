@@ -47,3 +47,5 @@
 [run] path_intrabar_adverse_first bitget 2025
 [census] Bitget: events=323 signal_pass=105 trades=50 matched=50 unexplained=47
 [episode] path_intrabar_adverse_first bitget 2025: trades=50 pnl=-1852840.79 perm_p=1.0
+[placebo] path_intrabar_adverse_first bitget 2025: pool=105 choose=50 runs=2000 p_ge=0.9955
+[battery] Bitget: total=-1852840.79 trades=50 legs=['buy', 'short'] episodes=8
