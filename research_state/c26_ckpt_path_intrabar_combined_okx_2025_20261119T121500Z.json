@@ -1,0 +1,11 @@
+{
+  "campaign": "C26",
+  "arm": "path_intrabar_combined",
+  "mode": "inference",
+  "venue": "okx",
+  "fold": "2025",
+  "prereg_sha256": "15f122d29f8c29ba7dad7c436ef596740a178023b9a0801e1552af55b5d0207d",
+  "unavailable_funding": true,
+  "funding_rate_pct_per_hour": null,
+  "note": "venue has no realized funding cache; excluded from funding arm"
+}
