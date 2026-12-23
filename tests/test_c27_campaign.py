@@ -2,9 +2,12 @@
 
 These tests are wiring/guardrail tests only; they do NOT run the heavy 20k/20k/2k
 battery (that is the durable C27 runner). They verify:
-  - the C27 prereg exists and is PRE_REGISTERED_BEFORE_COMPUTE
-  - the three pre-registered arms (path_base FIDELITY_ANCHOR /
-    cost_taker_funding PRIMARY / path_intrabar_combined DESCRIPTIVE)
+  - the C27 prereg exists and is PRE_REGISTERED_BEFORE_COMPUTE (BingX successor TS 20261217T034500Z)
+  - the three pre-registered BingX arms (path_base FIDELITY_ANCHOR /
+    cost_taker_funding PRIMARY / path_intrabar_combined DESCRIPTIVE) over the three
+    pre-registered folds (2024PARTIAL/2025/2026YTD)
+  - the B30 corrected anchor and B31-corrected primary decision rules are present and
+    reachable on synthetic numbers without running the heavy battery
   - the gate script imports and reports PENDING when no cells exist
   - C27 arm config resolution (roles: FIDELITY_ANCHOR / PRIMARY / DESCRIPTIVE)
   - signal path is frozen to the C24/C25/C26 sentinel
@@ -24,8 +27,9 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 STATE = REPO / "research_state"
-TS = "20261119T215721Z"
+TS = "20261217T034500Z"
 ARMS = ["path_base", "cost_taker_funding", "path_intrabar_combined"]
+BINGX_TAKER_BPS = 5.0  # recorded in the BingX cache provenance at acquisition (never guessed)
 
 
 def _load(name: str) -> dict:
@@ -67,8 +71,12 @@ def test_c27_prereg_freezes_signal_path():
 
 def test_c27_prereg_folds():
     prereg = _load(f"c27_prereg_{TS}.json")
+    assert prereg.get("new_venue", "").startswith("bingx")
     folds = prereg["folds"]
-    assert folds == ["2023", "2024", "2025", "2026YTD"]
+    assert folds == ["2024PARTIAL", "2025", "2026YTD"]
+    windows = prereg["fold_windows"]
+    assert windows["2025"] == ["2025-01-01T00:00:00Z", "2025-12-31T23:00:00Z"]
+    assert windows["2026YTD"] == ["2026-01-01T00:00:00Z", "2026-09-28T23:00:00Z"]
 
 
 def test_c27_anchor_rule_present():
@@ -80,6 +88,9 @@ def test_c27_anchor_rule_present():
     assert "STABLE_POSITIVE_SUBSET" in dr
     assert "NO_GO" in dr
     assert "UNDERPOWERED" in dr
+    assert "B30_ANCHOR" in dr
+    assert "B31_REOPENS" in dr
+    assert any("REOPENS" in v for v in dr.values())
 
 
 def test_c27_inference_draw_floors():
@@ -140,11 +151,51 @@ def test_c27_runner_resolves_arms_and_builds_configs():
     assert "PRIMARY" in roles.values()
     assert "DESCRIPTIVE" in roles.values()
     for arm in arms:
-        cfg = runner._cfg(arm, "kucoin", None)
+        cfg = runner._cfg(arm, "bingx", None, BINGX_TAKER_BPS)
         assert cfg.rsi_period == 21
         assert cfg.rsi_threshold == 20.0
         assert abs(cfg.slippage_pct - float(arms[arm]["slippage_pct"])) < 1e-12
-        payload = runner._config_payload(cfg, arm, "kucoin", False)
+        payload = runner._config_payload(cfg, arm, "bingx", False)
         prereg_bytes = Path(f"research_state/c27_prereg_{TS}.json").read_bytes()
         assert payload["prereg_sha256"] == hashlib.sha256(prereg_bytes).hexdigest()
         assert "per_venue_cap_pct" not in payload
+
+
+def test_c27_primary_reopens_rule_synthetic():
+    """B31-corrected primary rule is reachable on synthetic numbers (no heavy compute).
+
+    REOPENS iff pooled CI95 excludes 0 and is positive AND >=1 BH survivor
+    AND >=2 of EVALUABLE folds positive AND the single venue positive.
+    Fewer than 2 evaluable folds is UNDERPOWERED (never silently trimmed).
+    """
+    import scripts.run_c27_campaign as runner
+
+    def fold(pnl: float) -> dict:
+        return {"num_trades": 20, "episodes": 8,
+                "distinct_crash_days": 6, "total_pnl": pnl}
+
+    good = [fold(100.0), fold(200.0)]
+    pooled = {"observed_total": 500.0, "ci95": [10.0, 900.0]}
+    ok, token, n_eval, pos_eval = runner._primary_reopens_ok(pooled, 1, good, 1)
+    assert ok and token == "C27_REOPENS_C1_C26"
+    assert n_eval == 2 and pos_eval == 2
+
+    ok2, token2, _, _ = runner._primary_reopens_ok(pooled, 0, good, 1)
+    assert not ok2 and token2 == "C27_NO_GO_ROBUST_TO_VENUE"
+
+    ok3, token3, n3, _ = runner._primary_reopens_ok(pooled, 1, [good[0]], 1)
+    assert not ok3 and token3 == "C27_UNDERPOWERED" and n3 == 1
+
+    nonpos = {"observed_total": -100.0, "ci95": [-500.0, -10.0]}
+    ok4, token4, _, _ = runner._primary_reopens_ok(nonpos, 1, good, 1)
+    assert not ok4 and token4 == "C27_NO_GO_ROBUST_TO_VENUE"
+
+
+def test_c27_path_anchor_token_synthetic():
+    import scripts.run_c27_campaign as runner
+    assert runner._path_anchor_token(
+        {"token": "PATH_ANCHOR_REPRODUCED"}) == "PATH_ANCHOR_REPRODUCED"
+    assert runner._path_anchor_token(
+        {"token": "PATH_ANCHOR_MISMATCH"}) == "PATH_ANCHOR_MISMATCH"
+    assert runner._path_anchor_token(
+        None) == "PATH_ANCHOR_UNDETERMINED_C27_DETERMINISM_MISSING"
