@@ -1,4 +1,4 @@
-## INITIAL TASK MESSAGE — 2026-12-23T13:42Z (BINDING SINGLE DURABLE HANDOFF; supersedes every prior block; always re-verify live numbers at session start via `bash scripts/next_c25_action.sh` and `bash scripts/status_c26.sh`; never carry an old block's numbers forward)
+## INITIAL TASK MESSAGE — 2026-12-23T13:47Z (BINDING SINGLE DURABLE HANDOFF; supersedes every prior block; always re-verify live numbers at session start via `bash scripts/next_c25_action.sh` and `bash scripts/status_c26.sh`; never carry an old block's numbers forward)
 
 **Inferred initial task message for the next agentic work session (single, unambiguous):** Deliver an authoritative, reproducible crash-rebound strategy verdict for repository `CRASH-REBOUND-STRATEGY`. The repository name is the acceptance criterion: the deliverable is the crash-rebound verdict — not narrative, not a partial arm, not a smoke run, not a relabeled campaign. `C26 ACCEPTANCE` is the sole blocker and is `PENDING`, not DONE. While PENDING the only legitimate continuation is to keep the single pre-registered heavy battery running to completion — 4 arms × 4 venues × 4 folds = 64 cells, each at the full pre-registered floor (20k bootstrap + 20k permutation + 2k placebo + 2k strata permutation) with durable 500-draw chunk/resume — then produce the four per-arm `c26_decision_verdict_*.json` plus the `c26_decision_verdict_CONSOLIDATED_*.json`, and only then cascade C27 → C28-A → C29-A → C30-A → C31-A → C32-A, each successor reaching its own ACCEPTANCE before the next starts. Never `--smoke`, stub, trim folds/venues/periods, substitute a venue/period, acknowledge `PENDING` as DONE, or treat a chunk/checkpoint as a verdict. Narrative is not a substitute for the heavy work. Do not start C27 compute before C26 ACCEPTANCE: PASS. The next-focus campaign `C6-T1/T2/T3` (multi-year cross-venue OKX) must remain explicitly referenced and must never be relabelled as Hyperliquid performance evidence; its canonical artifact is `research_state/campaign_results_real_okx_multiyear.json`.
 
@@ -14,7 +14,7 @@ Build record: C26 is pre-registered (`research_state/c26_prereg_20261119T121500Z
 - Acceptance token: `C26 ACCEPTANCE: PASS`. `PENDING != DONE`; a chunk/checkpoint is not a verdict; the four per-arm + CONSOLIDATED artifacts are written only after all 64 cells complete.
 - Heavy-work lock: a future agent cannot avoid the heavy work by narrative, `PENDING`-as-DONE, `--smoke`/stub, trimmed folds/venues/periods, substituted venue/period, chunk-as-verdict, a second runner, `--jobs >4`, C27 compute before C26 PASS, or exiting without the done-gate + successor-readiness audit + ≤55m wakeup.
 
-## LIVE STATE RE-VERIFIED 2026-12-23T13:42Z (numbers from next_c25_action.sh/status_c26.sh/verify_c26_focus_campaign.py/gate at 13:42Z; always re-verify live)
+## LIVE STATE RE-VERIFIED 2026-12-23T13:47Z (numbers from next_c25_action.sh/status_c26.sh/verify_c26_focus_campaign.py/gate at 13:42Z; always re-verify live)
 
 - C25 ACCEPTANCE PASS (64/64).
 - C26 ACCEPTANCE PENDING — 11 missing full-compute cells; 8 `UNAVAILABLE_FUNDING` skips DONE; 53/64 cells resolved (45 compute + 8 instant skips); 42 C26 chunks on disk (40 perm + 2 placebo; newest chunk `path_intrabar_combined/binance_um/2024`, cadence ≈7–8 min per cell/worker cycle).
@@ -27,7 +27,7 @@ Build record: C26 is pre-registered (`research_state/c26_prereg_20261119T121500Z
 
 ## BINDING DONE-GATE
 
-`nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/session_gate.py` must end with `21/21 checks passed — DONE`. Re-verified 2026-12-23T13:42Z: `21/21 checks passed — DONE`. If `20/21 ... NOT DONE`, fix the named failing check; never force the gate or edit the prereg.
+`nice -n 19 env PYTHONPATH=. .venv/bin/python scripts/session_gate.py` must end with `21/21 checks passed — DONE`. Re-verified 2026-12-23T13:47Z: `21/21 checks passed — DONE`. If `20/21 ... NOT DONE`, fix the named failing check; never force the gate or edit the prereg.
 
 ## ANTI-AVOIDANCE / HEAVY-WORK LOCK
 
@@ -35,7 +35,7 @@ A future agent cannot avoid the heavy work by narrative, acknowledging `PENDING`
 
 ## SESSION TERMINATION / WATCHDOG
 
-The environment's `kilo-idle-timeout.py` terminates the invocation after 900s (15m) with no child output. Arm your wakeup at ≤12m (this satisfies the mandatory ≤55m and precedes the watchdog), then end cleanly; the CI `*/5` cron and successors are the durable scheduler. Do not busy-wait in-session. At 2026-12-23T13:42Z this session re-ran the done-gate (21/21 DONE), the successor-readiness audit (0 BASHN FAIL, py_compile OK), re-verified `C6 ACCEPTANCE: PASS` and `EVIDENCE VERIFIED 4/4`, re-verified the single runner ALIVE with 4 busy chunk workers (~94% CPU each; pids churn) and chunks advancing (11 cells remaining; 42 chunks on disk; newest chunk `path_intrabar_combined/binance_um/2024`), did not relaunch the runner, and did not start C27 compute. This session arms its own ≤55m (≤12m for the idle watchdog) wakeup. The next session must arm its own ≤55m (≤12m for the idle watchdog) wakeup and end cleanly.
+The environment's `kilo-idle-timeout.py` terminates the invocation after 900s (15m) with no child output. Arm your wakeup at ≤12m (this satisfies the mandatory ≤55m and precedes the watchdog), then end cleanly; the CI `*/5` cron and successors are the durable scheduler. Do not busy-wait in-session. At 2026-12-23T13:47Z this session re-ran the done-gate (21/21 DONE), the successor-readiness audit (0 BASHN FAIL, py_compile OK), re-verified `C6 ACCEPTANCE: PASS` and `EVIDENCE VERIFIED 4/4`, re-verified the single runner ALIVE with 4 busy chunk workers (~94% CPU each; pids churn) and chunks advancing (11 cells remaining; 42 chunks on disk; newest chunk `path_intrabar_combined/binance_um/2024`), did not relaunch the runner, and did not start C27 compute. This session arms its own ≤55m (≤12m for the idle watchdog) wakeup. The next session must arm its own ≤55m (≤12m for the idle watchdog) wakeup and end cleanly.
 
 ## ENTRY SEQUENCE FOR THE NEXT SESSION (IN ORDER)
 

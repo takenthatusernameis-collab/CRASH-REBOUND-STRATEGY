@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-23T08:01:55Z",
+  "generated_at_utc": "2026-12-23T13:47:04Z",
   "campaign": "C26",
   "arm": "path_intrabar_combined",
   "kind": "fold_episode_edge",
@@ -1799,7 +1799,7 @@
     "canonical_percentile_le": 0.04557573318577393,
     "p_null_ge_canonical": 0.9544242668142261,
     "n_null_ge_canonical": 18973,
-    "wall_seconds": 19585.27690577507,
+    "wall_seconds": 19305.84666776657,
     "limitation": "Exact enumeration infeasible; deterministic seeded subset with documented seed/count."
   },
   "effective_independent_sample": {
