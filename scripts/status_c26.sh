@@ -12,9 +12,9 @@ echo "UTC: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
 echo "--- runner ---"
 . "$REPO/scripts/runner_alive.sh"
-if runner_alive "run_c26_path_fidelity_campaign.py"; then
+if runner_alive "run_c26_path_fidelity_campaign.py --jobs"; then
   echo "RUNNER: ALIVE"
-  runner_ps "run_c26_path_fidelity_campaign.py"
+  runner_ps "run_c26_path_fidelity_campaign.py --jobs"
 else
   echo "RUNNER: NOT ALIVE -> launch once with: background_process start command=\"bash scripts/run_c26_durable.sh\" persistent=true"
 fi

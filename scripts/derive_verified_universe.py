@@ -152,11 +152,20 @@ def main():
         scope = u.get("symbols") if isinstance(u, dict) else u
     if args.require_complete_manifest:
         from src.data.provenance import validate_provenance
+        tw_validate = manifest.get("target_window") or {}
+        vstart = tw_validate.get("start") or TARGET_START
+        vend = tw_validate.get("end") or TARGET_END
         ok, errs = validate_provenance(
             manifest,
             require_complete=True,
             min_symbols=args.min_symbols,
             require_spec_volume_floor=SPEC_MIN_DAILY_VOLUME_USD,
+            # Derive against the manifest's resolved window (e.g. a venue that
+            # starts later than the global TARGET_START), not the global default,
+            # so a legitimate venue-scoped manifest is not rejected for a window
+            # mismatch that is intentional for that venue.
+            start=vstart,
+            end=vend,
             # Derivation path: universe membership is recomputed from verified caches
             # (peak rolling-24h >= floor). Do not fail here on peak-vs-floor; only
             # fail-closed on sub-spec intent, missing volume_coverage, or no evidence.

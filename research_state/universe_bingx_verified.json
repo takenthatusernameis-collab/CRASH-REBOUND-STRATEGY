@@ -1,0 +1,895 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-23T14:40:44.186038+00:00",
+  "run_type": "verified_universe_derivation",
+  "real_market_data": true,
+  "performance_evidence": false,
+  "fabricated_data": false,
+  "source_manifest": "/home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY/research_state/cache/bingx_1h_20240427_20260928/provenance.json",
+  "target_window": {
+    "start": "2024-04-27T10:00:00+00:00",
+    "end": "2026-09-28T23:00:00+00:00",
+    "expected_hourly_bars": 21230
+  },
+  "requested_min_24h_volume_usd": 5000000.0,
+  "min_24h_volume_usd": 5000000.0,
+  "spec_compliant_volume_threshold": true,
+  "volume_method": "max rolling 24h sum(close*volume) over verified local hourly OHLCV in target window; proxy for exchange 24h quote volume",
+  "symbols": [
+    "AAVE",
+    "ADA",
+    "ALGO",
+    "APT",
+    "ATOM",
+    "AVAX",
+    "BAT",
+    "BCH",
+    "COMP",
+    "CRV",
+    "DOGE",
+    "DOT",
+    "ETC",
+    "ETH",
+    "FIL",
+    "GRT",
+    "KSM",
+    "LINK",
+    "LTC",
+    "MANA",
+    "MINA",
+    "NEAR",
+    "OP",
+    "SAND",
+    "SHIB",
+    "SNX",
+    "SOL",
+    "SUSHI",
+    "THETA",
+    "TRX",
+    "UNI",
+    "XLM",
+    "XRP",
+    "XTZ"
+  ],
+  "selected_symbols": [
+    "AAVE",
+    "ADA",
+    "ALGO",
+    "APT",
+    "ATOM",
+    "AVAX",
+    "BAT",
+    "BCH",
+    "COMP",
+    "CRV",
+    "DOGE",
+    "DOT",
+    "ETC",
+    "ETH",
+    "FIL",
+    "GRT",
+    "KSM",
+    "LINK",
+    "LTC",
+    "MANA",
+    "MINA",
+    "NEAR",
+    "OP",
+    "SAND",
+    "SNX",
+    "SOL",
+    "SUSHI",
+    "THETA",
+    "TRX",
+    "UNI",
+    "XLM",
+    "XRP"
+  ],
+  "selected_count": 32,
+  "report": {
+    "AAVE": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 160255376.94,
+      "max_24h_quote_volume": 160255376.94,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "410e0a0362c4a9dbe32b4e0b3f9df2f79f619dab87eeaeff5e9b9db7bf31d7cb",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "ADA": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 457798876.8932,
+      "max_24h_quote_volume": 457798876.8932,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "086bf94fc77f7e54c64a0784a991173b2f7cf72724dd2332ced0d0edfa2840e1",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "ALGO": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 53274756.12236,
+      "max_24h_quote_volume": 53274756.12236,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "ffee7d561981855e0522a09c6f3687a7a0bb1eb413d989a2873d170dcd0c0f7f",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "APT": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 138696513.33227,
+      "max_24h_quote_volume": 138696513.33227,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "a81fc6d660c238de670b6f3c00bdce62c85408fb382851c9f2b5f8e309330e22",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "ATOM": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 241992167.99457,
+      "max_24h_quote_volume": 241992167.99457,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "ef37f98bc00eb265d58be1326a3e3d999a1d4e26a755e798076fed8e79b43021",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "AVAX": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 279345098.187,
+      "max_24h_quote_volume": 279345098.187,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "372614a1de99e1f0538418dfafc9a22a4cfa1e5ae68003a6fcdce6c9c7d08854",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "BAT": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 19307924.33566,
+      "max_24h_quote_volume": 19307924.33566,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "1772883fb2bf170439b2c9d17216ced410eb9c8f6b4e146de92cf7bd3d758af7",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "BCH": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 104340534.0079,
+      "max_24h_quote_volume": 104340534.0079,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "f3e8b922b4412ec28a7a2c398e28a48bd4a1da4d5e19aa569c972a4856fed74c",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "COMP": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 76121020.7041,
+      "max_24h_quote_volume": 76121020.7041,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "8f981babefdea0ad9e18bae51a7cb133dc4add0adc83aa825813ea621056cfbc",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "CRV": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 86707681.97447,
+      "max_24h_quote_volume": 86707681.97447,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "47901c86d0da3d2dbc6c460553afa2d0150a414a663eec599807d332fbb9bcea",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "DOGE": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 1133075839.49274,
+      "max_24h_quote_volume": 1133075839.49274,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "3e6bf067011a4669627d346cfe52b564c8ec23044491e0fe6eddc15f18c1c8cf",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "DOT": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 145081613.53314,
+      "max_24h_quote_volume": 145081613.53314,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "919262f91837f28f61bd32f5979231a338a5b436a5dfe44808b8b1cd0df3373d",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "ETC": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 149169488.27735,
+      "max_24h_quote_volume": 149169488.27735,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "560b834b74ecc210b08c578c8a322fa8ef5d8816afc8df303fee5f27a9cd82eb",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "ETH": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 6355279946.378304,
+      "max_24h_quote_volume": 6355279946.378304,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "1153b6fa67688280a6bce946fc29562ac5375ce26d27ff0ae86c1b053d88f18c",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "FIL": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 274782540.87696,
+      "max_24h_quote_volume": 274782540.87696,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "e588675d1e2e063dd832fddfdbf9690b0249aa23c622a12911a3f5cc509ec407",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "GRT": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 22025290.69148,
+      "max_24h_quote_volume": 22025290.69148,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "835f2056fbb60b2691f90964dce54e499aca4c955ff01de9568f414e890e5d19",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "KSM": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 68653576.4196,
+      "max_24h_quote_volume": 68653576.4196,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "622c4555be38fa3e1afd1dc9f88beb4e8b3182dbb080b031afc7fc5a05886c3d",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "LINK": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 183371003.5878,
+      "max_24h_quote_volume": 183371003.5878,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "12142a1acae1ae7277e1e32b587088c987e19f12bfb790befa7da3fb178d7d04",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "LTC": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 175720097.236,
+      "max_24h_quote_volume": 175720097.236,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "bfbf2651ebd19c7a15d876ae9664314a5f5df65bdf07f5e159912ee93fd68bf7",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "MANA": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 38150984.42883,
+      "max_24h_quote_volume": 38150984.42883,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "77ee16a0f1f5afe4a13caf00e46cd5b16f3aacd2f66aa1a5e87f8ca6477246e0",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "MINA": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 60607167.08264,
+      "max_24h_quote_volume": 60607167.08264,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "26be6a894ea82ad11805655a079f898fb0d598866c00a0fe570d526fa0628429",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "NEAR": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 185317729.319,
+      "max_24h_quote_volume": 185317729.319,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "d47492f8fedf97453a0a14f93c5ebe141337555814de123493a4325d58523326",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "OP": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 233301454.63473,
+      "max_24h_quote_volume": 233301454.63473,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "a4672ae4146f07e25f2620486dc71bdd3f9277454a2fce48858e40dc026aecd8",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "SAND": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 173649271.05873,
+      "max_24h_quote_volume": 173649271.05873,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "bdb3946d5229138792a5e862bf8ba6c784e45fff42edaaf1b7808bdd0ca6814c",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "SHIB": {
+      "error": "missing cache: research_state/cache/bingx_1h_20240427_20260928/candles/SHIB.json",
+      "selected": false,
+      "excluded_reason": "missing_cache"
+    },
+    "SNX": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 101418464.84983,
+      "max_24h_quote_volume": 101418464.84983,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "430c2a3bba135eca2308ba66e59d3790f159d331a55c1d91dd2c666273086506",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "SOL": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 1595886269.608999,
+      "max_24h_quote_volume": 1595886269.608999,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "c2fd5d295a756b0e37e5464d5cc4b7bcc8ddbb720a5869d90f6758494be1ff54",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "SUSHI": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 71102349.1735,
+      "max_24h_quote_volume": 71102349.1735,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "69a57c764e4e29da48c6474bdf62c742eb7ca43e4cb7e204e81166ffa222345a",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "THETA": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 40806767.10922,
+      "max_24h_quote_volume": 40806767.10922,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "0983f2c5fd401290ae8b6ed5d80c2450d8264503e99da353a58f851502c08d9c",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "TRX": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 194344690.44975,
+      "max_24h_quote_volume": 194344690.44975,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "ed6d63dacff73905b7459015bb1b48c4e742647fb2ec593bb57d35a7c3d4471a",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "UNI": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 252551459.462,
+      "max_24h_quote_volume": 252551459.462,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "68e460c45eaee78acd2757a62f1a87927eba8858e6124fd7f1e5781bcba214f4",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "XLM": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 218911787.42574,
+      "max_24h_quote_volume": 218911787.42574,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "f659665a3ddd1176aab354a1aebbc346edbc7945eb7ca3b46ef28e1829a07bfc",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "XRP": {
+      "bars": 21230,
+      "max_rolling_24h_quote_volume_usd_proxy": 1934344713.229199,
+      "max_24h_quote_volume": 1934344713.229199,
+      "passes_5m_any_24h_window": true,
+      "first_ts_ms": 1714212000000,
+      "last_ts_ms": 1790636400000,
+      "selected": true,
+      "volume_passes_threshold": true,
+      "manifest_status": "ok",
+      "manifest_complete": true,
+      "cache_sha256_from_manifest": "7ad62a484be39ddb01378b62971da94d44869c2026f4840b32cb8dbcfad164ab",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 21230,
+        "bars_checked": 21230,
+        "distinct_signature_ratio": 1.0
+      }
+    },
+    "XTZ": {
+      "bars": 453,
+      "max_rolling_24h_quote_volume_usd_proxy": 1887586.05232,
+      "max_24h_quote_volume": 1887586.05232,
+      "passes_5m_any_24h_window": false,
+      "first_ts_ms": 1789009200000,
+      "last_ts_ms": 1790636400000,
+      "selected": false,
+      "volume_passes_threshold": false,
+      "manifest_status": "incomplete",
+      "manifest_complete": false,
+      "cache_sha256_from_manifest": "53d0b06be2e65837f007e9db85cbb544b88d6f290b3308ba9f87e05a98e6f8cb",
+      "synthetic_check": {
+        "is_synthetic": false,
+        "reason": "bingx_public_exchange_download"
+      },
+      "runtime_synthetic_check": {
+        "is_synthetic": false,
+        "reason": "varied_series_ok",
+        "distinct_signatures": 453,
+        "bars_checked": 453,
+        "distinct_signature_ratio": 1.0
+      },
+      "excluded_reason": "manifest_status:incomplete"
+    }
+  },
+  "notes": [
+    "Derived from local verified caches only; not a live exchange universe snapshot.",
+    "For real campaign claims, use with a complete verified provenance manifest and truthful real_market_data flags.",
+    "min_24h_volume_usd is the effective threshold after spec-floor enforcement; requested_min_24h_volume_usd records the caller input. sub-$5M non-zero inputs are raised to $5M for spec-compliant derivation.",
+    "Symbols with manifest status!=ok, incomplete coverage, manifest synthetic_check, runtime synthetic detection, or missing in-window evidence are excluded fail-closed and never labeled real_market_data."
+  ]
+}

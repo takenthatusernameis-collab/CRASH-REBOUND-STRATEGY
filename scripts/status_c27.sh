@@ -34,8 +34,9 @@ else
 fi
 if [ -f research_state/universe_bingx_verified.json ]; then
   echo "  present: research_state/universe_bingx_verified.json"
+  "$PY" -c "import json; u=json.load(open('research_state/universe_bingx_verified.json')); print('  selected_count:', u.get('selected_count'), 'real_market_data:', u.get('real_market_data'))" 2>/dev/null || true
 else
-  echo "  missing: research_state/universe_bingx_verified.json -> run: .venv/bin/python scripts/derive_verified_universe.py --require-complete-manifest"
+  echo "  missing: research_state/universe_bingx_verified.json -> run: .venv/bin/python scripts/derive_verified_universe.py --manifest research_state/cache/bingx_1h_20240427_20260928/provenance.json --cache-dir research_state/cache/bingx_1h_20240427_20260928 --output research_state/universe_bingx_verified.json --require-complete-manifest --universe-file research_state/bingx_complete_scope_20261223T1436Z.json"
 fi
 
 echo "--- gate dependency (C26 must PASS before any C27 cell) ---"
@@ -48,9 +49,9 @@ fi
 
 echo "--- runner ---"
 . "$REPO/scripts/runner_alive.sh"
-if runner_alive "run_c27_campaign.py"; then
+if runner_alive "run_c27_campaign.py --jobs"; then
   echo "RUNNER: ALIVE"
-  runner_ps "run_c27_campaign.py"
+  runner_ps "run_c27_campaign.py --jobs"
 else
   echo "RUNNER: NOT ALIVE -> launch once with: background_process start command=\"bash scripts/run_c27_durable.sh\" persistent=true"
 fi

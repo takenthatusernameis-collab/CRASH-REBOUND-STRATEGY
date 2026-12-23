@@ -74,6 +74,9 @@ from scripts.acquire_exchange_archive import (  # noqa: E402
     _parse_iso,
     analyze_coverage,
 )
+from scripts.fetch_hyperliquid_candles import (  # noqa: E402
+    analyze_symbol_volume_coverage,
+)
 from src.data.provenance import expected_hourly_bars  # noqa: E402
 
 BINGX_KLINE_URL = "https://open-api.bingx.com/openApi/swap/v2/quote/klines"
@@ -271,6 +274,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(f"{sym}: ERROR {type(exc).__name__}: {exc}")
             continue
         cov = analyze_coverage(candles, start, end) if candles else _empty_coverage()
+        volcov = (analyze_symbol_volume_coverage(candles, 5_000_000.0)
+                  if candles else None)
         payload = json.dumps(candles, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
         sha = hashlib.sha256(payload).hexdigest()
         path = candles_dir / f"{sym}.json"
@@ -289,6 +294,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
             "retrieval_seconds": round(time.time() - started, 2),
             "coverage": cov,
+            "volume_coverage": volcov,
             "synthetic_check": {"is_synthetic": False, "reason": "bingx_public_exchange_download"},
         }
         print(f"{sym}: {status} {cov['observed_in_window_bars']}/{cov['expected_hourly_bars']} "

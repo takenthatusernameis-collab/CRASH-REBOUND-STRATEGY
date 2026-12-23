@@ -96,6 +96,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 796569.282,
+        "observed_max_24h_usd_volume": 160255376.94,
+        "observed_mean_24h_usd_volume": 47022481.563108,
+        "bars_checked": 21230,
+        "bars_passing": 21225,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "ADA": {
@@ -126,6 +136,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 538802.2224,
+        "observed_max_24h_usd_volume": 457798876.8932,
+        "observed_mean_24h_usd_volume": 32317722.950047,
+        "bars_checked": 21230,
+        "bars_passing": 21165,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "ALGO": {
@@ -156,6 +176,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 191949.4335,
+        "observed_max_24h_usd_volume": 53274756.12236,
+        "observed_mean_24h_usd_volume": 3628254.121501,
+        "bars_checked": 21230,
+        "bars_passing": 2673,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "APT": {
@@ -186,6 +216,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 387312.41736,
+        "observed_max_24h_usd_volume": 138696513.33227,
+        "observed_mean_24h_usd_volume": 12612328.646108,
+        "bars_checked": 21230,
+        "bars_passing": 18130,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "ATOM": {
@@ -216,6 +256,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 249510.88165,
+        "observed_max_24h_usd_volume": 241992167.99457,
+        "observed_mean_24h_usd_volume": 8493618.298702,
+        "bars_checked": 21230,
+        "bars_passing": 12517,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "AVAX": {
@@ -246,6 +296,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 3081079.932,
+        "observed_max_24h_usd_volume": 279345098.187,
+        "observed_mean_24h_usd_volume": 56988170.821202,
+        "bars_checked": 21230,
+        "bars_passing": 21229,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "BAT": {
@@ -276,6 +336,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 41676.16626,
+        "observed_max_24h_usd_volume": 19307924.33566,
+        "observed_mean_24h_usd_volume": 912273.262628,
+        "bars_checked": 21230,
+        "bars_passing": 156,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "BCH": {
@@ -306,6 +376,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 730148.7825,
+        "observed_max_24h_usd_volume": 104340534.0079,
+        "observed_mean_24h_usd_volume": 19269063.567974,
+        "bars_checked": 21230,
+        "bars_passing": 21081,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "COMP": {
@@ -336,6 +416,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 49732.8172,
+        "observed_max_24h_usd_volume": 76121020.7041,
+        "observed_mean_24h_usd_volume": 5568966.631306,
+        "bars_checked": 21230,
+        "bars_passing": 5919,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "CRV": {
@@ -366,6 +456,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 288235.235,
+        "observed_max_24h_usd_volume": 86707681.97447,
+        "observed_mean_24h_usd_volume": 11767869.677171,
+        "bars_checked": 21230,
+        "bars_passing": 15706,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "DOGE": {
@@ -396,6 +496,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 2937411.73072,
+        "observed_max_24h_usd_volume": 1133075839.49274,
+        "observed_mean_24h_usd_volume": 93393267.481806,
+        "bars_checked": 21230,
+        "bars_passing": 21216,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "DOT": {
@@ -426,6 +536,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 363561.5872,
+        "observed_max_24h_usd_volume": 145081613.53314,
+        "observed_mean_24h_usd_volume": 13952183.60688,
+        "bars_checked": 21230,
+        "bars_passing": 19094,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "ETC": {
@@ -456,6 +576,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 477306.17892,
+        "observed_max_24h_usd_volume": 149169488.27735,
+        "observed_mean_24h_usd_volume": 10096543.317746,
+        "bars_checked": 21230,
+        "bars_passing": 13953,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "ETH": {
@@ -486,6 +616,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 21661067.0448,
+        "observed_max_24h_usd_volume": 6355279946.3783,
+        "observed_mean_24h_usd_volume": 1097541471.77102,
+        "bars_checked": 21230,
+        "bars_passing": 21230,
+        "volume_filter_ok": true,
+        "universe_membership_ok": true
       }
     },
     "FIL": {
@@ -516,6 +656,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 1028452.653,
+        "observed_max_24h_usd_volume": 274782540.87696,
+        "observed_mean_24h_usd_volume": 14373825.3679,
+        "bars_checked": 21230,
+        "bars_passing": 16519,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "GRT": {
@@ -546,6 +696,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 365576.10975,
+        "observed_max_24h_usd_volume": 22025290.69148,
+        "observed_mean_24h_usd_volume": 2708139.730173,
+        "bars_checked": 21230,
+        "bars_passing": 1256,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "KSM": {
@@ -576,6 +736,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 216825.264,
+        "observed_max_24h_usd_volume": 68653576.4196,
+        "observed_mean_24h_usd_volume": 3990025.616005,
+        "bars_checked": 21230,
+        "bars_passing": 5020,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "LINK": {
@@ -606,6 +776,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 470695.2772,
+        "observed_max_24h_usd_volume": 183371003.5878,
+        "observed_mean_24h_usd_volume": 27700383.147007,
+        "bars_checked": 21230,
+        "bars_passing": 21194,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "LTC": {
@@ -636,6 +816,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 1196488.8,
+        "observed_max_24h_usd_volume": 175720097.236,
+        "observed_mean_24h_usd_volume": 28420894.635481,
+        "bars_checked": 21230,
+        "bars_passing": 21227,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "MANA": {
@@ -666,6 +856,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 67960.5255,
+        "observed_max_24h_usd_volume": 38150984.42883,
+        "observed_mean_24h_usd_volume": 2540804.353453,
+        "bars_checked": 21230,
+        "bars_passing": 841,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "MINA": {
@@ -696,6 +896,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 82403.42584,
+        "observed_max_24h_usd_volume": 60607167.08264,
+        "observed_mean_24h_usd_volume": 2243497.007818,
+        "bars_checked": 21230,
+        "bars_passing": 479,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "NEAR": {
@@ -726,6 +936,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 1768570.93,
+        "observed_max_24h_usd_volume": 185317729.319,
+        "observed_mean_24h_usd_volume": 20345968.365477,
+        "bars_checked": 21230,
+        "bars_passing": 20875,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "OP": {
@@ -756,6 +976,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 264801.6258,
+        "observed_max_24h_usd_volume": 233301454.63473,
+        "observed_mean_24h_usd_volume": 12389513.96335,
+        "bars_checked": 21230,
+        "bars_passing": 17528,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "SAND": {
@@ -786,6 +1016,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 100445.916,
+        "observed_max_24h_usd_volume": 173649271.05873,
+        "observed_mean_24h_usd_volume": 4394139.367974,
+        "bars_checked": 21230,
+        "bars_passing": 2866,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "SHIB": {
@@ -821,6 +1061,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 75370.7916,
+        "observed_max_24h_usd_volume": 101418464.84983,
+        "observed_mean_24h_usd_volume": 2725272.946961,
+        "bars_checked": 21230,
+        "bars_passing": 1098,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "SOL": {
@@ -851,6 +1101,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 12511086.127,
+        "observed_max_24h_usd_volume": 1595886269.609,
+        "observed_mean_24h_usd_volume": 469067688.025638,
+        "bars_checked": 21230,
+        "bars_passing": 21230,
+        "volume_filter_ok": true,
+        "universe_membership_ok": true
       }
     },
     "SUSHI": {
@@ -881,6 +1141,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 115683.5106,
+        "observed_max_24h_usd_volume": 71102349.1735,
+        "observed_mean_24h_usd_volume": 3124975.829805,
+        "bars_checked": 21230,
+        "bars_passing": 1576,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "THETA": {
@@ -911,6 +1181,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 179534.1409,
+        "observed_max_24h_usd_volume": 40806767.10922,
+        "observed_mean_24h_usd_volume": 2725227.020358,
+        "bars_checked": 21230,
+        "bars_passing": 988,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "TRX": {
@@ -941,6 +1221,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 321953.76402,
+        "observed_max_24h_usd_volume": 194344690.44975,
+        "observed_mean_24h_usd_volume": 11281496.391822,
+        "bars_checked": 21230,
+        "bars_passing": 15913,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "UNI": {
@@ -971,6 +1261,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 644149.63,
+        "observed_max_24h_usd_volume": 252551459.462,
+        "observed_mean_24h_usd_volume": 24858345.584115,
+        "bars_checked": 21230,
+        "bars_passing": 21187,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "XLM": {
@@ -1001,6 +1301,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 43258.81833,
+        "observed_max_24h_usd_volume": 218911787.42574,
+        "observed_mean_24h_usd_volume": 8823291.686283,
+        "bars_checked": 21230,
+        "bars_passing": 9367,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "XRP": {
@@ -1031,6 +1341,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 1792067.4625,
+        "observed_max_24h_usd_volume": 1934344713.2292,
+        "observed_mean_24h_usd_volume": 131364204.209392,
+        "bars_checked": 21230,
+        "bars_passing": 21227,
+        "volume_filter_ok": false,
+        "universe_membership_ok": true
       }
     },
     "XTZ": {
@@ -1061,6 +1381,16 @@
       "synthetic_check": {
         "is_synthetic": false,
         "reason": "bingx_public_exchange_download"
+      },
+      "volume_coverage": {
+        "min_daily_volume_usd": 5000000.0,
+        "observed_min_24h_usd_volume": 40893.3954,
+        "observed_max_24h_usd_volume": 1887586.05232,
+        "observed_mean_24h_usd_volume": 1105293.234289,
+        "bars_checked": 453,
+        "bars_passing": 0,
+        "volume_filter_ok": false,
+        "universe_membership_ok": false
       }
     }
   },
