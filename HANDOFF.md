@@ -129,6 +129,25 @@ The environment's `kilo-idle-timeout.py` terminates the invocation after 900s (1
 - Updated this single durable handoff with the 17:42Z refresh (live state, triage, done-gate, action log); no second `HANDOFF*.md` was created.
 - Arm a ≤12m (≤55m) wakeup and end cleanly; the next session must re-verify live numbers before acting.
 
+## THIS SESSION ACTION LOG — 2026-12-23T17:45Z (refresh of the 17:42Z block; live numbers re-verified from next_c25_action.sh/status_c26.sh/verify_*.py/session_gate.py at 17:45Z, no carried-forward counts)
+
+- Re-verified `next_c25_action.sh` at 2026-12-23T17:45:11Z: RUNNER ALIVE (active campaign C26), C25 ACCEPTANCE PASS, C26 ACCEPTANCE PENDING, remaining=8, skipped_unavailable_funding=8, draw_chunks_on_disk=2 (c25_perm=0 c25_placebo=0 c26_perm=2 c26_placebo=0), in_flight=path_intrabar_combined_mexc_2023, newest_chunk_cell=path_intrabar_combined_mexc_2023 (basis C26), newest chunk `c26_partial_perm_path_intrabar_combined_mexc_2023_20261119T121500Z_chunk00001.json` age=1m, last_ckpt_age=12m, workers_busy=4, NOT_STALLED_WORKERS_BUSY, ACTION NONE_C26_RUNNER_ALIVE, wake_after=55m.
+- Re-verified `status_c26.sh` at 17:45Z: runner 3236 alive; workers 45520–45523 all R-state; path_base/path_funding_trade/path_intrabar_adverse_first 16/16 each; path_intrabar_combined 8/16; all five verdict artifacts missing; gate PENDING with 8 missing cells (mexc 2023–2026YTD, bitget 2023–2026YTD).
+- Ran `session_gate.py` → `21/21 checks passed — DONE`; successor-readiness audit (`bash -n` all scripts/*.sh + `py_compile scripts/*.py`) → `PYCOMPILE_OK_ALL`.
+- Ran `verify_c26_focus_campaign.py` → `C26 ACCEPTANCE: PENDING` (8 missing cells + missing verdict artifacts; first: mexc/2023 … bitget/2024); `verify_c27_focus_campaign.py` → `C27 ACCEPTANCE: PENDING` only on `C26 ACCEPTANCE: not yet PASS` + 8 not-yet-written C27 cells; `verify_next_focus_campaign.py` → `C6 ACCEPTANCE: PASS — multi-year cross-venue campaign artifacts complete`.
+- Bottleneck triage: board shows only the single main session; no peer/sibling sessions, no C27–C32 process, no duplicate campaign/second scheduler. Single C26 runner ALIVE, 4/4 workers R-state, active cell mexc/2023 advancing (2 perm chunks on disk). No blocked or inefficient session to remove; did not relaunch, kill, add a runner, raise jobs, or start C27. The 8 remaining cells are the designed heavy work, not an inefficiency; the 4-CPU box is legitimately saturated with `--jobs 4`.
+- Updated this single durable handoff with the 17:45Z refresh (live state, triage, done-gate, action log); no second `HANDOFF*.md` was created.
+- Arm a ≤12m (≤55m) wakeup and end cleanly; the next session must re-verify live numbers before acting.
+
+## THIS SESSION ACTION LOG — 2026-12-23T17:46Z (refresh; live numbers re-verified from next_c25_action.sh/status_c26.sh/verify_c26 at 17:46Z, no carried-forward counts)
+
+- Re-verified `next_c25_action.sh` at 2026-12-23T17:46Z: RUNNER ALIVE (active campaign C26), C25 ACCEPTANCE PASS, C26 ACCEPTANCE PENDING, remaining=8, skipped_unavailable_funding=8, draw_chunks_on_disk=2 (c26_perm=2 c26_placebo=0), in_flight=path_intrabar_combined_mexc_2023, newest_chunk_cell=path_intrabar_combined_mexc_2023, newest chunk `c26_partial_perm_path_intrabar_combined_mexc_2023_20261119T121500Z_chunk00001.json` age=3m, last_ckpt_age=14m, workers_busy=4, NOT_STALLED_WORKERS_BUSY (basis C26), ACTION NONE_C26_RUNNER_ALIVE, wake_after=55m.
+- Re-verified `status_c26.sh` at 2026-12-23T17:46Z: runner 3236/top pid 3172 alive; workers 45520–45523 all R-state; path_base/path_funding_trade/path_intrabar_adverse_first 16/16 each; path_intrabar_combined 8/16; all five verdict artifacts missing; gate PENDING with 8 missing cells.
+- Confirmed via ckpt + `verify_c26_focus_campaign.py`: `path_intrabar_combined/binance_um/2026YTD` completed (ckpt written 17:32Z) — that is the 7→8 progress from 17:31Z; the 8 remaining are exactly `path_intrabar_combined/mexc/2023–2026YTD` (4) + `path_intrabar_combined/bitget/2023–2026YTD` (4). No new cell DONE since 17:31Z; runner advanced its active cell to mexc/2023 and is accumulating perm chunks (00000–00001). No verdict artifacts.
+- Bottleneck triage: board shows only the single main session; no C27–C32 process, no duplicate runner/second scheduler. Single C26 runner ALIVE, 4/4 workers R-state, advancing through mexc/2023 (2 chunks, 3m). No blocked or inefficient session to remove; did not relaunch, kill, add a runner, raise jobs, or start C27.
+- Updated this single durable handoff to the 17:46Z refresh with true live counts; no second `HANDOFF*.md` was created.
+- Arm a ≤12m (≤55m) wakeup and end cleanly; the next session must re-verify live numbers before acting.
+
 ## EXIT CHECKLIST (must complete before ending)
 
 0. Confirm `.venv/bin/python` exists (if missing: `bash scripts/bootstrap_env.sh`).
