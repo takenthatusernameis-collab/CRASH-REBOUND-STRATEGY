@@ -76,3 +76,8 @@
 [run] path_intrabar_combined bitget 2023
 [census] Bitget: events=348 signal_pass=108 trades=46 matched=46 unexplained=57
 [episode] path_intrabar_combined bitget 2023: trades=46 pnl=-3762221.25 perm_p=0.9781
+[placebo] path_intrabar_combined bitget 2023: pool=108 choose=46 runs=2000 p_ge=1.0
+[battery] Bitget: total=-3762221.25 trades=46 legs=['buy'] episodes=9
+[done] path_intrabar_combined bitget 2023 pnl=-3762221.25
+[run] path_intrabar_combined bitget 2024
+[census] Bitget: events=311 signal_pass=116 trades=45 matched=45 unexplained=53
