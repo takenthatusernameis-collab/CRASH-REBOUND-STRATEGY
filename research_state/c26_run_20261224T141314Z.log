@@ -67,3 +67,4 @@
 [done] path_intrabar_combined bitget 2024 pnl=-2175755.66
 [run] path_intrabar_combined bitget 2025
 [census] Bitget: events=323 signal_pass=105 trades=50 matched=50 unexplained=47
+[episode] path_intrabar_combined bitget 2025: trades=50 pnl=-1852970.28 perm_p=1.0
