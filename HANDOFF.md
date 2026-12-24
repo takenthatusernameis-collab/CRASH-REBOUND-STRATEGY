@@ -5,7 +5,7 @@ Spec: `research_state/strategy_spec.md` and `crash-rebound-strategy.pdf`.
 Single durable handoff: **this file only** — no second `HANDOFF*.md` may be created.
 Future session: re-verify all numbers live before acting; this file is never authoritative for counts older than its own re-probe.
 
-## CURRENT INFERRED INITIAL TASK MESSAGE — 2026-12-24T15:23:51Z (CURRENT; supersedes the 15:21:31Z block; freshly re-probed live 15:23:51Z before acting)
+## CURRENT INFERRED INITIAL TASK MESSAGE — 2026-12-24T15:27:07Z (CURRENT; supersedes the 15:23:51Z block; freshly re-probed live 15:27:07Z before acting)
 
 **Initial task message (inferred from repository name, timestamped):** Continue the only live heavy campaign, C26 `path_intrabar_combined` Bitget 2024–2026YTD, to the full pre-registered compute; `PENDING` is not `DONE`; do not relaunch/kill/add a runner while the single alive runner persists; do not launch C27–C32 or trim folds/venues/periods; only after `verify_c26_focus_campaign.py` prints `C26 ACCEPTANCE: PASS` may C27-T1 (BingX) cascade under its pre-registered prereg and authorization sequence. Re-probe live before acting.
 
@@ -21,7 +21,7 @@ Bottleneck triage (15:23:51Z re-probe): the board shows only the single main ses
 
 ## LIVE STATE SUMMARY (2026-12-24T15:23:51Z; freshly re-probed)
 
-- `next_c25_action.sh` → `RUNNER ALIVE` (C26), `C25 ACCEPTANCE: PASS`, `C26 ACCEPTANCE: PENDING`, `remaining=2`, `skipped_unavailable_funding=8`, `draw_chunks_on_disk=1` (`c25_perm=0` `c25_placebo=0` `c26_perm=1` `c26_placebo=0`), in-flight `path_intrabar_combined_bitget_2025` (newest C26 perm chunk, chunk age 4m, last checkpoint age 9m), `workers_busy=4`, `NOT_STALLED_WORKERS_BUSY`, `ACTION NONE_C26_RUNNER_ALIVE`.
+- `next_c25_action.sh` → `RUNNER ALIVE` (C26), `C25 ACCEPTANCE: PASS`, `C26 ACCEPTANCE: PENDING`, `remaining=2`, `skipped_unavailable_funding=8`, `draw_chunks_on_disk=2` (`c25_perm=0` `c25_placebo=0` `c26_perm=2` `c26_placebo=0`), in-flight `path_intrabar_combined_bitget_2025` (newest C26 perm chunk, chunk age 2m, last checkpoint age 12m), `workers_busy=4`, `NOT_STALLED_WORKERS_BUSY`, `ACTION NONE_C26_RUNNER_ALIVE`.
 - `status_c26.sh` → runner ALIVE (wrapper 3362, workers 15308–15311 R-state); cells `path_base` 16/16, `path_funding_trade` 16/16, `path_intrabar_adverse_first` 16/16, `path_intrabar_combined` 14/16; exactly 2 missing cells `path_intrabar_combined/bitget/2025`, `.../bitget/2026YTD`; all five `c26_decision_verdict_*` artifacts missing; `C26 ACCEPTANCE: PENDING`; `next: PYTHONPATH=. .venv/bin/python scripts/run_c26_path_fidelity_campaign.py --jobs 4 --resume`.
 - `verify_c26_focus_campaign.py` → PENDING (2 missing cells + missing verdict artifacts).
 - `verify_c27_focus_campaign.py` → PENDING only on `C26 ACCEPTANCE: not yet PASS` + 8 not-yet-written C27 cells: `path_base/bingx/{2024PARTIAL,2025,2026YTD}`, `cost_taker_funding/bingx/{2024PARTIAL,2025,2026YTD}`, `path_intrabar_combined/bingx/{2024PARTIAL,2025}`. BingX cache `research_state/cache/bingx_1h_20240427_20260928` EXISTS; `research_state/universe_bingx_verified.json` EXISTS (32 symbols, generated 2026-12-23T14:40:44Z). Data precondition met; compute still gated on C26 PASS.
