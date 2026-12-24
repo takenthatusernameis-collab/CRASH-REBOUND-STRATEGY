@@ -2,7 +2,7 @@
   "schema_version": 1,
   "campaign": "C26",
   "arm": "path_funding_trade",
-  "generated_at_utc": "2026-12-24T02:06:20Z",
+  "generated_at_utc": "2026-12-24T07:55:55Z",
   "prereg": "research_state/c26_prereg_20261119T121500Z.json",
   "prereg_sha256": "15f122d29f8c29ba7dad7c436ef596740a178023b9a0801e1552af55b5d0207d",
   "real_market_data": true,
