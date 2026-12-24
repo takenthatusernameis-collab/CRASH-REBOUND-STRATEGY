@@ -178,12 +178,29 @@ def main(argv: List[str] | None = None) -> int:
                 ep = ck.get("episode") or {}
                 pl = ck.get("placebo") or {}
                 boot = (ep.get("episode_block_bootstrap") or {}).get("resamples")
-                perm = (ep.get("temporal_edge_permutation") or {}).get("draws_evaluated")
+                perm = ep.get("temporal_edge_permutation") or {}
+                perm_draws = perm.get("draws_evaluated")
+                perm_distinct = perm.get("distinct_possible_draws")
+                perm_mode = perm.get("mode") or ""
+                # A complete exact enumeration (draws == distinct possible) is
+                # full inference, not an underpowered sample; accept it. Otherwise
+                # require the 20000-draw floor. This mirrors C14/C21 exact-null
+                # handling and prevents the old de-duplicated-count false negative
+                # (e.g. 19879 recorded for a 20000-draw request).
+                exact_complete = (
+                    perm_mode.startswith("exact_enumeration")
+                    and isinstance(perm_distinct, int)
+                    and perm_draws is not None
+                    and int(perm_draws) == perm_distinct
+                )
+                perm_ok = (perm_draws is not None
+                           and int(perm_draws) >= DRAW_FLOORS["permutation_draws"]) or exact_complete
                 runs = (pl.get("placebo") or {}).get("runs")
                 if not boot or int(boot) < DRAW_FLOORS["episode_block_bootstrap_draws"]:
                     fail.append(f"{PRIMARY_ARM} {v} {f}: episode bootstrap draws {boot} < 20000")
-                if not perm or int(perm) < DRAW_FLOORS["permutation_draws"]:
-                    fail.append(f"{PRIMARY_ARM} {v} {f}: permutation draws {perm} < 20000")
+                if not perm_ok:
+                    fail.append(f"{PRIMARY_ARM} {v} {f}: permutation draws {perm_draws} < 20000"
+                                + ("" if exact_complete else " (not a complete exact enumeration)"))
                 if not runs or int(runs) < DRAW_FLOORS["placebo_portfolio_runs"]:
                     fail.append(f"{PRIMARY_ARM} {v} {f}: placebo runs {runs} < 2000")
 

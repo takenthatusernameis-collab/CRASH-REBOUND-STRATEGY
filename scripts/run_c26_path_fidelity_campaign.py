@@ -614,7 +614,8 @@ def _c26_permutation(sv: Dict[str, Any], memo: Dict[Any, Any], rows: Sequence[Di
 
     return c20.conditional_permutation_null(
         sv, memo, rows, keys, canonical_pnl, cfg, draws, seed, jobs,
-        max_permutation_draws=draws, draw_executor=_exec)
+        max_permutation_draws=draws, draw_executor=_exec,
+        exact_cap=20000, min_unique=20000)
 
 
 def _venue_blocked_bootstrap(cells: Sequence[float], venues: Sequence[str],
@@ -746,6 +747,31 @@ def _arm_summary(arm: str, ckpts, draws) -> Dict[str, Any]:
     return payload
 
 
+def _cell_inference_usable(ck: Dict[str, Any]) -> bool:
+    """A checkpoint may be resumed only if its recorded inference floors are met.
+
+    The old --resume path reused ANY existing checkpoint, including under-counted
+    ones (permutation recorded as de-duplicated unique subsets: 165/1/4/4907/
+    19879/19996/19999 instead of 20000). Those are not DONE cells, so they must
+    be recomputed. A complete exact enumeration (draws == distinct possible) is
+    full inference and is resumable; otherwise the 20000 permutation floor applies.
+    """
+    if ck.get("unavailable_funding"):
+        return True
+    ep = ck.get("episode") or {}
+    perm = ep.get("temporal_edge_permutation") or {}
+    draws = perm.get("draws_evaluated")
+    distinct = perm.get("distinct_possible_draws")
+    mode = perm.get("mode") or ""
+    exact_complete = (mode.startswith("exact_enumeration")
+                     and isinstance(distinct, int)
+                     and draws is not None
+                     and int(draws) == distinct)
+    if draws is not None and int(draws) >= DRAWS_FULL["permutation"]:
+        return True
+    return exact_complete
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--jobs", type=int, default=4)
@@ -784,10 +810,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             for fid in fold_ids:
                 key = (venue, fid)
                 if args.resume and _exists(_ckpt(arm, venue, fid)):
-                    ckpts[key] = _load(_ckpt(arm, venue, fid))
-                    print(f"[resume] {arm} {venue} {fid}", flush=True)
-                    continue
-                print(f"[run] {arm} {venue} {fid}", flush=True)
+                    existing = _load(_ckpt(arm, venue, fid))
+                    if _cell_inference_usable(existing):
+                        ckpts[key] = existing
+                        print(f"[resume] {arm} {venue} {fid}", flush=True)
+                        continue
+                    print(f"[redo] {arm} {venue} {fid} "
+                          f"(inference draws below floor / incomplete)", flush=True)
+                else:
+                    print(f"[run] {arm} {venue} {fid}", flush=True)
                 ckpts[key] = _fold(venue, arm, fid, args.jobs,
                                    funding_lookups.get(venue))
                 if not ckpts[key].get("unavailable_funding"):

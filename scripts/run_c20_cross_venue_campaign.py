@@ -712,7 +712,9 @@ def _run_draw(sub):
 
 
 def permutation_draw_subsets(venue_data, rows, keys, draws: int, seed: int,
-                             max_permutation_draws: Optional[int] = None) -> Dict[str, Any]:
+                             max_permutation_draws: Optional[int] = None,
+                             exact_cap: int = 5000,
+                             min_unique: Optional[int] = None) -> Dict[str, Any]:
     """Generate the deterministic conditional-permutation subset list.
 
     Extracted verbatim from `conditional_permutation_null` so callers that
@@ -734,7 +736,7 @@ def permutation_draw_subsets(venue_data, rows, keys, draws: int, seed: int,
             total_possible *= math.comb(len(by_symbol.get(s, [])), count)
     except Exception:
         total_possible = 10 ** 18
-    exact = total_possible <= 5000
+    exact = total_possible <= exact_cap
     rng = random.Random(seed)
     subsets: List[Tuple[Tuple[str, int], ...]] = []
     if exact:
@@ -767,6 +769,31 @@ def permutation_draw_subsets(venue_data, rows, keys, draws: int, seed: int,
             continue
         seen.add(s)
         unique.append(s)
+    # C26 draw-floor fix: when the full conditional null is larger than the
+    # requested unique-draw floor, keep drawing (cheap subset sampling, no
+    # portfolio runs) until the UNIQUE count actually reaches the floor. The
+    # previous implementation reported the de-duplicated sample size, so a
+    # 20000-draw request could record 19879/19996/19999 (and, for small nulls,
+    # 165/1/4) and fail the floor even though the request was 20000. Exact
+    # nulls (total_possible <= exact_cap) are left complete; the C26 gate
+    # accepts a complete exact enumeration as full inference, not underpowering.
+    if min_unique is not None and total_possible > min_unique and len(unique) < min_unique:
+        extra_cap = max(500000, min_unique * 5)
+        extra = 0
+        while len(unique) < min_unique and extra < extra_cap:
+            extra += 1
+            subset = []
+            for s in observed_syms:
+                pool_s = by_symbol.get(s, [])
+                count = min(per_symbol_count[s], len(pool_s))
+                if count <= 0:
+                    continue
+                subset.extend(rng.sample(pool_s, count))
+            candidate = tuple(sorted(subset))
+            if candidate in seen:
+                continue
+            seen.add(candidate)
+            unique.append(candidate)
     return {
         "eligible": eligible,
         "observed_syms": observed_syms,
@@ -780,9 +807,13 @@ def permutation_draw_subsets(venue_data, rows, keys, draws: int, seed: int,
 def conditional_permutation_null(venue_data, memo, rows, keys, canonical_pnl, cfg,
                                   draws: int, seed: int, jobs: int,
                                   max_permutation_draws: Optional[int] = None,
-                                  draw_executor=None) -> Dict[str, Any]:
+                                  draw_executor=None,
+                                  exact_cap: int = 5000,
+                                  min_unique: Optional[int] = None) -> Dict[str, Any]:
     candles = venue_data["candles"]
-    spec = permutation_draw_subsets(venue_data, rows, keys, draws, seed, max_permutation_draws)
+    spec = permutation_draw_subsets(venue_data, rows, keys, draws, seed,
+                                    max_permutation_draws,
+                                    exact_cap=exact_cap, min_unique=min_unique)
     eligible = spec["eligible"]
     per_symbol_count = spec["per_symbol_count"]
     total_possible = spec["total_possible"]
