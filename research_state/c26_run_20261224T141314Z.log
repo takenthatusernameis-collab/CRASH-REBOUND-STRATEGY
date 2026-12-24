@@ -74,3 +74,7 @@
 [run] path_intrabar_combined bitget 2026YTD
 [census] Bitget: events=218 signal_pass=70 trades=23 matched=23 unexplained=31
 [episode] path_intrabar_combined bitget 2026YTD: trades=23 pnl=-859264.47 perm_p=1.0
+[placebo] path_intrabar_combined bitget 2026YTD: pool=70 choose=23 runs=2000 p_ge=0.988
+[battery] Bitget: total=-859264.47 trades=23 legs=['buy'] episodes=8
+[done] path_intrabar_combined bitget 2026YTD pnl=-859264.47
+consolidated: C26_NO_GO_ROBUST_TO_PATH

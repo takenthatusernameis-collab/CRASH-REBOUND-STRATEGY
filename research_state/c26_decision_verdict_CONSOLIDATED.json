@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "campaign": "C26",
+  "generated_at_utc": "2026-12-24T18:51:18Z",
+  "prereg": "research_state/c26_prereg_20261119T121500Z.json",
+  "prereg_sha256": "15f122d29f8c29ba7dad7c436ef596740a178023b9a0801e1552af55b5d0207d",
+  "real_market_data": true,
+  "fabricated_data": false,
+  "synthetic_data": false,
+  "cross_venue": true,
+  "is_hyperliquid_venue_data": false,
+  "provenance_caveat": "Real exchange USDT-perp data, non-synthetic, CROSS-VENUE vs the Hyperliquid spec; NOT Hyperliquid performance evidence and must never be relabelled as such.",
+  "primary_arm": "path_intrabar_combined",
+  "fidelity_arm": "path_base",
+  "arm_tokens": {
+    "path_base": "PATH_ANCHOR_UNDETERMINED_C25_PENDING",
+    "path_funding_trade": "DESCRIPTIVE_ONLY",
+    "path_intrabar_adverse_first": "DESCRIPTIVE_ONLY",
+    "path_intrabar_combined": "C26_NO_GO_ROBUST_TO_PATH"
+  },
+  "arm_pooled_totals": {
+    "path_base": 144651.69,
+    "path_funding_trade": -28286438.18,
+    "path_intrabar_adverse_first": -36150302.0,
+    "path_intrabar_combined": -28286438.18
+  },
+  "consolidated_verdict": "C26_NO_GO_ROBUST_TO_PATH"
+}
