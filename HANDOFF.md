@@ -5,7 +5,7 @@ Spec: `research_state/strategy_spec.md` and `crash-rebound-strategy.pdf`.
 Single durable handoff: **this file only** — no second `HANDOFF*.md` may be created.
 Future session: re-verify all numbers live before acting; this file is never authoritative for counts older than its own re-probe.
 
-## CURRENT INFERRED INITIAL TASK MESSAGE — 2026-12-24T14:20:26Z (CURRENT; supersedes the 14:16:00Z block; freshly re-probed live 14:20:26Z before acting)
+## CURRENT INFERRED INITIAL TASK MESSAGE — 2026-12-24T14:25:07Z (CURRENT; supersedes the 14:20:26Z block; freshly re-probed live 14:25:07Z before acting)
 
 **Initial task message (inferred from repository name, timestamped):** Continue the only live heavy campaign, C26 `path_intrabar_combined` Bitget 2024–2026YTD, to the full pre-registered compute; `PENDING` is not `DONE`; do not relaunch/kill/add a runner while the single alive runner persists; do not launch C27–C32 or trim folds/venues/periods; only after `verify_c26_focus_campaign.py` prints `C26 ACCEPTANCE: PASS` may C27-T1 (BingX) cascade under its pre-registered prereg and authorization sequence. Re-probe live before acting.
 
