@@ -63,3 +63,4 @@
 [done] path_intrabar_combined mexc 2024 pnl=-2817759.72
 [run] path_intrabar_combined mexc 2025
 [census] MEXC: events=311 signal_pass=94 trades=48 matched=48 unexplained=38
+[episode] path_intrabar_combined mexc 2025: trades=48 pnl=-1787197.81 perm_p=1.0
