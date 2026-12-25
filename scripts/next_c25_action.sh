@@ -228,6 +228,49 @@ if [ -n "$c26_last_ckpt" ]; then
   c26_ckpt_mtime="$(stat -c %Y "$c26_last_ckpt" 2>/dev/null || true)"
   case "$c26_ckpt_mtime" in *[!0-9]*|'') c26_ckpt_mtime=0 ;; *) c26_ckpt_age_min=$(( ($(date +%s) - c26_ckpt_mtime) / 60 )) ;; esac
 fi
+# C26 inference-usability (under-counted cell) count, using the same criterion
+# as run_c26_path_fidelity_campaign.py:_cell_inference_usable: a cell whose
+# recorded permutation is below the 20000-draw floor and is not a complete exact
+# enumeration must be redone even though its checkpoint exists. The old probe
+# counted only MISSING checkpoints, so it printed remaining=0 while 24 cells
+# (5 primary being redone by the alive runner + 19 descriptive for the all-arms
+# resume) still needed redo — an anti-avoidance hole. Fixed 2026-12-25T01:22Z.
+c26_under=0
+if [ -x "$PY" ] || command -v python3 >/dev/null 2>&1; then
+  c26_py="$PY"
+  [ -x "$c26_py" ] || c26_py="python3"
+  c26_under="$("$c26_py" - <<'PY' 2>/dev/null || echo 0
+import json, pathlib
+TS = "20261119T121500Z"
+ARMS = ["path_base", "path_funding_trade", "path_intrabar_adverse_first", "path_intrabar_combined"]
+VENUES = ["okx", "binance_um", "mexc", "bitget"]
+FOLDS = ["2023", "2024", "2025", "2026YTD"]
+def usable(ck):
+    if ck.get("unavailable_funding"):
+        return True
+    ep = ck.get("episode") or {}
+    perm = ep.get("temporal_edge_permutation") or {}
+    d = perm.get("draws_evaluated")
+    dist = perm.get("distinct_possible_draws")
+    mode = perm.get("mode") or ""
+    exact = (mode.startswith("exact_enumeration") and isinstance(dist, int)
+            and d is not None and int(d) == dist)
+    return (d is not None and int(d) >= 20000) or exact
+n = 0
+for a in ARMS:
+    for v in VENUES:
+        for f in FOLDS:
+            p = pathlib.Path(f"research_state/c26_ckpt_{a}_{v}_{f}_{TS}.json")
+            if p.exists():
+                try:
+                    if not usable(json.loads(p.read_text())):
+                        n += 1
+                except Exception:
+                    n += 1
+print(n)
+PY
+)"
+fi
 if [ -n "$c26_chunk_cell" ] && [ "$c26_chunk_mtime" -gt "$c26_ckpt_mtime" ]; then
   c26_inflight_cell="$c26_chunk_cell"
 else
@@ -312,7 +355,9 @@ fi
 if [[ "$gate_c25" == *"ACCEPTANCE: PASS"* && "$gate_c26" != *"ACCEPTANCE: PASS"* ]]; then
   active_campaign="C26"
   active_runner="$c26_runner_line"; active_workers="$c26_workers_busy"
-  active_remaining="$c26_remaining"; active_chunks="$c26_inflight_chunks"
+  if [ "${c26_under:-0}" -gt 0 ]; then active_remaining=$(( c26_remaining + c26_under ));
+  else active_remaining="$c26_remaining"; fi
+  active_chunks="$c26_inflight_chunks"
   active_newest="$c26_newest_chunk"; active_chunk_age="$c26_chunk_age_min"
   active_last_ckpt_age="$c26_ckpt_age_min"; active_inflight="$c26_inflight_cell"
   active_stall="$c26_stall_verdict"
@@ -322,7 +367,9 @@ elif [ "$have_venv" -eq 0 ] && [ "$real_remaining" -eq 0 ] && [ "$c26_remaining"
   # active campaign for display/pacing even though the verifier cannot run.
   active_campaign="C26"
   active_runner="$c26_runner_line"; active_workers="$c26_workers_busy"
-  active_remaining="$c26_remaining"; active_chunks="$c26_inflight_chunks"
+  if [ "${c26_under:-0}" -gt 0 ]; then active_remaining=$(( c26_remaining + c26_under ));
+  else active_remaining="$c26_remaining"; fi
+  active_chunks="$c26_inflight_chunks"
   active_newest="$c26_newest_chunk"; active_chunk_age="$c26_chunk_age_min"
   active_last_ckpt_age="$c26_ckpt_age_min"; active_inflight="$c26_inflight_cell"
   active_stall="$c26_stall_verdict"
@@ -345,7 +392,7 @@ elif [ "$have_venv" -eq 1 ]; then
 else
   echo "ANCHOR: UNKNOWN (no venv; bootstrap to enable the anchor check)"
 fi
-echo "PROGRESS: remaining=${active_remaining} skipped_unavailable_funding=${skipped} draw_chunks_on_disk=${active_chunks} (c25_perm=${perm_chunks:-0} c25_placebo=${placebo_chunks:-0} c26_perm=${c26_perm_chunks:-0} c26_placebo=${c26_placebo_chunks:-0}) in_flight=${active_inflight:-none} newest_chunk_cell=${c26_chunk_cell:-${chunk_cell:-none}} (basis ${active_campaign})"
+echo "PROGRESS: remaining=${active_remaining} skipped_unavailable_funding=${skipped} draw_chunks_on_disk=${active_chunks} c26_under=${c26_under:-0} (c25_perm=${perm_chunks:-0} c25_placebo=${placebo_chunks:-0} c26_perm=${c26_perm_chunks:-0} c26_placebo=${c26_placebo_chunks:-0}) in_flight=${active_inflight:-none} newest_chunk_cell=${c26_chunk_cell:-${chunk_cell:-none}} (basis ${active_campaign})"
 echo "STALL: newest_chunk=${active_newest:-none} age=${active_chunk_age}m last_ckpt_age=${active_last_ckpt_age}m workers_busy=${active_workers:-0} verdict=${active_stall} (basis ${active_campaign}; same-VM mtimes; verdict=INVESTIGATE_* + ALIVE => status_c26.sh/ps, never kill on age/elapsed alone; NOT_STALLED_* = proceed)"
 
 # --- pacing -------------------------------------------------------------------
@@ -422,13 +469,34 @@ case "$gate_c25" in
   *"ACCEPTANCE: PASS"*)
     c26_state="$(state_of "$gate_c26")"
     if [ "$c26_state" = FAIL ]; then
-      emit "FIX_C26_INTEGRITY" \
-        "  PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py" \
-        "  fix only the failing integrity condition; never force PASS (see HANDOFF.md)"
+      if [ "$c26_runner_line" = "ALIVE" ] && [ "${c26_under:-0}" -gt 0 ]; then
+        emit "NONE_C26_RUNNER_ALIVE_REDO" \
+          "  The alive primary-only C26 runner is redoing the under-counted primary cells (5). Do NOT relaunch, kill, or start a second runner." \
+          "  Let it finish the 5 primary redos and write the primary verdict; it cannot write the other three verdicts or CONSOLIDATED while path_base has no verdict artifact." \
+          "  Do NOT launch the all-arms resume while the primary-only runner is alive. Re-probe until the primary-only runner is NOT ALIVE, then launch exactly one all-arms resume: PYTHONPATH=. .venv/bin/python -u scripts/run_c26_path_fidelity_campaign.py --jobs 4 --resume (no --arms restriction) — it writes the other three verdicts + CONSOLIDATED and redoes the 19 remaining descriptive under-counted cells (24 under-counted cell-arm pairs total; valid cells are never re-run)." \
+          "  Re-probe when it prints completion or the log stalls >55m. Only after verify_c26_focus_campaign.py -> C26 ACCEPTANCE: PASS may cascade to C27." \
+          "  Mandatory successor-readiness audit (nice -n 19, read-only): for f in scripts/*.sh; do bash -n \"\$f\" || echo \"BASHN FAIL \$f\"; done; .venv/bin/python -m py_compile scripts/*.py && echo PYCOMPILE_OK_ALL; .venv/bin/python scripts/session_gate.py (must end 21/21 checks passed — DONE)." \
+          "  Arm your OWN wakeup <=55m (mandatory; CI */5 cron + successors are the durable scheduler), END cleanly. Do NOT busy-wait in-session."
+      else
+        emit "FIX_C26_INTEGRITY" \
+          "  PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py" \
+          "  fix only the failing integrity condition; never force PASS (see HANDOFF.md)"
+      fi
     fi
     if [ "$c26_state" != PASS ]; then
       launch_or_none C26 "run_c26_path_fidelity_campaign.py --jobs" \
         "bash scripts/run_c26_durable.sh" "scripts/status_c26.sh"
+    fi
+    # C26 can PASS on primary floors while descriptive cells remain under-counted
+    # (the verifier only enforces the PRIMARY arm's draw floors). Never cascade to
+    # C27 in that state: redo the under-counted cells with one all-arms resume
+    # first, then re-probe. Fixed 2026-12-25T01:24Z.
+    if [ "$c26_state" = PASS ] && [ "${c26_under:-0}" -gt 0 ] && [ "$c26_runner_line" != "ALIVE" ]; then
+      emit "C26_PASS_BUT_UNDER_COUNTED_REDO" \
+        "  The C26 verifier PASSes on primary floors, but ${c26_under} cell-arm pair(s) are still under-counted (descriptive). Do not cascade to C27." \
+        "  Launch exactly one all-arms resume: PYTHONPATH=. .venv/bin/python -u scripts/run_c26_path_fidelity_campaign.py --jobs 4 --resume (no --arms restriction); it redoes the under-counted cells and rewrites all four verdicts + CONSOLIDATED. Then re-probe; only when c26_under=0 and C26 ACCEPTANCE: PASS may cascade to C27." \
+        "  Mandatory successor-readiness audit (nice -n 19, read-only): for f in scripts/*.sh; do bash -n \"\$f\" || echo \"BASHN FAIL \$f\"; done; .venv/bin/python -m py_compile scripts/*.py && echo PYCOMPILE_OK_ALL; .venv/bin/python scripts/session_gate.py (must end 21/21 checks passed — DONE)." \
+        "  Arm your OWN wakeup <=55m (mandatory; CI */5 cron + successors are the durable scheduler), END cleanly. Do NOT busy-wait in-session."
     fi
     # C26 PASS -> C27 (data precondition first: cache dir + verified universe)
     c27_state="$(gate_of scripts/verify_c27_focus_campaign.py)"
