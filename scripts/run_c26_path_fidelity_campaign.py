@@ -395,7 +395,11 @@ def _fold(venue: str, arm: str, fid: str, jobs: int,
         "fabricated_data": False,
         "synthetic_data": False,
         "cross_venue": True,
+        "is_hyperliquid_evidence": False,
         "is_hyperliquid_venue_data": False,
+        "entry_rule": "RSI21_LT_20_9PCT_TARGET_48BAR_40PCT_REBOUND_STOP_VOLUME_SIZED_NEXT_OPEN",
+        "method": ("Per-leg attribution, exit-reason decomposition, sub-period stability, episode "
+                   "concentration, leave-one-out fragility, achievable-power bound (C26 path-fidelity battery)."),
         "venue_label": sv["venue_label"],
         "fold": fid,
         "folds": [spec_fold],
@@ -442,7 +446,7 @@ def _fold(venue: str, arm: str, fid: str, jobs: int,
     placebo = _placebo(sv, census, cfg, arm, venue, fid, jobs, candles)
     battery = c20.run_battery(
         sv, campaign, episode or {"episode_block_bootstrap": {}},
-        _stem(f"{arm}_{venue}_{fid}", "fold_battery"))
+        _stem(f"{arm}_{venue}_{fid}", "fold_battery"), allow_overwrite=True)
 
     ckpt = {
         "campaign": "C26",

@@ -77,7 +77,16 @@ FOLDS_RAW: List[Dict[str, str]] = [
 FOLDS: List[Dict[str, str]] = list(FOLDS_RAW)
 
 # C27 runs on the new venue (bingx) only; the C24-C26 venues are NOT re-scored.
-BINGX_CACHE_DIR = REPO / "research_state/cache/bingx_1h_20240101_20260928"
+def _resolve_bingx_cache_dir() -> Path:
+    """Resolve the acquired BingX cache by its resolved window (2024 retention start)."""
+    matches = sorted((REPO / "research_state" / "cache").glob("bingx_1h_*_20260928"))
+    for cand in reversed(matches):
+        if (cand / "provenance.json").exists():
+            return cand
+    return REPO / "research_state/cache/bingx_1h_20240101_20260928"
+
+
+BINGX_CACHE_DIR = _resolve_bingx_cache_dir()
 BINGX_UNIVERSE_PATH = REPO / "research_state/universe_bingx_verified.json"
 VENUES = ["bingx"]
 

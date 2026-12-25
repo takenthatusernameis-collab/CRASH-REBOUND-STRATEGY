@@ -1074,7 +1074,8 @@ def run_placebo(venue_data: Dict[str, Any], census: Dict[str, Any],
 # ---------------------------------------------------------------------------
 
 def run_battery(venue_data: Dict[str, Any], campaign: Dict[str, Any],
-                episode: Dict[str, Any], out_stem: str) -> Dict[str, Any]:
+                episode: Dict[str, Any], out_stem: str,
+                allow_overwrite: bool = False) -> Dict[str, Any]:
     trades = (campaign.get("results") or {}).get("trades") or []
     total_pnl = float(sum(float(t.get("total_pnl", 0.0) or 0.0) for t in trades))
     out: Dict[str, Any] = {"total_pnl": total_pnl, "num_trades": len(trades)}
@@ -1186,18 +1187,59 @@ def run_battery(venue_data: Dict[str, Any], campaign: Dict[str, Any],
     }
 
     out_path = REPO / "research_state" / f"{out_stem}.json"
+    _label = campaign.get("campaign", "C20")
+    _existing_label = None
     if out_path.exists():
-        raise SystemExit(f"refusing to overwrite existing artifact {out_path}")
+        try:
+            _existing_label = json.loads(out_path.read_text()).get("campaign")
+        except Exception:
+            _existing_label = None
+    if _label == "C20":
+        # C20 keeps its exact historical no-overwrite behavior for any target.
+        if out_path.exists():
+            raise SystemExit(f"refusing to overwrite existing artifact {out_path}")
+    else:
+        # Non-C20 campaigns may replace C20 legacy batteries, and (when the
+        # C26 runner opts in) may replace their own under-counted batteries.
+        _can_overwrite = allow_overwrite or _existing_label == "C20"
+        if out_path.exists() and not _can_overwrite:
+            raise SystemExit(f"refusing to overwrite existing artifact {out_path}")
+    if _label == "C20":
+        # C20 keeps its exact historical payload/labels and no-overwrite default.
+        _phase = "C20"
+        _prereg_sha = sha256_file(REPO / f"research_state/c20_prereg_{TS}.json")
+        _provenance = PROVENANCE_CAVEAT
+        _ih_evidence = False
+        _cross_venue = True
+        _ih_venue_data = False
+        _entry_rule = "SPEC_LITERAL_NEXT_OPEN"
+        _method = ("Per-leg attribution, exit-reason decomposition, sub-period stability, episode "
+                   "concentration, leave-one-out fragility, achievable-power bound.")
+    else:
+        # Generic campaign path (C26 and successors): label/prereg/provenance come
+        # from the campaign being run, so a C26 battery is never written as C20.
+        _phase = campaign.get("phase", _label)
+        _prereg_sha = campaign.get("prereg_sha256", sha256_file(REPO / f"research_state/c20_prereg_{TS}.json"))
+        _provenance = campaign.get("provenance_caveat", PROVENANCE_CAVEAT)
+        _ih_evidence = campaign.get("is_hyperliquid_evidence", False)
+        _cross_venue = campaign.get("cross_venue", True)
+        _ih_venue_data = campaign.get("is_hyperliquid_venue_data", False)
+        _entry_rule = campaign.get("entry_rule", "SPEC_LITERAL_NEXT_OPEN")
+        _method = campaign.get(
+            "method",
+            "Per-leg attribution, exit-reason decomposition, sub-period stability, episode "
+            "concentration, leave-one-out fragility, achievable-power bound.",
+        )
     payload = {
-        "schema_version": 1, "generated_at_utc": iso_now(), "phase": "C20",
-        "campaign": "C20",
-        "prereg_sha256": sha256_file(REPO / f"research_state/c20_prereg_{TS}.json"),
-        "provenance_caveat": PROVENANCE_CAVEAT,
-        "is_hyperliquid_evidence": False, "cross_venue": True, "is_hyperliquid_venue_data": False,
+        "schema_version": 1, "generated_at_utc": iso_now(), "phase": _phase,
+        "campaign": _label,
+        "prereg_sha256": _prereg_sha,
+        "provenance_caveat": _provenance,
+        "is_hyperliquid_evidence": _ih_evidence, "cross_venue": _cross_venue,
+        "is_hyperliquid_venue_data": _ih_venue_data,
         "venue_label": venue_data["venue_label"],
-        "entry_rule": "SPEC_LITERAL_NEXT_OPEN",
-        "method": ("Per-leg attribution, exit-reason decomposition, sub-period stability, episode "
-                   "concentration, leave-one-out fragility, achievable-power bound."),
+        "entry_rule": _entry_rule,
+        "method": _method,
         "A": out,
         "verdict": "underpowered",
     }
