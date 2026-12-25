@@ -942,11 +942,23 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     print("[c27] resolved folds: "
           + ", ".join(f"{f['id']}[{f['start']}..{f['end']}]" for f in FOLDS), flush=True)
 
-    # C27 is blocked on C26 completion (primary-arm anchor must exist).
-    c26_passed = (STATE / f"c26_decision_verdict_CONSOLIDATED_{_C26_PRIMARY_TS}.json").exists()
-    if not c26_passed:
+    # C27 is blocked on C26 ACCEPTANCE: PASS, not mere artifact existence: the
+    # timestamped CONSOLIDATED can be stale from a prior partial run. Re-run the
+    # authoritative C26 gate; PENDING/FAIL must not admit any C27 compute.
+    import subprocess
+
+    c26_verifier = REPO / "scripts" / "verify_c26_focus_campaign.py"
+    c26_proc = subprocess.run(
+        [sys.executable, str(c26_verifier)],
+        cwd=str(REPO), capture_output=True, text=True,
+    )
+    c26_out = (c26_proc.stdout or "") + (c26_proc.stderr or "")
+    if c26_proc.returncode != 0 or "C26 ACCEPTANCE: PASS" not in c26_out:
         print("[c27] WARNING: C26 ACCEPTANCE: not yet PASS; no C27 cell may run until C26 completes.",
               flush=True)
+        for line in c26_out.splitlines():
+            if line.startswith("C26 ACCEPTANCE:") or line.startswith("  FAIL:") or line.startswith("  PENDING:"):
+                print(line, flush=True)
         return 0
 
     arms = [a for a in args.arms.split(",") if a]
