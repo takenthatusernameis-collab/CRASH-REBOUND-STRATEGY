@@ -1,6 +1,6 @@
 ## 2026-12-25T22:31Z CURRENT — C26 all-arms runner ALIVE mid-redo (pid 3201 + workers 39036-39039, all `--jobs 4 --resume`); no blocker (venv ready, single runner, no duplicate); remaining=22, c26_under=22, c26_perm=71, c26_placebo=3, 5 under-counted `path_intrabar_combined` cells still pending; runner currently on the `path_base/binance_um/2024` redo (census events=312 signal_pass=140 trades=33, workers_busy=4); C27-T1 built, pre-registered, and gated but NOT launched (0/9 cells, no C27 compute started).
 
-### INITIAL TASK MESSAGE (inferred from repository name CRASH-REBOUND-STRATEGY, timestamped 2026-12-25T21:33:00Z; re-validated 2026-12-25T22:31:26Z)
+### INITIAL TASK MESSAGE (inferred from repository name CRASH-REBOUND-STRATEGY, timestamped 2026-12-25T22:33:03Z; re-validated 2026-12-25T22:33:03Z)
 
 Inferred priority (repository name: crash-rebound strategy research — the deliverable is a decision-grade verdict on whether a crash-rebound strategy earns a trading conclusion, under which path/funding interpretation): **sole priority is the full C26 battery to authoritative PASS and c26_under=0, then immediately run the pre-registered C27-T1 BingX successor; C6-T1 is separate completed evidence, and C28–C32/C32-A are downstream/terminus only.** Hard rule: `PENDING`/`FAIL` is not `DONE`; only authoritative `C26 ACCEPTANCE: PASS` with `c26_under=0` unlocks C27-T1, and no smoke/stub/trimmed/relabeled/primary-only substitute may stand in for the full battery.
 
