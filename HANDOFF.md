@@ -1,6 +1,6 @@
 # CRASH-REBOUND-STRATEGY — durable handoff
 
-## CURRENT INFERRED INITIAL TASK MESSAGE — 2026-12-25T07:57Z
+## CURRENT INFERRED INITIAL TASK MESSAGE — 2026-12-25T07:58Z
 
 **Initial task message (inferred from repository name, timestamped 2026-12-25T07:55Z):** `CRASH-REBOUND-STRATEGY` names the exact question the repo exists to answer: does a crash-rebound strategy earn a decision-grade verdict, and under which path/funding interpretation? That makes the full C26 battery the sole priority now and demotes every narrative, partial-arm, smoke, or relabeled artifact to non-evidence. A campaign that cannot answer the named question is explicitly NOT evidence. Bottleneck at 07:55Z: none — the single all-arms C26 resume runner is ALIVE and actively redoing the 24 under-counted cell-arm pairs (workers 8090-8093, newest chunk age=0m, c26_under=24). No second runner, no second scheduler, no C27–C32 compute before C26 PASS. The 07:48Z remedy (`bootstrap_env.sh` + one durable all-arms resume) is still in force and has not been disturbed.
 
