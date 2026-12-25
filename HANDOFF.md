@@ -1,5 +1,10 @@
 # CRASH-REBOUND-STRATEGY — durable handoff
 
+## CURRENT INFERRED INITIAL TASK MESSAGE — 2026-12-25T04:56Z (CURRENT; supersedes the 04:11Z block; freshly re-probed live at 2026-12-25T04:56:29Z before acting)
+
+**Initial task message (inferred from repository name, timestamped 2026-12-25T04:56:21Z):** `CRASH-REBOUND-STRATEGY` names the exact question the repo exists to answer: does a crash-rebound strategy earn a decision-grade verdict, and under which path/funding interpretation? That makes the full C26 battery the sole priority now and demotes every narrative, partial-arm, smoke, or relabeled artifact to non-evidence. A campaign that cannot answer the named question is explicitly NOT evidence. The single canonical C26 runner is ALIVE (pid 30822, wrapper 30815, workers 36360-36363 R@~90%) running the full all-arms `--resume` (no `--arms`); it is in the `path_base okx 2025` redo with `remaining=24`, `c26_under=24`, actively writing (newest chunk age=2m), NOT_STALLED_WORKERS_BUSY, ACTION NONE_C26_RUNNER_ALIVE_REDO. No duplicate runner, no second scheduler, no stale venv, no C27 compute. Let it finish; re-probe first; do not kill/relaunch; do not launch a second runner. Only `verify_c26_focus_campaign.py` -> `C26 ACCEPTANCE: PASS` (all 24 cells + five verdict artifacts) is DONE. Bottlenecks: none to remove (single alive runner). Next focus campaign C27-T1 (BingX) gated on C26 PASS, pre-registered, must run full battery after C26 PASS — no skip/abbreviate.
+
+
 Repository: `CRASH-REBOUND-STRATEGY` (crash-rebound trading strategy research/backtest).
 Spec: `research_state/strategy_spec.md` and `crash-rebound-strategy.pdf`.
 Single durable handoff: **this file only** — no second `HANDOFF*.md` may be created.
