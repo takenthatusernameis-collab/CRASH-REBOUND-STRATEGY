@@ -42,9 +42,21 @@ fi
 echo "--- gate dependency (C26 must PASS before any C27 cell) ---"
 C26_CONSOLIDATED="research_state/c26_decision_verdict_CONSOLIDATED_20261119T121500Z.json"
 if [ -f "$C26_CONSOLIDATED" ]; then
-  echo "  present: $C26_CONSOLIDATED  (C26 ACCEPTANCE: PASS — C27 cells may run)"
+  echo "  present: $C26_CONSOLIDATED (artifact existence alone is NOT PASS: the CONSOLIDATED can be stale from a prior partial run)"
 else
-  echo "  missing: $C26_CONSOLIDATED  (C26 ACCEPTANCE: PENDING — no C27 cell may run yet)"
+  echo "  missing: $C26_CONSOLIDATED"
+fi
+if [ -x "$PY" ] && [ -f scripts/verify_c26_focus_campaign.py ]; then
+  C26_OUT="$(PYTHONPATH=. "$PY" scripts/verify_c26_focus_campaign.py 2>&1)"
+  C26_RC=$?
+  echo "$C26_OUT" | grep -E '^C26 ACCEPTANCE:|^  (FAIL|PENDING):' | head -20 || true
+  if [ "$C26_RC" -eq 0 ] && echo "$C26_OUT" | grep -q '^C26 ACCEPTANCE: PASS'; then
+    echo "  AUTHORITATIVE GATE: C26 ACCEPTANCE: PASS — C27 cells may run"
+  else
+    echo "  AUTHORITATIVE GATE: C26 is NOT PASS (FAIL/PENDING) — no C27 cell may run yet; do not treat the stale CONSOLIDATED above as PASS"
+  fi
+else
+  echo "  missing venv ($PY) or verify_c26_focus_campaign.py; run: bash scripts/bootstrap_env.sh"
 fi
 
 echo "--- runner ---"
