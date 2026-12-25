@@ -8,3 +8,4 @@
 [done] path_base okx 2025 pnl=5538.89
 [redo] path_base okx 2026YTD (inference draws below floor / incomplete)
 [census] OKX: events=219 signal_pass=59 trades=15 matched=15 unexplained=9
+[episode] path_base okx 2026YTD: trades=15 pnl=11564.77 perm_p=0.5739
