@@ -1,6 +1,6 @@
 ## 2026-12-25T20:37Z CURRENT — C26 all-arms runner ALIVE mid-redo (pid 3201 + workers 17938-17941, all `--jobs 4 --resume`); no blocker (venv ready, single runner, no duplicate); remaining=22, c26_under=22, c26_perm=63, 5 under-counted `path_intrabar_combined` cells still pending (runner currently on `path_base/binance_um/2024`); C27-T1 built, pre-registered, and gated but NOT launched (no C27 compute started).
 
-### INITIAL TASK MESSAGE (inferred from repository name CRASH-REBOUND-STRATEGY, timestamped 2026-12-25T20:34:30Z; re-validated 2026-12-25T20:34:30Z)
+### INITIAL TASK MESSAGE (inferred from repository name CRASH-REBOUND-STRATEGY, timestamped 2026-12-25T21:29:03Z; re-validated 2026-12-25T21:29:03Z)
 
 The repository exists to answer whether a crash-rebound strategy earns a decision-grade verdict, under which path/funding interpretation. Phase O artifact timestamp: 2026-11-13T23:38:47Z.
 
