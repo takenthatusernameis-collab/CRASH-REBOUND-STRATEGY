@@ -2,3 +2,6 @@
 [resume] path_base okx 2024
 [redo] path_base okx 2025 (inference draws below floor / incomplete)
 [census] OKX: events=314 signal_pass=100 trades=33 matched=33 unexplained=17
+[episode] path_base okx 2025: trades=33 pnl=5538.89 perm_p=0.5384615384615384
+[placebo] path_base okx 2025: pool=100 choose=33 runs=2000 p_ge=0.7075
+refusing to overwrite existing artifact /home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY/research_state/c26_path_base_okx_2025_fold_battery_20261119T121500Z.json
