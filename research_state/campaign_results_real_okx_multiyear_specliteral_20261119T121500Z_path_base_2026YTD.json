@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "timestamp": "20261119T121500Z",
-  "generated_at_utc": "2026-12-17T12:36:25Z",
+  "generated_at_utc": "2026-12-25T11:45:54Z",
   "run_type": "c26_path_fidelity_fold_campaign",
   "campaign": "C26",
   "arm": "path_base",
@@ -12,7 +12,10 @@
   "fabricated_data": false,
   "synthetic_data": false,
   "cross_venue": true,
+  "is_hyperliquid_evidence": false,
   "is_hyperliquid_venue_data": false,
+  "entry_rule": "RSI21_LT_20_9PCT_TARGET_48BAR_40PCT_REBOUND_STOP_VOLUME_SIZED_NEXT_OPEN",
+  "method": "Per-leg attribution, exit-reason decomposition, sub-period stability, episode concentration, leave-one-out fragility, achievable-power bound (C26 path-fidelity battery).",
   "venue_label": "OKX",
   "fold": "2026YTD",
   "folds": [
@@ -472,5 +475,5 @@
       }
     ]
   },
-  "wall_seconds": 3.8
+  "wall_seconds": 2.9
 }
