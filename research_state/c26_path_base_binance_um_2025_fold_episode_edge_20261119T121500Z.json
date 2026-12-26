@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-18T01:26:13Z",
+  "generated_at_utc": "2026-12-26T03:04:25Z",
   "campaign": "C26",
   "arm": "path_base",
   "kind": "fold_episode_edge",
@@ -1400,7 +1400,7 @@
   },
   "temporal_edge_permutation": {
     "method": "conditional permutation: crash bars redrawn from the real RSI(21)<20 census with observed per-symbol multiplicity preserved; real portfolio engine",
-    "mode": "deterministic_seeded_draws:15616_seed:20261201",
+    "mode": "deterministic_seeded_draws:20000_seed:20261201",
     "eligible_crash_bars": 324,
     "observed_event_slots": 115,
     "observed_per_symbol": {
@@ -1418,14 +1418,14 @@
       "UNI": 12
     },
     "distinct_possible_draws": 39039,
-    "draws_evaluated": 15616,
+    "draws_evaluated": 20000,
     "seed": 20261201,
     "jobs": 4,
     "canonical_total_pnl": 18273.31122064185,
     "null_total_pnl": {
-      "mean": 18163.978445045126,
+      "mean": 18166.857153754634,
       "median": 18108.08002895694,
-      "stdev": 1724.6224720457665,
+      "stdev": 1725.1899557465515,
       "min": 14431.755498180337,
       "max": 22108.309878493506,
       "p05": 15564.274639223524,
@@ -1434,10 +1434,10 @@
       "ci_high_pnl_97p5": 21321.772089882343,
       "prob_total_pnl_gt_0": 1.0
     },
-    "canonical_percentile_le": 0.6396644467213115,
-    "p_null_ge_canonical": 0.48994620901639346,
-    "n_null_ge_canonical": 7651,
-    "wall_seconds": 6759.697620630264,
+    "canonical_percentile_le": 0.63865,
+    "p_null_ge_canonical": 0.491,
+    "n_null_ge_canonical": 9820,
+    "wall_seconds": 6237.65177154541,
     "limitation": "Exact enumeration infeasible; deterministic seeded subset with documented seed/count."
   },
   "effective_independent_sample": {
@@ -1446,5 +1446,5 @@
     "episodes": 8,
     "distinct_crash_days": 12
   },
-  "perm_p": 0.48994620901639346
+  "perm_p": 0.491
 }
