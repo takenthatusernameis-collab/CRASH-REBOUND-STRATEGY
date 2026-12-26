@@ -27,3 +27,4 @@
 [done] path_funding_trade binance_um 2024 pnl=-2640037.47
 [redo] path_funding_trade binance_um 2025 (inference draws below floor / incomplete)
 [census] Binance UM: events=324 signal_pass=115 trades=55 matched=55 unexplained=53
+[episode] path_funding_trade binance_um 2025: trades=55 pnl=-1879753.28 perm_p=0.9908

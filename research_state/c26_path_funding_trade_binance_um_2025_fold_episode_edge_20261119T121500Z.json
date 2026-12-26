@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-19T17:09:43Z",
+  "generated_at_utc": "2026-12-26T22:30:22Z",
   "campaign": "C26",
   "arm": "path_funding_trade",
   "kind": "fold_episode_edge",
@@ -1652,7 +1652,7 @@
   },
   "temporal_edge_permutation": {
     "method": "conditional permutation: crash bars redrawn from the real RSI(21)<20 census with observed per-symbol multiplicity preserved; real portfolio engine",
-    "mode": "deterministic_seeded_draws:15616_seed:20261201",
+    "mode": "deterministic_seeded_draws:20000_seed:20261201",
     "eligible_crash_bars": 324,
     "observed_event_slots": 115,
     "observed_per_symbol": {
@@ -1670,26 +1670,26 @@
       "UNI": 12
     },
     "distinct_possible_draws": 39039,
-    "draws_evaluated": 15616,
+    "draws_evaluated": 20000,
     "seed": 20261201,
     "jobs": 4,
     "canonical_total_pnl": -1879753.2820892567,
     "null_total_pnl": {
-      "mean": -1798380.387866927,
-      "median": -1801611.9779748828,
-      "stdev": 41860.817787416774,
+      "mean": -1798384.6012096843,
+      "median": -1802130.6002964217,
+      "stdev": 41975.46360027459,
       "min": -1879753.4095936897,
       "max": -1676409.5265845486,
       "p05": -1869639.9003418037,
       "p95": -1724310.8028396533,
       "ci_low_pnl_2p5": -1871096.4190067272,
-      "ci_high_pnl_97p5": -1711756.548502971,
+      "ci_high_pnl_97p5": -1711756.5485029707,
       "prob_total_pnl_gt_0": 0.0
     },
-    "canonical_percentile_le": 0.008644979508196721,
-    "p_null_ge_canonical": 0.9913550204918032,
-    "n_null_ge_canonical": 15481,
-    "wall_seconds": 8277.69919013977,
+    "canonical_percentile_le": 0.0092,
+    "p_null_ge_canonical": 0.9908,
+    "n_null_ge_canonical": 19816,
+    "wall_seconds": 9754.898708343506,
     "limitation": "Exact enumeration infeasible; deterministic seeded subset with documented seed/count."
   },
   "effective_independent_sample": {
@@ -1698,5 +1698,5 @@
     "episodes": 8,
     "distinct_crash_days": 12
   },
-  "perm_p": 0.9913550204918032
+  "perm_p": 0.9908
 }
