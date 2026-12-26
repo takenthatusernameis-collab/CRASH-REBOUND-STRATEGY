@@ -26,3 +26,4 @@
 [battery] Binance UM: total=-2640037.47 trades=55 legs=['buy'] episodes=8
 [done] path_funding_trade binance_um 2024 pnl=-2640037.47
 [redo] path_funding_trade binance_um 2025 (inference draws below floor / incomplete)
+[census] Binance UM: events=324 signal_pass=115 trades=55 matched=55 unexplained=53
