@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-18T10:56:26Z",
+  "generated_at_utc": "2026-12-26T08:25:56Z",
   "campaign": "C26",
   "arm": "path_base",
   "kind": "fold_placebo",
@@ -31,20 +31,20 @@
     "runs": 2000,
     "summary": {
       "n": 2000,
-      "sum": -19885156.19074585,
-      "mean": -9942.578095372925,
-      "median": -9533.598409563205,
-      "stdev": 9234.357748431596,
-      "min": -42262.65010982612,
-      "max": 16268.363831250212,
-      "p05": -25639.74483392252,
-      "p95": 5023.558510737369
+      "sum": -19675223.515299883,
+      "mean": -9837.611757649942,
+      "median": -9571.505637476443,
+      "stdev": 9127.019422501124,
+      "min": -40922.25688007697,
+      "max": 19881.362835933836,
+      "p05": -25342.985854457867,
+      "p95": 5145.374064225351
     },
-    "p_ge_canonical": 0.7365,
-    "canonical_percentile_le": 0.2635,
-    "prob_total_pnl_positive": 0.14,
-    "ci_low_pnl_2p5": -28339.475548591217,
-    "ci_high_pnl_97p5": 7475.259131899499
+    "p_ge_canonical": 0.733,
+    "canonical_percentile_le": 0.267,
+    "prob_total_pnl_positive": 0.138,
+    "ci_low_pnl_2p5": -28325.403182611964,
+    "ci_high_pnl_97p5": 7309.543918921481
   },
-  "p_ge_canonical": 0.7365
+  "p_ge_canonical": 0.733
 }
