@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-18T11:23:16Z",
+  "generated_at_utc": "2026-12-26T09:03:02Z",
   "campaign": "C26",
   "arm": "path_base",
   "kind": "fold_episode_edge",
@@ -1274,7 +1274,7 @@
   },
   "temporal_edge_permutation": {
     "method": "conditional permutation: crash bars redrawn from the real RSI(21)<20 census with observed per-symbol multiplicity preserved; real portfolio engine",
-    "mode": "deterministic_seeded_draws:4907_seed:20261201",
+    "mode": "exact_enumeration:5005_draws",
     "eligible_crash_bars": 311,
     "observed_event_slots": 94,
     "observed_per_symbol": {
@@ -1290,27 +1290,27 @@
       "UNI": 12
     },
     "distinct_possible_draws": 5005,
-    "draws_evaluated": 4907,
+    "draws_evaluated": 5005,
     "seed": 20261201,
     "jobs": 4,
     "canonical_total_pnl": 15567.158432980277,
     "null_total_pnl": {
-      "mean": 14611.996343163917,
+      "mean": 14616.177522515081,
       "median": 14577.666395402526,
-      "stdev": 2014.7607414945871,
+      "stdev": 2013.6846452355114,
       "min": 11648.211699106343,
       "max": 18574.92970115184,
-      "p05": 11648.211699106343,
+      "p05": 11648.211699106345,
       "p95": 18574.92970115184,
       "ci_low_pnl_2p5": 11648.211699106343,
       "ci_high_pnl_97p5": 18574.92970115184,
       "prob_total_pnl_gt_0": 1.0
     },
-    "canonical_percentile_le": 0.677399633177094,
-    "p_null_ge_canonical": 0.46464234766659873,
-    "n_null_ge_canonical": 2280,
-    "wall_seconds": 1601.6154491901398,
-    "limitation": "Exact enumeration infeasible; deterministic seeded subset with documented seed/count."
+    "canonical_percentile_le": 0.676923076923077,
+    "p_null_ge_canonical": 0.46593406593406594,
+    "n_null_ge_canonical": 2332,
+    "wall_seconds": 2214.75488615036,
+    "limitation": null
   },
   "effective_independent_sample": {
     "trades": 31,
@@ -1318,5 +1318,5 @@
     "episodes": 8,
     "distinct_crash_days": 12
   },
-  "perm_p": 0.46464234766659873
+  "perm_p": 0.46593406593406594
 }
