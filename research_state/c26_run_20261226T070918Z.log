@@ -16,3 +16,11 @@
 [redo] path_base mexc 2025 (inference draws below floor / incomplete)
 [census] MEXC: events=311 signal_pass=94 trades=31 matched=31 unexplained=16
 [episode] path_base mexc 2025: trades=31 pnl=15567.16 perm_p=0.46593406593406594
+[placebo] path_base mexc 2025: pool=94 choose=31 runs=2000 p_ge=0.664
+[battery] MEXC: total=15567.16 trades=31 legs=['buy', 'short'] episodes=8
+[done] path_base mexc 2025 pnl=15567.16
+[resume] path_base mexc 2026YTD
+[resume] path_base bitget 2023
+[resume] path_base bitget 2024
+[redo] path_base bitget 2025 (inference draws below floor / incomplete)
+[census] Bitget: events=323 signal_pass=105 trades=31 matched=31 unexplained=23
