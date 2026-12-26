@@ -1,4 +1,4 @@
-## 2026-12-26T14:12:27Z CURRENT (supersedes the 2026-12-26T14:11:03Z entry; single durable handoff) — C26 canonical runner ALIVE; c26_under=17; no bottleneck to remove; redoing under-counted cells; next action NONE_C26_RUNNER_ALIVE_REDO
+## 2026-12-26T14:13:35Z CURRENT (supersedes the 2026-12-26T14:12:27Z entry; single durable handoff) — C26 canonical runner ALIVE; c26_under=17; no bottleneck to remove; redoing under-counted cells; next action NONE_C26_RUNNER_ALIVE_REDO
 
 **Priority (repo name: crash-rebound trading strategy research):** sole priority is the full C26 battery to authoritative PASS with c26_under=0, then immediately run the pre-registered C27-T1 BingX successor; C6-T1 is separate completed evidence; C28–C32/C32-A are downstream/terminus only. Hard rule: PENDING/FAIL is not DONE; only authoritative C26 ACCEPTANCE: PASS with c26_under=0 unlocks C27-T1. C26 with c26_under=17 is NOT DONE and must not be described as complete.
 
