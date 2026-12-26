@@ -25,3 +25,14 @@
 [redo] path_base bitget 2025 (inference draws below floor / incomplete)
 [census] Bitget: events=323 signal_pass=105 trades=31 matched=31 unexplained=23
 [episode] path_base bitget 2025: trades=31 pnl=21116.87 perm_p=0.25125
+[placebo] path_base bitget 2025: pool=105 choose=31 runs=2000 p_ge=0.6715
+[battery] Bitget: total=21116.87 trades=31 legs=['buy', 'short'] episodes=8
+[done] path_base bitget 2025 pnl=21116.87
+[resume] path_base bitget 2026YTD
+[resume] path_funding_trade okx 2023
+[resume] path_funding_trade okx 2024
+[resume] path_funding_trade okx 2025
+[resume] path_funding_trade okx 2026YTD
+[resume] path_funding_trade binance_um 2023
+[redo] path_funding_trade binance_um 2024 (inference draws below floor / incomplete)
+[census] Binance UM: events=312 signal_pass=140 trades=55 matched=55 unexplained=67
