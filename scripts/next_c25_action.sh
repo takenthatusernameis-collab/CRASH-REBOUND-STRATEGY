@@ -471,11 +471,19 @@ case "$gate_c25" in
     if [ "$c26_state" = FAIL ]; then
       if [ "$c26_runner_line" = "ALIVE" ] && [ "${c26_under:-0}" -gt 0 ]; then
         emit "NONE_C26_RUNNER_ALIVE_REDO" \
-          "  The alive C26 runner is redoing under-counted cells; DO NOT relaunch, kill, or start a second runner. Verify its live cmdline with: ps -ef | grep run_c26_path_fidelity_campaign.py. The durable all-arms resume is --jobs 4 --resume with NO --arms. If it is the all-arms resume, it is working through all 24 under-counted cell-arm pairs (5 path_funding_trade primary + 7 path_base + 7 path_intrabar_adverse_first + 5 path_intrabar_combined) and will write all four verdicts + CONSOLIDATED when done. If it is a primary-only --arms variant, let it finish the primary redos, then when it exits and c26_under>0 launch exactly one all-arms resume." \
+          "  The alive C26 runner is redoing under-counted cells; DO NOT relaunch, kill, or start a second runner. Verify its live cmdline with: ps -ef | grep run_c26_path_fidelity_campaign.py. The durable all-arms resume is --jobs 4 --resume with NO --arms. If it is the all-arms resume, it is working through all 21 under-counted cell-arm pairs (4 path_base + 5 path_funding_trade + 7 path_intrabar_adverse_first + 5 path_intrabar_combined) and will write all four verdicts + CONSOLIDATED when done. If it is a primary-only --arms variant, let it finish the primary redos, then when it exits and c26_under>0 launch exactly one all-arms resume." \
           "  Let it finish. Do NOT launch a second all-arms resume while any C26 runner is alive. Re-probe until the runner is NOT ALIVE; if c26_under>0 then, launch exactly one all-arms resume: PYTHONPATH=. .venv/bin/python -u scripts/run_c26_path_fidelity_campaign.py --jobs 4 --resume (no --arms restriction) — it redoes any remaining under-counted cells and rewrites all four verdicts + CONSOLIDATED (valid cells are never re-run)." \
           "  Re-probe when it prints completion or the log stalls >55m. Only after verify_c26_focus_campaign.py -> C26 ACCEPTANCE: PASS may cascade to C27." \
           "  Mandatory successor-readiness audit (nice -n 19, read-only): for f in scripts/*.sh; do bash -n \"\$f\" || echo \"BASHN FAIL \$f\"; done; .venv/bin/python -m py_compile scripts/*.py && echo PYCOMPILE_OK_ALL; .venv/bin/python scripts/session_gate.py (must end 21/21 checks passed — DONE)." \
           "  Arm your OWN wakeup <=55m (mandatory; CI */5 cron + successors are the durable scheduler), END cleanly. Do NOT busy-wait in-session."
+      elif [ "${c26_under:-0}" -gt 0 ] && [ "$c26_runner_line" = "NOT ALIVE" ]; then
+        emit "LAUNCH_C26_RESUME" \
+          "  The canonical C26 runner is NOT ALIVE with ${c26_under} under-counted cell-arm pair(s) (inference draws below floor). The fix is one all-arms durable resume — it redoes only under-counted cells (valid cells are never re-run) and rewrites all four verdicts + CONSOLIDATED. Never force PASS (see HANDOFF.md)." \
+          "  background_process start command=\"bash scripts/run_c26_durable.sh\" persistent=true" \
+          "  then: bash scripts/status_c26.sh" \
+          "  The wrapper bootstraps .venv if absent, refuses a duplicate, and execs --jobs 4 --resume with no --arms. Only when C26 ACCEPTANCE: PASS AND c26_under=0 may cascade to C27-T1." \
+          "  Mandatory successor-readiness audit (nice -n 19, read-only): for f in scripts/*.sh; do bash -n \"\$f\" || echo \"BASHN FAIL \$f\"; done; .venv/bin/python -m py_compile scripts/*.py && echo PYCOMPILE_OK_ALL; .venv/bin/python scripts/session_gate.py (must end 21/21 checks passed)." \
+          "  Arm your OWN wakeup <=55m (mandatory), re-probe when it prints completion or the log/chunk stream stalls >55m, and END cleanly. Do NOT busy-wait in-session."
       else
         emit "FIX_C26_INTEGRITY" \
           "  PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py" \

@@ -167,11 +167,16 @@ def main(argv: List[str] | None = None) -> int:
     else:
         pending.append("path anchor reference (C25 primary-arm venue_totals) not available until C25 PASS")
 
-    # ---- inference floors ----------------------------------------------------
-    if not any(c.startswith(f"{PRIMARY_ARM}/") for c in missing_cells):
+    # ---- inference floors (ALL arms) -------------------------------------------
+    # Every arm/venue/fold cell must meet the full floors before ACCEPTANCE: PASS.
+    # The primary arm alone is not authoritative: descriptive cells under floor
+    # are not DONE and must be redone by the all-arms resume (see HANDOFF.md).
+    for arm in ARMS:
+        if any(c.startswith(f"{arm}/") for c in missing_cells):
+            continue
         for v in VENUES:
             for f in FOLDS:
-                cp = STATE / f"c26_ckpt_{PRIMARY_ARM}_{v}_{f}_{TS}.json"
+                cp = STATE / f"c26_ckpt_{arm}_{v}_{f}_{TS}.json"
                 if not cp.exists() or _load(cp).get("unavailable_funding"):
                     continue
                 ck = _load(cp)
@@ -197,12 +202,12 @@ def main(argv: List[str] | None = None) -> int:
                            and int(perm_draws) >= DRAW_FLOORS["permutation_draws"]) or exact_complete
                 runs = (pl.get("placebo") or {}).get("runs")
                 if not boot or int(boot) < DRAW_FLOORS["episode_block_bootstrap_draws"]:
-                    fail.append(f"{PRIMARY_ARM} {v} {f}: episode bootstrap draws {boot} < 20000")
+                    fail.append(f"{arm} {v} {f}: episode bootstrap draws {boot} < 20000")
                 if not perm_ok:
-                    fail.append(f"{PRIMARY_ARM} {v} {f}: permutation draws {perm_draws} < 20000"
+                    fail.append(f"{arm} {v} {f}: permutation draws {perm_draws} < 20000"
                                 + ("" if exact_complete else " (not a complete exact enumeration)"))
                 if not runs or int(runs) < DRAW_FLOORS["placebo_portfolio_runs"]:
-                    fail.append(f"{PRIMARY_ARM} {v} {f}: placebo runs {runs} < 2000")
+                    fail.append(f"{arm} {v} {f}: placebo runs {runs} < 2000")
 
     # ---- smoke contamination -------------------------------------------------
     if list(STATE.glob(f"c26_*_{TS}_SMOKE.json")):
