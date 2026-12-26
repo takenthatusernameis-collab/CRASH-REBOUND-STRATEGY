@@ -7,3 +7,10 @@
 [redo] path_base binance_um 2025 (inference draws below floor / incomplete)
 [census] Binance UM: events=324 signal_pass=115 trades=34 matched=34 unexplained=31
 [episode] path_base binance_um 2025: trades=34 pnl=18273.31 perm_p=0.491
+[placebo] path_base binance_um 2025: pool=115 choose=34 runs=2000 p_ge=0.6895
+[battery] Binance UM: total=18273.31 trades=34 legs=['buy', 'short'] episodes=8
+[done] path_base binance_um 2025 pnl=18273.31
+[resume] path_base binance_um 2026YTD
+[resume] path_base mexc 2023
+[redo] path_base mexc 2024 (inference draws below floor / incomplete)
+[census] MEXC: events=314 signal_pass=124 trades=31 matched=31 unexplained=36
