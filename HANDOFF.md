@@ -1,3 +1,24 @@
+## 2026-12-26T12:59:51Z CURRENT (supersedes the 2026-12-26T12:59:20Z entry; single durable handoff) — C26 runner DEAD (NOT ALIVE); .venv bootstrapped (bottleneck removed). c26_under=17; c26_perm=31; c26_placebo=0; in_flight=transition; newest_chunk_cell=path_intrabar_combined_binance_um_2024 (basis C25). GATE C25/C26 ACCEPTANCE UNKNOWN pending probe with venv. ACTION: run `bash scripts/next_c25_action.sh`, then bootstrap-free launch exactly one all-arms durable resume via `bash scripts/run_c26_durable.sh` (jobs=4, --resume, no --arms), then `bash scripts/status_c26.sh`; never force PASS. C27-T1 gated until C26 PASS + c26_under=0. Downstream C28-A..C32-A terminus only. Hard rule: PENDING/FAIL is not DONE; require session_gate.py 21/21 before DONE. Heavy work cannot be avoided.
+
+### INITIAL TASK MESSAGE (inferred from repository name CRASH-REBOUND-STRATEGY, timestamped 2026-12-26T12:59:51Z)
+
+**Repo-name priority:** `CRASH-REBOUND-STRATEGY` -> crash/rebound strategy battery: C26 path fidelity (under-counted pairs) -> C27-T1 BingX successor -> C28-A -> C29-A -> C30-A -> C31-A -> C32-A. C6-T1 and C13-C25 completed evidence; must not relaunch. C28-C32/C32-A downstream/terminus only. Hard rule: PENDING/FAIL is not DONE; only authoritative C26 ACCEPTANCE: PASS with c26_under=0 unlocks C27-T1. Run session_gate.py require 21/21 before DONE.
+
+**State at 2026-12-26T12:59:51Z:** runner DEAD (NOT ALIVE). c26_under=17; c26_perm=31; c26_placebo=0; .venv now bootstrapped (bottleneck removed). GATE C25/C26 ACCEPTANCE UNKNOWN. ACTION: RESUME_C25/C26 -> launch exactly one all-arms durable resume (`bash scripts/run_c26_durable.sh`, jobs=4, --resume, no --arms), then `bash scripts/status_c26.sh`. C27-T1 gated (0/9 cells, PENDING). C28-C32-A downstream.
+
+**Heavy work / no-avoidance:** runner DEAD with c26_under>0 -> launch exactly one all-arms durable resume (jobs=4, no --arms), then status; never force PASS. Do not raise jobs above 4, do not run two runners, never kill/relaunch an ALIVE runner. After C26 PASS + c26_under=0 -> cascade once to C27-T1 then C28-A..C32-A. Run mandatory audit (BASHN_OK_ALL; PYCOMPILE_OK_ALL; session_gate.py 21/21 — DONE), arm <=55m wakeup, END cleanly. No commit requested.
+
+**Next action (2026-12-26T12:59:51Z):** ACTION: RESUME — launch exactly one all-arms durable resume, then status. If C26 ACCEPTANCE: PASS with c26_under=0, cascade once to C27-T1 then C28-A..C32-A. Run mandatory audit, arm <=55m wakeup, END cleanly.
+
+### BOTTLENECK AUDIT & REMOVAL (2026-12-26T12:59:51Z)
+- .venv missing was the sole removable bottleneck; bootstrapped via scripts/bootstrap_env.sh. No duplicate/zombie runner; no lock/pid files; sole HANDOFF.md; C27 correctly gated. No other removable bottleneck. Heavy work cannot be avoided.
+
+### NEXT FOCUS CAMPAIGN / NO-AVOIDANCE (2026-12-26T12:59:51Z)
+Active heavy work, in order: C26 -> C27-T1 -> C28-A -> C29-A -> C30-A -> C31-A -> C32-A. C26 DEAD with c26_under=17; must launch exactly one all-arms durable resume (jobs=4, no --arms), then status. C27-T1 gated until C26 PASS + c26_under=0. C28-C32-A downstream/terminus. Future session must not exit free on light branch: launch resume, audit, arm <=55m wakeup, update handoff only on change/verdict/cell transition or >=55m age. Never force PASS, never jobs>4, never two runners, treat PENDING/FAIL as not DONE. Heavy work cannot be avoided.
+
+> **SUPERSEDED (2026-12-26T12:59:20Z):** superseded by the 2026-12-26T12:59:51Z entry above; history — ignore its ACTION lines. The 2026-12-26T12:59:51Z block is the sole durable CURRENT handoff and the only block to act on. Any later block later than 2026-12-26T12:59:51Z supersedes this one.
+
+
 ## 2026-12-26T12:59:20Z CURRENT (supersedes the 2026-12-26T12:40:57Z entry; single durable handoff) — C26 runner DEAD (NOT ALIVE); probe 2026-12-26T12:59:20Z: c26_under=17, c26_perm=31, c26_placebo=0, in_flight=transition(first_chunk_pending_or_stale_chunks_only), newest_chunk_cell=path_intrabar_combined_binance_um_2024 (basis C25); .venv missing (fresh CI job); GATE C25/C26 ACCEPTANCE UNKNOWN. ACTION per dead rule: bootstrap .venv via `bash scripts/run_c26_durable.sh` (all-arms, jobs=4, --resume, no --arms), then `bash scripts/status_c26.sh`; never force PASS. C27-T1 remains gated until C26 ACCEPTANCE: PASS with c26_under=0. Downstream C28-A..C32-A terminus only. Hard rule: PENDING/FAIL is not DONE; require `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` 21/21 before DONE. Heavy work cannot be avoided: launch exactly one resume, audit (BASHN_OK_ALL; PYCOMPILE_OK_ALL; session_gate 21/21), arm <=55m wakeup, END cleanly. No second runner, no jobs>4, no kill/relaunch of ALIVE, no force PASS.
 
 ### INITIAL TASK MESSAGE (inferred from repository name CRASH-REBOUND-STRATEGY, timestamped 2026-12-26T12:59:20Z)
