@@ -1,4 +1,16 @@
-## 2026-12-26T18:54:11Z CURRENT (supersedes the 2026-12-26T18:53:16Z entry; single durable handoff) — C26 canonical runner ALIVE (re-probed 2026-12-26T18:54:11Z); c26_under=17; draw_chunks_on_disk=67; in_flight=transition (newest path_intrabar_combined_binance_um_2024 chunk00027 age=4m); workers_busy=4; verdict=NOT_STALLED_WORKERS_BUSY; C25 GATE PASS; C26 GATE FAIL. Next action NONE_C26_RUNNER_ALIVE_REDO.
+## 2026-12-26T18:54:52Z CURRENT (supersedes the 2026-12-26T18:54:11Z entry; single durable handoff) — C26 canonical runner ALIVE (re-probed 2026-12-26T18:54:52Z); c26_under=17; draw_chunks_on_disk=67; in_flight=transition (newest path_intrabar_combined_binance_um_2024 chunk00027 age=5m); workers_busy=4; verdict=NOT_STALLED_WORKERS_BUSY; C25 GATE PASS; C26 GATE FAIL. Next action NONE_C26_RUNNER_ALIVE_REDO.
+
+### INITIAL TASK MESSAGE (inferred from repository name CRASH-REBOUND-STRATEGY, timestamped 2026-12-26T18:54:52Z; supersedes prior) — current inferred initial task message for the next agentic session
+
+**Repo-name priority:** `CRASH-REBOUND-STRATEGY` -> crash/rebound strategy battery: C26 path fidelity (finish the 17 under-counted cell-arm pairs) -> C27-T1 BingX successor -> C28-A -> C29-A -> C30-A -> C31-A -> C32-A. C6-T1 and C13-C25 completed evidence; must not relaunch. Hard rule: PENDING/FAIL is not DONE; only authoritative C26 ACCEPTANCE: PASS with c26_under=0 unlocks C27-T1.
+
+**State at 2026-12-26T18:54:52Z:** bootstrap bottleneck removed (.venv present); C26 runner ALIVE (pid 3110 persistent bgp_2b3b0dcda001mf6lieVpd6iml3, --jobs 4 --resume, all-arms); c26_under=17; draw_chunks_on_disk=67 (c26_perm=67, c26_placebo=0); in_flight=transition (newest path_intrabar_combined_binance_um_2024 chunk00027 age=5m); workers_busy=4; verdict=NOT_STALLED_WORKERS_BUSY. C25 GATE PASS; C26 GATE FAIL. Mandatory audit: BASHN_OK_ALL (32/32), PYCOMPILE_OK_ALL (107/107), session_gate.py 21/21. Arm <=55m wakeup, re-probe, END cleanly. Do not raise jobs above 4, never two runners, never force PASS.
+
+**Heavy work / no-avoidance:** runner alive with c26_under=17>0 -> leave it alone, re-probe with `bash scripts/next_c25_action.sh`, run mandatory audit, arm <=55m wakeup, END cleanly. If DEAD with c26_under>0 -> launch exactly one all-arms resume. After C26 PASS + c26_under=0 -> cascade once to C27-T1 then C28-A..C32-A. Heavy work cannot be avoided.
+
+**Next action (2026-12-26T18:54:52Z):** ACTION: NONE_C26_RUNNER_ALIVE_REDO — re-probe with `bash scripts/next_c25_action.sh`; run mandatory audit; arm <=55m wakeup; END cleanly.
+
+## 2026-12-26T18:54:11Z PREVIOUS (superseded by the 2026-12-26T18:54:52Z entry; historical; single durable handoff) — C26 canonical runner ALIVE (re-probed 2026-12-26T18:54:11Z); c26_under=17; draw_chunks_on_disk=67; in_flight=transition (newest path_intrabar_combined_binance_um_2024 chunk00027 age=4m); workers_busy=4; verdict=NOT_STALLED_WORKERS_BUSY; C25 GATE PASS; C26 GATE FAIL. Next action NONE_C26_RUNNER_ALIVE_REDO.
 
 ### INITIAL TASK MESSAGE (inferred from repository name CRASH-REBOUND-STRATEGY, timestamped 2026-12-26T18:54:11Z; supersedes prior) — current inferred initial task message for the next agentic session
 
