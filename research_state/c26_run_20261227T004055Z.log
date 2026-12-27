@@ -32,3 +32,11 @@
 [redo] path_funding_trade mexc 2025 (inference draws below floor / incomplete)
 [census] MEXC: events=311 signal_pass=94 trades=48 matched=48 unexplained=38
 [episode] path_funding_trade mexc 2025: trades=48 pnl=-1787197.81 perm_p=1.0
+[placebo] path_funding_trade mexc 2025: pool=94 choose=48 runs=2000 p_ge=0.963
+[battery] MEXC: total=-1787197.81 trades=48 legs=['buy', 'short'] episodes=8
+[done] path_funding_trade mexc 2025 pnl=-1787197.81
+[resume] path_funding_trade mexc 2026YTD
+[resume] path_funding_trade bitget 2023
+[resume] path_funding_trade bitget 2024
+[redo] path_funding_trade bitget 2025 (inference draws below floor / incomplete)
+[census] Bitget: events=323 signal_pass=105 trades=50 matched=50 unexplained=47
