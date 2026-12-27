@@ -1,5 +1,9 @@
-# INITIAL TASK MESSAGE (timestamped 2026-12-27T13:40:17Z)
+# INITIAL TASK MESSAGE (timestamped 2026-12-27T13:43:38Z)
 
+Next agentic work session: CRASH-REBOUND-STRATEGY repo. Priority = complete the crash-rebound backtest evidence pipeline.
+Initial task: (1) Re-probe `bash scripts/next_c25_action.sh` (last: 2026-12-27T13:43:38Z -> RUNNER ALIVE, C25 PASS, C26 FAIL c26_under=10, chunk00013 age=4m, workers_busy=4, draw_chunks=45, ACTION=NONE_C26_RUNNER_ALIVE_REDO); (2) if C26 runner alive, do nothing and wait <=55m; if dead with c26_under>0, launch exactly one all-arms resume (`scripts/run_c26_durable.sh` persistent=true, `--jobs 4 --resume`, no `--arms`); (3) only when `verify_c26_focus_campaign.py` prints PASS with c26_under=0, unlock C27-T1. Never fabricate Hyperliquid data; never relabel OKX. Run session_gate.py 21/21 at start and end. Hyperliquid full 283d stays NOT_RUN until verified archive arrives.
+
+# INITIAL TASK MESSAGE (timestamped 2026-12-27T13:40:17Z)
 Next agentic work session: CRASH-REBOUND-STRATEGY repo. Priority = complete the crash-rebound backtest evidence pipeline.
 Initial task: (1) Re-probe `bash scripts/next_c25_action.sh` (last: 13:40:17Z -> RUNNER ALIVE, C25 PASS, C26 FAIL c26_under=10, chunk00013 age=0m, workers_busy=4, draw_chunks=45, ACTION=NONE_C26_RUNNER_ALIVE_REDO); (2) if C26 runner alive, do nothing and wait <=55m; if dead with c26_under>0, launch exactly one all-arms resume (`scripts/run_c26_durable.sh` persistent=true, `--jobs 4 --resume`, no `--arms`); (3) only when `verify_c26_focus_campaign.py` prints PASS with c26_under=0, unlock C27-T1. Never fabricate Hyperliquid data; never relabel OKX. Run session_gate.py 21/21 at start and end. Hyperliquid full 283d stays NOT_RUN until verified archive arrives.
 
