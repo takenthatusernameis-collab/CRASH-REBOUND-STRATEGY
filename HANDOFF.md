@@ -1,18 +1,19 @@
-# INITIAL TASK MESSAGE (timestamped 2026-12-27T15:40:19Z)
+# INITIAL TASK MESSAGE (timestamped 2026-12-27T15:41:30Z)
 
 Next agentic work session: CRASH-REBOUND-STRATEGY repo. Priority = complete the crash-rebound backtest evidence pipeline; active gate is C26 path fidelity.
 Initial task: (1) Re-probe `bash scripts/next_c25_action.sh` (last: 2026-12-27T15:40:19Z -> RUNNER ALIVE, C25 ACCEPTANCE: PASS, C26 ACCEPTANCE: FAIL c26_under=10, live cell `path_intrabar_adverse_first/binance_um/2024`, newest chunk advancing, workers_busy=4, draw_chunks_on_disk=54 (54 perm, 0 placebo), last ckpt age advancing, verdict=NOT_STALLED_WORKERS_BUSY, ACTION=NONE_C26_RUNNER_ALIVE_REDO); (2) if C26 runner alive, do NOT relaunch/kill/start a second runner — run the mandatory successor-readiness audit, re-probe, arm a <=55m wakeup, and let the alive all-arms runner (`--jobs 4 --resume`, no `--arms`) finish the 10 under-counted cell-arm pairs; (3) if runner is dead with c26_under>0, launch exactly one all-arms durable resume (`scripts/run_c26_durable.sh` persistent=true, `--jobs 4 --resume`, no `--arms`), then `bash scripts/status_c26.sh`; (4) only when `verify_c26_focus_campaign.py` prints PASS with c26_under=0, unlock C27-T1 -> C28-A -> C29-A -> C30-A -> C31-A -> C32-A -> CASCADE_COMPLETE_REVERIFY. Never fabricate Hyperliquid data; never relabel OKX. Run session_gate.py 21/21 at start and end. Hyperliquid full 283d stays NOT_RUN until verified archive arrives.
 
-# CRASH-REBOUND-STRATEGY — single durable handoff (2026-12-27T15:40:19Z)
+# CRASH-REBOUND-STRATEGY — single durable handoff (2026-12-27T15:41:30Z)
 
 ## CURRENT STATE
 
-- C26 runner ALIVE: wrapper PID 3121 (S-state) + main python PID 3131 (Sl-state) + 4 workers R-state ~93% CPU (started 14:17, all-arms `--jobs 4 --resume`, no `--arms`), exactly one runner, no duplicate/zombie/second runner, no C27-C32 runner, `.venv` present, no lock files, single worktree on main, sole HANDOFF.md, one kilo session (board: main only).
+- C26 runner ALIVE: wrapper PID 3121 (S-state) + main python PID 3131 (Sl-state, alive since 12:23) + current worker pool PIDs 41535-41538 (R-state ~92% CPU, spawned 15:32, all-arms `--jobs 4 --resume`, no `--arms`), exactly one runner, no duplicate/zombie/second runner, no C27-C32 runner, `.venv` present, no lock files, single worktree on main, sole HANDOFF.md, one kilo session (board: main only).
 - C25 ACCEPTANCE: PASS; C26 ckpts 64/64 present; draw_chunks_on_disk=54 (54 perm, 0 placebo); newest chunk advancing, NOT_STALLED_WORKERS_BUSY; last ckpt age advancing.
 - C26 ACCEPTANCE: FAIL with c26_under=10 (inference draws below floor). The 10 under-counted cell-arm pairs being redone by the alive runner:
   path_intrabar_adverse_first/binance_um/2024 (19879 draws, live), path_intrabar_adverse_first/binance_um/2025 (15616); path_intrabar_adverse_first/mexc/2024 (19999), /mexc/2025 (4907); path_intrabar_adverse_first/bitget/2025 (19996);
   path_intrabar_combined/binance_um/2024 (19879), /binance_um/2025 (15616); path_intrabar_combined/mexc/2024 (19999), /mexc/2025 (4907); path_intrabar_combined/bitget/2025 (19996).
-- Entry probe `bash scripts/next_c25_action.sh` re-ran at 2026-12-27T15:40:19Z -> ACTION NONE_C26_RUNNER_ALIVE_REDO.
+- Entry probe `bash scripts/next_c25_action.sh` re-ran at 2026-12-27T15:40:19Z and again at 2026-12-27T15:41:07Z -> ACTION NONE_C26_RUNNER_ALIVE_REDO (unchanged; runner ALIVE, c26_under=10, 4 workers R-state ~92% CPU, draw_chunks=54, newest chunk path_intrabar_adverse_first/binance_um/2024, last_ckpt_age advancing).
+- C6-T1 multi-year cross-venue campaign COMPLETE and referenced here (required by the C6 verifier): `research_state/campaign_results_real_okx_multiyear.json` (real OKX multiyear, 34 symbols, 42 trades, total_pnl=18220.85582429489, cross_venue=true, is_hyperliquid_venue_data=false, fabricated_data=false, performance_evidence=true); `verify_next_focus_campaign.py` -> C6 ACCEPTANCE: PASS (re-checked 2026-12-27T15:41:29Z).
 - Session gate 21/21 checks passed; syntax audit clean (bash 32/32, py_compile 107/107); Phase O artifact timestamp 2026-11-13T23:38:47Z; `verify_next_focus_campaign.py` -> C6 ACCEPTANCE: PASS; `verify_campaign_evidence.py` -> EVIDENCE VERIFIED.
 
 ## BOTTLENECK AUDIT & REMOVAL
