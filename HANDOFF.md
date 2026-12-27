@@ -1,9 +1,9 @@
-# INITIAL TASK MESSAGE (timestamped 2026-12-27T14:45:29Z)
+# INITIAL TASK MESSAGE (timestamped 2026-12-27T15:25:54Z)
 
 Next agentic work session: CRASH-REBOUND-STRATEGY repo. Priority = complete the crash-rebound backtest evidence pipeline; active gate is C26 path fidelity.
 Initial task: (1) Re-probe `bash scripts/next_c25_action.sh` (last: 2026-12-27T14:45:29Z -> RUNNER ALIVE, C25 ACCEPTANCE: PASS, C26 ACCEPTANCE: FAIL c26_under=10, live cell `path_intrabar_adverse_first/binance_um/2024`, newest chunk `c26_partial_perm_path_intrabar_adverse_first_binance_um_2024_20261119T121500Z_chunk00018.json` age=3m, workers_busy=4, draw_chunks_on_disk=50 (50 perm, 0 placebo), last ckpt age=144m, verdict=NOT_STALLED_WORKERS_BUSY, ACTION=NONE_C26_RUNNER_ALIVE_REDO); (2) if C26 runner alive, do NOT relaunch/kill/start a second runner — run the mandatory successor-readiness audit, re-probe, arm a <=55m wakeup, and let the alive all-arms runner (`--jobs 4 --resume`, no `--arms`) finish the 10 under-counted cell-arm pairs; (3) if runner is dead with c26_under>0, launch exactly one all-arms durable resume (`scripts/run_c26_durable.sh` persistent=true, `--jobs 4 --resume`, no `--arms`), then `bash scripts/status_c26.sh`; (4) only when `verify_c26_focus_campaign.py` prints PASS with c26_under=0, unlock C27-T1 -> C28-A -> C29-A -> C30-A -> C31-A -> C32-A -> CASCADE_COMPLETE_REVERIFY. Never fabricate Hyperliquid data; never relabel OKX. Run session_gate.py 21/21 at start and end. Hyperliquid full 283d stays NOT_RUN until verified archive arrives.
 
-# CRASH-REBOUND-STRATEGY — single durable handoff (2026-12-27T14:45:29Z)
+# CRASH-REBOUND-STRATEGY — single durable handoff (2026-12-27T15:25:54Z)
 
 ## CURRENT STATE
 
