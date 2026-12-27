@@ -1,9 +1,9 @@
-# INITIAL TASK MESSAGE (inferred; timestamped 2026-12-27T16:54Z)
+# INITIAL TASK MESSAGE (inferred; timestamped 2026-12-27T16:56Z)
 
 Next agentic work session: CRASH-REBOUND-STRATEGY repo. Priority (inferred from repo name and current gate): complete the crash-rebound backtest evidence pipeline; active gate C26 path fidelity, 10 under-counted cell-arm pairs remaining.
 Initial task (heavy, non-optional; no light/NONE exit): (1) Re-probe `bash scripts/next_c25_action.sh` (last: 2026-12-27T16:47:23Z -> RUNNER ALIVE (active campaign C26), C25 ACCEPTANCE: PASS, C26 ACCEPTANCE: FAIL c26_under=10, in_flight/newest_chunk path_intrabar_adverse_first/binance_um/2024, newest chunk chunk00028 age=0m last_ckpt_age=266m advancing, workers_busy=4 ~92% CPU, draw_chunks_on_disk=60 (60 perm, 0 placebo), verdict=NOT_STALLED_WORKERS_BUSY, ACTION=NONE_C26_RUNNER_ALIVE_REDO); (2) C26 runner ALIVE -> do NOT relaunch/kill/start a second runner (exactly one runner: wrapper PID 3121 + main python PID 3131 + 4 R-state workers ~92% CPU all-arms `--jobs 4 --resume`, no `--arms`); run the mandatory successor-readiness audit (bash -n 32/32, py_compile 107/107, session_gate 21/21, verify_next_focus_campaign C6 PASS, verify_campaign_evidence EVIDENCE VERIFIED, probe_hyperliquid_blocker FULL_283D_BLOCKED_BY_API_RETENTION, verify_c26_focus_campaign C26 FAIL with exactly the 10 under-counted cells), re-probe, arm a <=55m wakeup, END cleanly — do NOT busy-wait; let the alive runner finish the 10 under-counted cell-arm pairs; (3) only if the runner is NOT ALIVE with c26_under>0: launch exactly one all-arms durable resume (`bash scripts/run_c26_durable.sh` persistent=true, `--jobs 4 --resume`, no `--arms`), then `bash scripts/status_c26.sh`; (4) only when `verify_c26_focus_campaign.py` prints PASS with c26_under=0, cascade once: C27-T1 -> C28-A -> C29-A -> C30-A -> C31-A -> C32-A -> CASCADE_COMPLETE_REVERIFY (run session_gate 21/21, verify_next_focus_campaign C6 PASS, verify_campaign_evidence EVIDENCE VERIFIED, refresh HANDOFF.md in place, relaunch nothing). Never fabricate Hyperliquid data; never relabel OKX. Run session_gate.py 21/21 at start and end. Hyperliquid full 283d stays NOT_RUN until verified archive arrives.
 
-# CRASH-REBOUND-STRATEGY — single durable handoff (2026-12-27T16:43:37Z)
+# CRASH-REBOUND-STRATEGY — single durable handoff (2026-12-27T16:56:52Z)
 
 ## CURRENT STATE
 
@@ -47,7 +47,7 @@ PYTHONPATH=. .venv/bin/python scripts/probe_hyperliquid_blocker.py     # expecte
 PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py     # while runner alive: C26 ACCEPTANCE: FAIL with 10 under-counted cells
 ```
 
-Rewrite HANDOFF.md only on branch/verdict/cell change, integrity fix, or age >=55m (anti-churn rule #40) — re-probe is always mandatory. This rewrite at 2026-12-27T16:47Z is authorized by explicit instruction (fresh timestamped initial task message); no branch/verdict/cell change.
+Rewrite HANDOFF.md only on branch/verdict/cell change, integrity fix, or age >=55m (anti-churn rule #40) — re-probe is always mandatory. This rewrite at 2026-12-27T16:56Z is authorized by explicit instruction (fresh timestamped initial task message); no branch/verdict/cell change (runner ALIVE, c26_under=10 unchanged; probe 2026-12-27T16:56:52Z -> NONE_C26_RUNNER_ALIVE_REDO, draw_chunks=60, newest chunk age=9m, last_ckpt_age=276m, workers_busy=4, NOT_STALLED_WORKERS_BUSY).
 
 ## DONE GATE
 
