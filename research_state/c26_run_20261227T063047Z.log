@@ -45,3 +45,4 @@
 [done] path_intrabar_adverse_first okx 2025 pnl=-1621780.71
 [redo] path_intrabar_adverse_first okx 2026YTD (inference draws below floor / incomplete)
 [census] OKX: events=219 signal_pass=59 trades=20 matched=20 unexplained=23
+[episode] path_intrabar_adverse_first okx 2026YTD: trades=20 pnl=-740418.20 perm_p=0.5206
