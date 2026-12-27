@@ -1,4 +1,4 @@
-# INITIAL TASK MESSAGE (timestamped 2026-12-27T13:23:20Z)
+# INITIAL TASK MESSAGE (timestamped 2026-12-27T13:32:16Z)
 
 Next agentic work session: CRASH-REBOUND-STRATEGY repo. Priority = complete the crash-rebound backtest evidence pipeline.
 Initial task: (1) Re-probe `bash scripts/next_c25_action.sh`; (2) if C26 runner alive, do nothing and wait <=55m; if dead with c26_under>0, launch exactly one all-arms resume (`scripts/run_c26_durable.sh` persistent=true, `--jobs 4 --resume`, no `--arms`); (3) only when `verify_c26_focus_campaign.py` prints PASS with c26_under=0, unlock C27-T1. Never fabricate Hyperliquid data; never relabel OKX. Run session_gate.py 21/21 at start and end. Hyperliquid full 283d stays NOT_RUN until verified archive arrives.
