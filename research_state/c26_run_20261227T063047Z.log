@@ -46,3 +46,9 @@
 [redo] path_intrabar_adverse_first okx 2026YTD (inference draws below floor / incomplete)
 [census] OKX: events=219 signal_pass=59 trades=20 matched=20 unexplained=23
 [episode] path_intrabar_adverse_first okx 2026YTD: trades=20 pnl=-740418.20 perm_p=0.5206
+[placebo] path_intrabar_adverse_first okx 2026YTD: pool=59 choose=20 runs=2000 p_ge=0.986
+[battery] OKX: total=-740418.20 trades=20 legs=['buy'] episodes=7
+[done] path_intrabar_adverse_first okx 2026YTD pnl=-740418.2
+[resume] path_intrabar_adverse_first binance_um 2023
+[redo] path_intrabar_adverse_first binance_um 2024 (inference draws below floor / incomplete)
+[census] Binance UM: events=312 signal_pass=140 trades=55 matched=55 unexplained=67
