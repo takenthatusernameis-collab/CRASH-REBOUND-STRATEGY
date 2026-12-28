@@ -1,6 +1,6 @@
 # CRASH-REBOUND-STRATEGY — single durable handoff
 
-# INITIAL TASK MESSAGE (inferred from repo name `CRASH-REBOUND-STRATEGY` + live state; timestamped 2026-12-28T19:43:08Z; refreshed after live probe 2026-12-28T19:43:08Z)
+# INITIAL TASK MESSAGE (inferred from repo name `CRASH-REBOUND-STRATEGY` + live state; timestamped 2026-12-28T19:45:14Z; refreshed after live probe 2026-12-28T19:45:35Z)
 
 Next agentic work session: CRASH-REBOUND-STRATEGY repo. Priority inferred from the repo name (crash-rebound strategy research/backtesting): complete the crash-rebound backtest evidence pipeline; binding gate C26 path fidelity. C6 multi-year cross-venue acceptance is PASS: C6-T1 is implemented and the canonical artifact `campaign_results_real_okx_multiyear.json` is the C6-T1 evidence that must stay referenced by this handoff.
 
