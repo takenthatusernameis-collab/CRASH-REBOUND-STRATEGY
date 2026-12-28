@@ -38,3 +38,4 @@
 [resume] path_intrabar_adverse_first binance_um 2024
 [redo] path_intrabar_adverse_first binance_um 2025 (inference draws below floor / incomplete)
 [census] Binance UM: events=324 signal_pass=115 trades=55 matched=55 unexplained=53
+[episode] path_intrabar_adverse_first binance_um 2025: trades=55 pnl=-1879586.99 perm_p=1.0
