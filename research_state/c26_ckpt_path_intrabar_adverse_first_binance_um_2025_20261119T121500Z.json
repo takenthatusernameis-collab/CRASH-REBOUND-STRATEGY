@@ -10,7 +10,7 @@
   "campaign_artifact": {
     "schema_version": 1,
     "timestamp": "20261119T121500Z",
-    "generated_at_utc": "2026-12-21T19:32:34Z",
+    "generated_at_utc": "2026-12-28T00:03:18Z",
     "run_type": "c26_path_fidelity_fold_campaign",
     "campaign": "C26",
     "arm": "path_intrabar_adverse_first",
@@ -21,7 +21,10 @@
     "fabricated_data": false,
     "synthetic_data": false,
     "cross_venue": true,
+    "is_hyperliquid_evidence": false,
     "is_hyperliquid_venue_data": false,
+    "entry_rule": "RSI21_LT_20_9PCT_TARGET_48BAR_40PCT_REBOUND_STOP_VOLUME_SIZED_NEXT_OPEN",
+    "method": "Per-leg attribution, exit-reason decomposition, sub-period stability, episode concentration, leave-one-out fragility, achievable-power bound (C26 path-fidelity battery).",
     "venue_label": "Binance UM",
     "fold": "2025",
     "folds": [
@@ -1440,11 +1443,11 @@
         }
       ]
     },
-    "wall_seconds": 3.1
+    "wall_seconds": 5.0
   },
   "census": {
     "schema_version": 1,
-    "generated_at_utc": "2026-12-21T19:32:35Z",
+    "generated_at_utc": "2026-12-28T00:03:18Z",
     "run_type": "crash_event_census_spec_literal",
     "campaign": "C20",
     "provenance_caveat": "Real OKX / Binance UM exchange data, non-synthetic, CROSS-VENUE vs the Hyperliquid spec; NOT Hyperliquid performance evidence and must never be relabelled as such. Multi-year window 2023-01-01T00:00:00Z..2026-09-28T23:00:00Z (32808 hourly bars/symbol).",
@@ -1459,7 +1462,7 @@
       "universe": "research_state/universe_binance_um_multiyear_verified.json",
       "universe_sha256": "82eda11ca0e8111f614e7027e6750fe1ec8c6206f5268754b1afea49a40d686b",
       "campaign": "research_state/campaign_results_real_binance_um_multiyear_specliteral_20261119T121500Z_path_intrabar_adverse_first_2025.json",
-      "campaign_sha256": "fd8ff236ebe123fd7b7c7f00566f27cc24b7a83fce71aee736741a5951102619"
+      "campaign_sha256": "0f04a9e3d3454fa997c2081d9ac325248e63828128af53107e3c98d1e2287b4b"
     },
     "params": {
       "rsi_period": 21,
@@ -8924,7 +8927,7 @@
   },
   "episode": {
     "schema_version": 1,
-    "generated_at_utc": "2026-12-21T21:41:11Z",
+    "generated_at_utc": "2026-12-28T00:46:40Z",
     "campaign": "C26",
     "arm": "path_intrabar_adverse_first",
     "kind": "fold_episode_edge",
@@ -10576,7 +10579,7 @@
     },
     "temporal_edge_permutation": {
       "method": "conditional permutation: crash bars redrawn from the real RSI(21)<20 census with observed per-symbol multiplicity preserved; real portfolio engine",
-      "mode": "deterministic_seeded_draws:15616_seed:20261201",
+      "mode": "deterministic_seeded_draws:20000_seed:20261201",
       "eligible_crash_bars": 324,
       "observed_event_slots": 115,
       "observed_per_symbol": {
@@ -10594,14 +10597,14 @@
         "UNI": 12
       },
       "distinct_possible_draws": 39039,
-      "draws_evaluated": 15616,
+      "draws_evaluated": 20000,
       "seed": 20261201,
       "jobs": 4,
       "canonical_total_pnl": -1879586.9856013726,
       "null_total_pnl": {
-        "mean": -1798211.5422136756,
-        "median": -1801441.6879529972,
-        "stdev": 41866.22983595433,
+        "mean": -1798215.7290951698,
+        "median": -1801965.9419078683,
+        "stdev": 41980.94195191001,
         "min": -1879586.9856013726,
         "max": -1676199.868815605,
         "p05": -1869473.2334865436,
@@ -10610,10 +10613,10 @@
         "ci_high_pnl_97p5": -1711546.1879810106,
         "prob_total_pnl_gt_0": 0.0
       },
-      "canonical_percentile_le": 0.008644979508196721,
+      "canonical_percentile_le": 0.0092,
       "p_null_ge_canonical": 1.0,
-      "n_null_ge_canonical": 15616,
-      "wall_seconds": 7712.386303663254,
+      "n_null_ge_canonical": 20000,
+      "wall_seconds": 2597.252687692642,
       "limitation": "Exact enumeration infeasible; deterministic seeded subset with documented seed/count."
     },
     "effective_independent_sample": {
@@ -10626,7 +10629,7 @@
   },
   "placebo": {
     "schema_version": 1,
-    "generated_at_utc": "2026-12-21T21:57:25Z",
+    "generated_at_utc": "2026-12-28T01:05:50Z",
     "campaign": "C26",
     "arm": "path_intrabar_adverse_first",
     "kind": "fold_placebo",
@@ -10657,36 +10660,36 @@
       "runs": 2000,
       "summary": {
         "n": 2000,
-        "sum": -2762226117.6666455,
-        "mean": -1381113.0588333227,
-        "median": -1379825.9782353018,
-        "stdev": 187225.62317902548,
+        "sum": -2760635139.5267005,
+        "mean": -1380317.5697633503,
+        "median": -1379266.58102545,
+        "stdev": 187351.40200409497,
         "min": -1962146.998411364,
-        "max": -836290.311329545,
-        "p05": -1690141.4893337614,
-        "p95": -1074174.6490854996
+        "max": -847310.9692418182,
+        "p05": -1685800.1102514148,
+        "p95": -1076054.8405666717
       },
-      "p_ge_canonical": 0.9975,
-      "canonical_percentile_le": 0.0025,
+      "p_ge_canonical": 0.9965,
+      "canonical_percentile_le": 0.0035,
       "prob_total_pnl_positive": 0.0,
-      "ci_low_pnl_2p5": -1750887.0675019328,
-      "ci_high_pnl_97p5": -1025699.8306708671
+      "ci_low_pnl_2p5": -1741258.4615534062,
+      "ci_high_pnl_97p5": -1022811.1757254233
     },
-    "p_ge_canonical": 0.9975
+    "p_ge_canonical": 0.9965
   },
   "battery": {
     "schema_version": 1,
-    "generated_at_utc": "2026-12-21T21:57:25Z",
-    "phase": "C20",
-    "campaign": "C20",
-    "prereg_sha256": "6f7ad7091ead523d53e1fcb4cacb74f246673aa3c490ce433e74bb3a27cc0242",
-    "provenance_caveat": "Real OKX / Binance UM exchange data, non-synthetic, CROSS-VENUE vs the Hyperliquid spec; NOT Hyperliquid performance evidence and must never be relabelled as such. Multi-year window 2023-01-01T00:00:00Z..2026-09-28T23:00:00Z (32808 hourly bars/symbol).",
+    "generated_at_utc": "2026-12-28T01:05:50Z",
+    "phase": "C26",
+    "campaign": "C26",
+    "prereg_sha256": "15f122d29f8c29ba7dad7c436ef596740a178023b9a0801e1552af55b5d0207d",
+    "provenance_caveat": "Real exchange USDT-perp data, non-synthetic, CROSS-VENUE vs the Hyperliquid spec; NOT Hyperliquid performance evidence and must never be relabelled as such.",
     "is_hyperliquid_evidence": false,
     "cross_venue": true,
     "is_hyperliquid_venue_data": false,
     "venue_label": "Binance UM",
-    "entry_rule": "SPEC_LITERAL_NEXT_OPEN",
-    "method": "Per-leg attribution, exit-reason decomposition, sub-period stability, episode concentration, leave-one-out fragility, achievable-power bound.",
+    "entry_rule": "RSI21_LT_20_9PCT_TARGET_48BAR_40PCT_REBOUND_STOP_VOLUME_SIZED_NEXT_OPEN",
+    "method": "Per-leg attribution, exit-reason decomposition, sub-period stability, episode concentration, leave-one-out fragility, achievable-power bound (C26 path-fidelity battery).",
     "A": {
       "total_pnl": -1879586.9856013728,
       "num_trades": 55,
