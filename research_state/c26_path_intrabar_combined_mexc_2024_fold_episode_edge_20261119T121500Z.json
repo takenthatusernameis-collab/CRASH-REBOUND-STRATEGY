@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-24T02:34:00Z",
+  "generated_at_utc": "2026-12-29T00:52:37Z",
   "campaign": "C26",
   "arm": "path_intrabar_combined",
   "kind": "fold_episode_edge",
@@ -1629,7 +1629,7 @@
   },
   "temporal_edge_permutation": {
     "method": "conditional permutation: crash bars redrawn from the real RSI(21)<20 census with observed per-symbol multiplicity preserved; real portfolio engine",
-    "mode": "deterministic_seeded_draws:19999_seed:20261201",
+    "mode": "deterministic_seeded_draws:20000_seed:20261201",
     "eligible_crash_bars": 314,
     "observed_event_slots": 124,
     "observed_per_symbol": {
@@ -1649,26 +1649,26 @@
       "UNI": 13
     },
     "distinct_possible_draws": 129729600,
-    "draws_evaluated": 19999,
+    "draws_evaluated": 20000,
     "seed": 20261201,
     "jobs": 4,
     "canonical_total_pnl": -2817759.718148846,
     "null_total_pnl": {
-      "mean": -2707788.25505334,
+      "mean": -2707790.2476100638,
       "median": -2720243.372105172,
-      "stdev": 77790.54897777703,
+      "stdev": 77789.11455637024,
       "min": -2831137.8557430846,
       "max": -2423074.1649454297,
-      "p05": -2814154.3531267866,
-      "p95": -2562281.788725234,
+      "p05": -2814154.353126786,
+      "p95": -2562295.111755326,
       "ci_low_pnl_2p5": -2818889.0577630517,
       "ci_high_pnl_97p5": -2541513.038378128,
       "prob_total_pnl_gt_0": 0.0
     },
-    "canonical_percentile_le": 0.0432021601080054,
-    "p_null_ge_canonical": 0.9686484324216211,
-    "n_null_ge_canonical": 19372,
-    "wall_seconds": 1644.6874680519104,
+    "canonical_percentile_le": 0.0432,
+    "p_null_ge_canonical": 0.96865,
+    "n_null_ge_canonical": 19373,
+    "wall_seconds": 16945.595371961594,
     "limitation": "Exact enumeration infeasible; deterministic seeded subset with documented seed/count."
   },
   "effective_independent_sample": {
@@ -1677,5 +1677,5 @@
     "episodes": 8,
     "distinct_crash_days": 14
   },
-  "perm_p": 0.9686484324216211
+  "perm_p": 0.96865
 }
