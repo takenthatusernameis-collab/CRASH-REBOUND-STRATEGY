@@ -66,3 +66,4 @@
 [resume] path_intrabar_combined bitget 2023
 [resume] path_intrabar_combined bitget 2024
 [redo] path_intrabar_combined bitget 2025 (inference draws below floor / incomplete)
+[census] Bitget: events=323 signal_pass=105 trades=50 matched=50 unexplained=47
