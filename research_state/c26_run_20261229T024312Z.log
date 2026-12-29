@@ -59,3 +59,10 @@
 [redo] path_intrabar_combined mexc 2025 (inference draws below floor / incomplete)
 [census] MEXC: events=311 signal_pass=94 trades=48 matched=48 unexplained=38
 [episode] path_intrabar_combined mexc 2025: trades=48 pnl=-1787197.81 perm_p=1.0
+[placebo] path_intrabar_combined mexc 2025: pool=94 choose=48 runs=2000 p_ge=0.964
+[battery] MEXC: total=-1787197.81 trades=48 legs=['buy', 'short'] episodes=8
+[done] path_intrabar_combined mexc 2025 pnl=-1787197.81
+[resume] path_intrabar_combined mexc 2026YTD
+[resume] path_intrabar_combined bitget 2023
+[resume] path_intrabar_combined bitget 2024
+[redo] path_intrabar_combined bitget 2025 (inference draws below floor / incomplete)
