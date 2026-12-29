@@ -1,6 +1,6 @@
 # CRASH-REBOUND-STRATEGY — single durable handoff
 
-# INFERRED INITIAL TASK MESSAGE (timestamped 2026-12-29T22:09:45Z)
+# INFERRED INITIAL TASK MESSAGE (timestamped 2026-12-29T22:10:51Z)
 
 Repo name `CRASH-REBOUND-STRATEGY` => crash-rebound trading strategy research/backtesting. The binding work is the crash-rebound evidence pipeline and the sequenced C24→C32 heavy cascade. **C26 ACCEPTANCE: PASS** (c26_under=0) — the cascade gate is cleared and C27 is unblocked to run. C25 ACCEPTANCE: PASS (remaining=0); C6 ACCEPTANCE: PASS; EVIDENCE VERIFIED; session_gate 21/21 checks passed — DONE (durable_handoff PASS: Phase O timestamp 2026-11-13T23:38:47Z + C6 references recorded); Hyperliquid FULL_283D_BLOCKED_BY_API_RETENTION (hard API-retention limit, do not fabricate data). Phase O artifact timestamp recorded: 2026-11-13T23:38:47Z. C6-T1 campaign: campaign_results_real_okx_multiyear (OKX multiyear specliteral, 8 trades, total_pnl=9159.69).
 
