@@ -1,6 +1,6 @@
 # CRASH-REBOUND-STRATEGY — single durable handoff
 
-# INFERRED INITIAL TASK MESSAGE (timestamped 2026-12-29T20:08:15Z)
+# INFERRED INITIAL TASK MESSAGE (timestamped 2026-12-29T20:12:10Z)
 
 Repo name `CRASH-REBOUND-STRATEGY` => crash-rebound trading strategy research/backtesting. The binding work is the crash-rebound evidence pipeline and the sequenced C24→C32 heavy cascade. **C26 ACCEPTANCE: PASS** (consolidated=C26_NO_GO_ROBUST_TO_PATH, c26_under=0) — the cascade gate is cleared and C27 is unblocked to run. C25 ACCEPTANCE: PASS; C6 ACCEPTANCE: PASS; EVIDENCE VERIFIED; session_gate 21/21 checks passed — DONE (durable_handoff PASS: Phase O timestamp 2026-11-13T23:38:47Z + C6 references recorded); Hyperliquid FULL_283D_BLOCKED_BY_API_RETENTION (hard API-retention limit, do not fabricate data). Phase O artifact timestamp recorded: 2026-11-13T23:38:47Z. C6-T1 campaign: campaign_results_real_okx_multiyear (OKX multiyear specliteral, 8 trades, total_pnl=9159.69).
 
@@ -12,7 +12,7 @@ C27 ACCEPTANCE: **PENDING** (all 9 cells missing/verdicts unwritten) from `PYTHO
 
 The C27 runner is **DEAD** (0 procs; pid 29726 terminated). C26 gate: ACCEPTANCE: PASS — C27 cells may run. BingX acquisition gate: PASS (cache `research_state/cache/bingx_1h_20240427_20260928/provenance.json`, first_continuous_bar 2024-04-27, taker_bps 5.0, `universe_bingx_verified.json` 32 symbols real_market_data=True). No second runner, no lock/pid/duplicate, no peer session, one worktree on main, git tree clean. **No integrity FAIL remains; the only remaining step is to launch exactly one all-arms durable C27 resume.**
 
-# SESSION PRIME DIRECTIVE (successor session 2026-12-29T20:08:15Z -> next handoff)
+# SESSION PRIME DIRECTIVE (successor session 2026-12-29T20:12:10Z -> next handoff)
 
 You are the successor/next agentic session for this repo. C26 ACCEPTANCE: PASS with c26_under=0; the cascade is unlocked but C27 must finish first. At the top, re-probe `bash scripts/next_c25_action.sh` and `bash scripts/status_c27.sh` and `PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py` and `PYTHONPATH=. .venv/bin/python scripts/verify_c27_focus_campaign.py`.
 
@@ -57,7 +57,7 @@ PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py     # C26 ACC
 PYTHONPATH=. .venv/bin/python scripts/verify_c27_focus_campaign.py     # C27 ACCEPTANCE: PENDING -> PASS after runner completes all 9 cells
 ```
 
-Observed 2026-12-29T20:08:15Z: bash -n clean (32/32); py_compile OK_ALL (107/107 current scripts/*.py); session_gate 21/21 checks passed — DONE (durable_handoff PASS: Phase O timestamp 2026-11-13T23:38:47Z + C6 references recorded); C6 ACCEPTANCE: PASS (handoff_references_c6 satisfied); EVIDENCE VERIFIED; Hyperliquid FULL_283D_BLOCKED_BY_API_RETENTION; C25 ACCEPTANCE: PASS (remaining=0); C26 ACCEPTANCE: PASS (c26_under=0); C27 ACCEPTANCE: PENDING (all 9 cells missing); C27 runner DEAD (0 procs, pid 29726 terminated); 7 live c27 draw chunks present; next_c25_action.sh ACTION=NONE_C27_RUNNER_ALIVE -> LAUNCH_C27. Bottlenecks REMOVED: HANDOFF.md Phase O timestamp + C6-T1/campaign_results_real_okx_multiyear references added; session gate and C6 now pass. Successor task: launch exactly one all-arms durable C27 resume; cascade only on C27 PASS.
+Observed 2026-12-29T20:12:10Z: bash -n clean (32/32); py_compile OK_ALL (107/107 current scripts/*.py); session_gate 21/21 checks passed — DONE (durable_handoff PASS: Phase O timestamp 2026-11-13T23:38:47Z + C6 references recorded); C6 ACCEPTANCE: PASS (handoff_references_c6 satisfied); EVIDENCE VERIFIED; Hyperliquid FULL_283D_BLOCKED_BY_API_RETENTION; C25 ACCEPTANCE: PASS (remaining=0); C26 ACCEPTANCE: PASS (c26_under=0); C27 ACCEPTANCE: PENDING (all 9 cells missing); C27 runner DEAD (0 procs, pid 29726 terminated); 7 live c27 draw chunks present; next_c25_action.sh ACTION=NONE_C27_RUNNER_ALIVE -> LAUNCH_C27. Bottlenecks REMOVED: HANDOFF.md Phase O timestamp + C6-T1/campaign_results_real_okx_multiyear references added; session gate and C6 now pass. Successor task: launch exactly one all-arms durable C27 resume; cascade only on C27 PASS.
 
 # DONE GATE
 
