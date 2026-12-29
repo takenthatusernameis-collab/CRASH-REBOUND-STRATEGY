@@ -19,3 +19,4 @@
 [done] path_base bingx 2026YTD pnl=7680.84
 [run] cost_taker_funding bingx 2024PARTIAL
 [census] BingX: events=217 signal_pass=99 trades=36 matched=36 unexplained=45
+[episode] cost_taker_funding bingx 2024PARTIAL: trades=36 pnl=-1957928.83 perm_p=0.88
