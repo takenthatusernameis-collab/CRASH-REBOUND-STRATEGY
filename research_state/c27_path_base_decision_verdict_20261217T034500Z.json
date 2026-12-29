@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "campaign": "C27",
+  "arm": "path_base",
+  "generated_at_utc": "2026-12-29T13:52:12Z",
+  "prereg": "research_state/c27_prereg_20261217T034500Z.json",
+  "prereg_sha256": "184a19f066f024477af3400c467b26d6d2ce505056643575e571f0965dc099c3",
+  "real_market_data": true,
+  "fabricated_data": false,
+  "synthetic_data": false,
+  "cross_venue": true,
+  "is_hyperliquid_venue_data": false,
+  "provenance_caveat": "Real exchange USDT-perp data, non-synthetic, CROSS-VENUE vs the Hyperliquid spec; NOT Hyperliquid performance evidence and must never be relabelled as such.",
+  "draws": {
+    "episode_block_bootstrap": 20000,
+    "permutation": 20000,
+    "placebo_portfolio_runs": 2000,
+    "strata_permutation": 2000
+  },
+  "role": "FIDELITY_ANCHOR",
+  "token": "PATH_ANCHOR_MISMATCH",
+  "venues": [
+    "bingx"
+  ],
+  "unavailable_funding": [],
+  "folds": [
+    {
+      "venue": "bingx",
+      "fold": "2024PARTIAL",
+      "num_trades": 24,
+      "total_pnl": 11800.38,
+      "perm_p": 0.88,
+      "placebo_p_ge_canonical": 0.067,
+      "episodes": 6,
+      "distinct_crash_days": 11,
+      "per_leg": {},
+      "components": {},
+      "exit_reasons": {}
+    },
+    {
+      "venue": "bingx",
+      "fold": "2025",
+      "num_trades": 30,
+      "total_pnl": 25639.3,
+      "perm_p": 0.5344889115472853,
+      "placebo_p_ge_canonical": 0.705,
+      "episodes": 8,
+      "distinct_crash_days": 12,
+      "per_leg": {},
+      "components": {},
+      "exit_reasons": {}
+    },
+    {
+      "venue": "bingx",
+      "fold": "2026YTD",
+      "num_trades": 21,
+      "total_pnl": 7680.84,
+      "perm_p": 1.0,
+      "placebo_p_ge_canonical": 0.361,
+      "episodes": 10,
+      "distinct_crash_days": 13,
+      "per_leg": {},
+      "components": {},
+      "exit_reasons": {}
+    }
+  ],
+  "venue_totals": {
+    "bingx": 45120.52
+  },
+  "pooled": {
+    "draws": 20000,
+    "ci95": [
+      45120.53,
+      45120.53
+    ],
+    "prob_total_gt_0": 1.0,
+    "observed_total": 45120.53
+  },
+  "positive_folds": 3,
+  "positive_venues": 1,
+  "evaluable_folds": 3,
+  "positive_evaluable_folds": 3,
+  "determinism": {
+    "schema_version": 1,
+    "campaign": "C27",
+    "kind": "path_base_determinism",
+    "generated_at_utc": "2026-12-29T13:52:12Z",
+    "prereg": "research_state/c27_prereg_20261217T034500Z.json",
+    "prereg_sha256": "184a19f066f024477af3400c467b26d6d2ce505056643575e571f0965dc099c3",
+    "seed": 20261201,
+    "cache_sha256": null,
+    "universe_sha256": null,
+    "folds": [
+      {
+        "fold": "2024PARTIAL",
+        "status": "DRAW_FLOORS"
+      },
+      {
+        "fold": "2025",
+        "status": "DRAW_FLOORS"
+      },
+      {
+        "fold": "2026YTD",
+        "status": "DRAW_FLOORS"
+      }
+    ],
+    "token": "PATH_ANCHOR_MISMATCH",
+    "note": "B30 corrected anchor: same-seed/same-cache-SHA canonical re-run of each path_base fold total; no C26 venue_totals comparison (C26 never ran BingX)."
+  },
+  "bh_family": null,
+  "bh_survivors": 0,
+  "bh_qvalues": []
+}
