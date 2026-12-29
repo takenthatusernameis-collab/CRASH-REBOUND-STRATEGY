@@ -57,3 +57,4 @@
 [resume] path_intrabar_combined mexc 2023
 [resume] path_intrabar_combined mexc 2024
 [redo] path_intrabar_combined mexc 2025 (inference draws below floor / incomplete)
+[census] MEXC: events=311 signal_pass=94 trades=48 matched=48 unexplained=38
