@@ -1,6 +1,6 @@
 # CRASH-REBOUND-STRATEGY — single durable handoff
 
-# INFERRED INITIAL TASK MESSAGE (timestamped 2026-12-29T05:46:46Z)
+# INFERRED INITIAL TASK MESSAGE (timestamped 2026-12-29T05:47:40Z)
 
 Repo name `CRASH-REBOUND-STRATEGY` => crash-rebound strategy research/backtesting. The binding work is the crash-rebound evidence pipeline; its gate is **C26 path-fidelity exact enumeration**. Next agentic session must: (1) NOT kill, relaunch, or duplicate the single alive all-arms C26 runner; (2) re-probe `bash scripts/next_c25_action.sh` and `PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py`; (3) let the runner finish the one under-counted cell `path_intrabar_combined/bitget/2025` (19996 < 20000 draws); (4) only when C26 ACCEPTANCE: **PASS** and `c26_under=0`, cascade exactly once in order `C27-T1 -> C28-A -> C29-A -> C30-A -> C31-A -> C32-A -> CASCADE_COMPLETE_REVERIFY`; (5) run the mandatory successor-readiness audit and refresh this handoff in place. No light/NONE/smoke/partial exit is valid while C26 is not PASS with `c26_under=0`.
 
