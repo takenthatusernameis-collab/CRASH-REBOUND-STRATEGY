@@ -1,6 +1,6 @@
 # CRASH-REBOUND-STRATEGY — single durable handoff
 
-# INFERRED INITIAL TASK MESSAGE (timestamped 2026-12-29T19:09:45Z)
+# INFERRED INITIAL TASK MESSAGE (timestamped 2026-12-29T19:20:31Z)
 
 Repo name `CRASH-REBOUND-STRATEGY` => crash-rebound trading strategy research/backtesting. The binding work is the crash-rebound evidence pipeline and the sequenced C24→C32 heavy cascade. **C26 ACCEPTANCE: PASS** (consolidated=C26_NO_GO_ROBUST_TO_PATH, c26_under=0) — the cascade gate is cleared and C27 is unblocked to run. C25 ACCEPTANCE: PASS; C6 ACCEPTANCE: PASS; EVIDENCE VERIFIED; session_gate 21/21 DONE; Hyperliquid FULL_283D_BLOCKED_BY_API_RETENTION (hard API-retention limit, do not fabricate data).
 
@@ -15,7 +15,7 @@ STATE CHANGE since the 2026-12-29T19:06:15Z handoff: the C27 runner is now **DEA
 
 Cell ckpts exist (path_base 3/3, cost_taker_funding 3/3, path_intrabar_combined 3/3) but the 3 path_intrabar_combined ckpts are empty stubs (prereg_sha=None, zero draws — never computed) and path_base/cost_taker_funding hold sub-floor draws (exact-enumeration folds bounded at 1400/1 draws; seeded 2025 at 19615 unique, 385 short of 20k because C27 does not apply C26's min_unique floor fix). No C27 draw chunks remain in research_state/c25_draw_ckpts (0 chunks), so `bash scripts/run_c27_durable.sh --jobs 4 --resume` alone is a NO-OP: `--resume` skips every cell whose ckpt already exists (`run_c27_campaign.py:992`) and would re-fail the same 7 integrity conditions. Bottleneck = dead runner + corrupt/stale ckpts + sub-floor draw floors on the PRIMARY/fidelity arms. No second runner, no lock/pid/duplicate, no peer session, one worktree on main, git tree clean.
 
-# SESSION PRIME DIRECTIVE (successor session 2026-12-29T19:09:45Z -> next handoff)
+# SESSION PRIME DIRECTIVE (successor session 2026-12-29T19:20:31Z -> next handoff)
 
 You are the successor/next agentic session for this repo. C26 ACCEPTANCE: PASS with c26_under=0; the cascade is unlocked but C27 must finish first. At the top, re-probe `bash scripts/next_c25_action.sh` and `bash scripts/status_c27.sh` and `PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py` and `PYTHONPATH=. .venv/bin/python scripts/verify_c27_focus_campaign.py`.
 
