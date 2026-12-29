@@ -20,3 +20,8 @@
 [run] cost_taker_funding bingx 2024PARTIAL
 [census] BingX: events=217 signal_pass=99 trades=36 matched=36 unexplained=45
 [episode] cost_taker_funding bingx 2024PARTIAL: trades=36 pnl=-1957928.83 perm_p=0.88
+[placebo] cost_taker_funding bingx 2024PARTIAL: pool=99 choose=36 runs=2000 p_ge=0.988
+[battery] BingX: total=-1957928.83 trades=36 legs=['buy'] episodes=6
+[done] cost_taker_funding bingx 2024PARTIAL pnl=-1957928.83
+[run] cost_taker_funding bingx 2025
+[census] BingX: events=306 signal_pass=97 trades=49 matched=49 unexplained=41
