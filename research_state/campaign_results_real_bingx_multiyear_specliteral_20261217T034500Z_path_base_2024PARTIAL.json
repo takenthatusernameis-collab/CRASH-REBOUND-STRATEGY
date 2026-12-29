@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "timestamp": "20261217T034500Z",
-  "generated_at_utc": "2026-12-29T19:33:29Z",
+  "generated_at_utc": "2026-12-29T19:59:11Z",
   "run_type": "c27_next_venue_campaign",
   "campaign": "C27",
   "arm": "path_base",
