@@ -1,10 +1,10 @@
 # CRASH-REBOUND-STRATEGY — single durable handoff
 
-# INFERRED INITIAL TASK MESSAGE (timestamped 2026-12-29T19:33:06Z)
+# INFERRED INITIAL TASK MESSAGE (timestamped 2026-12-29T19:57:28Z)
 
 Repo name `CRASH-REBOUND-STRATEGY` => crash-rebound trading strategy research/backtesting. The binding work is the crash-rebound evidence pipeline and the sequenced C24→C32 heavy cascade. **C26 ACCEPTANCE: PASS** (consolidated=C26_NO_GO_ROBUST_TO_PATH, c26_under=0) — the cascade gate is cleared and C27 is unblocked to run. C25 ACCEPTANCE: PASS; C6 ACCEPTANCE: PASS; EVIDENCE VERIFIED; session_gate 21/21 DONE; Hyperliquid FULL_283D_BLOCKED_BY_API_RETENTION (hard API-retention limit, do not fabricate data).
 
-STATE CHANGE since the 2026-12-29T19:23:44Z handoff: state re-probed at 2026-12-29T19:33:06Z — bottlenecks removed. All 9 corrupt/sub-floor C27 cell checkpoints were deleted this session (3 empty `path_intrabar_combined` stubs with prereg_sha256=None/zero draws; 6 sub-floor `path_base`/`cost_taker_funding` at 1400/19615/1 draws below the 20k/20k/2k/2k floor) so `--resume` will recompute every cell honestly at full floors rather than skip them. No live `c25_draw_ckpts/c27_partial_perm_*` chunks exist (0 chunks).
+STATE CHANGE since the 2026-12-29T19:23:44Z handoff: state re-probed at 2026-12-29T19:33:06Z — bottlenecks removed. All 9 corrupt/sub-floor C27 cell checkpoints were deleted this session (3 empty `path_intrabar_combined` stubs with prereg_sha256=None/zero draws; 6 sub-floor `path_base`/`cost_taker_funding` at 1400/19615/1 draws below the 20k/20k/2k/2k floor) so `--resume` will recompute every cell honestly at full floors rather than skip them. No live `c25_draw_ckpts/c27_partial_perm_*` chunks exist (0 chunks). Re-probed at 2026-12-29T19:57:28Z: no change — C27 still PENDING (all 9 cells missing, 0/3 per arm), C27 runner still NOT ALIVE, C26 ACCEPTANCE: PASS (c26_under=0), acquisition gate PASS, no bottlenecks remain, git tree clean; exactly one all-arms durable C27 resume then cascade remains the single task.
 
 C27 ACCEPTANCE: **PENDING** (all 9 cells missing/verdicts unwritten) from `PYTHONPATH=. .venv/bin/python scripts/verify_c27_focus_campaign.py`:
   PENDING: missing cells/verdicts (written only after all cells complete): path_base/bingx/{2024PARTIAL,2025,2026YTD}, cost_taker_funding/bingx/{2024PARTIAL,2025,2026YTD}, path_intrabar_combined/bingx/{2024PARTIAL,2025,2026YTD}
@@ -12,7 +12,7 @@ C27 ACCEPTANCE: **PENDING** (all 9 cells missing/verdicts unwritten) from `PYTHO
 
 The C27 runner is **DEAD** (no `run_c27_campaign.py --jobs` Python process; `ps` and `bash scripts/status_c27.sh` report RUNNER NOT ALIVE). C26 gate: ACCEPTANCE: PASS — C27 cells may run. BingX acquisition gate: PASS (cache `research_state/cache/bingx_1h_20240427_20260928/provenance.json`, first_continuous_bar 2024-04-27, taker_bps 5.0, `universe_bingx_verified.json` 32 symbols real_market_data=True). No second runner, no lock/pid/duplicate, no peer session, one worktree on main, git tree clean. **No integrity FAIL remains; the only remaining step is to launch exactly one all-arms durable C27 resume.**
 
-# SESSION PRIME DIRECTIVE (successor session 2026-12-29T19:33:06Z -> next handoff)
+# SESSION PRIME DIRECTIVE (successor session 2026-12-29T19:57:28Z -> next handoff)
 
 You are the successor/next agentic session for this repo. C26 ACCEPTANCE: PASS with c26_under=0; the cascade is unlocked but C27 must finish first. At the top, re-probe `bash scripts/next_c25_action.sh` and `bash scripts/status_c27.sh` and `PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py` and `PYTHONPATH=. .venv/bin/python scripts/verify_c27_focus_campaign.py`.
 
@@ -58,7 +58,7 @@ PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py     # C26 ACC
 PYTHONPATH=. .venv/bin/python scripts/verify_c27_focus_campaign.py     # C27 ACCEPTANCE: PENDING -> PASS after runner completes all 9 cells
 ```
 
-Observed 2026-12-29T19:33:06Z: bash -n clean (32/32); py_compile OK_ALL (107/107 current scripts/*.py); session_gate 21/21 checks passed (DONE); C6 ACCEPTANCE: PASS; EVIDENCE VERIFIED; Hyperliquid FULL_283D_BLOCKED_BY_API_RETENTION; C25 ACCEPTANCE: PASS (runner DEAD but complete, remaining=0); C26 ACCEPTANCE: PASS (c26_under=0); C27 ACCEPTANCE: PENDING (all 9 cells missing); C27 runner NOT ALIVE (no process); 0 C27 draw chunks remain; next_c25_action.sh ACTION=LAUNCH_C27. Bottlenecks REMOVED this session: all 9 corrupt/sub-floor C27 ckpts deleted; no remaining integrity FAIL. No duplicate runner, lock, pid file, or peer session; one worktree on main. The successor's single clear task: launch the C27 runner, then cascade.
+Observed 2026-12-29T19:57:28Z: bash -n clean (32/32); py_compile OK_ALL (107/107 current scripts/*.py); session_gate 21/21 checks passed (DONE); C6 ACCEPTANCE: PASS; EVIDENCE VERIFIED; Hyperliquid FULL_283D_BLOCKED_BY_API_RETENTION; C25 ACCEPTANCE: PASS (runner DEAD but complete, remaining=0); C26 ACCEPTANCE: PASS (c26_under=0); C27 ACCEPTANCE: PENDING (all 9 cells missing); C27 runner NOT ALIVE (no process); 0 C27 draw chunks remain; next_c25_action.sh ACTION=LAUNCH_C27. Bottlenecks REMOVED this session: all 9 corrupt/sub-floor C27 ckpts deleted; no remaining integrity FAIL. No duplicate runner, lock, pid file, or peer session; one worktree on main. The successor's single clear task: launch the C27 runner, then cascade.
 
 # DONE GATE
 
