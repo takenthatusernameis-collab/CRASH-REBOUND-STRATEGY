@@ -1,10 +1,10 @@
 # CRASH-REBOUND-STRATEGY — single durable handoff
 
-# INFERRED INITIAL TASK MESSAGE (timestamped 2026-12-29T12:04:00Z)
+# INFERRED INITIAL TASK MESSAGE (timestamped 2026-12-29T12:05:13Z)
 
 Repo name `CRASH-REBOUND-STRATEGY` => crash-rebound trading strategy research/backtesting. The binding work is the crash-rebound evidence pipeline and the sequenced C24→C32 heavy cascade. **C26 ACCEPTANCE: PASS** (consolidated=C26_NO_GO_ROBUST_TO_PATH, c26_under=0) as of 2026-12-29T12:04:00Z; session_gate 21/21 DONE. The C26 gate bottleneck is cleared (C26 filename mismatch and `_c25_primary_reference` anchor bug fixed; C26 path-fidelity exact-enumeration battery complete and PASS). C27 runner **ALIVE** (pid 18109, `bash scripts/run_c27_durable.sh` persistent=true, `--jobs 4 --resume`, no `--arms`, 4 workers in `R` state) actively completing the 8 remaining BingX cells; log `research_state/c27_run_20261229T111215Z.log` last shows `path_base bingx 2025` census done after `path_base bingx 2024PARTIAL` ckpt written at 11:22. **Do NOT kill, relaunch, duplicate, or parallelize it.** Re-probe `bash scripts/next_c25_action.sh` and `bash scripts/status_c27.sh` and `PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py` and `PYTHONPATH=. .venv/bin/python scripts/verify_c27_focus_campaign.py` at the top. Only light read-only audit while C27 runner is alive and not stalled. No light/NONE/smoke/partial exit is valid while the cascade is incomplete.
 
-# SESSION PRIME DIRECTIVE (successor session 2026-12-29T12:04:00Z -> next handoff)
+# SESSION PRIME DIRECTIVE (successor session 2026-12-29T12:05:13Z -> next handoff)
 
 You are the successor/next agentic session for this repo. C26 ACCEPTANCE: PASS with c26_under=0; the cascade is unlocked. At the top, re-probe `bash scripts/next_c25_action.sh` and `bash scripts/status_c27.sh` and `PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py` and `PYTHONPATH=. .venv/bin/python scripts/verify_c27_focus_campaign.py`. The C27 runner is ALIVE (pid 18109 + 4 workers all `R`, `bash scripts/run_c27_durable.sh` persistent=true, `--jobs 4 --resume`, no `--arms`) running the BingX-gated C27 cells (1/3 path_base done, on path_base/2025; 8 cells remain, ~10 min/cell at 4 jobs, expected C27 PASS ~2026-12-29T12:00Z). DO NOT kill, relaunch, duplicate, or parallelize it. If the runner is ALIVE and NOT_STALLED_WORKERS_BUSY, do no heavy work, run the read-only audit, re-probe <=30m, arm a wakeup <=55m, and end cleanly. If the runner is DEAD with C27 not PASS, launch exactly one all-arms durable resume (`bash scripts/run_c27_durable.sh` persistent=true, `--jobs 4 --resume`, no `--arms`) and re-probe. Only on C27 PASS with c27_under=0 do you cascade exactly once through `C27-T1 -> C28-A -> C29-A -> C30-A -> C31-A -> C32-A -> CASCADE_COMPLETE_REVERIFY`. A stub, light/NONE/smoke/partial exit, or manual skip is invalid. Never busy-wait in-session.
 
@@ -14,7 +14,7 @@ Bottlenecks REMOVED this session: none remain. C26 ACCEPTANCE PASS with c26_unde
 
 # CURRENT STATE
 
-- C26 binding gate: **PASS** (consolidated=C26_NO_GO_ROBUST_TO_PATH, c26_under=0) as of 2026-12-29T12:04:00Z. Path-fidelity exact-enumeration battery complete across 4 arms x 4 venues x 4 folds (okx funding-unavailable cells excluded). Verdict token C26_NO_GO_ROBUST_TO_PATH is a valid gate token (VALID_VERDICTS); the strategy's crash-rebound edge is NOT robust to intrabar path — a genuine negative research result, not a gate failure.
+- C26 binding gate: **PASS** (consolidated=C26_NO_GO_ROBUST_TO_PATH, c26_under=0) as of 2026-12-29T12:05:13Z. Path-fidelity exact-enumeration battery complete across 4 arms x 4 venues x 4 folds (okx funding-unavailable cells excluded). Verdict token C26_NO_GO_ROBUST_TO_PATH is a valid gate token (VALID_VERDICTS); the strategy's crash-rebound edge is NOT robust to intrabar path — a genuine negative research result, not a gate failure.
 - C25 ACCEPTANCE: PASS; C6 ACCEPTANCE: PASS (C6-T1, campaign_results_real_okx_multiyear; Phase O 2026-11-13T23:38:47Z); EVIDENCE VERIFIED; session_gate 21/21 DONE.
 - Hyperliquid blocker: FULL_283D_BLOCKED_BY_API_RETENTION — do not fabricate Hyperliquid data.
 - C27 PENDING — 8 missing BingX cells; runner ALIVE (pid 18109) running `run_c27_durable.sh --jobs 4 --resume`. C27-T1 is BingX data-gated; zero C27 cells must hold before C27 can PASS. Gated solely on C26 PASS with c26_under=0 (now satisfied). Expected C27 PASS ~2026-12-29T12:00Z.
@@ -58,7 +58,7 @@ PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py     # C26 ACC
 PYTHONPATH=. .venv/bin/python scripts/verify_c27_focus_campaign.py     # C27 ACCEPTANCE: PENDING until runner completes
 ```
 
-Observed 2026-12-29T12:04:00Z: bash -n clean; py_compile OK_ALL; session_gate 21/21 checks passed; C6 ACCEPTANCE: PASS; EVIDENCE VERIFIED; Hyperliquid FULL_283D_BLOCKED_BY_API_RETENTION; C26 ACCEPTANCE: PASS (c26_under=0); C27 ACCEPTANCE: PENDING with runner ALIVE (1/3 path_base, on 2025, 8 cells missing).
+Observed 2026-12-29T12:05:13Z: bash -n clean; py_compile OK_ALL; session_gate 21/21 checks passed; C6 ACCEPTANCE: PASS; EVIDENCE VERIFIED; Hyperliquid FULL_283D_BLOCKED_BY_API_RETENTION; C26 ACCEPTANCE: PASS (c26_under=0); C27 ACCEPTANCE: PENDING with runner ALIVE (1/3 path_base, on 2025, workers_busy>0 on path_base/bingx/2025, 8 cells missing).
 
 # DONE GATE
 
