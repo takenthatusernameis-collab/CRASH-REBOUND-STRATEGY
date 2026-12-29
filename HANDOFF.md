@@ -1,10 +1,10 @@
 # CRASH-REBOUND-STRATEGY — single durable handoff
 
-# INFERRED INITIAL TASK MESSAGE (timestamped 2026-12-29T20:01:42Z)
+# INFERRED INITIAL TASK MESSAGE (timestamped 2026-12-29T20:03:16Z)
 
 Repo name `CRASH-REBOUND-STRATEGY` => crash-rebound trading strategy research/backtesting. The binding work is the crash-rebound evidence pipeline and the sequenced C24→C32 heavy cascade. **C26 ACCEPTANCE: PASS** (consolidated=C26_NO_GO_ROBUST_TO_PATH, c26_under=0) — the cascade gate is cleared and C27 is unblocked to run. C25 ACCEPTANCE: PASS; C6 ACCEPTANCE: PASS; EVIDENCE VERIFIED; session_gate 21/21 DONE; Hyperliquid FULL_283D_BLOCKED_BY_API_RETENTION (hard API-retention limit, do not fabricate data).
 
-STATE CHANGE since the 2026-12-29T19:23:44Z handoff: state re-probed at 2026-12-29T20:01:42Z — bottlenecks removed. All 9 corrupt/sub-floor C27 cell checkpoints were deleted this session (3 empty `path_intrabar_combined` stubs with prereg_sha256=None/zero draws; 6 sub-floor `path_base`/`cost_taker_funding` at 1400/19615/1 draws below the 20k/20k/2k/2k floor) so `--resume` will recompute every cell honestly at full floors rather than skip them. No live `c25_draw_ckpts/c27_partial_perm_*` chunks exist (0 chunks). Re-probed at 2026-12-29T20:01:42Z: no change — C27 still PENDING (all 9 cells missing, 0/3 per arm), C27 runner still NOT ALIVE, C26 ACCEPTANCE: PASS (c26_under=0), acquisition gate PASS, no bottlenecks remain, git tree clean; exactly one all-arms durable C27 resume then cascade remains the single task.
+STATE CHANGE since the 2026-12-29T19:23:44Z handoff: state re-probed at 2026-12-29T20:03:16Z — bottlenecks removed. All 9 corrupt/sub-floor C27 cell checkpoints were deleted this session (3 empty `path_intrabar_combined` stubs with prereg_sha256=None/zero draws; 6 sub-floor `path_base`/`cost_taker_funding` at 1400/19615/1 draws below the 20k/20k/2k/2k floor) so `--resume` will recompute every cell honestly at full floors rather than skip them. No live `c25_draw_ckpts/c27_partial_perm_*` chunks exist (0 chunks). Re-probed at 2026-12-29T20:03:16Z: no change — C27 still PENDING (all 9 cells missing, 0/3 per arm), C27 runner ALIVE (pid 29726, --jobs 4 --resume), C26 ACCEPTANCE: PASS (c26_under=0), acquisition gate PASS, no bottlenecks remain, git tree clean; exactly one all-arms durable C27 resume then cascade remains the single task.
 
 C27 ACCEPTANCE: **PENDING** (all 9 cells missing/verdicts unwritten) from `PYTHONPATH=. .venv/bin/python scripts/verify_c27_focus_campaign.py`:
   PENDING: missing cells/verdicts (written only after all cells complete): path_base/bingx/{2024PARTIAL,2025,2026YTD}, cost_taker_funding/bingx/{2024PARTIAL,2025,2026YTD}, path_intrabar_combined/bingx/{2024PARTIAL,2025,2026YTD}
@@ -12,7 +12,7 @@ C27 ACCEPTANCE: **PENDING** (all 9 cells missing/verdicts unwritten) from `PYTHO
 
 The C27 runner is **ALIVE** (pid 29726, `--jobs 4 --resume`; `bash scripts/status_c27.sh` reports RUNNER ALIVE, 0/3 per arm pre-completion). C26 gate: ACCEPTANCE: PASS — C27 cells may run. BingX acquisition gate: PASS (cache `research_state/cache/bingx_1h_20240427_20260928/provenance.json`, first_continuous_bar 2024-04-27, taker_bps 5.0, `universe_bingx_verified.json` 32 symbols real_market_data=True). No second runner, no lock/pid/duplicate, no peer session, one worktree on main, git tree clean. **No integrity FAIL remains; the only remaining step is to launch exactly one all-arms durable C27 resume.**
 
-# SESSION PRIME DIRECTIVE (successor session 2026-12-29T20:01:42Z -> next handoff)
+# SESSION PRIME DIRECTIVE (successor session 2026-12-29T20:03:16Z -> next handoff)
 
 You are the successor/next agentic session for this repo. C26 ACCEPTANCE: PASS with c26_under=0; the cascade is unlocked but C27 must finish first. At the top, re-probe `bash scripts/next_c25_action.sh` and `bash scripts/status_c27.sh` and `PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py` and `PYTHONPATH=. .venv/bin/python scripts/verify_c27_focus_campaign.py`.
 
@@ -28,7 +28,7 @@ Binding gate: C26 ACCEPTANCE: **PASS with c26_under=0** (achieved 2026-12-29T12:
 2. Only on C27 ACCEPTANCE: PASS — cascade once, in exact order, never skipping: C28-A (`bash scripts/run_c28_durable.sh --direction c28-a`) -> C29-A (`run_c29_durable.sh --direction c29-a`) -> C30-A (`run_c30_durable.sh --direction c30-a`) -> C31-A (`run_c31_durable.sh --direction c31-a`) -> C32-A (`run_c32_durable.sh --direction c32-a`) -> CASCADE_COMPLETE_REVERIFY (`session_gate.py` must end 21/21, `verify_next_focus_campaign.py` C6 PASS, `verify_campaign_evidence.py` EVIDENCE VERIFIED, refresh HANDOFF.md in place, relaunch nothing).
 
 HERO WORK (heavy; may never be skipped or downgraded to a light exit):
-- C27 heavy work = `PYTHONPATH=. .venv/bin/python scripts/run_c27_campaign.py --jobs 4 --resume` (BingX data-gated; all 9 cells missing, full draws; expect hours per cell). The runner is DEAD and must be started exactly once.
+- C27 heavy work = `PYTHONPATH=. .venv/bin/python scripts/run_c27_campaign.py --jobs 4 --resume` (BingX data-gated; all 9 cells missing, full draws; expect hours per cell). The runner is ALIVE (pid 29726); do not start a second.
 - C28-C32 heavy work = run each campaign verifier/launch only in cascade order; never batch-skip or fake any cell.
 
 NO-AVOIDANCE INVARIANTS (future agents may never skip any):
