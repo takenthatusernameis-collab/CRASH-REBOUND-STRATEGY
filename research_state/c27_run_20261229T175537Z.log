@@ -12,3 +12,13 @@
 [run] cost_taker_funding bingx 2026YTD
 [census] BingX: events=218 signal_pass=81 trades=31 matched=31 unexplained=34
 [episode] cost_taker_funding bingx 2026YTD: trades=31 pnl=-1668415.03 perm_p=1.0
+[placebo] cost_taker_funding bingx 2026YTD: pool=81 choose=31 runs=2000 p_ge=0.9995
+[battery] BingX: total=-1668415.03 trades=31 legs=['buy'] episodes=10
+[done] cost_taker_funding bingx 2026YTD pnl=-1668415.03
+[run] path_intrabar_combined bingx 2024PARTIAL
+[done] path_intrabar_combined bingx 2024PARTIAL UNAVAILABLE_FUNDING
+[run] path_intrabar_combined bingx 2025
+[done] path_intrabar_combined bingx 2025 UNAVAILABLE_FUNDING
+[run] path_intrabar_combined bingx 2026YTD
+[done] path_intrabar_combined bingx 2026YTD UNAVAILABLE_FUNDING
+consolidated: C27_NO_GO_ROBUST_TO_VENUE

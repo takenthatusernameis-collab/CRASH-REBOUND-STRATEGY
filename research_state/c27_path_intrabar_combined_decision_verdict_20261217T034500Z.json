@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "campaign": "C27",
+  "arm": "path_intrabar_combined",
+  "generated_at_utc": "2026-12-29T19:09:02Z",
+  "prereg": "research_state/c27_prereg_20261217T034500Z.json",
+  "prereg_sha256": "184a19f066f024477af3400c467b26d6d2ce505056643575e571f0965dc099c3",
+  "real_market_data": true,
+  "fabricated_data": false,
+  "synthetic_data": false,
+  "cross_venue": true,
+  "is_hyperliquid_venue_data": false,
+  "provenance_caveat": "Real exchange USDT-perp data, non-synthetic, CROSS-VENUE vs the Hyperliquid spec; NOT Hyperliquid performance evidence and must never be relabelled as such.",
+  "draws": {
+    "episode_block_bootstrap": 20000,
+    "permutation": 20000,
+    "placebo_portfolio_runs": 2000,
+    "strata_permutation": 2000
+  },
+  "role": "DESCRIPTIVE",
+  "token": "DESCRIPTIVE_ONLY",
+  "venues": [
+    "bingx"
+  ],
+  "unavailable_funding": [
+    "bingx/2024PARTIAL",
+    "bingx/2025",
+    "bingx/2026YTD"
+  ],
+  "folds": [],
+  "venue_totals": {
+    "bingx": 0
+  },
+  "pooled": {
+    "draws": 20000,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "prob_total_gt_0": 0.0,
+    "observed_total": 0
+  },
+  "positive_folds": 0,
+  "positive_venues": 0,
+  "evaluable_folds": 0,
+  "positive_evaluable_folds": 0,
+  "determinism": null,
+  "bh_family": null,
+  "bh_survivors": 0,
+  "bh_qvalues": []
+}
