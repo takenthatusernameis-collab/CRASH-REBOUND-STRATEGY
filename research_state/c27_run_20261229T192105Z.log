@@ -8,3 +8,7 @@
 [run] path_intrabar_combined bingx 2024PARTIAL
 [done] path_intrabar_combined bingx 2024PARTIAL UNAVAILABLE_FUNDING
 [run] path_intrabar_combined bingx 2025
+[done] path_intrabar_combined bingx 2025 UNAVAILABLE_FUNDING
+[run] path_intrabar_combined bingx 2026YTD
+[done] path_intrabar_combined bingx 2026YTD UNAVAILABLE_FUNDING
+consolidated: C27_NO_GO_ROBUST_TO_VENUE
