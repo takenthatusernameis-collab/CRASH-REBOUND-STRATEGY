@@ -238,8 +238,13 @@ def _enrich_candles_with_funding(candles: Dict[str, List[Dict[str, Any]]],
 
 
 def _c25_primary_reference() -> Optional[Dict[str, float]]:
-    """C25 primary-arm (cost_taker_funding) venue_totals, used as the path_base fidelity anchor."""
-    p = STATE / f"c25_decision_verdict_{PRIMARY_ARM}_{_C25_PRIMARY_TS}.json"
+    """C25 cost_base venue_totals, used as the path_base fidelity anchor.
+
+    C25's primary anchor arm is cost_base (no funding), which matches C26's
+    path_base fidelity arm exactly. Loading C26's PRIMARY_ARM here was a
+    copy/paste error that left the path anchor UNDETERMINED forever.
+    """
+    p = STATE / f"c25_decision_verdict_cost_base_{_C25_PRIMARY_TS}.json"
     if not p.exists():
         return None
     try:
@@ -747,7 +752,7 @@ def _arm_summary(arm: str, ckpts, draws) -> Dict[str, Any]:
         "draws": draws,
         **verdict,
     }
-    _save(_stem(arm, "decision_verdict"), payload)
+    _save(f"c26_decision_verdict_{arm}_{TS}", payload)
     return payload
 
 
@@ -835,7 +840,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     all_arms = {}
     for arm in arms:
-        p = STATE / f"{_stem(arm, 'decision_verdict')}.json"
+        p = STATE / f"c26_decision_verdict_{arm}_{TS}.json"
         if p.exists():
             all_arms[arm] = json.loads(p.read_text())
     if PRIMARY_ARM in all_arms and FIDELITY_ARM in all_arms:

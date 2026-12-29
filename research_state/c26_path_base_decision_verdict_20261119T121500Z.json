@@ -2,7 +2,7 @@
   "schema_version": 1,
   "campaign": "C26",
   "arm": "path_base",
-  "generated_at_utc": "2026-12-29T10:03:39Z",
+  "generated_at_utc": "2026-12-29T11:11:13Z",
   "prereg": "research_state/c26_prereg_20261119T121500Z.json",
   "prereg_sha256": "15f122d29f8c29ba7dad7c436ef596740a178023b9a0801e1552af55b5d0207d",
   "real_market_data": true,
@@ -18,7 +18,7 @@
     "strata_permutation": 2000
   },
   "role": "FIDELITY_ANCHOR",
-  "token": "PATH_ANCHOR_UNDETERMINED_C25_PENDING",
+  "token": "PATH_ANCHOR_REPRODUCED",
   "venues": [
     "binance_um",
     "bitget",

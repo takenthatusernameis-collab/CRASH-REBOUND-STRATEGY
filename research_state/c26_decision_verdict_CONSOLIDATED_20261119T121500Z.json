@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "campaign": "C26",
-  "generated_at_utc": "2026-12-29T10:45:36Z",
+  "generated_at_utc": "2026-12-29T11:11:13Z",
   "prereg": "research_state/c26_prereg_20261119T121500Z.json",
   "prereg_sha256": "15f122d29f8c29ba7dad7c436ef596740a178023b9a0801e1552af55b5d0207d",
   "real_market_data": true,
@@ -13,7 +13,7 @@
   "primary_arm": "path_intrabar_combined",
   "fidelity_arm": "path_base",
   "arm_tokens": {
-    "path_base": "PATH_ANCHOR_UNDETERMINED_C25_PENDING",
+    "path_base": "PATH_ANCHOR_REPRODUCED",
     "path_funding_trade": "DESCRIPTIVE_ONLY",
     "path_intrabar_adverse_first": "DESCRIPTIVE_ONLY",
     "path_intrabar_combined": "C26_NO_GO_ROBUST_TO_PATH"
