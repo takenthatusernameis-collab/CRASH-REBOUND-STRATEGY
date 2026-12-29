@@ -1,3 +1,4 @@
 [c27] resolved folds: 2024PARTIAL[2024-04-27T10:00:00+00:00..2024-12-31T23:00:00Z], 2025[2025-01-01T00:00:00Z..2025-12-31T23:00:00Z], 2026YTD[2026-01-01T00:00:00Z..2026-09-28T23:00:00Z]
 [run] path_base bingx 2024PARTIAL
 [census] BingX: events=217 signal_pass=99 trades=24 matched=24 unexplained=24
+[episode] path_base bingx 2024PARTIAL: trades=24 pnl=11800.38 perm_p=0.88
