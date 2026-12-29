@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-29T22:14:28Z",
+  "generated_at_utc": "2026-12-29T22:23:58Z",
   "campaign": "C27",
   "arm": "path_base",
   "kind": "fold_episode_edge",
@@ -1213,7 +1213,7 @@
     "canonical_percentile_le": 0.6,
     "p_null_ge_canonical": 0.88,
     "n_null_ge_canonical": 1232,
-    "wall_seconds": 413.3854122161865,
+    "wall_seconds": 411.37997794151306,
     "limitation": null
   },
   "effective_independent_sample": {
