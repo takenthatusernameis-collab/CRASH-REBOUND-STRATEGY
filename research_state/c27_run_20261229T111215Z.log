@@ -2,3 +2,8 @@
 [run] path_base bingx 2024PARTIAL
 [census] BingX: events=217 signal_pass=99 trades=24 matched=24 unexplained=24
 [episode] path_base bingx 2024PARTIAL: trades=24 pnl=11800.38 perm_p=0.88
+[placebo] path_base bingx 2024PARTIAL: pool=99 choose=24 runs=2000 p_ge=0.067
+[battery] BingX: total=11800.38 trades=24 legs=['buy', 'short'] episodes=6
+[done] path_base bingx 2024PARTIAL pnl=11800.38
+[run] path_base bingx 2025
+[census] BingX: events=306 signal_pass=97 trades=30 matched=30 unexplained=17
