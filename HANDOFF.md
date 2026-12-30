@@ -1,6 +1,6 @@
 # CRASH-REBOUND-STRATEGY — single durable handoff
 
-# INFERRED INITIAL TASK MESSAGE (timestamped 2026-12-30T02:54:14Z)
+# INFERRED INITIAL TASK MESSAGE (timestamped 2026-12-30T02:54:56Z)
 
 Repo name `CRASH-REBOUND-STRATEGY` => crash-rebound trading strategy research/backtesting. Repository-name priority: the crash-rebound evidence pipeline and the sequenced C27→C32 heavy cascade are the binding work; nothing light/smoke/NONE/partial is a valid exit while the cascade is incomplete. Gate state: C26 ACCEPTANCE: PASS (c26_under=0), so C27 is unlocked; C25 ACCEPTANCE: PASS (remaining=0); C6 ACCEPTANCE: PASS; EVIDENCE VERIFIED; session_gate 21/21 checks passed — DONE (durable_handoff PASS: Phase O timestamp 2026-11-13T23:38:47Z + C6 references recorded); Hyperliquid FULL_283D_BLOCKED_BY_API_RETENTION (hard API-retention limit, do not fabricate data). C27 ACCEPTANCE: PENDING (c27_under n/a; 1/9 ckpts) with exactly one all-arms durable runner ALIVE and actively computing. Re-probed 2026-12-30T02:54:14Z: C27 runner ALIVE, path_base 1/3 (2024PARTIAL done), workers at ~92% CPU writing live chunks `c27_partial_perm_path_base_bingx_2025` (chunk 23 at 02:50:30Z, ~4 min/chunk), C27 still PENDING (8/9 missing).
 
