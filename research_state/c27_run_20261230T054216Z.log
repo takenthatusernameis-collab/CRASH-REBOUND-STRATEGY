@@ -11,3 +11,7 @@
 [run] cost_taker_funding bingx 2025
 [census] BingX: events=306 signal_pass=97 trades=49 matched=49 unexplained=41
 [episode] cost_taker_funding bingx 2025: trades=49 pnl=-1695222.98 perm_p=0.87615
+[placebo] cost_taker_funding bingx 2025: pool=97 choose=49 runs=2000 p_ge=0.9805
+[battery] BingX: total=-1695222.98 trades=49 legs=['buy', 'short'] episodes=8
+[done] cost_taker_funding bingx 2025 pnl=-1695222.98
+[run] cost_taker_funding bingx 2026YTD
