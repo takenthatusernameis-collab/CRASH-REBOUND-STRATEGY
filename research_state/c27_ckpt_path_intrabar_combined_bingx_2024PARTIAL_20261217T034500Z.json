@@ -1,0 +1,10 @@
+{
+  "campaign": "C27",
+  "arm": "path_intrabar_combined",
+  "mode": "inference",
+  "venue": "bingx",
+  "fold": "2024PARTIAL",
+  "unavailable_funding": true,
+  "funding_rate_pct_per_hour": null,
+  "note": "venue has no realized funding cache; excluded from funding arm"
+}
