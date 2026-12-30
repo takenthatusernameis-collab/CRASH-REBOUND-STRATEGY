@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-30T04:17:04Z",
+  "phase": "C27",
+  "campaign": "C27",
+  "prereg_sha256": "184a19f066f024477af3400c467b26d6d2ce505056643575e571f0965dc099c3",
+  "provenance_caveat": "Real exchange USDT-perp data, non-synthetic, CROSS-VENUE vs the Hyperliquid spec; NOT Hyperliquid performance evidence and must never be relabelled as such.",
+  "is_hyperliquid_evidence": false,
+  "cross_venue": true,
+  "is_hyperliquid_venue_data": false,
+  "venue_label": "BingX",
+  "entry_rule": "SPEC_LITERAL_NEXT_OPEN",
+  "method": "Per-leg attribution, exit-reason decomposition, sub-period stability, episode concentration, leave-one-out fragility, achievable-power bound.",
+  "A": {
+    "total_pnl": 7680.841540195955,
+    "num_trades": 21,
+    "A1_per_leg": {
+      "buy": {
+        "n": 21,
+        "sum": 7680.841540195955,
+        "mean": 365.7543590569502,
+        "median": -121.04654779829343,
+        "stdev": 4134.333179730283,
+        "min": -9422.589719594294,
+        "max": 8012.31968533659,
+        "p05": -7050.898775716709,
+        "p95": 6183.8153059213955
+      }
+    },
+    "A1_components": {
+      "coin_pnl": -8273.252873064475,
+      "hedge_pnl": 15954.094413260429,
+      "rebound_short_pnl": 0.0,
+      "rebound_hedge_pnl": 0.0
+    },
+    "A2_exit_reason": {
+      "time_exit": {
+        "n": 18,
+        "sum": 9701.985252545357,
+        "mean": 538.9991806969642,
+        "median": -89.61041751506605,
+        "stdev": 3359.6563681694493,
+        "min": -7050.898775716709,
+        "max": 6183.8153059213955,
+        "p05": -5693.3862606106795,
+        "p95": 5777.0929425203185
+      },
+      "stopped": {
+        "n": 3,
+        "sum": -2021.1437123494024,
+        "mean": -673.7145707831341,
+        "median": -610.8736780916979,
+        "stdev": 7117.910658935553,
+        "min": -9422.589719594294,
+        "max": 8012.31968533659,
+        "p05": -8541.418115444036,
+        "p95": 7150.00034899376
+      }
+    },
+    "A3_sub_period": {
+      "year": {
+        "2026": {
+          "n": 21,
+          "sum": 7680.841540195955,
+          "mean": 365.7543590569502,
+          "median": -121.04654779829343,
+          "stdev": 4134.333179730283,
+          "min": -9422.589719594294,
+          "max": 8012.31968533659,
+          "p05": -7050.898775716709,
+          "p95": 6183.8153059213955
+        }
+      },
+      "half": {
+        "2026-H1": {
+          "n": 20,
+          "sum": 13134.6667687291,
+          "mean": 656.7333384364549,
+          "median": -89.61041751506605,
+          "stdev": 4021.1070972823068,
+          "min": -9422.589719594294,
+          "max": 8012.31968533659,
+          "p05": -7169.483322910588,
+          "p95": 6275.240524892156
+        },
+        "2026-H2": {
+          "n": 1,
+          "sum": -5453.8252285331455,
+          "mean": -5453.8252285331455,
+          "median": -5453.8252285331455,
+          "stdev": 0.0,
+          "min": -5453.8252285331455,
+          "max": -5453.8252285331455,
+          "p05": -5453.8252285331455,
+          "p95": -5453.8252285331455
+        }
+      },
+      "quarter": {
+        "2026-Q1": {
+          "n": 14,
+          "sum": 15369.356341065037,
+          "mean": 1097.8111672189311,
+          "median": 470.1715692325989,
+          "stdev": 3462.96784886591,
+          "min": -7050.898775716709,
+          "max": 8012.31968533659,
+          "p05": -3210.438021794654,
+          "p95": 6512.768854939419
+        },
+        "2026-Q2": {
+          "n": 6,
+          "sum": -2234.6895723359366,
+          "mean": -372.44826205598946,
+          "median": -995.4756057508432,
+          "stdev": 4939.922629775614,
+          "min": -9422.589719594294,
+          "max": 6183.8153059213955,
+          "p05": -7347.493776859487,
+          "p95": 5667.171979814476
+        },
+        "2026-Q3": {
+          "n": 1,
+          "sum": -5453.8252285331455,
+          "mean": -5453.8252285331455,
+          "median": -5453.8252285331455,
+          "stdev": 0.0,
+          "min": -5453.8252285331455,
+          "max": -5453.8252285331455,
+          "p05": -5453.8252285331455,
+          "p95": -5453.8252285331455
+        }
+      }
+    },
+    "A4_concentration": {
+      "n_episodes_with_trades": 10,
+      "episode_totals_desc": [
+        7781.24,
+        6434.59,
+        5584.27,
+        5314.0,
+        -1069.73,
+        -1121.13,
+        -1122.21,
+        -3361.02,
+        -5305.35,
+        -5453.83
+      ],
+      "gross_positive_episode_pnl": 25114.1,
+      "gross_negative_episode_pnl": -17433.27,
+      "n_positive_episodes": 4,
+      "n_negative_episodes": 6,
+      "top1_share_of_total": 1.0130712838272515,
+      "top3_sum": 19800.1,
+      "top3_share_of_total": 2.577855550902936,
+      "hhi_abs_episode_contrib": 0.1294
+    },
+    "A5_leave_one_out_by_year": {
+      "2026": {
+        "dropped_pnl": 7680.84,
+        "remaining_total_pnl": 0.0,
+        "sign_flipped_from_total": false
+      }
+    },
+    "A6_achievable_power": {
+      "n_episodes": 10,
+      "mean_episode_pnl": 768.08,
+      "sd_episode_pnl": 4778.31,
+      "se_mean": 1511.04,
+      "t_stat_vs_zero": 0.508,
+      "episodes_needed_for_ci_excludes_zero": 148.7,
+      "power_at": {
+        "5": 0.0649,
+        "10": 0.0801,
+        "19": 0.1079,
+        "30": 0.1424,
+        "50": 0.2061,
+        "100": 0.3624,
+        "200": 0.623,
+        "324": 0.8247
+      }
+    },
+    "A7_episode_audit_summary": {
+      "n_events": null,
+      "n_episodes": null,
+      "n_distinct_crash_days": null,
+      "largest_episode_events": null
+    }
+  },
+  "verdict": "underpowered"
+}

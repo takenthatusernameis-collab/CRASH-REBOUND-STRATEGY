@@ -14,3 +14,8 @@
 [run] path_base bingx 2026YTD
 [census] BingX: events=218 signal_pass=81 trades=21 matched=21 unexplained=14
 [episode] path_base bingx 2026YTD: trades=21 pnl=7680.84 perm_p=1.0
+[placebo] path_base bingx 2026YTD: pool=81 choose=21 runs=2000 p_ge=0.364
+[battery] BingX: total=7680.84 trades=21 legs=['buy'] episodes=10
+[done] path_base bingx 2026YTD pnl=7680.84
+[run] cost_taker_funding bingx 2024PARTIAL
+[census] BingX: events=217 signal_pass=99 trades=36 matched=36 unexplained=45
