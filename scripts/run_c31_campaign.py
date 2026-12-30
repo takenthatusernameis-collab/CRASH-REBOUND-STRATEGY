@@ -283,6 +283,10 @@ def _stem(direction: str, arm: str, kind: str) -> str:
     return f"c31_{direction}_{arm}_{kind}_{TS}{_suffix()}"
 
 
+def _fold_stem(direction: str, arm: str, venue: str, fid: str, kind: str) -> str:
+    return f"c31_{direction}_{arm}_{venue}_{fid}_{kind}_{TS}{_suffix()}"
+
+
 def _ckpt(direction: str, arm: str, venue: str, fid: str) -> str:
     return f"c31_ckpt_{direction}_{arm}_{venue}_{fid}_{TS}{_suffix()}"
 
@@ -400,7 +404,7 @@ def _fold(direction: str, venue: str, arm: str, fid: str, jobs: int,
     placebo = _placebo(sv, census, cfg, arm, venue, fid, jobs, candles, direction)
     battery = c20.run_battery(
         sv, campaign, episode or {"episode_block_bootstrap": {}},
-        _stem(f"{direction}_{arm}_{venue}_{fid}", "fold_battery"))
+        _fold_stem(direction, arm, venue, fid, "fold_battery"), allow_overwrite=True)
 
     ckpt = {
         "campaign": "C31",
@@ -490,7 +494,7 @@ def _episode(sv: Dict[str, Any], census: Dict[str, Any], cfg: StrategyConfig,
         },
         "perm_p": perm.get("p_null_ge_canonical"),
     }
-    out = STATE / f"{_stem(f'{direction}_{arm}_{venue}_{fid}', 'fold_episode_edge')}.json"
+    out = STATE / f"{_fold_stem(direction, arm, venue, fid, 'fold_episode_edge')}.json"
     out.write_text(json.dumps(payload, indent=2) + "\n")
     print(f"[episode] {direction} {arm} {venue} {fid}: trades={canonical.get('num_trades')} "
           f"pnl={canonical_pnl:.2f} perm_p={perm.get('p_null_ge_canonical')}", flush=True)
@@ -546,7 +550,7 @@ def _placebo(sv: Dict[str, Any], census: Dict[str, Any], cfg: StrategyConfig,
         "placebo": pl,
         "p_ge_canonical": pl["p_ge_canonical"],
     }
-    out = STATE / f"{_stem(f'{direction}_{arm}_{venue}_{fid}', 'fold_placebo')}.json"
+    out = STATE / f"{_fold_stem(direction, arm, venue, fid, 'fold_placebo')}.json"
     out.write_text(json.dumps(payload, indent=2) + "\n")
     print(f"[placebo] {direction} {arm} {venue} {fid}: pool={len(keys)} choose={choose_k} "
           f"runs={len(results)} p_ge={pl['p_ge_canonical']}", flush=True)
@@ -731,7 +735,7 @@ def _arm_summary(direction: str, arm: str, ckpts, draws) -> Dict[str, Any]:
         "draws": draws,
         **verdict,
     }
-    _save(_stem(direction, arm, "decision_verdict"), payload)
+    _save(f"c31_decision_verdict_{arm}_{TS}", payload)
     return payload
 
 
@@ -807,7 +811,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     all_arms = {}
     for arm in arms:
-        p = STATE / f"{_stem(direction, arm, 'decision_verdict')}.json"
+        p = STATE / f"c31_decision_verdict_{arm}_{TS}.json"
         if p.exists():
             all_arms[arm] = json.loads(p.read_text())
     primary_arm = next(a for a, cfg_ in _arms_for(direction).items() if cfg_["role"] == "PRIMARY")
