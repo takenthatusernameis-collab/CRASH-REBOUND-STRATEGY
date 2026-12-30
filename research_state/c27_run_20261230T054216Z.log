@@ -10,3 +10,4 @@
 [resume] cost_taker_funding bingx 2024PARTIAL
 [run] cost_taker_funding bingx 2025
 [census] BingX: events=306 signal_pass=97 trades=49 matched=49 unexplained=41
+[episode] cost_taker_funding bingx 2025: trades=49 pnl=-1695222.98 perm_p=0.87615
