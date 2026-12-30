@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "campaign": "C27",
-  "generated_at_utc": "2026-12-30T10:34:44Z",
+  "generated_at_utc": "2026-12-30T10:44:52Z",
   "prereg": "research_state/c27_prereg_20261217T034500Z.json",
   "prereg_sha256": "184a19f066f024477af3400c467b26d6d2ce505056643575e571f0965dc099c3",
   "real_market_data": true,
