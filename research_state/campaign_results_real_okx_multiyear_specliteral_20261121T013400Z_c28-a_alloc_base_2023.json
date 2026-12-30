@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "timestamp": "20261121T013400Z",
-  "generated_at_utc": "2026-12-30T10:48:12Z",
+  "generated_at_utc": "2026-12-30T10:51:52Z",
   "run_type": "c28_next_focus_campaign",
   "campaign": "C28",
   "direction": "c28-a",
@@ -594,5 +594,5 @@
       }
     ]
   },
-  "wall_seconds": 6.3
+  "wall_seconds": 3.4
 }

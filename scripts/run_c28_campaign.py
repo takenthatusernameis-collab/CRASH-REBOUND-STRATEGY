@@ -454,7 +454,7 @@ def _fold(direction: str, venue: str, arm: str, fid: str, jobs: int,
     _save(_ckpt(direction, arm, venue, fid), ckpt)
     for stage in ("perm", "placebo"):
         draw_checkpoint.clear_partials(STATE, "C28", TS, stage=stage,
-                                       direction=direction, arm=arm, venue=venue, fold=fid)
+                                       arm=arm, venue=venue, fold=fid)
     return ckpt
 
 
@@ -551,7 +551,7 @@ def _placebo(sv: Dict[str, Any], census: Dict[str, Any], cfg: StrategyConfig,
     subsets = [tuple(sorted(rng.sample(keys, choose_k))) for _ in range(n_placebo)]
     results = draw_checkpoint.run_chunked(
         state_dir=STATE, campaign="C28", tag=TS, stage="placebo",
-        direction=direction, arm=arm, venue=venue, fold=fid, subsets=subsets, jobs=jobs,
+        arm=arm, venue=venue, fold=fid, subsets=subsets, jobs=jobs,
         prereg_sha256=sha256(PREREG), seed=SEED,
         draw_many=draw_checkpoint.make_c20_draw_many(candles_active, memo, cfg, jobs))
     pnls = [r["total_pnl"] for r in results]
@@ -598,7 +598,7 @@ def _c28_permutation(sv: Dict[str, Any], memo: Dict[Any, Any], rows: Sequence[Di
     def _exec(unique, candles_active, memo_w, cfg_w, jobs_w):
         return draw_checkpoint.run_chunked(
             state_dir=STATE, campaign="C28", tag=TS, stage="perm",
-            direction=direction, arm=arm, venue=venue, fold=fid, subsets=unique, jobs=jobs_w,
+            arm=arm, venue=venue, fold=fid, subsets=unique, jobs=jobs_w,
             prereg_sha256=sha256(PREREG), seed=seed,
             draw_many=draw_checkpoint.make_c20_draw_many(candles_active, memo_w, cfg_w, jobs_w))
 
