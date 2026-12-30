@@ -116,10 +116,21 @@ def _floors_ok(ck: Dict[str, Any]) -> bool:
     ep = ck.get("episode") or {}
     pl = ck.get("placebo") or {}
     boot = (ep.get("episode_block_bootstrap") or {}).get("resamples")
-    perm = (ep.get("temporal_edge_permutation") or {}).get("draws_evaluated")
+    perm = ep.get("temporal_edge_permutation") or {}
+    perm_draws = perm.get("draws_evaluated")
+    perm_distinct = perm.get("distinct_possible_draws")
+    perm_mode = perm.get("mode") or ""
+    # A complete exact enumeration (draws == distinct possible) is full
+    # inference, not an under-counted sample; otherwise the 20k floor applies.
+    exact_complete = (perm_mode.startswith("exact_enumeration")
+                     and isinstance(perm_distinct, int)
+                     and perm_draws is not None
+                     and int(perm_draws) == perm_distinct)
+    perm_ok = (perm_draws is not None
+               and int(perm_draws) >= DRAW_FLOORS["permutation_draws"]) or exact_complete
     runs = (pl.get("placebo") or {}).get("runs")
     return (boot is not None and int(boot) >= DRAW_FLOORS["episode_block_bootstrap_draws"]
-            and perm is not None and int(perm) >= DRAW_FLOORS["permutation_draws"]
+            and perm_ok
             and runs is not None and int(runs) >= DRAW_FLOORS["placebo_portfolio_runs"])
 
 

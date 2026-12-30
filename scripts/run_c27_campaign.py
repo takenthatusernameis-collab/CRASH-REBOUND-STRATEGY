@@ -663,7 +663,8 @@ def _c27_permutation(sv: Dict[str, Any], memo: Dict[Any, Any], rows: Sequence[Di
 
     return c20.conditional_permutation_null(
         sv, memo, rows, keys, canonical_pnl, cfg, draws, seed, jobs,
-        max_permutation_draws=draws, draw_executor=_exec)
+        max_permutation_draws=draws, draw_executor=_exec,
+        exact_cap=20000, min_unique=20000)
 
 
 def _venue_blocked_bootstrap(cells: Sequence[float], venues: Sequence[str],
@@ -692,11 +693,45 @@ def _floors_ok(ck: Dict[str, Any]) -> bool:
     ep = ck.get("episode") or {}
     pl = ck.get("placebo") or {}
     boot = (ep.get("episode_block_bootstrap") or {}).get("resamples")
-    perm = (ep.get("temporal_edge_permutation") or {}).get("draws_evaluated")
+    perm = ep.get("temporal_edge_permutation") or {}
+    perm_draws = perm.get("draws_evaluated")
+    perm_distinct = perm.get("distinct_possible_draws")
+    perm_mode = perm.get("mode") or ""
+    # A complete exact enumeration (draws == distinct possible) is full
+    # inference, not an under-counted sample; otherwise the 20k floor applies.
+    exact_complete = (perm_mode.startswith("exact_enumeration")
+                     and isinstance(perm_distinct, int)
+                     and perm_draws is not None
+                     and int(perm_draws) == perm_distinct)
+    perm_ok = (perm_draws is not None and int(perm_draws) >= DRAWS_FULL["permutation"]) or exact_complete
     runs = (pl.get("placebo") or {}).get("runs")
     return (boot is not None and int(boot) >= DRAWS_FULL["episode_block_bootstrap"]
-            and perm is not None and int(perm) >= DRAWS_FULL["permutation"]
+            and perm_ok
             and runs is not None and int(runs) >= DRAWS_FULL["placebo_portfolio_runs"])
+
+
+def _ckpt_resumable(ck: Dict[str, Any]) -> bool:
+    """A checkpoint may be reused only if its recorded inference floors are met.
+
+    Under-counted permutation cells (e.g. 19615 recorded for a 20000-draw
+    request) are not DONE cells and must be recomputed. A complete exact
+    enumeration (draws == distinct possible) is full inference and is
+    resumable; otherwise the 20000 permutation floor applies.
+    """
+    if ck.get("unavailable_funding"):
+        return True
+    ep = ck.get("episode") or {}
+    perm = ep.get("temporal_edge_permutation") or {}
+    draws = perm.get("draws_evaluated")
+    distinct = perm.get("distinct_possible_draws")
+    mode = perm.get("mode") or ""
+    exact_complete = (mode.startswith("exact_enumeration")
+                     and isinstance(distinct, int)
+                     and draws is not None
+                     and int(draws) == distinct)
+    if draws is not None and int(draws) >= DRAWS_FULL["permutation"]:
+        return True
+    return exact_complete
 
 
 def _fold_evaluable(row: Dict[str, Any]) -> bool:
@@ -911,7 +946,7 @@ def _arm_summary(arm: str, ckpts, draws) -> Optional[Dict[str, Any]]:
         "draws": draws,
         **verdict,
     }
-    _save(_stem(arm, "decision_verdict"), payload)
+    _save(f"c27_decision_verdict_{arm}_{TS}", payload)
     return payload
 
 
@@ -990,9 +1025,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             for fid in fold_ids:
                 key = (venue, fid)
                 if args.resume and _exists(_ckpt(arm, venue, fid)):
-                    ckpts[key] = _load(_ckpt(arm, venue, fid))
-                    print(f"[resume] {arm} {venue} {fid}", flush=True)
-                    continue
+                    existing = _load(_ckpt(arm, venue, fid))
+                    if _ckpt_resumable(existing):
+                        ckpts[key] = existing
+                        print(f"[resume] {arm} {venue} {fid}", flush=True)
+                        continue
+                    print(f"[redo] {arm} {venue} {fid} checkpoint below full floors",
+                          flush=True)
                 print(f"[run] {arm} {venue} {fid}", flush=True)
                 ckpts[key] = _fold(venue, arm, fid, args.jobs,
                                    funding_lookups.get(venue))
@@ -1006,7 +1045,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     all_arms = {}
     for arm in arms:
-        p = STATE / f"{_stem(arm, 'decision_verdict')}.json"
+        p = STATE / f"c27_decision_verdict_{arm}_{TS}.json"
         if p.exists():
             all_arms[arm] = json.loads(p.read_text())
     if PRIMARY_ARM in all_arms and FIDELITY_ARM in all_arms:
