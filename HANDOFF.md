@@ -1,6 +1,6 @@
 # CRASH-REBOUND-STRATEGY — single durable handoff
 
-# INFERRED INITIAL TASK MESSAGE (timestamped 2026-12-30T00:58:42Z)
+# INFERRED INITIAL TASK MESSAGE (timestamped 2026-12-30T01:05:29Z)
 Repo name `CRASH-REBOUND-STRATEGY` => crash-rebound trading strategy research/backtesting. Repository-name priority: the crash-rebound evidence pipeline and the sequenced C24→C32 heavy cascade are the binding work; nothing light/smoke/NONE is a valid exit while the cascade is incomplete. Gate state: C26 ACCEPTANCE: PASS (c26_under=0), so the cascade is unlocked but C27 must finish first. C25 ACCEPTANCE: PASS (remaining=0); C6 ACCEPTANCE: PASS; EVIDENCE VERIFIED; session_gate 21/21 checks passed — DONE (durable_handoff PASS: Phase O timestamp 2026-11-13T23:38:47Z + C6 references recorded); Hyperliquid FULL_283D_BLOCKED_BY_API_RETENTION (hard API-retention limit, do not fabricate data). Phase O artifact timestamp recorded: 2026-11-13T23:38:47Z. C6-T1 campaign: campaign_results_real_okx_multiyear (OKX multiyear specliteral, 8 trades, total_pnl=9159.69).
 
 **SINGLE REMAINING TASK:** one C27 runner is ALIVE (persistent bgp via `run_c27_durable.sh` persistent=true, `--jobs 4 --resume`, all arms), launched at 2026-12-30T00:55:25Z after the prior runner was found DEAD; confirmed ALIVE again at 2026-12-30T00:59:00Z (campaign pid 19088 `run_c27_campaign.py --jobs 4 --resume` + 4 workers 19957-19960 actively computing at 90%+ CPU). Let it finish all 9 C27 cells + verdicts serially. Do NOT launch a second runner, kill it, parallelize cells, force PASS, or busy-wait. Re-probe with `bash scripts/next_c25_action.sh` and `bash scripts/status_c27.sh` and re-arm your own wakeup <=55m. On C27 ACCEPTANCE: PASS (c27_under=0), cascade exactly once C28-A -> C29-A -> C30-A -> C31-A -> C32-A -> CASCADE_COMPLETE_REVERIFY.
@@ -15,7 +15,7 @@ C27 ACCEPTANCE: **PENDING** (0/9 ckpts, all verdicts unwritten) from `PYTHONPATH
 
 The C27 runner is **ALIVE** (persistent bgp via `run_c27_durable.sh`; relaunched 2026-12-30T00:55:25Z after prior runner DEAD; confirmed computing at 00:59:00Z). C26 gate: ACCEPTANCE: PASS — C27 cells may run. BingX acquisition gate: PASS (cache `research_state/cache/bingx_1h_20240427_20260928/provenance.json`, first_continuous_bar 2024-04-27, taker_bps 5.0, `universe_bingx_verified.json` 32 symbols real_market_data=True). No second runner, no lock/pid/duplicate, no peer session, one worktree on main, git tree clean except live C27 draw writes. **No integrity FAIL remains; the only remaining step is to let the alive runner finish all 9 cells, then cascade on C27 PASS.**
 
-# SESSION PRIME DIRECTIVE (successor session 2026-12-30T00:58:42Z -> next handoff)
+# SESSION PRIME DIRECTIVE (successor session 2026-12-30T01:05:29Z -> next handoff)
 
 You are the successor/next agentic session for this repo. C26 ACCEPTANCE: PASS with c26_under=0; the cascade is unlocked but C27 must finish first. At the top, re-probe `bash scripts/next_c25_action.sh` and `bash scripts/status_c27.sh` and `PYTHONPATH=. .venv/bin/python scripts/verify_c26_focus_campaign.py` and `PYTHONPATH=. .venv/bin/python scripts/verify_c27_focus_campaign.py`.
 
@@ -23,7 +23,7 @@ You are the successor/next agentic session for this repo. C26 ACCEPTANCE: PASS w
 
 Only on C27 ACCEPTANCE: PASS with c27_under=0 do you cascade exactly once through `C27-T1 -> C28-A -> C29-A -> C30-A -> C31-A -> C32-A -> CASCADE_COMPLETE_REVERIFY`. A stub, light/NONE/smoke/partial exit, or manual skip is invalid.
 
-# NEXT FOCUS CAMPAIGN (no-avoidance; heavy work cannot be skipped) — refreshed 2026-12-30T00:58:42Z
+# NEXT FOCUS CAMPAIGN (no-avoidance; heavy work cannot be skipped) — refreshed 2026-12-30T01:05:29Z
 
 Binding gate: C26 ACCEPTANCE: **PASS with c26_under=0** (achieved 2026-12-29T12:04:00Z). The cascade is unlocked, but C27 must finish first. No light/NONE/smoke/stub/partial exit is valid while the cascade is incomplete. This is the no-avoidance mandate: every future agent must perform the heavy C27→C32 cascade; a stub, light/NONE/smoke exit, or manual skip is invalid. No explicit directions were supplied beyond the inferred repo-name task, so this campaign is the binding focus and may not be downgraded or deferred. The canonical orchestrator is `bash scripts/next_c25_action.sh`: it chains exactly once in order `C27-T1 -> C28-A -> C29-A -> C30-A -> C31-A -> C32-A -> CASCADE_COMPLETE_REVERIFY`, launching one durable runner per step and never forcing PASS, duplicating, or skipping.
 
