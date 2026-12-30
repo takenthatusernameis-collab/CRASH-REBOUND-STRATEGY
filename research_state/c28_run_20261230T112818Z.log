@@ -1,2 +1,16 @@
 [run] c28-a alloc_base okx 2023
 [census] OKX: events=345 signal_pass=95 trades=20 matched=20 unexplained=36
+Traceback (most recent call last):
+  File "/home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY/scripts/run_c28_campaign.py", line 867, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY/scripts/run_c28_campaign.py", line 822, in main
+    ckpts[key] = _fold(direction, venue, arm, fid, args.jobs,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY/scripts/run_c28_campaign.py", line 432, in _fold
+    episode = _episode(sv, census, cfg, arm, venue, fid, jobs, candles, direction)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY/scripts/run_c28_campaign.py", line 526, in _episode
+    out = STATE / f"{_stem(f'{direction}_{arm}_{venue}_{fid}', 'fold_episode_edge')}.json"
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: _stem() missing 1 required positional argument: 'kind'
