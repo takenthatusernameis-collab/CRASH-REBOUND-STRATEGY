@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "campaign": "C27",
+  "kind": "path_base_determinism",
+  "generated_at_utc": "2026-12-30T07:59:29Z",
+  "prereg": "research_state/c27_prereg_20261217T034500Z.json",
+  "prereg_sha256": "184a19f066f024477af3400c467b26d6d2ce505056643575e571f0965dc099c3",
+  "seed": 20261201,
+  "cache_sha256": "3197325aa24afd188e21963838982017bd37a29a631889b3c99115a5cf510d11",
+  "universe_sha256": "b3a713fd2ca04f73dbcae0702406a986af63f2b2d9a5976211baabc5d87dbb8c",
+  "folds": [
+    {
+      "fold": "2024PARTIAL",
+      "status": "OK",
+      "cell_total_pnl": 11800.38,
+      "rerun_total_pnl": 11800.38,
+      "delta": 0.0,
+      "within_1": true
+    },
+    {
+      "fold": "2025",
+      "status": "OK",
+      "cell_total_pnl": 25639.3,
+      "rerun_total_pnl": 25639.3,
+      "delta": 0.0,
+      "within_1": true
+    },
+    {
+      "fold": "2026YTD",
+      "status": "OK",
+      "cell_total_pnl": 7680.84,
+      "rerun_total_pnl": 7680.84,
+      "delta": 0.0,
+      "within_1": true
+    }
+  ],
+  "token": "PATH_ANCHOR_REPRODUCED",
+  "note": "B30 corrected anchor: same-seed/same-cache-SHA canonical re-run of each path_base fold total; no C26 venue_totals comparison (C26 never ran BingX)."
+}

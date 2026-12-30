@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "timestamp": "20261217T034500Z",
-  "generated_at_utc": "2026-12-30T04:30:38Z",
+  "generated_at_utc": "2026-12-30T07:59:34Z",
   "run_type": "c27_next_venue_campaign",
   "campaign": "C27",
   "arm": "cost_taker_funding",
@@ -1287,5 +1287,5 @@
       }
     ]
   },
-  "wall_seconds": 4.1
+  "wall_seconds": 3.0
 }

@@ -3,3 +3,10 @@
 [run] path_base bingx 2025
 [census] BingX: events=306 signal_pass=97 trades=30 matched=30 unexplained=17
 [episode] path_base bingx 2025: trades=30 pnl=25639.30 perm_p=0.535
+[placebo] path_base bingx 2025: pool=97 choose=30 runs=2000 p_ge=0.7075
+[battery] BingX: total=25639.30 trades=30 legs=['buy', 'short'] episodes=8
+[done] path_base bingx 2025 pnl=25639.3
+[resume] path_base bingx 2026YTD
+[resume] cost_taker_funding bingx 2024PARTIAL
+[run] cost_taker_funding bingx 2025
+[census] BingX: events=306 signal_pass=97 trades=49 matched=49 unexplained=41
