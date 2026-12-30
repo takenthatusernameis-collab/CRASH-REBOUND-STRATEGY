@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-29T14:03:13Z",
+  "generated_at_utc": "2026-12-30T04:30:31Z",
   "campaign": "C27",
   "arm": "cost_taker_funding",
   "kind": "fold_placebo",
@@ -31,20 +31,20 @@
     "runs": 2000,
     "summary": {
       "n": 2000,
-      "sum": -2506209983.695678,
-      "mean": -1253104.9918478392,
-      "median": -1242816.6649730783,
-      "stdev": 277600.4340251752,
-      "min": -2393164.436672543,
+      "sum": -2506535145.285861,
+      "mean": -1253267.5726429306,
+      "median": -1243047.0019439287,
+      "stdev": 278076.5347375752,
+      "min": -2403054.5787323904,
       "max": -583970.3490082263,
-      "p05": -1760515.5278275684,
-      "p95": -819186.8687813266
+      "p05": -1757935.0400893467,
+      "p95": -821051.2722178197
     },
-    "p_ge_canonical": 0.988,
-    "canonical_percentile_le": 0.012,
+    "p_ge_canonical": 0.9885,
+    "canonical_percentile_le": 0.0115,
     "prob_total_pnl_positive": 0.0,
-    "ci_low_pnl_2p5": -1842754.3575716869,
-    "ci_high_pnl_97p5": -749954.0862026147
+    "ci_low_pnl_2p5": -1845268.7250039189,
+    "ci_high_pnl_97p5": -751540.5082371472
   },
-  "p_ge_canonical": 0.988
+  "p_ge_canonical": 0.9885
 }
