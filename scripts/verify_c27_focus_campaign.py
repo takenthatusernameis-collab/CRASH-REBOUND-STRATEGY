@@ -266,13 +266,26 @@ def main(argv: List[str] | None = None) -> int:
                                     f"BingX taker bps -> {expected_comm}")
 
     # ---- B30 determinism anchor (no C26 venue_totals comparison) ---------------
+    # The anchor is the FIDELITY_ANCHOR arm (path_base). Gate it on path_base
+    # cells only: the old all-cells check reported "path_base incomplete" while
+    # path_base was complete and only cost/path_intrabar remained (2026-12-30).
+    anchor_arm = fidelity_arm or "path_base"
+    anchor_all = True
+    anchor_any = False
+    for v in VENUES:
+        for fid in FOLD_IDS:
+            p = STATE / f"c27_ckpt_{anchor_arm}_{v}_{fid}_{TS}.json"
+            if not p.exists():
+                anchor_all = False
+                continue
+            anchor_any = True
     det_path = STATE / f"c27_path_base_determinism_{TS}.json"
     det = _load(det_path) if det_path.exists() else None
     fidelity_verdict_path = STATE / f"c27_decision_verdict_{fidelity_arm}_{TS}.json" \
         if fidelity_arm else None
     fidelity_verdict = _load(fidelity_verdict_path) if fidelity_verdict_path and \
         fidelity_verdict_path.exists() else None
-    if all_cells_exist and any_cells:
+    if anchor_all and anchor_any:
         if det is None:
             fail.append("B30 anchor: path_base cells exist but the determinism re-run artifact "
                         "is missing (write it before trusting the fidelity verdict)")
@@ -286,7 +299,7 @@ def main(argv: List[str] | None = None) -> int:
                                 f"(status={row.get('status')}, delta={row.get('delta')})")
         if fidelity_verdict is not None and fidelity_verdict.get("token") != ANCHOR_TOKEN:
             fail.append(f"fidelity arm token {fidelity_verdict.get('token')!r} != {ANCHOR_TOKEN}")
-    elif any_cells:
+    elif anchor_any:
         pending.append("B30 anchor: path_base cells incomplete; determinism re-run/verdict "
                        "pending until every path_base fold exists at full floors")
 

@@ -90,7 +90,8 @@ echo "--- artifacts ---"
 for a in c27_prereg c27_decision_verdict_CONSOLIDATED; do
   [ -f "research_state/${a}_${TS}.json" ] && echo "  present: ${a}_${TS}.json" || echo "  missing: ${a}_${TS}.json"
 done
-for arm in $ARMS; do
+IFS=',' read -ra ARM_LIST <<< "$ARMS"
+for arm in "${ARM_LIST[@]}"; do
   [ -f "research_state/c27_decision_verdict_${arm}_${TS}.json" ] && echo "  present: c27_decision_verdict_${arm}_${TS}.json" || echo "  missing: c27_decision_verdict_${arm}_${TS}.json"
 done
 
