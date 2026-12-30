@@ -15,3 +15,5 @@
 [battery] BingX: total=-1695222.98 trades=49 legs=['buy', 'short'] episodes=8
 [done] cost_taker_funding bingx 2025 pnl=-1695222.98
 [run] cost_taker_funding bingx 2026YTD
+[census] BingX: events=218 signal_pass=81 trades=31 matched=31 unexplained=34
+[episode] cost_taker_funding bingx 2026YTD: trades=31 pnl=-1668415.03 perm_p=1.0
