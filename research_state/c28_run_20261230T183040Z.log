@@ -6,3 +6,4 @@
 [battery] OKX: total=-23054.83 trades=28 legs=['buy', 'short'] episodes=7
 [done] c28-a alloc_base okx 2024 pnl=-23054.83
 [run] c28-a alloc_base okx 2025
+[census] OKX: events=314 signal_pass=100 trades=33 matched=33 unexplained=17
