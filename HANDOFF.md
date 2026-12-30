@@ -1,4 +1,4 @@
-# INFERRED INITIAL TASK MESSAGE (timestamped 2026-12-30T23:41Z)
+# INFERRED INITIAL TASK MESSAGE (timestamped 2026-12-30T23:44Z)
 
 ## CLEAR INITIAL TASK (read this first)
 
@@ -13,9 +13,9 @@ The next binding work is heavy and non-optional: **C28-A acceptance — 30 remai
 
 Entry probe: `bash scripts/next_c25_action.sh`. It prints C25-basis RUNNER/STALL lines (C25/C26 PASS, C27 PASS, C28 PENDING). Trust its `ACTION:` line (expected `NONE_C28_RUNNER_ALIVE`) and use `bash scripts/status_c28.sh --direction c28-a` for C28-A liveness. Its RUNNER/STALL/PROGRESS lines are C25-basis and may say `NOT ALIVE`, `STALE`, or `INVESTIGATE_ALIVE_BUT_NO_BUSY_WORKERS_AND_CHUNK_STALE`; the `active campaign C25` label and `remaining=0` are display artifacts. The entry probe's C25-basis lines must never be used to relaunch or kill; `status_c28.sh` and `ps` are authoritative.
 
-## CURRENT STATE (verified 2026-12-30T23:41Z; handoff refreshed 2026-12-30T23:41Z)
+## CURRENT STATE (verified 2026-12-30T23:44Z; handoff refreshed 2026-12-30T23:44Z)
 
-C28 ACCEPTANCE: PENDING (re-verified 2026-12-30T23:41Z; consolidated=C28_PENDING; c28_under=0; alloc_base 2/16, alloc_correlation 0/16, 0/2 verdicts; 30 missing cells, first c28-a/alloc_base/okx/2025; missing verdict artifacts CONSOLIDATED, alloc_base, alloc_correlation).
+C28 ACCEPTANCE: PENDING (re-verified 2026-12-30T23:44Z; consolidated=C28_PENDING; c28_under=0; alloc_base 2/16, alloc_correlation 0/16, 0/2 verdicts; 30 missing cells, first c28-a/alloc_base/okx/2025; missing verdict artifacts CONSOLIDATED, alloc_base, alloc_correlation).
 
 C28-A is PENDING but HEALTHY: exactly one durable runner chain is ALIVE — background process `bgp_2c837f27a001eU1FZcb664zo06` (pid 2771) -> durable wrapper 2788 -> coordinator 2861 -> workers 65781-65784 (4 workers R-state, ~85-90% CPU each on the 4-core box; coordinator unchanged at pid 2861, 05:10 elapsed; coordinator started 18:30Z; worker rotation is NOT a new runner — identify by coordinator pid 2861).
 
@@ -29,7 +29,7 @@ okx/2024 alloc_base is DONE (ckpt + fold artifacts written; log `[done] c28-a al
 - `bash -n scripts/*.sh`: 32/32 (`BASHN_ALL_OK`); `py_compile scripts/*.py`: all (`PYCOMPILE_OK_ALL`).
 - C29-A/C30-A/C31-A/C32-A preregs exist in `research_state/` (`c29_prereg_20261121T031907Z`, `c30_prereg_20261121T051754Z`, `c31_prereg_20261121T052233Z`, `c32_prereg_20261121T061508Z` in .json/.md) and `scripts/run_c29_durable.sh`, `scripts/run_c30_durable.sh`, `scripts/run_c31_durable.sh`, and `scripts/run_c32_durable.sh` exist. The cascade is not blocked by missing preregs; if a successor exits immediately or its verifier shows a missing cache/universe/data gate, execute that direction's documented acquisition/change-set gates before launching compute.
 
-## BOTTLENECKS REMOVED / CHECKED (2026-12-30T23:41Z)
+## BOTTLENECKS REMOVED / CHECKED (2026-12-30T23:44Z)
 
 - Durable-handoff bottleneck: removed — HANDOFF.md is the sole `HANDOFF*.md` at the repo root (verified 23:41Z), and this refresh records the current Phase O timestamp and the current 21/21 gate result, so `session_gate.py` passes 21/21. HANDOFF.md is the sole durable initial task message.
 - C6 handoff-reference bottleneck: removed — this handoff references `C6-T1` and the completed C6 multi-year cross-venue artifacts `campaign_results_real_okx_multiyear*`, so `verify_next_focus_campaign.py` reports `C6 ACCEPTANCE: PASS`. C6 is completed historical context, not a direction to restart.
@@ -43,7 +43,7 @@ Readiness audit commands (run before any successor launch): `for f in scripts/*.
 
 ## NEXT FOCUS CAMPAIGN (heavy work, non-optional)
 
-HEAVY WORK MANDATE: the compute runner is the only progress engine; documentation-only work cannot substitute. C28-A: `bash scripts/run_c28_durable.sh --direction c28-a` (one durable runner, persistent=true). After C28-A ACCEPTANCE: PASS, cascade exactly once through C29-A, C30-A, C31-A, C32-A using each direction's documented `scripts/run_cXX_durable.sh --direction cXX-a` persistent=true runner, then CASCADE_COMPLETE_REVERIFY. Do not batch, parallelize, pre-run, skip, or substitute. The completed C6 multi-year cross-venue campaign (C6-T1, `campaign_results_real_okx_multiyear*`) is historical context, not a direction to restart. At 2026-12-30T23:41Z C28-A is still PENDING (alloc_base 2/16, alloc_correlation 0/16, 30 cells + 2 verdicts missing; okx/2024 done, okx/2025 in progress), so the next action is to let the single runner consume the remaining chunks — not to claim, skip, or parallelize. A handoff that reports C28-A complete before the acceptance verifier says PASS is false. The campaign is heavy (32 cells + 2 verdicts per direction) and cannot be deferred or avoided by documentation-only work; the runner must consume the remaining chunks.
+HEAVY WORK MANDATE: the compute runner is the only progress engine; documentation-only work cannot substitute. C28-A: `bash scripts/run_c28_durable.sh --direction c28-a` (one durable runner, persistent=true). After C28-A ACCEPTANCE: PASS, cascade exactly once through C29-A, C30-A, C31-A, C32-A using each direction's documented `scripts/run_cXX_durable.sh --direction cXX-a` persistent=true runner, then CASCADE_COMPLETE_REVERIFY. Do not batch, parallelize, pre-run, skip, or substitute. The completed C6 multi-year cross-venue campaign (C6-T1, `campaign_results_real_okx_multiyear*`) is historical context, not a direction to restart. At 2026-12-30T23:44Z C28-A is still PENDING (alloc_base 2/16, alloc_correlation 0/16, 30 cells + 2 verdicts missing; okx/2024 done, okx/2025 in progress), so the next action is to let the single runner consume the remaining chunks — not to claim, skip, or parallelize. A handoff that reports C28-A complete before the acceptance verifier says PASS is false. The campaign is heavy (32 cells + 2 verdicts per direction) and cannot be deferred or avoided by documentation-only work; the runner must consume the remaining chunks.
 
 Cascade (hard gate at every arrow, serially exactly once):
 C28-A ACCEPTANCE: PASS -> C29-A -> C29-A ACCEPTANCE: PASS -> C30-A -> C30-A ACCEPTANCE: PASS -> C31-A -> C31-A ACCEPTANCE: PASS -> C32-A -> C32-A ACCEPTANCE: PASS -> CASCADE_COMPLETE_REVERIFY.
