@@ -1,0 +1,1 @@
+C27 ACCEPTANCE: not yet PASS; C28 may not run until C27 completes (sequential adjudication chain C25 -> C26 -> C27 -> C28). Anchor reference (C25 primary-arm venue_totals) is not yet available. Re-run this campaign only after C27 ACCEPTANCE: PASS.

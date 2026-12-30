@@ -788,7 +788,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     # ACCEPTANCE: PASS. A warning-only path would burn ~8 days of compute on
     # invalid, pre-anchor evidence, so refuse heavy compute outright. The
     # gate script (status_c28.sh) reports PENDING; this runner must not proceed.
-    c27_passed = (STATE / "c27_decision_verdict_CONSOLIDATED_20261119T215721Z.json").exists()
+    c27_passed = (STATE / "c27_decision_verdict_CONSOLIDATED_20261217T034500Z.json").exists()
     if not c27_passed:
         raise SystemExit(
             "C27 ACCEPTANCE: not yet PASS; C28 may not run until C27 completes "

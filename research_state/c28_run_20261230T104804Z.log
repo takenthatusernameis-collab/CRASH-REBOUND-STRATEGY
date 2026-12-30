@@ -1,0 +1,25 @@
+[run] c28-a alloc_base okx 2023
+[census] OKX: events=345 signal_pass=95 trades=20 matched=20 unexplained=36
+Traceback (most recent call last):
+  File "/home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY/scripts/run_c28_campaign.py", line 867, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY/scripts/run_c28_campaign.py", line 822, in main
+    ckpts[key] = _fold(direction, venue, arm, fid, args.jobs,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY/scripts/run_c28_campaign.py", line 432, in _fold
+    episode = _episode(sv, census, cfg, arm, venue, fid, jobs, candles, direction)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY/scripts/run_c28_campaign.py", line 505, in _episode
+    perm = _c28_permutation(sv, memo, rows, keys, canonical_pnl, cfg,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY/scripts/run_c28_campaign.py", line 605, in _c28_permutation
+    return c20.conditional_permutation_null(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY/scripts/run_c20_cross_venue_campaign.py", line 827, in conditional_permutation_null
+    results = draw_executor(unique, candles_active, memo, cfg, jobs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/CRASH-REBOUND-STRATEGY/CRASH-REBOUND-STRATEGY/scripts/run_c28_campaign.py", line 599, in _exec
+    return draw_checkpoint.run_chunked(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run_chunked() got an unexpected keyword argument 'direction'

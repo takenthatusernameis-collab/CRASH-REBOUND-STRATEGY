@@ -104,7 +104,7 @@ def main(argv: List[str] | None = None) -> int:
     primary_arm = next((a for a, c in arms_cfg.items() if c.get("role") == "PRIMARY"), None)
 
     # C28 is blocked on C27 completion (anchor reference must exist).
-    c27_passed = (STATE / f"c27_decision_verdict_CONSOLIDATED_20261119T215721Z.json").exists()
+    c27_passed = (STATE / f"c27_decision_verdict_CONSOLIDATED_20261217T034500Z.json").exists()
     if not c27_passed:
         pending.append("C27 ACCEPTANCE: not yet PASS; no C28 cell may run until C27 completes "
                        "(C27 -> C26 -> C25 chain; C25 IN FLIGHT)")
