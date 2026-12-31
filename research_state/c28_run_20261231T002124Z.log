@@ -2,3 +2,4 @@
 [resume] c28-a alloc_base okx 2024
 [run] c28-a alloc_base okx 2025
 [census] OKX: events=314 signal_pass=100 trades=33 matched=33 unexplained=17
+[episode] c28-a alloc_base okx 2025: trades=33 pnl=5538.89 perm_p=0.5386363636363637
