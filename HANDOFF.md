@@ -1,6 +1,6 @@
-# INFERRED INITIAL TASK MESSAGE (timestamped 2026-12-31T16:22Z)
+# INFERRED INITIAL TASK MESSAGE (timestamped 2026-12-31T16:23Z)
 
-## CLEAR INITIAL TASK (read this first — authoritative as of 2026-12-31T16:22Z; supersedes the 15:34Z refresh)
+## CLEAR INITIAL TASK (read this first — authoritative as of 2026-12-31T16:23Z; supersedes the 15:34Z refresh)
 
 > **READ THIS FIRST:** the `CLEAR INITIAL TASK` block above is the single authoritative, timestamped task message. Everything after it — including the `HANDOFF REFRESH LOG` — is historical audit trail; superseded entries must not be used for live state. The live state is `status_c28.sh`/`ps` plus the ckpt counts.
 
