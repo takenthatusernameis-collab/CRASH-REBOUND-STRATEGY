@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-31T01:55:14Z",
+  "campaign": "C28",
+  "direction": "c28-a",
+  "arm": "alloc_base",
+  "kind": "fold_placebo",
+  "prereg": "research_state/c28_prereg_20261121T013400Z.json",
+  "prereg_sha256": "a1ca4fbb7193c7ece7947ab091c26630c3686cf3295c0fa15e1a7338c7d12167",
+  "real_market_data": true,
+  "fabricated_data": false,
+  "synthetic_data": false,
+  "cross_venue": true,
+  "is_hyperliquid_venue_data": false,
+  "venue": "okx",
+  "fold": "2026YTD",
+  "provenance_caveat": "Real exchange USDT-perp data, non-synthetic, CROSS-VENUE vs the Hyperliquid spec; NOT Hyperliquid performance evidence and must never be relabelled as such.",
+  "entry_rule": "SPEC_LITERAL_NEXT_OPEN",
+  "method": "Deterministic seeded full-portfolio placebo: gate-passing crash-bar subsets of fixed size through the real portfolio engine; preserves gates/sizing/cap/occupancy/hedge.",
+  "mode": "deterministic_seeded_draws:2000_choose_15_of_59",
+  "seed": 20261201,
+  "canonical": {
+    "trades": 15,
+    "total_pnl": 11564.767734153947,
+    "admitted_keys_count": 15
+  },
+  "pool": {
+    "signal_gate_events": 59,
+    "choose_k": 15
+  },
+  "placebo": {
+    "runs": 2000,
+    "summary": {
+      "n": 2000,
+      "sum": 18154818.595391646,
+      "mean": 9077.409297695824,
+      "median": 9834.949127803793,
+      "stdev": 8044.129201628572,
+      "min": -18509.69496452095,
+      "max": 32539.518492473606,
+      "p05": -7224.131550073334,
+      "p95": 20801.024468361113
+    },
+    "p_ge_canonical": 0.4055,
+    "canonical_percentile_le": 0.5945,
+    "prob_total_pnl_positive": 0.875,
+    "ci_low_pnl_2p5": -9783.772385914213,
+    "ci_high_pnl_97p5": 22714.359780656112
+  },
+  "p_ge_canonical": 0.4055
+}
