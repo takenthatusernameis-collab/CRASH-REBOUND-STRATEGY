@@ -1,4 +1,4 @@
-# INFERRED INITIAL TASK MESSAGE (timestamped 2026-12-31T01:22Z)
+# INFERRED INITIAL TASK MESSAGE (timestamped 2026-12-31T01:24Z)
 
 ## CLEAR INITIAL TASK (read this first)
 
@@ -15,7 +15,7 @@ Entry probe: `bash scripts/next_c25_action.sh`. It prints C25-basis RUNNER/STALL
 
 ## CURRENT STATE (verified 2026-12-31T00:34Z; handoff refreshed 2026-12-31T00:34Z)
 
-C28 ACCEPTANCE: PENDING (re-verified 2026-12-31T01:22Z; consolidated=C28_PENDING; c28_under=0; alloc_base 3/16, alloc_correlation 0/16, 0/2 verdicts; 29 missing cells, first c28-a/alloc_base/okx/2026YTD; missing verdict artifacts CONSOLIDATED, alloc_base, alloc_correlation).
+C28 ACCEPTANCE: PENDING (re-verified 2026-12-31T01:24Z; consolidated=C28_PENDING; c28_under=0; alloc_base 3/16, alloc_correlation 0/16, 0/2 verdicts; 29 missing cells, first c28-a/alloc_base/okx/2026YTD; missing verdict artifacts CONSOLIDATED, alloc_base, alloc_correlation).
 
 C28-A is PENDING but HEALTHY: exactly one durable runner chain is ALIVE — durable wrapper 3187 -> coordinator 3194 -> workers 8964-8967 (4 workers R-state, ~85-90% CPU each on the 4-core box; coordinator unchanged at pid 3194; worker rotation is NOT a new runner — identify by coordinator pid 3194).
 
