@@ -1,4 +1,4 @@
-# INFERRED INITIAL TASK MESSAGE (timestamped 2026-12-31T00:38Z)
+# INFERRED INITIAL TASK MESSAGE (timestamped 2026-12-31T01:22Z)
 
 ## CLEAR INITIAL TASK (read this first)
 
@@ -15,7 +15,7 @@ Entry probe: `bash scripts/next_c25_action.sh`. It prints C25-basis RUNNER/STALL
 
 ## CURRENT STATE (verified 2026-12-31T00:34Z; handoff refreshed 2026-12-31T00:34Z)
 
-C28 ACCEPTANCE: PENDING (re-verified 2026-12-31T00:34Z; consolidated=C28_PENDING; c28_under=0; alloc_base 2/16, alloc_correlation 0/16, 0/2 verdicts; 30 missing cells, first c28-a/alloc_base/okx/2025; missing verdict artifacts CONSOLIDATED, alloc_base, alloc_correlation).
+C28 ACCEPTANCE: PENDING (re-verified 2026-12-31T01:22Z; consolidated=C28_PENDING; c28_under=0; alloc_base 3/16, alloc_correlation 0/16, 0/2 verdicts; 29 missing cells, first c28-a/alloc_base/okx/2026YTD; missing verdict artifacts CONSOLIDATED, alloc_base, alloc_correlation).
 
 C28-A is PENDING but HEALTHY: exactly one durable runner chain is ALIVE — durable wrapper 3187 -> coordinator 3194 -> workers 8964-8967 (4 workers R-state, ~85-90% CPU each on the 4-core box; coordinator unchanged at pid 3194; worker rotation is NOT a new runner — identify by coordinator pid 3194).
 
@@ -43,7 +43,7 @@ Readiness audit commands (run before any successor launch): `for f in scripts/*.
 
 ## NEXT FOCUS CAMPAIGN (heavy work, non-optional)
 
-HEAVY WORK MANDATE: the compute runner is the only progress engine; documentation-only work cannot substitute. C28-A: `bash scripts/run_c28_durable.sh --direction c28-a` (one durable runner, persistent=true). After C28-A ACCEPTANCE: PASS, cascade exactly once through C29-A, C30-A, C31-A, C32-A using each direction's documented `scripts/run_cXX_durable.sh --direction cXX-a` persistent=true runner, then CASCADE_COMPLETE_REVERIFY. Do not batch, parallelize, pre-run, skip, or substitute. The completed C6 multi-year cross-venue campaign (C6-T1, `campaign_results_real_okx_multiyear*`) is historical context, not a direction to restart. At 2026-12-31T00:34Z C28-A is still PENDING (alloc_base 2/16, alloc_correlation 0/16, 30 cells + 2 verdicts missing; okx/2024 done, okx/2025 in progress), so the next action is to let the single runner consume the remaining chunks — not to claim, skip, or parallelize. A handoff that reports C28-A complete before the acceptance verifier says PASS is false. The campaign is heavy (32 cells + 2 verdicts per direction) and cannot be deferred or avoided by documentation-only work; the runner must consume the remaining chunks.
+HEAVY WORK MANDATE: the compute runner is the only progress engine; documentation-only work cannot substitute. C28-A: `bash scripts/run_c28_durable.sh --direction c28-a` (one durable runner, persistent=true). After C28-A ACCEPTANCE: PASS, cascade exactly once through C29-A, C30-A, C31-A, C32-A using each direction's documented `scripts/run_cXX_durable.sh --direction cXX-a` persistent=true runner, then CASCADE_COMPLETE_REVERIFY. Do not batch, parallelize, pre-run, skip, or substitute. The completed C6 multi-year cross-venue campaign (C6-T1, `campaign_results_real_okx_multiyear*`) is historical context, not a direction to restart. At 2026-12-31T01:22Z C28-A is still PENDING (alloc_base 3/16, alloc_correlation 0/16, 29 cells + 2 verdicts missing; okx/2024 and okx/2025 done, okx/2026YTD in progress), so the next action is to let the single runner consume the remaining chunks — not to claim, skip, or parallelize. A handoff that reports C28-A complete before the acceptance verifier says PASS is false. The campaign is heavy (32 cells + 2 verdicts per direction) and cannot be deferred or avoided by documentation-only work; the runner must consume the remaining chunks.
 
 Cascade (hard gate at every arrow, serially exactly once):
 C28-A ACCEPTANCE: PASS -> C29-A -> C29-A ACCEPTANCE: PASS -> C30-A -> C30-A ACCEPTANCE: PASS -> C31-A -> C31-A ACCEPTANCE: PASS -> C32-A -> C32-A ACCEPTANCE: PASS -> CASCADE_COMPLETE_REVERIFY.
