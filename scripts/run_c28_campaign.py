@@ -334,6 +334,28 @@ def _load(stem: str) -> Dict[str, Any]:
     return json.loads((STATE / f"{stem}.json").read_text())
 
 
+def _ckpt_gross_cap(ck: Dict[str, Any]) -> Optional[float]:
+    cfg = (ck.get("campaign_artifact") or {}).get("config") or {}
+    raw = cfg.get("gross_cap_pct")
+    if raw is None:
+        raw = ck.get("gross_cap_pct")
+    try:
+        return float(raw)
+    except (TypeError, ValueError):
+        return None
+
+
+def _needs_recompute(direction: str, arm: str, ck: Dict[str, Any]) -> bool:
+    # A --resume must never silently reuse a C28 fidelity-anchor ckpt written
+    # before the integrity fix (gross_cap_pct=100.0 instead of 120.0): the
+    # gate would keep failing on signal-path drift. Recompute in place.
+    if arm != "alloc_correlation":
+        return False
+    expected = float(_arms_for(direction)[arm].get("gross_cap_pct", 120.0))
+    got = _ckpt_gross_cap(ck)
+    return got is None or abs(got - expected) > 1e-9
+
+
 def _save(stem: str, payload: Dict[str, Any]) -> None:
     (STATE / f"{stem}.json").write_text(json.dumps(payload, indent=2) + "\n")
 
@@ -831,9 +853,16 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             for fid in fold_ids:
                 key = (venue, fid)
                 if args.resume and _exists(_ckpt(direction, arm, venue, fid)):
-                    ckpts[key] = _load(_ckpt(direction, arm, venue, fid))
-                    print(f"[resume] {direction} {arm} {venue} {fid}", flush=True)
-                    continue
+                    existing = _load(_ckpt(direction, arm, venue, fid))
+                    if _needs_recompute(direction, arm, existing):
+                        print(f"[recompute-stale] {direction} {arm} {venue} {fid} "
+                              f"gross_cap_pct={_ckpt_gross_cap(existing)} != "
+                              f"{_arms_for(direction)[arm].get('gross_cap_pct', 120.0)}",
+                              flush=True)
+                    else:
+                        ckpts[key] = existing
+                        print(f"[resume] {direction} {arm} {venue} {fid}", flush=True)
+                        continue
                 print(f"[run] {direction} {arm} {venue} {fid}", flush=True)
                 ckpts[key] = _fold(direction, venue, arm, fid, args.jobs,
                                    funding_lookups.get(venue))
