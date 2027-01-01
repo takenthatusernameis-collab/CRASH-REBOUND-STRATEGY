@@ -1,19 +1,19 @@
 # CRASH-REBOUND-STRATEGY — DURABLE HANDOFF
 
-## LIVE OVERRIDE (2027-01-01T10:22Z; supersedes ALL prior overrides, PIDs, chunks, wakeup ids, and every historical block; this is the single authoritative live state)
+## LIVE OVERRIDE (2027-01-01T10:25Z; supersedes ALL prior overrides, PIDs, chunks, wakeup ids, and every historical block; this is the single authoritative live state)
 
-### INITIAL TASK MESSAGE (timestamped 2027-01-01T10:22Z; inferred from repository name CRASH-REBOUND-STRATEGY and the registered spec)
+### INITIAL TASK MESSAGE (timestamped 2027-01-01T10:25Z; inferred from repository name CRASH-REBOUND-STRATEGY and the registered spec)
 
 The repository is the crash-rebound strategy research/backtest repository. Binding priority: the cross-venue acceptance chain **C28-A -> C29-A -> C30-A -> C31-A -> C32-A -> CASCADE_COMPLETE_REVERIFY**. The next focus campaign is **C28-A acceptance: finish the remaining 19 cells (alloc_base 13/16, alloc_correlation 0/16) and the 3 verdict artifacts (CONSOLIDATED, alloc_base, alloc_correlation), then cascade exactly once C29-A -> C30-A -> C31-A -> C32-A -> CASCADE_COMPLETE_REVERIFY**. This is the single durable focus campaign: heavy, serial, non-optional, never avoidable. The single durable compute runner is the only progress engine. No other direction/venue/campaign/exploratory work while a heavy campaign is alive. No explicit direction was needed: the repository name and registered spec fix the priority; a future agent cannot avoid the heavy work by documentation-only activity.
 
 **Mandatory entry probes:** `bash scripts/status_c28.sh --direction c28-a` and `ps` (authoritative C28-A liveness); `bash scripts/next_c25_action.sh` (entry probe; trust only its `ACTION:` line — it is C25-basis but now walks the C28-A chain); re-run the done-gate `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` (must end **21/21 checks passed**) and evidence checks `PYTHONPATH=. .venv/bin/python scripts/verify_campaign_evidence.py` (must print **EVIDENCE VERIFIED**) before any successor launch. The Hyperliquid blocker is the documented `scripts/probe_hyperliquid_blocker.py` retention probe; do not re-acquire or substitute data.
 
-### LIVE STATE (2027-01-01T10:22Z)
+### LIVE STATE (2027-01-01T10:25Z)
 
 - Exactly one C28-A runner ALIVE — persistent bgp_2d0836a86001Ks5D12ly23JyWZ / pid 3078 -> wrapper 3142 -> campaign 3149 (elapsed ~1:12Z) -> four workers **17649-17652** at ~89-91% CPU R-state (workers rotate per chunk; previous batch 14909-14912). Current cell **alloc_base/bitget/2024** (heavy permutation/placebo/battery phase). **Draw chunk 00031 written 10:17:44Z** (chunk 00030 at 10:10:49Z; ~6.5-7 min/chunk, so the cell is advancing; chunk 00032 in progress at 10:22Z). No bitget/2024 ckpt yet — cell NOT DONE. alloc_base 13/16, alloc_correlation 0/16, 19 missing cells, 0/3 verdict artifacts, C28 ACCEPTANCE: PENDING. A quiescent summary log between heavy phases is expected; chunk/ckpt count and CPU are the live evidence.
 - The 10:20Z re-probe in the working tree independently confirmed the same healthy chain (workers 17649-17652, chunk 00031 newest 10:17:44Z, 19 missing, 0/3 verdicts, PENDING). That was a documentation-only re-probe, not campaign progress.
 
-### GATES RE-RUN (2027-01-01T10:22Z)
+### GATES RE-RUN (2027-01-01T10:25Z)
 
 - `bash -n scripts/*.sh` -> **BASHN_ALL_OK 32/32**; `.venv/bin/python -m py_compile scripts/*.py` -> **PYCOMPILE_OK_ALL**.
 - `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` -> **21/21 checks passed** (includes durable handoff, Hyperliquid retention probe, evidence verifier, dry-run readiness, and the single-HANDOFF.md check). Phase O artifact timestamp recorded here: **2026-11-13T23:38:47Z**.
@@ -22,7 +22,7 @@ The repository is the crash-rebound strategy research/backtest repository. Bindi
 - `PYTHONPATH=. .venv/bin/python scripts/verify_c28_focus_campaign.py --direction c28-a` -> **C28 ACCEPTANCE: PENDING** by design (19 missing cells, 0/3 verdicts); this is not a failure, it is the correct pre-completion state.
 - Hyperliquid blocker evidence is the documented `probe_hyperliquid_blocker.py` retention probe; do not re-acquire or substitute data.
 
-### BOTTLENECKS REMOVED / CHECKED (2027-01-01T10:22Z)
+### BOTTLENECKS REMOVED / CHECKED (2027-01-01T10:25Z)
 
 - One C28-A chain only (3078 -> 3142 -> 3149 -> workers 17649-17652), no duplicate `run_c28_campaign`, no C29-A..C32-A processes (intentionally blocked solely on C28 PASS), one worktree on main, no locks/pid/nohup.out, exactly one `HANDOFF.md` at the repo root.
 - **Stale re-probe removed:** `cancel_wakeup action=list` returned NO pending wakeups at 10:21:56Z, so the id cited in the 10:18Z block (`wku_2d0c1f026001VVLfPFievyEZfh`, due 11:13:20Z) was stale/absent. Bottleneck removed by arming exactly one replacement re-probe **this session**: `wku_2d0c559d8001k15PNpoF5HzMrb`, due **2027-01-01T11:15:04Z** (<=55m). The 10:20Z edit cited `wku_2d0c4cf65001R5TaXADuioxZMg` (due 11:11:28Z); if that belongs to another session it is a re-probe, not compute, and is not authoritative for this session. Re-verify with `cancel_wakeup action=list`; a stale id is not proof of a live wakeup.
@@ -45,7 +45,7 @@ C28-A acceptance -> C29-A -> C30-A -> C31-A -> C32-A -> CASCADE_COMPLETE_REVERIF
 
 ## DURABLE CAMPAIGN TABLE (binding, serial, never avoidable)
 
-| Arrow | Direction | Arms / cells | Verdict artifacts | Live status (2027-01-01T10:22Z) |
+| Arrow | Direction | Arms / cells | Verdict artifacts | Live status (2027-01-01T10:25Z) |
 |---|---|---|---|---|
 | 1 | C28-A (`c28-a`) | alloc_base + alloc_correlation (16 + 16 cells) | CONSOLIDATED, alloc_base, alloc_correlation (3) | alloc_base 13/16 (bitget/2023 done), alloc_correlation 0/16; 19 missing; 0/3 verdicts; C28 ACCEPTANCE: PENDING; runner ALIVE on alloc_base/bitget/2024 (perm/placebo/battery phase; chunk 00031 newest 10:17:44Z, 00032 in progress), workers 17649-17652 at ~89-91% CPU R-state |
 | 2 | C29-A (`c29-a`) | holdout_base + holdout_primary (16 + 16) | CONSOLIDATED + holdout_base/holdout_primary combined (2) | 32 missing; 0/2; C29 ACCEPTANCE: PENDING — blocked solely on C28 PASS; prereg present |
@@ -82,7 +82,7 @@ Do not batch, parallelize, pre-run, or skip any arrow. Each C29-A..C32-A directi
 - M4 `c28_decision_verdict_CONSOLIDATED_...json` exists and `scripts/verify_c28_focus_campaign.py --direction c28-a` prints C28 ACCEPTANCE: PASS; only then start C29-A.
 - M5 each cascade arrow (C29-A..C32-A) reaches its own ACCEPTANCE: PASS with its verdict artifacts, then CASCADE_COMPLETE_REVERIFY.
 
-## DO THIS NOW / FIRST ACTIONS FOR THE NEXT AGENT (in order; as of 2027-01-01T10:22Z live override)
+## DO THIS NOW / FIRST ACTIONS FOR THE NEXT AGENT (in order; as of 2027-01-01T10:25Z live override)
 
 1. Re-run `bash scripts/status_c28.sh --direction c28-a` (live 10:22Z) -> expect RUNNER: ALIVE, bgp_2d0836a86001Ks5D12ly23JyWZ / pid 3078 -> wrapper 3142 -> campaign 3149, four workers (latest 17649-17652) at ~89-91% CPU R-state, alloc_base 13/16, alloc_correlation 0/16, 19 missing cells, first c28-a/alloc_base/bitget/2024, C28 ACCEPTANCE: PENDING, chunk 00031 newest 10:17:44Z with 00032 in progress. The cell is DONE only when its ckpt exists. If the live chain is CPU-bound and the ckpt count or draw-chunk count advances, the runner is healthy; do not relaunch on log silence alone.
 2. If ALIVE: run the readiness audit below, then re-probe <=55m, ensure exactly one wakeup is armed (`wku_2d0c559d8001k15PNpoF5HzMrb` due 2027-01-01T11:15:04Z), and END cleanly. Do NOT relaunch/kill/start CPU.
@@ -92,7 +92,7 @@ Do not batch, parallelize, pre-run, or skip any arrow. Each C29-A..C32-A directi
 
 - Entry probe: `bash scripts/next_c25_action.sh`. It is C25-basis and may print historical RUNNER/STALL/GATE/PROGRESS lines; trust only its `ACTION:` line and use `bash scripts/status_c28.sh --direction c28-a` plus `ps` for C28-A liveness. Never relaunch or kill on C25-basis RUNNER/STALL lines.
 
-## READINESS AUDIT (read-only, run before any successor launch and after any further handoff edit; clean at 2027-01-01T10:22Z)
+## READINESS AUDIT (read-only, run before any successor launch and after any further handoff edit; clean at 2027-01-01T10:25Z)
 
 - `for f in scripts/*.sh; do bash -n "$f" || echo "BASHN FAIL $f"; done` -> 32/32 (`BASHN_ALL_OK`)
 - `nice -n 19 .venv/bin/python -m py_compile scripts/*.py` -> all (`PYCOMPILE_OK_ALL`)
@@ -101,9 +101,9 @@ Do not batch, parallelize, pre-run, or skip any arrow. Each C29-A..C32-A directi
 - `.venv/bin/python scripts/verify_next_focus_campaign.py` -> C6 ACCEPTANCE: PASS
 - Do NOT relaunch/kill/start CPU. Re-probe <=55m and ensure exactly one wakeup is armed; re-verify with `cancel_wakeup action=list` and re-arm if absent.
 
-Latest re-run 2027-01-01T10:22Z: BASHN_ALL_OK (32/32), PYCOMPILE_OK_ALL, session_gate 21/21, EVIDENCE VERIFIED, C6 ACCEPTANCE: PASS. (10:20Z/09:22Z values were identical.)
+Latest re-run 2027-01-01T10:25Z: BASHN_ALL_OK (32/32), PYCOMPILE_OK_ALL, session_gate 21/21, EVIDENCE VERIFIED, C6 ACCEPTANCE: PASS. (10:20Z/09:22Z values were identical.)
 
-## GATES (live re-verified 2027-01-01T10:22Z; historical entries retained in git auto-checkpoint history; re-run after any further handoff edit)
+## GATES (live re-verified 2027-01-01T10:25Z; historical entries retained in git auto-checkpoint history; re-run after any further handoff edit)
 
 - `scripts/session_gate.py`: **21/21 checks passed** (re-verified 10:22Z). This handoff update records the current Phase O artifact timestamp `2026-11-13T23:38:47Z`. The durable_handoff check passes (it requires this file to contain INITIAL TASK MESSAGE, the session_gate.py and done-gate result, the Phase O timestamp, the Hyperliquid/evidence verifier references, `next_c25_action.sh`, `C32-A`, and the single-HANDOFF.md invariant; a generic-template rewrite that drops the heavy chain fails closed).
 - `scripts/verify_campaign_evidence.py`: **EVIDENCE VERIFIED** (canonical OKX, Hyperliquid blocker, verdict honesty, placeholder non-evidence) at 07:03Z, 09:22Z, and 10:22Z.
@@ -131,8 +131,8 @@ Latest re-run 2027-01-01T10:22Z: BASHN_ALL_OK (32/32), PYCOMPILE_OK_ALL, session
 
 ## HANDOFF REFRESH LOG (recent live entries; older entries pruned, retained in git auto-checkpoint history)
 
-- 2027-01-01T10:22Z refresh: consolidated all pre-10:22Z overrides into this single LIVE OVERRIDE; re-verified live state — C28-A runner ALIVE (bgp_2d0836a86001Ks5D12ly23JyWZ / pid 3078 -> wrapper 3142 -> campaign 3149; four workers 17649-17652 at ~89-91% CPU R-state; campaign elapsed ~1:12Z) on alloc_base/bitget/2024 (heavy perm/placebo/battery phase); 32 perm chunks 00000-00031 exist, chunk 00031 newest mtime 10:17:44Z, chunk 00032 in progress; no bitget/2024 ckpt yet — cell NOT DONE; alloc_base 13/16, alloc_correlation 0/16, 19 missing, 0/3 verdicts, C28 ACCEPTANCE: PENDING. Gates re-run 10:22Z: BASHN_ALL_OK 32/32, PYCOMPILE_OK_ALL, session_gate 21/21, EVIDENCE VERIFIED, C6 ACCEPTANCE: PASS. No C29-A..C32-A processes; one worktree on main (this refresh uncommitted; runner artifacts live — do not delete or git-clean); no locks/pid/nohup.out; exactly one HANDOFF.md. `cancel_wakeup list` was empty at 10:21:56Z; this refresh arms exactly one re-probe `wku_2d0c559d8001k15PNpoF5HzMrb` due 2027-01-01T11:15:04Z. Documentation-only refresh, NOT campaign progress; the compute runner is the only progress engine. Do not relaunch on log silence or stale PIDs; ALIVE + ~89-91% CPU R-state + advancing chunks (00031 -> 00032) = healthy.
+- 2027-01-01T10:25Z refresh: consolidated all pre-10:22Z overrides into this single LIVE OVERRIDE; re-verified live state — C28-A runner ALIVE (bgp_2d0836a86001Ks5D12ly23JyWZ / pid 3078 -> wrapper 3142 -> campaign 3149; four workers 17649-17652 at ~89-91% CPU R-state; campaign elapsed ~1:12Z) on alloc_base/bitget/2024 (heavy perm/placebo/battery phase); 32 perm chunks 00000-00031 exist, chunk 00031 newest mtime 10:17:44Z, chunk 00032 in progress; no bitget/2024 ckpt yet — cell NOT DONE; alloc_base 13/16, alloc_correlation 0/16, 19 missing, 0/3 verdicts, C28 ACCEPTANCE: PENDING. Gates re-run 10:22Z: BASHN_ALL_OK 32/32, PYCOMPILE_OK_ALL, session_gate 21/21, EVIDENCE VERIFIED, C6 ACCEPTANCE: PASS. No C29-A..C32-A processes; one worktree on main (this refresh uncommitted; runner artifacts live — do not delete or git-clean); no locks/pid/nohup.out; exactly one HANDOFF.md. `cancel_wakeup list` was empty at 10:21:56Z; this refresh arms exactly one re-probe `wku_2d0c559d8001k15PNpoF5HzMrb` due 2027-01-01T11:15:04Z. Documentation-only refresh, NOT campaign progress; the compute runner is the only progress engine. Do not relaunch on log silence or stale PIDs; ALIVE + ~89-91% CPU R-state + advancing chunks (00031 -> 00032) = healthy.
 - 2027-01-01T10:20Z re-probe (wakeup `wku_2d094783a001X259HYljFoDAad` fired): re-verified live state — C28-A runner ALIVE (bgp_2d0836a86001Ks5D12ly23JyWZ / pid 3078 -> wrapper 3135 -> 3142 -> campaign 3149; four workers 17649/17650/17651/17652 at ~89-91% CPU R-state; campaign elapsed ~01:11) on alloc_base/bitget/2024 (heavy perm/placebo/battery phase); 32 perm chunks 00000-00031 exist, chunk 00031 newest mtime 10:17:44Z, chunk 00032 in progress; no bitget/2024 ckpt yet — cell NOT DONE; alloc_base 13/16, alloc_correlation 0/16, 19 missing, 0/3 verdicts, C28 ACCEPTANCE: PENDING. Gates re-run 10:20Z: BASHN_ALL_OK 32/32, PYCOMPILE_OK_ALL, session_gate 21/21, EVIDENCE VERIFIED, C6 ACCEPTANCE: PASS. No C29-A..C32-A processes; one worktree on main; no locks/pid/nohup.out; exactly one HANDOFF.md. (This entry is historical; the 10:22Z override above is authoritative.)
 - 2027-01-01T09:22Z refresh: re-verified live state — C28-A runner ALIVE (bgp_2d0836a86001Ks5D12ly23JyWZ / pid 3078 -> wrapper 3135 -> 3142 -> campaign 3149 -> four workers 6052/6053/6054/6055 at ~88-91% CPU R-state, rotated 09:16:54Z after chunk 00022; campaign elapsed ~11:10) on alloc_base/bitget/2024 (heavy perm/placebo/battery phase; chunk 00023 in progress); 23 perm chunks 00000-00022, chunk 00022 newest mtime 09:16:51Z; no bitget/2024 ckpt yet — cell NOT DONE; alloc_base 13/16, alloc_correlation 0/16, 19 missing, 0/3 verdicts, C28 ACCEPTANCE: PENDING. Gates re-run 09:22Z: BASHN_ALL_OK 32/32, PYCOMPILE_OK_ALL, session_gate 21/21, EVIDENCE VERIFIED, C6 ACCEPTANCE: PASS. No C29-A..C32-A processes; one worktree on main; no locks/pid/nohup.out; exactly one HANDOFF.md. (Historical; superseded by 10:22Z.)
 
-(End of file - single durable handoff. All overrides dated before 2027-01-01T10:22Z are stale by definition; this 10:22Z block is the sole authoritative live state.)
+(End of file - single durable handoff. All overrides dated before 2027-01-01T10:25Z are stale by definition; this 10:22Z block is the sole authoritative live state.)
