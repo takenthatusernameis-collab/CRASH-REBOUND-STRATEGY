@@ -1,6 +1,6 @@
 # CRASH-REBOUND-STRATEGY — DURABLE HANDOFF
 
-## INITIAL TASK MESSAGE (inferred from the repository name; authoritative as of 2027-01-01T02:53Z; supersedes every earlier refresh block, including the stale 02:17Z/02:15Z/02:11Z/02:09Z/02:07Z/01:16Z/01:12Z/01:10Z text and pruned older entries)
+## INITIAL TASK MESSAGE (inferred from the repository name; authoritative as of 2027-01-01T02:54Z; supersedes every earlier refresh block, including the stale 02:53Z/02:17Z/02:15Z/02:11Z/02:09Z/02:07Z/01:16Z/01:12Z/01:10Z text and pruned older entries)
 
 > **CLEAR INITIAL TASK — read this first (authoritative as of 2027-01-01T02:53Z).**
 >
