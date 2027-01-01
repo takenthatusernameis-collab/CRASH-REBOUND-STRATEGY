@@ -1,5 +1,9 @@
 # CRASH-REBOUND-STRATEGY — DURABLE HANDOFF
 
+## LIVE OVERRIDE (2027-01-01T09:09Z; supersedes prior overrides)
+
+- Runner was NOT ALIVE at 09:09Z (venv missing); bottleneck removed: `bash scripts/bootstrap_env.sh` recreated `.venv`; runner relaunched exactly once as persistent bgp_2d0836a86001Ks5D12ly23JyWZ (pid 3078) via `bash scripts/run_c28_durable.sh --direction c28-a`. Re-verify with `bash scripts/status_c28.sh --direction c28-a` and `ps` before any action; do not relaunch while ALIVE. Heavy work continues: C28-A acceptance (remaining cells + 3 verdicts), then cascade C29-A->C30-A->C31-A->C32-A->CASCADE_COMPLETE_REVERIFY. No parallel runners, no skip, no claim PASS without 21/21 + EVIDENCE VERIFIED + C6 ACCEPTANCE: PASS + C32 verdicts.
+
 ## INITIAL TASK MESSAGE (inferred from the repository name and registered spec; authoritative as of 2027-01-01T08:10Z; live re-verified)
 
 > **CLEAR INITIAL TASK — read this first (authoritative as of 2027-01-01T08:10Z; live re-verified).**
