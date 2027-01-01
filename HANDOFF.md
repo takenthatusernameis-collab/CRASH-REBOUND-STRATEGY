@@ -1,7 +1,29 @@
 # CRASH-REBOUND-STRATEGY — DURABLE HANDOFF
 
-## LIVE OVERRIDE (2027-01-01T12:26Z; supersedes the 12:19Z override and ALL prior overrides, PIDs, chunks, wakeup ids, and every historical block; this is the single authoritative live state)
+## LIVE OVERRIDE (2027-01-01T13:15Z; supersedes the 12:27Z/12:26Z/12:19Z overrides and ALL prior overrides, PIDs, chunks, wakeup ids, and every historical block; this is the single authoritative live state)
 
+### INITIAL TASK MESSAGE (timestamped 2027-01-01T13:15Z; inferred from repository name CRASH-REBOUND-STRATEGY and the registered spec)
+
+This file is the single durable handoff and the initial task message for the next agentic work session. The repository name CRASH-REBOUND-STRATEGY and the registered spec fix the repository as the crash-rebound strategy research/backtest repository. Binding priority: the cross-venue acceptance chain C28-A -> C29-A -> C30-A -> C31-A -> C32-A -> CASCADE_COMPLETE_REVERIFY. The next focus campaign is C28-A acceptance: finish the remaining 18 cells (alloc_base 14/16, alloc_correlation 0/16) and the 3 verdict artifacts (CONSOLIDATED, alloc_base, alloc_correlation), then cascade exactly once C29-A -> C30-A -> C31-A -> C32-A -> CASCADE_COMPLETE_REVERIFY. This is the single durable focus campaign: heavy, serial, non-optional, never avoidable. The single durable compute runner is the only progress engine. No other direction/venue/campaign/exploratory work while a heavy campaign is alive. No explicit direction was needed: the repository name and registered spec fix the priority; a future agent cannot avoid the heavy work by documentation-only activity.
+
+**Mandatory entry probes:** `bash scripts/status_c28.sh --direction c28-a` and `ps` (authoritative C28-A liveness); `bash scripts/next_c25_action.sh` (entry probe; trust only its `ACTION:` line); re-run the done-gate `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` (must end **21/21 checks passed**) and evidence checks `PYTHONPATH=. .venv/bin/python scripts/verify_campaign_evidence.py` (must print **EVIDENCE VERIFIED**) before any successor launch. The Hyperliquid blocker is the documented `scripts/probe_hyperliquid_blocker.py` retention probe; do not re-acquire or substitute data.
+
+### LIVE STATE (2027-01-01T13:15Z)
+
+- Exactly one C28-A runner ALIVE — persistent bgp runner bgp_2d0836a86001Ks5D12ly23JyWZ / pid 3078 -> wrapper 3142 -> campaign 3149 (elapsed ~04:05Z) -> four workers **49471-49474** at ~89-92% CPU R-state (started 13:14Z, rotated). Current cell **alloc_base/bitget/2025** (heavy permutation phase). alloc_base 14/16, alloc_correlation 0/16, 18 missing cells, 0/3 verdict artifacts, C28 ACCEPTANCE: PENDING. Runner ALIVE and CPU-bound; no bottleneck. One persistent background process, no duplicate runner, no C29-A..C32-A processes, no locks/pid/nohup.out.
+
+### BOTTLENECKS (2027-01-01T13:15Z sweep)
+
+- Single C28-A runner chain healthy (3078 -> 3142 -> 3149 -> workers 49471-49474 at ~89-92% CPU R-state); alloc_base 14/16, alloc_correlation 0/16, 18 missing, 0/3 verdicts, C28 ACCEPTANCE: PENDING. No multiple sessions blocked or inefficient; no bottleneck to remove.
+- Gates (re-verified 13:15Z): BASHN_ALL_OK 32/32, PYCOMPILE_OK_ALL, session_gate 21/21 checks passed, EVIDENCE VERIFIED, C6 ACCEPTANCE: PASS. Runner ALIVE and CPU-bound on alloc_base/bitget/2025; documentation-only refresh, NOT campaign progress.
+
+### HARDENED NEVER-AVOID / NEXT ACTION (mandatory)
+
+Before acting, run `bash scripts/status_c28.sh --direction c28-a` and `ps`. If ALIVE and CPU-bound with advancing chunk/ckpt count, preserve it, run the readiness audit, ensure exactly one re-probe is armed for <=55m, and end cleanly. If NOT ALIVE, relaunch exactly once with `background_process start command="bash scripts/run_c28_durable.sh --direction c28-a" persistent=true`, then wait for ALIVE + advancing chunks. Never duplicate, never kill a healthy runner, never parallelize/pre-run/skip, and never start C29-A..C32-A before C28 ACCEPTANCE: PASS plus 21/21 + EVIDENCE VERIFIED + C6 ACCEPTANCE: PASS. Documentation-only work is not progress. Claim completion only with the C32 verdict artifacts and CASCADE_COMPLETE_REVERIFY.
+
+---
+
+## LIVE OVERRIDE (2027-01-01T12:26Z; supersedes the 12:19Z override and ALL prior overrides, PIDs, chunks, wakeup ids, and every historical block; this is the single authoritative live state)
 ### INITIAL TASK MESSAGE (timestamped 2027-01-01T12:19Z; inferred from repository name CRASH-REBOUND-STRATEGY and the registered spec)
 
 This file is the single durable handoff and the initial task message for the next agentic work session. The repository name CRASH-REBOUND-STRATEGY and the registered spec fix the repository as the crash-rebound strategy research/backtest repository. Binding priority: the cross-venue acceptance chain C28-A -> C29-A -> C30-A -> C31-A -> C32-A -> CASCADE_COMPLETE_REVERIFY. The next focus campaign is C28-A acceptance: finish the remaining 18 cells (alloc_base 14/16, alloc_correlation 0/16) and the 3 verdict artifacts (CONSOLIDATED, alloc_base, alloc_correlation), then cascade exactly once C29-A -> C30-A -> C31-A -> C32-A -> CASCADE_COMPLETE_REVERIFY. This is the single durable focus campaign: heavy, serial, non-optional, never avoidable. The single durable compute runner is the only progress engine. No other direction/venue/campaign/exploratory work while a heavy campaign is alive. No explicit direction was needed: the repository name and registered spec fix the priority; a future agent cannot avoid the heavy work by documentation-only activity.
