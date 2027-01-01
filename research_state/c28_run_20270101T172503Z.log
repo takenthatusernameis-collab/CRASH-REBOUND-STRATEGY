@@ -26,3 +26,4 @@
 [done] c28-a alloc_base bitget 2026YTD pnl=3040.79
 [run] c28-a alloc_correlation okx 2023
 [census] OKX: events=345 signal_pass=95 trades=40 matched=40 unexplained=51
+[episode] c28-a alloc_correlation okx 2023: trades=40 pnl=-2991945.44 perm_p=0.9772
