@@ -1,8 +1,8 @@
 # CRASH-REBOUND-STRATEGY — DURABLE HANDOFF
 
-## INITIAL TASK MESSAGE (inferred from the repository name; authoritative as of 2027-01-01T04:55Z)
+## INITIAL TASK MESSAGE (inferred from the repository name; authoritative as of 2027-01-01T04:57Z)
 
-> **CLEAR INITIAL TASK — read this first (authoritative as of 2027-01-01T04:55Z).**
+> **CLEAR INITIAL TASK — read this first (authoritative as of 2027-01-01T04:57Z).**
 >
 > **BINDING WORK:** C28-A acceptance (20 missing cells + 3 verdict artifacts). The single durable compute runner is the only progress engine. If it is ALIVE, observe only; if it is NOT ALIVE, relaunch exactly once. Documentation-only refreshes are not progress.
 >
