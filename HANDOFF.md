@@ -1,6 +1,6 @@
-# INFERRED INITIAL TASK MESSAGE (timestamped 2027-01-01T00:17Z)
+# INFERRED INITIAL TASK MESSAGE (timestamped 2027-01-01T01:04Z)
 
-> **CLEAR INITIAL TASK (read this first — authoritative as of 2027-01-01T00:17Z; supersedes every earlier refresh through 2027-01-01T00:12Z)**
+> **CLEAR INITIAL TASK (read this first — authoritative as of 2027-01-01T01:04Z; supersedes every earlier refresh through 2027-01-01T00:17Z)**
 >
 > Repository: **CRASH-REBOUND-STRATEGY**. Priority inferred from the repository name and the registered spec: the crash-rebound strategy's cross-venue acceptance chain C24->C25->C26->C27->C28-A->C29-A->C30-A->C31-A->C32-A is the binding work. Do not start any other direction, venue, or campaign, and do not spend sessions on exploratory work while a heavy campaign is alive.
 >
