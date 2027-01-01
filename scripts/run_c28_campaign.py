@@ -101,7 +101,7 @@ DIRECTION_ARM_CONFIG: Dict[str, Dict[str, Dict[str, Any]]] = {
             "commission_per_share": None,
             "commission_min": 1.0,
             "funding_rate_pct_per_hour": 0.01,
-            "gross_cap_pct": 100.0,  # tighter pooled gross budget under allocation
+            "gross_cap_pct": 120.0,  # frozen prereg gross cap (C28 signal path)
             "per_venue_cap_pct": 35.0,  # correlation-aware per-venue cap
             "role": "PRIMARY",
         },
