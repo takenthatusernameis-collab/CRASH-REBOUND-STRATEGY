@@ -1,6 +1,6 @@
 # CRASH-REBOUND-STRATEGY — DURABLE HANDOFF
 
-## LIVE OVERRIDE (2027-01-01T13:31Z; supersedes ALL prior overrides, PIDs, chunks, wakeup ids, and every historical block; this is the single authoritative live state)
+## LIVE OVERRIDE (2027-01-01T14:18Z; supersedes ALL prior overrides, PIDs, chunks, wakeup ids, and every historical block; this is the single authoritative live state)
 
 ### INITIAL TASK MESSAGE (inferred from repository name CRASH-REBOUND-STRATEGY and the registered spec; timestamped 2027-01-01T13:31Z)
 
