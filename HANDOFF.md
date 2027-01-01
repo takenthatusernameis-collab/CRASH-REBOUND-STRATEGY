@@ -1,8 +1,8 @@
 # CRASH-REBOUND-STRATEGY — DURABLE HANDOFF
 
-## INITIAL TASK MESSAGE (inferred from the repository name; authoritative as of 2027-01-01T07:03Z)
+## INITIAL TASK MESSAGE (inferred from the repository name; authoritative as of 2027-01-01T07:08Z)
 
-> **CLEAR INITIAL TASK — read this first (authoritative as of 2027-01-01T07:03Z).**
+> **CLEAR INITIAL TASK — read this first (authoritative as of 2027-01-01T07:08Z).**
 >
 > **BINDING WORK / NEXT FOCUS CAMPAIGN:** C28-A acceptance first (remaining cells + 3 verdict artifacts). Then cascade exactly once C29-A -> C30-A -> C31-A -> C32-A -> CASCADE_COMPLETE_REVERIFY. This is the single durable focus campaign: heavy, serial, non-optional, never avoidable. The single durable compute runner is the only progress engine. If it is ALIVE, observe only; if it is NOT ALIVE, relaunch exactly once. Documentation-only refreshes are not progress.
 >
