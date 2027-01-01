@@ -1,4 +1,4 @@
-## DURABLE INITIAL TASK MESSAGE (inferred 2027-01-01T20:28Z from repository name CRASH-REBOUND-STRATEGY and the registered spec; this is THE clear timestamped task for the next agentic work session and is authoritative for live-state facts at this time; all sections below are historical)
+## DURABLE INITIAL TASK MESSAGE (inferred 2027-01-01T20:29Z from repository name CRASH-REBOUND-STRATEGY and the registered spec; this is THE clear timestamped task for the next agentic work session and is authoritative for live-state facts at this time; all sections below are historical)
 
 READ THIS FIRST: This file is the single durable handoff. The top section is the only binding task message. Everything below it is historical and must not override it. The repository name CRASH-REBOUND-STRATEGY and the registered spec fix the repository as the crash-rebound trading strategy research/backtest repository and the priority as finishing its acceptance cascade, not documentation, audit, or exploratory work. No explicit direction was needed: the repository name and registered spec fix the priority, so a future agent cannot avoid the heavy work by documentation-only activity.
 
