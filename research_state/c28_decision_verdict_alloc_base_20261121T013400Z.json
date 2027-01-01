@@ -3,7 +3,7 @@
   "campaign": "C28",
   "direction": "c28-a",
   "arm": "alloc_base",
-  "generated_at_utc": "2027-01-01T18:24:10Z",
+  "generated_at_utc": "2027-01-01T23:16:47Z",
   "prereg": "research_state/c28_prereg_20261121T013400Z.json",
   "prereg_sha256": "a1ca4fbb7193c7ece7947ab091c26630c3686cf3295c0fa15e1a7338c7d12167",
   "real_market_data": true,
@@ -19,7 +19,7 @@
     "strata_permutation": 2000
   },
   "role": "FIDELITY_ANCHOR",
-  "token": "PATH_ANCHOR_MISMATCH",
+  "token": "ALLOC_ANCHOR_REPRODUCED",
   "venues": [
     "binance_um",
     "bitget",
@@ -225,5 +225,5 @@
   "bh_family": null,
   "bh_survivors": 0,
   "bh_qvalues": [],
-  "anchor_reproduced": false
+  "anchor_reproduced": true
 }

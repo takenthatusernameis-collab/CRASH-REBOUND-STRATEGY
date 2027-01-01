@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "timestamp": "20261121T013400Z",
-  "generated_at_utc": "2027-01-01T18:24:18Z",
+  "generated_at_utc": "2027-01-01T23:16:56Z",
   "run_type": "c28_next_focus_campaign",
   "campaign": "C28",
   "direction": "c28-a",
@@ -77,7 +77,7 @@
     "commission_min": 1.0,
     "funding_rate_pct_per_hour": 0.01,
     "funding_available": false,
-    "gross_cap_pct": 100.0,
+    "gross_cap_pct": 120.0,
     "per_venue_cap_pct": 35.0,
     "liquidation_maint_margin_pct": 14.0,
     "liquidation_buffer_pct": 1.0,
@@ -103,36 +103,36 @@
   },
   "results": {
     "num_trades": 40,
-    "total_pnl": -2991945.4445740166,
+    "total_pnl": -3590334.5334888194,
     "trades": [
       {
         "symbol": "SOL",
         "exit_reason": "liquidated",
-        "pnl": -119921.87949446504,
-        "total_pnl": -127387.29102821316,
+        "pnl": -143906.25539335806,
+        "total_pnl": -152864.7492338558,
         "entry_price": 50.2791345,
-        "hedge_pnl": -7465.4115337481135,
-        "max_live_coin_notional": 100000.0,
-        "shares": 1988.8966068021716,
+        "hedge_pnl": -8958.493840497737,
+        "max_live_coin_notional": 120000.0,
+        "shares": 2386.675928162606,
         "entry_timestamp": "1675983600000",
         "exit_timestamp": "1675983600000",
-        "r_multiple": -8.066862420362561,
+        "r_multiple": -8.066862420362563,
         "bars_held": 1,
         "leg": "buy",
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 109.0939079602664
+        "hedge_size": 130.9126895523197
       },
       {
         "symbol": "LTC",
         "exit_reason": "liquidated",
-        "pnl": -51741.944805543724,
-        "total_pnl": -57536.7933960992,
+        "pnl": -62090.33376665247,
+        "total_pnl": -69044.15207531904,
         "entry_price": 117.75385499999999,
-        "hedge_pnl": -5794.848590555476,
-        "max_live_coin_notional": 100000.0,
-        "shares": 849.229097425303,
+        "hedge_pnl": -6953.818308666571,
+        "max_live_coin_notional": 120000.0,
+        "shares": 1019.0749169103636,
         "entry_timestamp": "1677808800000",
         "exit_timestamp": "1677808800000",
         "r_multiple": -4.608419591190932,
@@ -141,112 +141,112 @@
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 78.8239853388423
+        "hedge_size": 94.58878240661076
       },
       {
         "symbol": "ETH",
         "exit_reason": "time_exit",
-        "pnl": -1602.5808142302037,
-        "total_pnl": -8678.074665776076,
+        "pnl": -1923.0969770762445,
+        "total_pnl": -10413.689598931289,
         "entry_price": 1444.476885,
-        "hedge_pnl": -7075.493851545872,
-        "max_live_coin_notional": 100000.0,
-        "shares": 69.22921442249316,
+        "hedge_pnl": -8490.592621855045,
+        "max_live_coin_notional": 120000.0,
+        "shares": 83.0750573069918,
         "entry_timestamp": "1678395600000",
         "exit_timestamp": "1678572000000",
-        "r_multiple": -0.17839807934024052,
+        "r_multiple": -0.1783980793402405,
         "bars_held": 50,
         "leg": "buy",
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 70.7328631955693
+        "hedge_size": 84.87943583468315
       },
       {
         "symbol": "LTC",
         "exit_reason": "liquidated",
-        "pnl": -31341.06706320864,
-        "total_pnl": -33492.55593438337,
+        "pnl": -37609.28047585037,
+        "total_pnl": -40191.06712126004,
         "entry_price": 100.365165,
-        "hedge_pnl": -2151.488871174727,
-        "max_live_coin_notional": 50000.0,
-        "shares": 498.18081801589227,
+        "hedge_pnl": -2581.786645409672,
+        "max_live_coin_notional": 60000.0,
+        "shares": 597.8169816190707,
         "entry_timestamp": "1678442400000",
         "exit_timestamp": "1678442400000",
-        "r_multiple": -3.4852279268024007,
+        "r_multiple": -3.4852279268024002,
         "bars_held": 1,
         "leg": "buy",
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 49.20877593670459
+        "hedge_size": 59.050531124045506
       },
       {
         "symbol": "LTC",
         "exit_reason": "liquidated",
-        "pnl": -30783.301784491116,
-        "total_pnl": -34403.58600036081,
+        "pnl": -36939.96214138934,
+        "total_pnl": -41284.30320043297,
         "entry_price": 99.59478,
-        "hedge_pnl": -3620.2842158696926,
-        "max_live_coin_notional": 50000.0,
-        "shares": 502.0343435670022,
+        "hedge_pnl": -4344.341059043631,
+        "max_live_coin_notional": 60000.0,
+        "shares": 602.4412122804026,
         "entry_timestamp": "1678449600000",
         "exit_timestamp": "1678449600000",
-        "r_multiple": -4.004406456151857,
+        "r_multiple": -4.004406456151858,
         "bars_held": 1,
         "leg": "buy",
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 49.71896643995327
+        "hedge_size": 59.66275972794393
       },
       {
         "symbol": "LTC",
         "exit_reason": "liquidated",
-        "pnl": -54654.17823537439,
-        "total_pnl": -60149.69128395523,
+        "pnl": -65585.01388244928,
+        "total_pnl": -72179.62954074629,
         "entry_price": 116.14304999999999,
-        "hedge_pnl": -5495.51304858084,
-        "max_live_coin_notional": 100000.0,
-        "shares": 861.0071803693808,
+        "hedge_pnl": -6594.61565829701,
+        "max_live_coin_notional": 120000.0,
+        "shares": 1033.208616443257,
         "entry_timestamp": "1685980800000",
         "exit_timestamp": "1685980800000",
-        "r_multiple": -5.380350373127801,
+        "r_multiple": -5.380350373127802,
         "bars_held": 1,
         "leg": "buy",
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 101.30366746320155
+        "hedge_size": 121.56440095584188
       },
       {
         "symbol": "ETC",
         "exit_reason": "liquidated",
-        "pnl": -128744.81369678985,
-        "total_pnl": -132209.75329630222,
+        "pnl": -154493.77643614783,
+        "total_pnl": -158651.7039555627,
         "entry_price": 46.858425,
-        "hedge_pnl": -3464.939599512376,
-        "max_live_coin_notional": 99999.99999999999,
-        "shares": 2134.087946831333,
+        "hedge_pnl": -4157.927519414851,
+        "max_live_coin_notional": 120000.0,
+        "shares": 2560.9055361975998,
         "entry_timestamp": "1685988000000",
         "exit_timestamp": "1685988000000",
-        "r_multiple": -15.525401889469766,
+        "r_multiple": -15.525401889469764,
         "bars_held": 1,
         "leg": "buy",
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 66.29798499044392
+        "hedge_size": 79.55758198853272
       },
       {
         "symbol": "AVAX",
         "exit_reason": "liquidated",
-        "pnl": -29381.298825724163,
-        "total_pnl": -30102.514769492234,
+        "pnl": -35257.558590869,
+        "total_pnl": -36123.01772339068,
         "entry_price": 41.135565,
-        "hedge_pnl": -721.21594376807,
-        "max_live_coin_notional": 20000.0,
-        "shares": 486.1972845152364,
+        "hedge_pnl": -865.4591325216842,
+        "max_live_coin_notional": 24000.0,
+        "shares": 583.4367414182836,
         "entry_timestamp": "1686373200000",
         "exit_timestamp": "1686373200000",
         "r_multiple": -6.3779692137303226,
@@ -255,17 +255,17 @@
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 29.08788510892246
+        "hedge_size": 34.90546213070696
       },
       {
         "symbol": "ETC",
         "exit_reason": "liquidated",
-        "pnl": -27259.70678748775,
-        "total_pnl": -27856.34194001444,
+        "pnl": -32711.6481449853,
+        "total_pnl": -33427.610328017334,
         "entry_price": 44.355174,
-        "hedge_pnl": -596.635152526691,
-        "max_live_coin_notional": 20000.0,
-        "shares": 450.9056823900635,
+        "hedge_pnl": -715.9621830320291,
+        "max_live_coin_notional": 24000.0,
+        "shares": 541.0868188680762,
         "entry_timestamp": "1686373200000",
         "exit_timestamp": "1686373200000",
         "r_multiple": -6.597037200396511,
@@ -274,36 +274,36 @@
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 24.06332655094744
+        "hedge_size": 28.875991861136928
       },
       {
         "symbol": "ATOM",
         "exit_reason": "liquidated",
-        "pnl": -31787.647351848595,
-        "total_pnl": -32340.270593827856,
+        "pnl": -38145.17682221831,
+        "total_pnl": -38808.32471259342,
         "entry_price": 37.948972499999996,
-        "hedge_pnl": -552.6232419792601,
-        "max_live_coin_notional": 20000.0,
-        "shares": 527.0234918745166,
+        "hedge_pnl": -663.1478903751122,
+        "max_live_coin_notional": 23999.999999999996,
+        "shares": 632.4281902494198,
         "entry_timestamp": "1686373200000",
         "exit_timestamp": "1686373200000",
-        "r_multiple": -8.175153987501453,
+        "r_multiple": -8.175153987501455,
         "bars_held": 1,
         "leg": "buy",
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 22.288250156020247
+        "hedge_size": 26.745900187224297
       },
       {
         "symbol": "LINK",
         "exit_reason": "liquidated",
-        "pnl": -34299.102323254396,
-        "total_pnl": -34855.39023219,
+        "pnl": -41158.92278790528,
+        "total_pnl": -41826.468278628,
         "entry_price": 35.1515745,
-        "hedge_pnl": -556.2879089356042,
-        "max_live_coin_notional": 20000.0,
-        "shares": 568.9645566232033,
+        "hedge_pnl": -667.545490722725,
+        "max_live_coin_notional": 24000.0,
+        "shares": 682.7574679478439,
         "entry_timestamp": "1686373200000",
         "exit_timestamp": "1686373200000",
         "r_multiple": -9.470115849395288,
@@ -312,36 +312,36 @@
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 22.43605250607877
+        "hedge_size": 26.923263007294526
       },
       {
         "symbol": "BCH",
         "exit_reason": "liquidated",
-        "pnl": -9688.37170727523,
-        "total_pnl": -10172.07712195364,
+        "pnl": -11626.046048730275,
+        "total_pnl": -12206.492546344369,
         "entry_price": 128.46921,
-        "hedge_pnl": -483.70541467841076,
-        "max_live_coin_notional": 20000.0,
-        "shares": 155.67932580888447,
+        "hedge_pnl": -580.446497614093,
+        "max_live_coin_notional": 24000.0,
+        "shares": 186.81519097066138,
         "entry_timestamp": "1686373200000",
         "exit_timestamp": "1686373200000",
-        "r_multiple": -3.19545606270834,
+        "r_multiple": -3.195456062708339,
         "bars_held": 1,
         "leg": "buy",
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 19.508675106680606
+        "hedge_size": 23.41041012801673
       },
       {
         "symbol": "AVAX",
         "exit_reason": "liquidated",
-        "pnl": -29476.879941309806,
-        "total_pnl": -30968.59968195523,
+        "pnl": -35372.255929571766,
+        "total_pnl": -37162.31961834628,
         "entry_price": 40.86543,
-        "hedge_pnl": -1491.7197406454266,
-        "max_live_coin_notional": 20000.0,
-        "shares": 489.4112211715379,
+        "hedge_pnl": -1790.0636887745115,
+        "max_live_coin_notional": 23999.999999999996,
+        "shares": 587.2934654058454,
         "entry_timestamp": "1686380400000",
         "exit_timestamp": "1686380400000",
         "r_multiple": -5.253520462267158,
@@ -350,36 +350,36 @@
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 30.26602266499607
+        "hedge_size": 36.319227197995275
       },
       {
         "symbol": "ETC",
         "exit_reason": "liquidated",
-        "pnl": -27392.693367331154,
-        "total_pnl": -28613.24779528775,
+        "pnl": -32871.23204079739,
+        "total_pnl": -34335.8973543453,
         "entry_price": 44.0039985,
-        "hedge_pnl": -1220.5544279565934,
-        "max_live_coin_notional": 20000.0,
-        "shares": 454.50415148068873,
+        "hedge_pnl": -1464.665313547912,
+        "max_live_coin_notional": 24000.0,
+        "shares": 545.4049817768265,
         "entry_timestamp": "1686380400000",
         "exit_timestamp": "1686380400000",
-        "r_multiple": -5.703274518710973,
+        "r_multiple": -5.703274518710974,
         "bars_held": 1,
         "leg": "buy",
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 24.764254956103255
+        "hedge_size": 29.717105947323905
       },
       {
         "symbol": "ATOM",
         "exit_reason": "liquidated",
-        "pnl": -31811.673364734725,
-        "total_pnl": -32933.84637130431,
+        "pnl": -38174.00803768167,
+        "total_pnl": -39520.61564556517,
         "entry_price": 37.877937,
-        "hedge_pnl": -1122.1730065695835,
-        "max_live_coin_notional": 20000.0,
-        "shares": 528.0118608360323,
+        "hedge_pnl": -1346.6076078835003,
+        "max_live_coin_notional": 24000.0,
+        "shares": 633.6142330032387,
         "entry_timestamp": "1686380400000",
         "exit_timestamp": "1686380400000",
         "r_multiple": -6.9344215424971525,
@@ -388,17 +388,17 @@
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 22.76815994684539
+        "hedge_size": 27.32179193621447
       },
       {
         "symbol": "LINK",
         "exit_reason": "liquidated",
-        "pnl": -34381.9963729801,
-        "total_pnl": -35517.50212170027,
+        "pnl": -41258.39564757613,
+        "total_pnl": -42621.002546040334,
         "entry_price": 35.0315145,
-        "hedge_pnl": -1135.5057487201707,
-        "max_live_coin_notional": 19999.999999999996,
-        "shares": 570.9145118461835,
+        "hedge_pnl": -1362.6068984642052,
+        "max_live_coin_notional": 24000.0,
+        "shares": 685.0974142154203,
         "entry_timestamp": "1686380400000",
         "exit_timestamp": "1686380400000",
         "r_multiple": -8.052983091370088,
@@ -407,36 +407,36 @@
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 23.038672607582605
+        "hedge_size": 27.64640712909913
       },
       {
         "symbol": "SOL",
         "exit_reason": "liquidated",
-        "pnl": -27430.805097257387,
-        "total_pnl": -28883.277054999362,
+        "pnl": -32916.96611670887,
+        "total_pnl": -34659.93246599924,
         "entry_price": 44.037015,
-        "hedge_pnl": -1452.4719577419748,
-        "max_live_coin_notional": 20000.0,
-        "shares": 454.16338959395864,
+        "hedge_pnl": -1742.9663492903696,
+        "max_live_coin_notional": 24000.0,
+        "shares": 544.9960675127504,
         "entry_timestamp": "1686380400000",
         "exit_timestamp": "1686380400000",
-        "r_multiple": -3.4849234582336686,
+        "r_multiple": -3.4849234582336694,
         "bars_held": 1,
         "leg": "buy",
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 29.46971069396004
+        "hedge_size": 35.363652832752045
       },
       {
         "symbol": "ATOM",
         "exit_reason": "liquidated",
-        "pnl": -53075.0551433553,
-        "total_pnl": -55375.52323002084,
+        "pnl": -63690.06617202635,
+        "total_pnl": -66450.627876025,
         "entry_price": 37.829913,
-        "hedge_pnl": -2300.4680866655426,
-        "max_live_coin_notional": 33333.333333333336,
-        "shares": 881.1369281587652,
+        "hedge_pnl": -2760.5617039986514,
+        "max_live_coin_notional": 39999.99999999999,
+        "shares": 1057.364313790518,
         "entry_timestamp": "1686387600000",
         "exit_timestamp": "1686387600000",
         "r_multiple": -6.544600353971474,
@@ -445,17 +445,17 @@
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 38.06898529762106
+        "hedge_size": 45.68278235714527
       },
       {
         "symbol": "APT",
         "exit_reason": "liquidated",
-        "pnl": -55726.37088832426,
-        "total_pnl": -58954.32117704375,
+        "pnl": -66871.64506598911,
+        "total_pnl": -70745.1854124525,
         "entry_price": 36.07933815,
-        "hedge_pnl": -3227.950288719493,
-        "max_live_coin_notional": 33333.333333333336,
-        "shares": 923.8898228883763,
+        "hedge_pnl": -3873.540346463391,
+        "max_live_coin_notional": 40000.0,
+        "shares": 1108.6677874660515,
         "entry_timestamp": "1686387600000",
         "exit_timestamp": "1686387600000",
         "r_multiple": -5.291549372066917,
@@ -464,17 +464,17 @@
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 53.41729919880425
+        "hedge_size": 64.10075903856509
       },
       {
         "symbol": "LTC",
         "exit_reason": "liquidated",
-        "pnl": -19225.668214268284,
-        "total_pnl": -21615.045988208763,
+        "pnl": -23070.80185712194,
+        "total_pnl": -25938.055185850517,
         "entry_price": 106.90843500000001,
-        "hedge_pnl": -2389.3777739404804,
-        "max_live_coin_notional": 33333.333333333336,
-        "shares": 311.7932961354577,
+        "hedge_pnl": -2867.253328728577,
+        "max_live_coin_notional": 40000.0,
+        "shares": 374.15195536254924,
         "entry_timestamp": "1686387600000",
         "exit_timestamp": "1686387600000",
         "r_multiple": -2.745445994441911,
@@ -483,17 +483,17 @@
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 39.54029524419446
+        "hedge_size": 47.448354293033354
       },
       {
         "symbol": "ATOM",
         "exit_reason": "liquidated",
-        "pnl": -79517.94889074368,
-        "total_pnl": -83265.12790163349,
+        "pnl": -95421.53866889242,
+        "total_pnl": -99918.1534819602,
         "entry_price": 37.88394,
-        "hedge_pnl": -3747.17901088981,
-        "max_live_coin_notional": 50000.0,
-        "shares": 1319.8204832971437,
+        "hedge_pnl": -4496.614813067772,
+        "max_live_coin_notional": 60000.0,
+        "shares": 1583.7845799565725,
         "entry_timestamp": "1686394800000",
         "exit_timestamp": "1686394800000",
         "r_multiple": -6.404018905985544,
@@ -502,17 +502,17 @@
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 57.10882774296385
+        "hedge_size": 68.53059329155661
       },
       {
         "symbol": "LINK",
         "exit_reason": "liquidated",
-        "pnl": -85971.9180493636,
-        "total_pnl": -89782.14135405103,
+        "pnl": -103166.30165923631,
+        "total_pnl": -107738.56962486122,
         "entry_price": 35.020509,
-        "hedge_pnl": -3810.223304687427,
-        "max_live_coin_notional": 50000.0,
-        "shares": 1427.73481676123,
+        "hedge_pnl": -4572.267965624912,
+        "max_live_coin_notional": 60000.0,
+        "shares": 1713.2817801134759,
         "entry_timestamp": "1686394800000",
         "exit_timestamp": "1686394800000",
         "r_multiple": -7.124808318570603,
@@ -521,17 +521,17 @@
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 58.06965339452778
+        "hedge_size": 69.68358407343334
       },
       {
         "symbol": "APT",
         "exit_reason": "liquidated",
-        "pnl": -84041.16593281788,
-        "total_pnl": -89332.9216469859,
+        "pnl": -100849.39911938146,
+        "total_pnl": -107199.50597638308,
         "entry_price": 35.8355163,
-        "hedge_pnl": -5291.755714168013,
-        "max_live_coin_notional": 50000.0,
-        "shares": 1395.2638377363073,
+        "hedge_pnl": -6350.106857001614,
+        "max_live_coin_notional": 60000.0,
+        "shares": 1674.3166052835688,
         "entry_timestamp": "1686402000000",
         "exit_timestamp": "1686402000000",
         "r_multiple": -5.039702524216522,
@@ -540,36 +540,36 @@
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 80.9996968339339
+        "hedge_size": 97.19963620072066
       },
       {
         "symbol": "ATOM",
         "exit_reason": "liquidated",
-        "pnl": -79578.4330578844,
-        "total_pnl": -83329.28713976475,
+        "pnl": -95494.11966946129,
+        "total_pnl": -99995.14456771773,
         "entry_price": 37.8569265,
-        "hedge_pnl": -3750.854081880361,
-        "max_live_coin_notional": 50000.0,
-        "shares": 1320.7622652620782,
+        "hedge_pnl": -4501.024898256433,
+        "max_live_coin_notional": 60000.0,
+        "shares": 1584.914718314494,
         "entry_timestamp": "1686402000000",
         "exit_timestamp": "1686402000000",
-        "r_multiple": -6.102329179433686,
+        "r_multiple": -6.102329179433687,
         "bars_held": 1,
         "leg": "buy",
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 57.413467270833756
+        "hedge_size": 68.8961607250005
       },
       {
         "symbol": "APT",
         "exit_reason": "liquidated",
-        "pnl": -168438.79937671588,
-        "total_pnl": -177785.02924271883,
+        "pnl": -202126.55925205906,
+        "total_pnl": -213342.03509126257,
         "entry_price": 35.7698835,
-        "hedge_pnl": -9346.229866002937,
-        "max_live_coin_notional": 100000.0,
-        "shares": 2795.647908665959,
+        "hedge_pnl": -11215.475839203524,
+        "max_live_coin_notional": 120000.0,
+        "shares": 3354.7774903991512,
         "entry_timestamp": "1686412800000",
         "exit_timestamp": "1686412800000",
         "r_multiple": -5.229444303433784,
@@ -578,17 +578,17 @@
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 163.12550067843017
+        "hedge_size": 195.7506008141162
       },
       {
         "symbol": "ETH",
         "exit_reason": "time_exit",
-        "pnl": 692.790476244897,
-        "total_pnl": -7560.861235139101,
+        "pnl": 831.3485714938765,
+        "total_pnl": -9073.033482166922,
         "entry_price": 1669.2592200000001,
-        "hedge_pnl": -8253.651711383998,
-        "max_live_coin_notional": 100000.0,
-        "shares": 59.90681303530556,
+        "hedge_pnl": -9904.382053660798,
+        "max_live_coin_notional": 120000.0,
+        "shares": 71.88817564236668,
         "entry_timestamp": "1686776400000",
         "exit_timestamp": "1686952800000",
         "r_multiple": 0.09931646104079664,
@@ -597,17 +597,17 @@
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 61.033666170259515
+        "hedge_size": 73.24039940431142
       },
       {
         "symbol": "AAVE",
         "exit_reason": "liquidated",
-        "pnl": -65982.34389265027,
-        "total_pnl": -75013.54199254273,
+        "pnl": -79178.81267118033,
+        "total_pnl": -90016.25039105129,
         "entry_price": 92.27112,
-        "hedge_pnl": -9031.19809989246,
-        "max_live_coin_notional": 100000.0,
-        "shares": 1083.7627201230462,
+        "hedge_pnl": -10837.437719870954,
+        "max_live_coin_notional": 120000.00000000001,
+        "shares": 1300.5152641476554,
         "entry_timestamp": "1690862400000",
         "exit_timestamp": "1690862400000",
         "r_multiple": -4.408945637052516,
@@ -616,74 +616,74 @@
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 150.30284496626322
+        "hedge_size": 180.3634139595159
       },
       {
         "symbol": "APT",
         "exit_reason": "liquidated",
-        "pnl": -82427.5316861696,
-        "total_pnl": -87662.01597616334,
+        "pnl": -98913.03802340353,
+        "total_pnl": -105194.41917139602,
         "entry_price": 36.5526747,
-        "hedge_pnl": -5234.48428999374,
-        "max_live_coin_notional": 50000.0,
-        "shares": 1367.8889550591493,
+        "hedge_pnl": -6281.381147992489,
+        "max_live_coin_notional": 60000.0,
+        "shares": 1641.466746070979,
         "entry_timestamp": "1692129600000",
         "exit_timestamp": "1692129600000",
-        "r_multiple": -14.675531479408829,
+        "r_multiple": -14.67553147940883,
         "bars_held": 1,
         "leg": "buy",
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 82.07215784117396
+        "hedge_size": 98.48658940940875
       },
       {
         "symbol": "ETC",
         "exit_reason": "liquidated",
-        "pnl": -64665.93413891299,
-        "total_pnl": -67546.95882817256,
+        "pnl": -77599.12096669558,
+        "total_pnl": -81056.35059380706,
         "entry_price": 46.6253085,
-        "hedge_pnl": -2881.0246892595674,
-        "max_live_coin_notional": 50000.0,
-        "shares": 1072.3789634550085,
+        "hedge_pnl": -3457.2296271114806,
+        "max_live_coin_notional": 60000.0,
+        "shares": 1286.8547561460102,
         "entry_timestamp": "1692129600000",
         "exit_timestamp": "1692129600000",
-        "r_multiple": -18.057178514245706,
+        "r_multiple": -18.057178514245702,
         "bars_held": 1,
         "leg": "buy",
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 45.171959631865306
+        "hedge_size": 54.20635155823837
       },
       {
         "symbol": "APT",
         "exit_reason": "liquidated",
-        "pnl": -164815.9059499666,
-        "total_pnl": -174840.8678971762,
+        "pnl": -197779.08713995994,
+        "total_pnl": -209809.04147661148,
         "entry_price": 36.534365550000004,
-        "hedge_pnl": -10024.961947209615,
-        "max_live_coin_notional": 100000.0,
-        "shares": 2737.148941676366,
+        "hedge_pnl": -12029.954336651537,
+        "max_live_coin_notional": 120000.0,
+        "shares": 3284.5787300116394,
         "entry_timestamp": "1692136800000",
         "exit_timestamp": "1692136800000",
-        "r_multiple": -13.83654728997061,
+        "r_multiple": -13.836547289970609,
         "bars_held": 1,
         "leg": "buy",
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 163.99626088525181
+        "hedge_size": 196.79551306230218
       },
       {
         "symbol": "APT",
         "exit_reason": "liquidated",
-        "pnl": -164993.55360135483,
-        "total_pnl": -175247.2567189498,
+        "pnl": -197992.2643216258,
+        "total_pnl": -210296.70806273975,
         "entry_price": 36.4856412,
-        "hedge_pnl": -10253.703117594976,
-        "max_live_coin_notional": 100000.0,
-        "shares": 2740.804237257039,
+        "hedge_pnl": -12304.443741113972,
+        "max_live_coin_notional": 120000.0,
+        "shares": 3288.9650847084467,
         "entry_timestamp": "1692151200000",
         "exit_timestamp": "1692151200000",
         "r_multiple": -13.192332443987318,
@@ -692,17 +692,17 @@
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 163.87263818560214
+        "hedge_size": 196.64716582272257
       },
       {
         "symbol": "APT",
         "exit_reason": "liquidated",
-        "pnl": -165241.10192378247,
-        "total_pnl": -175069.14890847358,
+        "pnl": -198289.32230853898,
+        "total_pnl": -210082.97869016833,
         "entry_price": 36.44632155,
-        "hedge_pnl": -9828.046984691118,
-        "max_live_coin_notional": 100000.0,
-        "shares": 2743.7611190147663,
+        "hedge_pnl": -11793.656381629342,
+        "max_live_coin_notional": 120000.0,
+        "shares": 3292.5133428177196,
         "entry_timestamp": "1692158400000",
         "exit_timestamp": "1692158400000",
         "r_multiple": -13.01329233249543,
@@ -711,17 +711,17 @@
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 164.02405686167305
+        "hedge_size": 196.82886823400764
       },
       {
         "symbol": "APT",
         "exit_reason": "liquidated",
-        "pnl": -165354.0184035955,
-        "total_pnl": -175912.66853346955,
+        "pnl": -198424.82208431457,
+        "total_pnl": -211095.20224016343,
         "entry_price": 36.41830755,
-        "hedge_pnl": -10558.650129874064,
-        "max_live_coin_notional": 100000.0,
-        "shares": 2745.871698257982,
+        "hedge_pnl": -12670.380155848876,
+        "max_live_coin_notional": 119999.99999999999,
+        "shares": 3295.0460379095784,
         "entry_timestamp": "1692165600000",
         "exit_timestamp": "1692165600000",
         "r_multiple": -13.309024550144638,
@@ -730,55 +730,55 @@
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 164.5016422747287
+        "hedge_size": 197.40197072967442
       },
       {
         "symbol": "APT",
         "exit_reason": "liquidated",
-        "pnl": -166007.81254713234,
-        "total_pnl": -176921.12313515777,
+        "pnl": -199209.37505655878,
+        "total_pnl": -212305.3477621893,
         "entry_price": 36.2629299,
-        "hedge_pnl": -10913.310588025437,
-        "max_live_coin_notional": 100000.0,
-        "shares": 2757.637076644488,
+        "hedge_pnl": -13095.972705630526,
+        "max_live_coin_notional": 120000.0,
+        "shares": 3309.1644919733853,
         "entry_timestamp": "1692194400000",
         "exit_timestamp": "1692194400000",
-        "r_multiple": -21.876653751151505,
+        "r_multiple": -21.8766537511515,
         "bars_held": 1,
         "leg": "buy",
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 164.66687890397725
+        "hedge_size": 197.60025468477272
       },
       {
         "symbol": "UNI",
         "exit_reason": "liquidated",
-        "pnl": -169358.6362222952,
-        "total_pnl": -179567.35865668792,
+        "pnl": -203230.36346675424,
+        "total_pnl": -215480.8303880255,
         "entry_price": 35.574786,
-        "hedge_pnl": -10208.722434392717,
-        "max_live_coin_notional": 100000.0,
-        "shares": 2810.979664080059,
+        "hedge_pnl": -12250.46692127126,
+        "max_live_coin_notional": 120000.0,
+        "shares": 3373.175596896071,
         "entry_timestamp": "1692205200000",
         "exit_timestamp": "1692205200000",
-        "r_multiple": -20.587992386237403,
+        "r_multiple": -20.587992386237406,
         "bars_held": 1,
         "leg": "buy",
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 158.01732768250776
+        "hedge_size": 189.6207932190093
       },
       {
         "symbol": "UNI",
         "exit_reason": "liquidated",
-        "pnl": -85137.46449967603,
-        "total_pnl": -90252.76976094872,
+        "pnl": -102164.95739961124,
+        "total_pnl": -108303.32371313847,
         "entry_price": 35.412705,
-        "hedge_pnl": -5115.3052612726915,
-        "max_live_coin_notional": 50000.0,
-        "shares": 1411.922641887989,
+        "hedge_pnl": -6138.366313527229,
+        "max_live_coin_notional": 60000.0,
+        "shares": 1694.3071702655868,
         "entry_timestamp": "1692219600000",
         "exit_timestamp": "1692219600000",
         "r_multiple": -15.23314873755885,
@@ -787,17 +787,17 @@
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 80.88310829543481
+        "hedge_size": 97.05972995452176
       },
       {
         "symbol": "BCH",
         "exit_reason": "stopped",
-        "pnl": -12814.755525526874,
-        "total_pnl": -18054.976882745494,
+        "pnl": -15377.706630632249,
+        "total_pnl": -21665.97225929459,
         "entry_price": 236.833365,
-        "hedge_pnl": -5240.22135721862,
-        "max_live_coin_notional": 50000.0,
-        "shares": 211.11890210232838,
+        "hedge_pnl": -6288.265628662344,
+        "max_live_coin_notional": 60000.0,
+        "shares": 253.34268252279404,
         "entry_timestamp": "1692219600000",
         "exit_timestamp": "1692219600000",
         "r_multiple": -1.9854245806494193,
@@ -806,64 +806,64 @@
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 82.8582791992576
+        "hedge_size": 99.42993503910911
       },
       {
         "symbol": "ETH",
         "exit_reason": "liquidated",
-        "pnl": -19236.330549876817,
-        "total_pnl": -15616.062374455165,
+        "pnl": -23083.59665985218,
+        "total_pnl": -18739.2748493462,
         "entry_price": 1770.44979,
-        "hedge_pnl": 3620.268175421652,
-        "max_live_coin_notional": 100000.0,
-        "shares": 56.4828218031532,
+        "hedge_pnl": 4344.321810505983,
+        "max_live_coin_notional": 120000.0,
+        "shares": 67.77938616378384,
         "entry_timestamp": "1692288000000",
         "exit_timestamp": "1692306000000",
-        "r_multiple": -4.039162541704627,
+        "r_multiple": -4.039162541704628,
         "bars_held": 6,
         "leg": "buy",
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 57.485140091286404
+        "hedge_size": 68.9821681095437
       },
       {
         "symbol": "BCH",
         "exit_reason": "liquidated",
-        "pnl": -30242.415812280684,
-        "total_pnl": -35206.04255382875,
+        "pnl": -36290.89897473682,
+        "total_pnl": -42247.2510645945,
         "entry_price": 211.97093999999998,
-        "hedge_pnl": -4963.626741548067,
-        "max_live_coin_notional": 100000.0,
-        "shares": 471.7627803131883,
+        "hedge_pnl": -5956.352089857679,
+        "max_live_coin_notional": 120000.0,
+        "shares": 566.1153363758259,
         "entry_timestamp": "1692313200000",
         "exit_timestamp": "1692324000000",
-        "r_multiple": -1.3214023383094609,
+        "r_multiple": -1.321402338309461,
         "bars_held": 4,
         "leg": "buy",
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 112.96190206989097
+        "hedge_size": 135.55428248386914
       },
       {
         "symbol": "SOL",
         "exit_reason": "liquidated",
-        "pnl": -124967.61605340238,
-        "total_pnl": -131933.58015186273,
+        "pnl": -149961.13926408289,
+        "total_pnl": -158320.2961822353,
         "entry_price": 48.3901905,
-        "hedge_pnl": -6965.964098460349,
-        "max_live_coin_notional": 100000.0,
-        "shares": 2066.534538647869,
+        "hedge_pnl": -8359.15691815242,
+        "max_live_coin_notional": 120000.0,
+        "shares": 2479.841446377443,
         "entry_timestamp": "1694322000000",
         "exit_timestamp": "1694322000000",
-        "r_multiple": -16.341179733985758,
+        "r_multiple": -16.34117973398576,
         "bars_held": 1,
         "leg": "buy",
         "rebound_short_pnl": 0.0,
         "rebound_hedge_pnl": 0.0,
         "hedge_side": "short",
-        "hedge_size": 112.07167404911368
+        "hedge_size": 134.48600885893643
       }
     ],
     "equity_curve": [
@@ -874,205 +874,205 @@
       },
       {
         "timestamp": "1675983600000",
-        "equity": -27387.291028213163,
-        "pnl": -127387.29102821316
+        "equity": -52864.74923385581,
+        "pnl": -152864.7492338558
       },
       {
         "timestamp": "1677808800000",
-        "equity": -84924.08442431237,
-        "pnl": -57536.7933960992
+        "equity": -121908.90130917483,
+        "pnl": -69044.15207531904
       },
       {
         "timestamp": "1678572000000",
-        "equity": -93602.15909008845,
-        "pnl": -8678.074665776076
+        "equity": -132322.59090810613,
+        "pnl": -10413.689598931289
       },
       {
         "timestamp": "1678442400000",
-        "equity": -127094.7150244718,
-        "pnl": -33492.55593438337
+        "equity": -172513.65802936617,
+        "pnl": -40191.06712126004
       },
       {
         "timestamp": "1678449600000",
-        "equity": -161498.30102483262,
-        "pnl": -34403.58600036081
+        "equity": -213797.96122979914,
+        "pnl": -41284.30320043297
       },
       {
         "timestamp": "1685980800000",
-        "equity": -221647.99230878783,
-        "pnl": -60149.69128395523
+        "equity": -285977.5907705454,
+        "pnl": -72179.62954074629
       },
       {
         "timestamp": "1685988000000",
-        "equity": -353857.74560509005,
-        "pnl": -132209.75329630222
+        "equity": -444629.2947261081,
+        "pnl": -158651.7039555627
       },
       {
         "timestamp": "1686373200000",
-        "equity": -383960.26037458226,
-        "pnl": -30102.514769492234
+        "equity": -480752.3124494988,
+        "pnl": -36123.01772339068
       },
       {
         "timestamp": "1686373200000",
-        "equity": -411816.6023145967,
-        "pnl": -27856.34194001444
+        "equity": -514179.9227775162,
+        "pnl": -33427.610328017334
       },
       {
         "timestamp": "1686373200000",
-        "equity": -444156.8729084246,
-        "pnl": -32340.270593827856
+        "equity": -552988.2474901096,
+        "pnl": -38808.32471259342
       },
       {
         "timestamp": "1686373200000",
-        "equity": -479012.2631406146,
-        "pnl": -34855.39023219
+        "equity": -594814.7157687376,
+        "pnl": -41826.468278628
       },
       {
         "timestamp": "1686373200000",
-        "equity": -489184.3402625682,
-        "pnl": -10172.07712195364
+        "equity": -607021.208315082,
+        "pnl": -12206.492546344369
       },
       {
         "timestamp": "1686380400000",
-        "equity": -520152.9399445234,
-        "pnl": -30968.59968195523
+        "equity": -644183.5279334283,
+        "pnl": -37162.31961834628
       },
       {
         "timestamp": "1686380400000",
-        "equity": -548766.1877398111,
-        "pnl": -28613.24779528775
+        "equity": -678519.4252877736,
+        "pnl": -34335.8973543453
       },
       {
         "timestamp": "1686380400000",
-        "equity": -581700.0341111155,
-        "pnl": -32933.84637130431
+        "equity": -718040.0409333388,
+        "pnl": -39520.61564556517
       },
       {
         "timestamp": "1686380400000",
-        "equity": -617217.5362328158,
-        "pnl": -35517.50212170027
+        "equity": -760661.0434793792,
+        "pnl": -42621.002546040334
       },
       {
         "timestamp": "1686380400000",
-        "equity": -646100.8132878152,
-        "pnl": -28883.277054999362
+        "equity": -795320.9759453784,
+        "pnl": -34659.93246599924
       },
       {
         "timestamp": "1686387600000",
-        "equity": -701476.3365178361,
-        "pnl": -55375.52323002084
+        "equity": -861771.6038214035,
+        "pnl": -66450.627876025
       },
       {
         "timestamp": "1686387600000",
-        "equity": -760430.6576948798,
-        "pnl": -58954.32117704375
+        "equity": -932516.7892338559,
+        "pnl": -70745.1854124525
       },
       {
         "timestamp": "1686387600000",
-        "equity": -782045.7036830885,
-        "pnl": -21615.045988208763
+        "equity": -958454.8444197064,
+        "pnl": -25938.055185850517
       },
       {
         "timestamp": "1686394800000",
-        "equity": -865310.831584722,
-        "pnl": -83265.12790163349
+        "equity": -1058372.9979016667,
+        "pnl": -99918.1534819602
       },
       {
         "timestamp": "1686394800000",
-        "equity": -955092.972938773,
-        "pnl": -89782.14135405103
+        "equity": -1166111.567526528,
+        "pnl": -107738.56962486122
       },
       {
         "timestamp": "1686402000000",
-        "equity": -1044425.8945857589,
-        "pnl": -89332.9216469859
+        "equity": -1273311.073502911,
+        "pnl": -107199.50597638308
       },
       {
         "timestamp": "1686402000000",
-        "equity": -1127755.1817255237,
-        "pnl": -83329.28713976475
+        "equity": -1373306.2180706288,
+        "pnl": -99995.14456771773
       },
       {
         "timestamp": "1686412800000",
-        "equity": -1305540.2109682425,
-        "pnl": -177785.02924271883
+        "equity": -1586648.2531618914,
+        "pnl": -213342.03509126257
       },
       {
         "timestamp": "1686952800000",
-        "equity": -1313101.0722033817,
-        "pnl": -7560.861235139101
+        "equity": -1595721.2866440583,
+        "pnl": -9073.033482166922
       },
       {
         "timestamp": "1690862400000",
-        "equity": -1388114.6141959245,
-        "pnl": -75013.54199254273
+        "equity": -1685737.5370351095,
+        "pnl": -90016.25039105129
       },
       {
         "timestamp": "1692129600000",
-        "equity": -1475776.6301720878,
-        "pnl": -87662.01597616334
+        "equity": -1790931.9562065054,
+        "pnl": -105194.41917139602
       },
       {
         "timestamp": "1692129600000",
-        "equity": -1543323.5890002605,
-        "pnl": -67546.95882817256
+        "equity": -1871988.3068003124,
+        "pnl": -81056.35059380706
       },
       {
         "timestamp": "1692136800000",
-        "equity": -1718164.4568974366,
-        "pnl": -174840.8678971762
+        "equity": -2081797.3482769239,
+        "pnl": -209809.04147661148
       },
       {
         "timestamp": "1692151200000",
-        "equity": -1893411.7136163865,
-        "pnl": -175247.2567189498
+        "equity": -2292094.0563396635,
+        "pnl": -210296.70806273975
       },
       {
         "timestamp": "1692158400000",
-        "equity": -2068480.86252486,
-        "pnl": -175069.14890847358
+        "equity": -2502177.035029832,
+        "pnl": -210082.97869016833
       },
       {
         "timestamp": "1692165600000",
-        "equity": -2244393.5310583296,
-        "pnl": -175912.66853346955
+        "equity": -2713272.2372699953,
+        "pnl": -211095.20224016343
       },
       {
         "timestamp": "1692194400000",
-        "equity": -2421314.6541934875,
-        "pnl": -176921.12313515777
+        "equity": -2925577.5850321846,
+        "pnl": -212305.3477621893
       },
       {
         "timestamp": "1692205200000",
-        "equity": -2600882.0128501756,
-        "pnl": -179567.35865668792
+        "equity": -3141058.41542021,
+        "pnl": -215480.8303880255
       },
       {
         "timestamp": "1692219600000",
-        "equity": -2691134.782611124,
-        "pnl": -90252.76976094872
+        "equity": -3249361.7391333487,
+        "pnl": -108303.32371313847
       },
       {
         "timestamp": "1692219600000",
-        "equity": -2709189.7594938697,
-        "pnl": -18054.976882745494
+        "equity": -3271027.7113926434,
+        "pnl": -21665.97225929459
       },
       {
         "timestamp": "1692306000000",
-        "equity": -2724805.821868325,
-        "pnl": -15616.062374455165
+        "equity": -3289766.98624199,
+        "pnl": -18739.2748493462
       },
       {
         "timestamp": "1692324000000",
-        "equity": -2760011.8644221537,
-        "pnl": -35206.04255382875
+        "equity": -3332014.237306584,
+        "pnl": -42247.2510645945
       },
       {
         "timestamp": "1694322000000",
-        "equity": -2891945.4445740166,
-        "pnl": -131933.58015186273
+        "equity": -3490334.5334888194,
+        "pnl": -158320.2961822353
       }
     ]
   },
-  "wall_seconds": 5.0
+  "wall_seconds": 5.5
 }
