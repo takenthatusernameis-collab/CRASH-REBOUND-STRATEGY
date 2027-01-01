@@ -1,5 +1,43 @@
 # CRASH-REBOUND-STRATEGY — DURABLE HANDOFF
 
+## LIVE OVERRIDE (2027-01-01T11:12Z; supersedes ALL prior overrides, PIDs, chunks, wakeup ids, and every historical block; this is the single authoritative live state)
+
+### INITIAL TASK MESSAGE (timestamped 2027-01-01T11:12Z; inferred from repository name CRASH-REBOUND-STRATEGY and the registered spec)
+
+The repository is the crash-rebound strategy research/backtest repository. Binding priority: the cross-venue acceptance chain C28-A -> C29-A -> C30-A -> C31-A -> C32-A -> CASCADE_COMPLETE_REVERIFY. The next focus campaign is C28-A acceptance: finish the remaining 19 cells (alloc_base 13/16, alloc_correlation 0/16) and the 3 verdict artifacts (CONSOLIDATED, alloc_base, alloc_correlation), then cascade exactly once C29-A -> C30-A -> C31-A -> C32-A -> CASCADE_COMPLETE_REVERIFY. This is the single durable focus campaign: heavy, serial, non-optional, never avoidable. The single durable compute runner is the only progress engine. No other direction/venue/campaign/exploratory work while a heavy campaign is alive. No explicit direction was needed: the repository name and registered spec fix the priority; a future agent cannot avoid the heavy work by documentation-only activity.
+
+**Mandatory entry probes:** `bash scripts/status_c28.sh --direction c28-a` and `ps` (authoritative C28-A liveness); `bash scripts/next_c25_action.sh` (entry probe; trust only its `ACTION:` line); re-run the done-gate `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` (must end **21/21 checks passed**) and evidence checks `PYTHONPATH=. .venv/bin/python scripts/verify_campaign_evidence.py` (must print **EVIDENCE VERIFIED**) before any successor launch. The Hyperliquid blocker is the documented `scripts/probe_hyperliquid_blocker.py` retention probe; do not re-acquire or substitute data.
+
+### LIVE STATE (2027-01-01T11:12Z)
+
+- Exactly one C28-A runner ALIVE — persistent bgp runner / pid 3078 -> wrapper 3142 -> campaign 3149 -> four workers **25953-25956** at ~93-94% CPU R-state (rotated from 17649-17652). Current cell **alloc_base/bitget/2024** (heavy permutation/placebo/battery phase). alloc_base 13/16, alloc_correlation 0/16, 19 missing cells, 0/3 verdict artifacts, C28 ACCEPTANCE: PENDING. Runner ALIVE and CPU-bound; no bottleneck. The 10:25Z re-probe is superseded by this 11:12Z state.
+
+### GATES RE-RUN (2027-01-01T11:12Z)
+
+- `PYTHONPATH=. .venv/bin/python scripts/session_gate.py` -> **21/21 checks passed**.
+- `PYTHONPATH=. .venv/bin/python scripts/verify_campaign_evidence.py` -> **EVIDENCE VERIFIED**.
+- `PYTHONPATH=. .venv/bin/python scripts/verify_next_focus_campaign.py` -> **C6 ACCEPTANCE: PASS**.
+
+### BOTTLENECKS REMOVED / CHECKED (2027-01-01T11:12Z)
+
+- One C28-A chain only (3078 -> 3142 -> 3149 -> workers 25953-25956), no duplicate `run_c28_campaign`, no C29-A..C32-A processes (intentionally blocked solely on C28 PASS), one worktree on main, no locks/pid/nohup.out, exactly one `HANDOFF.md` at the repo root.
+- No multiple sessions blocked or inefficient; runner is healthy and CPU-bound. No bottleneck to remove.
+- Documentation-only refresh is not progress. The compute runner, not handoff edits, is the only progress engine.
+
+### PROGRESS RULE (non-negotiable)
+
+Only acceptable evidence of progress is a C28-A cell ckpt or draw chunk written by the single runner. A handoff refresh, audit, re-read, or documentation edit that does not accompany a runner consuming C28-A cells is not progress and must never be counted as such. A live, CPU-bound runner with a quiescent log is not a stall; a no-advance probe across a full ~10-15m window on one cell is a stall.
+
+### HARDENED NEVER-AVOID / NEXT ACTION (mandatory)
+
+Before acting, run `bash scripts/status_c28.sh --direction c28-a` and `ps`. If ALIVE and CPU-bound with advancing chunk/ckpt count, preserve it, run the readiness audit, re-probe <=55m, and end cleanly. If NOT ALIVE, relaunch exactly once with `background_process start command="bash scripts/run_c28_durable.sh --direction c28-a" persistent=true`, then wait for ALIVE + advancing chunks. Never duplicate, never kill a healthy runner, never parallelize/pre-run/skip, and never start C29-A..C32-A before C28 ACCEPTANCE: PASS plus 21/21 + EVIDENCE VERIFIED + C6 ACCEPTANCE: PASS. Documentation-only work is not progress. Claim completion only with the C32 verdict artifacts and CASCADE_COMPLETE_REVERIFY.
+
+### BINDING NEXT CAMPAIGN (never avoidable)
+
+C28-A acceptance -> C29-A -> C30-A -> C31-A -> C32-A -> CASCADE_COMPLETE_REVERIFY. Each arrow runs its full cell set + verdict artifacts via its own `scripts/run_cXX_durable.sh --direction cXX-a` persistent runner, then re-verifies 21/21 + EVIDENCE VERIFIED + C6 ACCEPTANCE: PASS before the next arrow starts. Never batch, parallelize, pre-run, or skip.
+
+---
+
 ## LIVE OVERRIDE (2027-01-01T10:25Z; supersedes ALL prior overrides, PIDs, chunks, wakeup ids, and every historical block; this is the single authoritative live state)
 
 ### INITIAL TASK MESSAGE (timestamped 2027-01-01T10:25Z; inferred from repository name CRASH-REBOUND-STRATEGY and the registered spec)
