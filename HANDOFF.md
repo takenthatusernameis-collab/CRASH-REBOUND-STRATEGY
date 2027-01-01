@@ -1,8 +1,10 @@
 # CRASH-REBOUND-STRATEGY — DURABLE HANDOFF
 
-## INITIAL TASK MESSAGE (inferred from the repository name; authoritative as of 2027-01-01T04:02Z)
+## INITIAL TASK MESSAGE (inferred from the repository name; authoritative as of 2027-01-01T04:06Z)
 
-> **CLEAR INITIAL TASK — read this first (authoritative as of 2027-01-01T04:02Z).**
+> **CLEAR INITIAL TASK — read this first (authoritative as of 2027-01-01T04:06Z).**
+>
+> **BINDING WORK:** C28-A acceptance (20 missing cells + 3 verdict artifacts). The single durable compute runner is the only progress engine. If it is ALIVE, observe only; if it is NOT ALIVE, relaunch exactly once. Documentation-only refreshes are not progress.
 >
 > Repository: **CRASH-REBOUND-STRATEGY**. Priority inferred from the repository name and the registered spec: the crash-rebound strategy's cross-venue acceptance chain C24->C25->C26->C27->C28-A->C29-A->C30-A->C31-A->C32-A is the binding work. Do not start any other direction, venue, campaign, or exploratory work while a heavy campaign is alive.
 >
@@ -18,9 +20,9 @@
 >
 > **Why this cannot be avoided:** C28-A is heavy (32 cells + 3 verdict artifacts per direction) and the runner is the only engine that consumes it. A future agent that only edits HANDOFF.md, audits, re-reads, or re-verifies has not done the heavy work. The next focus campaign is mandatory; if the single runner is alive, the work continues in the background and the next session's job is to preserve it and re-probe; if it is dead, the next session must relaunch exactly once. Documentation-only refreshes are explicitly not progress.
 
-## CURRENT STATE (verified 2027-01-01T04:02Z; handoff refreshed 2027-01-01T04:02Z)
+## CURRENT STATE (verified 2027-01-01T04:06Z; handoff refreshed 2027-01-01T04:06Z)
 
-C28 ACCEPTANCE: PENDING (re-verified 2027-01-01T04:02Z; consolidated=C28_PENDING; c28_under=0; alloc_base 12/16, alloc_correlation 0/16, 0/3 verdicts; 20 missing cells, first c28-a/alloc_base/bitget/2023; missing verdict artifacts CONSOLIDATED, alloc_base, alloc_correlation). Runner ALIVE at 04:01Z: persistent background process bgp_2cf28ebb3001KTw68E53KiLkA0 / wrapper chain 3158 -> 3215 -> 3222 -> campaign 3305 -> four workers 16385-16388 at ~87% CPU R-state (worker pids rotate per chunk — new worker pids are not duplicates), resuming alloc_base/bitget/2023. alloc_base 12/16 (12 ckpts: okx, binance_um, mexc x 2023/2024/2025/2026YTD; the runner resumed from ckpts rather than restarting). alloc_correlation 0/16. The cell is DONE only when its ckpt exists. The runner is not stalled: workers are CPU-bound and progress advances; the durable log advances with the current heavy cell. Authoritative status: `status_c28.sh` and `ps`.
+C28 ACCEPTANCE: PENDING (re-verified 2027-01-01T04:06Z; consolidated=C28_PENDING; c28_under=0; alloc_base 12/16, alloc_correlation 0/16, 0/3 verdicts; 20 missing cells, first c28-a/alloc_base/bitget/2023; missing verdict artifacts CONSOLIDATED, alloc_base, alloc_correlation). Runner ALIVE at 04:06Z: persistent background process bgp_2cf28ebb3001KTw68E53KiLkA0 / wrapper chain 3158 -> 3215 -> 3222 -> campaign 3305 -> four workers 20150-20153 at ~88-90% CPU R-state (worker pids rotate per chunk — new worker pids are not duplicates), resuming alloc_base/bitget/2023. alloc_base 12/16 (12 ckpts: okx, binance_um, mexc x 2023/2024/2025/2026YTD; the runner resumed from ckpts rather than restarting). alloc_correlation 0/16. The cell is DONE only when its ckpt exists. The runner is not stalled: workers are CPU-bound and progress advances; the durable log advances with the current heavy cell. Authoritative status: `status_c28.sh` and `ps`.
 
 C28-A is PENDING but HEALTHY: exactly one durable runner chain is ALIVE (bgp_2cf28ebb3001KTw68E53KiLkA0 -> wrapper 3158 -> 3215 -> 3222 -> campaign 3305; worker pids rotate per chunk), one persistent background process, no duplicate `run_c*` processes (only campaign 3305 plus its 4 workers), no other runner chains (C29-A..C32-A intentionally NOT ALIVE solely on the C28-A predecessor PASS), one worktree on main (HEAD advances with auto-checkpoints), no locks/pid/nohup.out artifacts, and only `HANDOFF.md` at the repo root. The runner is consuming the remaining 20 cells + 3 verdicts — healthy, not stalled. `status_c28.sh`, process/CPU state, and the current cell ckpt count are the live indicators. This handoff refresh may be uncommitted, and runner progress artifacts are live (tracked or untracked) — do not delete or git-clean them. Re-probe <=55m and ensure exactly one re-probe wakeup is armed (`wku_2cf6920d0001OG0Vr91W3m01nC`, due 2027-01-01T04:40:43.014Z); re-verify with `cancel_wakeup action=list` and re-arm if C28 ACCEPTANCE is still pending.
 
