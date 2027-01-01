@@ -1,3 +1,7 @@
+## LIVE OVERRIDE (2027-01-01T17:48:33Z; supersedes the 17:46Z block; runner ALIVE and healthy, no bottlenecks)
+
+> READ THIS FIRST: 17:48Z live state. C28-A runner ALIVE (bgp chain 2925 -> 3103, workers 9445-9448 ~85-88% CPU R-state), alloc_base 14/16, alloc_correlation 0/16, 18 missing cells, 0/3 verdicts, C28 ACCEPTANCE: PENDING. No bottlenecks to remove; exactly one persistent runner, no duplicate campaigns, no locks. Wakeup armed due 2027-01-01T18:25:56Z. Binding priority and never-avoid campaign unchanged from 17:46Z block below: finish C28-A acceptance (18 cells + 3 verdicts) then cascade C29-A -> C30-A -> C31-A -> C32-A -> CASCADE_COMPLETE_REVERIFY. Entry probe `bash scripts/next_c25_action.sh` (trust ACTION: line); liveness via `bash scripts/status_c28.sh --direction c28-a` + `ps`. Gates: session_gate 21/21, evidence EVIDENCE VERIFIED, focus C6 ACCEPTANCE: PASS. Hyperliquid blocker retained via documented probe; do not re-acquire.
+
 # CRASH-REBOUND-STRATEGY — DURABLE HANDOFF
 
 ## LIVE OVERRIDE (2027-01-01T17:46:00Z; supersedes ALL prior overrides, PIDs, chunks, wakeup ids, and every historical block; this is the single authoritative live state)
