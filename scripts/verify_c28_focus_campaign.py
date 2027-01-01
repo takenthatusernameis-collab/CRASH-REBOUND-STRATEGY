@@ -115,14 +115,22 @@ def main(argv: List[str] | None = None) -> int:
     anchor_totals: Dict[str, float] = {v: 0.0 for v in VENUES}
     anchor_ok = False
     anchor_ref: Dict[str, float] = {}
-    ref_path = STATE / "c25_decision_verdict_cost_taker_funding_20261119T045500Z.json"
+    if direction in ("c28-a", "c28-c"):
+        # C28-A/C28-C base arms reproduce the C26 path_base 4-venue base path
+        # exactly (okx funding available); C25 cost_taker_funding marks okx
+        # UNAVAILABLE_FUNDING (okx total 0) and cannot anchor them.
+        ref_path = STATE / "c26_decision_verdict_path_base_20261119T121500Z.json"
+        anchor_label = "C26 path_base"
+    else:
+        ref_path = STATE / "c25_decision_verdict_cost_taker_funding_20261119T045500Z.json"
+        anchor_label = "C25 cost_taker_funding"
     if ref_path.exists():
         try:
             anchor_ref = _load(ref_path).get("venue_totals") or {}
         except Exception:  # noqa: BLE001
             anchor_ref = {}
     if not anchor_ref:
-        pending.append("anchor reference (C25 primary-arm venue_totals) not available until C25 PASS")
+        pending.append(f"anchor reference ({anchor_label} venue_totals) not available")
 
     for arm in arms:
         for v in VENUES:
@@ -154,8 +162,11 @@ def main(argv: List[str] | None = None) -> int:
         pending.append(f"{len(missing_cells)} missing (direction, arm, venue, fold) cells; first: "
                        f"{missing_cells[:6]}")
 
-    # ---- fidelity anchor (fidelity arm reproduces C25 primary within +/-1.0) --
-    # C25's cost_taker_funding verdict (anchor_ref) already exists while C28
+    # ---- fidelity anchor (fidelity arm reproduces the C26 path_base / C25 primary
+    # within +/-1.0) --
+    # The c28-a/c28-c anchor is the C26 path_base 4-venue base path (okx funding
+    # available); C25 cost_taker_funding marks okx UNAVAILABLE_FUNDING and is
+    # not their baseline. The anchor reference already exists while C28
     # cells do not, so a partial/zero anchor sum is PENDING, never FAIL:
     # mismatch is judged only once every fidelity-arm cell exists
     # (unavailable_funding cells exist as files and contribute 0).
@@ -168,7 +179,7 @@ def main(argv: List[str] | None = None) -> int:
                         f"vs { {v: round(float(anchor_ref.get(v, 0.0)), 2) for v in VENUES} }")
     elif fidelity_arm:
         pending.append("fidelity anchor cannot be checked until all "
-                       f"{fidelity_arm} cells exist (C25 primary-arm venue_totals exist)")
+                       f"{fidelity_arm} cells exist ({anchor_label} venue_totals exist)")
 
     # ---- inference floors ----------------------------------------------------
     if primary_arm and not any(c.startswith(f"{direction}/{primary_arm}/") for c in missing_cells):

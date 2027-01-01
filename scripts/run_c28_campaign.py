@@ -635,10 +635,22 @@ def _venue_blocked_bootstrap(cells: Sequence[float], venues: Sequence[str],
 def _anchor_reference(direction: str) -> Optional[Dict[str, float]]:
     """Prior primary-arm per-venue/per-fold PnL used as the C28 fidelity anchor.
 
-    C28-A/C28-C anchor on C25 primary-arm (cost_taker_funding) venue_totals;
-    C28-B anchors on the holdout baseline once available. Returns None until the
-    reference exists (i.e. until C25/C26/C27 have produced it).
+    C28-A/C28-C anchor on the C26 path_base fidelity arm (the 4-venue base
+    path with okx funding available); C28-B anchors on the holdout baseline
+    once available (falls back to C25 only if no holdout reference exists).
+    C25's cost_taker_funding arm marks okx
+    UNAVAILABLE_FUNDING (okx venue total 0) and cannot anchor the 4-venue
+    alloc_base/exec_base, whose per-fold totals reproduce C26 path_base
+    exactly (0.00 difference on all 16 venue/folds). Returns None until the
+    reference exists.
     """
+    if direction in ("c28-a", "c28-c"):
+        ref_path = STATE / "c26_decision_verdict_path_base_20261119T121500Z.json"
+        if ref_path.exists():
+            try:
+                return json.loads(ref_path.read_text()).get("venue_totals") or {}
+            except Exception:  # noqa: BLE001
+                return None
     # C25 primary-arm consolidated verdict (available after C25 ACCEPTANCE: PASS).
     ref_path = STATE / "c25_decision_verdict_cost_taker_funding_20261119T045500Z.json"
     if ref_path.exists():
