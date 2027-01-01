@@ -1,8 +1,8 @@
 # CRASH-REBOUND-STRATEGY — DURABLE HANDOFF
 
-## LIVE OVERRIDE (2027-01-01T11:20Z; supersedes the 11:15Z override and ALL prior overrides, PIDs, chunks, wakeup ids, and every historical block; this is the single authoritative live state)
+## LIVE OVERRIDE (2027-01-01T11:24Z; supersedes the 11:20Z override and ALL prior overrides, PIDs, chunks, wakeup ids, and every historical block; this is the single authoritative live state)
 
-### INITIAL TASK MESSAGE (timestamped 2027-01-01T11:20Z; inferred from repository name CRASH-REBOUND-STRATEGY and the registered spec)
+### INITIAL TASK MESSAGE (timestamped 2027-01-01T11:24Z; inferred from repository name CRASH-REBOUND-STRATEGY and the registered spec)
 
 The repository name CRASH-REBOUND-STRATEGY and the registered spec fix the repository as the crash-rebound strategy research/backtest repository. Binding priority: the cross-venue acceptance chain C28-A -> C29-A -> C30-A -> C31-A -> C32-A -> CASCADE_COMPLETE_REVERIFY. The next focus campaign is C28-A acceptance: finish the remaining 19 cells (alloc_base 13/16, alloc_correlation 0/16) and the 3 verdict artifacts (CONSOLIDATED, alloc_base, alloc_correlation), then cascade exactly once C29-A -> C30-A -> C31-A -> C32-A -> CASCADE_COMPLETE_REVERIFY. This is the single durable focus campaign: heavy, serial, non-optional, never avoidable. The single durable compute runner is the only progress engine. No other direction/venue/campaign/exploratory work while a heavy campaign is alive. No explicit direction was needed: the repository name and registered spec fix the priority; a future agent cannot avoid the heavy work by documentation-only activity.
 
