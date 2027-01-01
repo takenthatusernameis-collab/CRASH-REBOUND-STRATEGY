@@ -1,6 +1,6 @@
 # CRASH-REBOUND-STRATEGY — DURABLE HANDOFF
 
-## INITIAL TASK MESSAGE — inferred 2027-01-01T22:38Z, refreshed 2027-01-01T22:43Z from repository name CRASH-REBOUND-STRATEGY and the registered spec
+## INITIAL TASK MESSAGE — inferred 2027-01-01T22:38Z, refreshed 2027-01-01T23:15Z from repository name CRASH-REBOUND-STRATEGY and the registered spec
 
 This is THE clear, timestamped initial task for the next agentic work session and is authoritative for live-state facts. Everything older than the 22:38Z binding block is historical archive and must not override it. The 22:43Z source-fix verification below is current and must not be overridden. The 22:34Z operational block remains the detailed plan, but its live-state facts are superseded by the 22:38Z snapshot below.
 
