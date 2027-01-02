@@ -16,3 +16,4 @@
 [resume] c28-a alloc_base bitget 2026YTD
 [resume] c28-a alloc_correlation okx 2023
 [run] c28-a alloc_correlation okx 2024
+[census] OKX: events=303 signal_pass=115 trades=44 matched=44 unexplained=52
