@@ -19,3 +19,7 @@
 [run] c28-a alloc_correlation okx 2025
 [census] OKX: events=314 signal_pass=100 trades=47 matched=47 unexplained=45
 [episode] c28-a alloc_correlation okx 2025: trades=47 pnl=-1621780.71 perm_p=0.8829545454545454
+[placebo] c28-a alloc_correlation okx 2025: pool=100 choose=47 runs=2000 p_ge=0.9635
+[battery] OKX: total=-1621780.71 trades=47 legs=['buy', 'short'] episodes=8
+[done] c28-a alloc_correlation okx 2025 pnl=-1621780.71
+[run] c28-a alloc_correlation okx 2026YTD
