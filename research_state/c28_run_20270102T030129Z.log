@@ -1,0 +1,19 @@
+[resume] c28-a alloc_base okx 2023
+[resume] c28-a alloc_base okx 2024
+[resume] c28-a alloc_base okx 2025
+[resume] c28-a alloc_base okx 2026YTD
+[resume] c28-a alloc_base binance_um 2023
+[resume] c28-a alloc_base binance_um 2024
+[resume] c28-a alloc_base binance_um 2025
+[resume] c28-a alloc_base binance_um 2026YTD
+[resume] c28-a alloc_base mexc 2023
+[resume] c28-a alloc_base mexc 2024
+[resume] c28-a alloc_base mexc 2025
+[resume] c28-a alloc_base mexc 2026YTD
+[resume] c28-a alloc_base bitget 2023
+[resume] c28-a alloc_base bitget 2024
+[resume] c28-a alloc_base bitget 2025
+[resume] c28-a alloc_base bitget 2026YTD
+[recompute-stale] c28-a alloc_correlation okx 2023 gross_cap_pct=100.0 != 120.0
+[run] c28-a alloc_correlation okx 2023
+[census] OKX: events=345 signal_pass=95 trades=40 matched=40 unexplained=51
