@@ -1,5 +1,9 @@
 # CRASH-REBOUND-STRATEGY — SINGLE DURABLE HANDOFF
 
+## LIVE REFRESH — 2027-01-02T19:21:27Z
+
+- Re-probe at 19:21:27Z: RUNNER: ALIVE (pid 2809, workers 32153–32156, all R, ~90% CPU, --jobs 4 on nproc=4); alloc_base 16/16; alloc_correlation 3/16; C28 ACCEPTANCE: PENDING; 13 cells remain (okx/2026YTD in progress, then binance_um/bitget/mexc 2023–2026YTD). No duplicate/stale process. Observe only; do not kill/relaunch/add jobs. Next session mandatory first action: re-probe status + ps; if ALIVE and advancing, observe; if not, launch exactly one fixed runner. Then consume cells serially until C28 PASS, then cascade C29-A→C30-A→C31-A→C32-A→CASCADE_COMPLETE_REVERIFY. Docs-only work is not campaign progress.
+
 ## LIVE REFRESH — 2027-01-02T19:20:53Z
 
 - Re-probed `bash scripts/status_c28.sh --direction c28-a` + `ps`: RUNNER: ALIVE (runner pid 2809, parent 2802; four workers 32153–32156, all R, ~100% CPU, --jobs 4 on nproc=4); alloc_base 16/16; alloc_correlation 3/16; C28 ACCEPTANCE: PENDING; 13 cells remain (okx/2026YTD in progress, then binance_um/bitget/mexc 2023–2026YTD). No duplicate/stale process found; observe only, do not kill/relaunch/add jobs. Next session mandatory first action: re-probe status + ps; if ALIVE and advancing, observe; if not, launch exactly one fixed runner. Then consume cells serially until C28 PASS, then cascade C29-A→C30-A→C31-A→C32-A→CASCADE_COMPLETE_REVERIFY. Docs-only work is not campaign progress.
