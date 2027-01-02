@@ -1,6 +1,6 @@
 # CRASH-REBOUND-STRATEGY — SINGLE DURABLE HANDOFF
 
-## AUTHORITATIVE INITIAL TASK MESSAGE — inferred 2027-01-02T07:52Z (fresh live probes 07:47Z–07:52Z)
+## AUTHORITATIVE INITIAL TASK MESSAGE — inferred 2027-01-02T08:08Z (fresh live probes 08:07Z–08:08Z)
 
 **Inferred initial task (prioritized by the repository name `CRASH-REBOUND-STRATEGY`):** deliver a validated crash-rebound trading strategy, researched and backtested across venues and folds, with evidence-grade gates. No explicit campaign direction was supplied for this session, so the task is inferred from the repo name and from the binding hard rules below. Current hard checkpoint is **C28-A — Portfolio-Level Cross-Venue Capital Allocation & Correlation Fidelity**. Gate `C28 ACCEPTANCE: PENDING` on the remaining alloc_correlation cells: okx/2023 is complete (permutation 00000–00039, last 00039 at 07:16:54Z; placebo chunks 00000–00002 at 07:25:17Z/07:33:42Z/07:42:10Z; placebo and battery artifacts plus the atomic ckpt rewrite to `gross_cap_pct=120.0` written 07:50:41Z; log `[done] ... okx 2023`). The runner has moved to okx/2024 (`[run] ... okx 2024`; census events=303 signal_pass=115 trades=44 matched=44 unexplained=52), and alloc_correlation is 1/16 with 15 cells missing, first okx/2024. Then cascade serially, one arrow at a time, each only after predecessor PASS plus full re-verification: C29-A → C30-A → C31-A → C32-A → CASCADE_COMPLETE_REVERIFY.
 
