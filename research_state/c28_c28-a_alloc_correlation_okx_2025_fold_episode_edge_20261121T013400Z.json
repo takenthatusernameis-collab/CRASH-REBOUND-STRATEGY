@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2027-01-02T15:54:05Z",
+  "generated_at_utc": "2027-01-02T18:15:36Z",
   "campaign": "C28",
   "direction": "c28-a",
   "arm": "alloc_correlation",
@@ -1528,7 +1528,7 @@
     "canonical_percentile_le": 0.14285714285714285,
     "p_null_ge_canonical": 0.8829545454545454,
     "n_null_ge_canonical": 5439,
-    "wall_seconds": 4755.296335935593,
+    "wall_seconds": 4729.420229911804,
     "limitation": "Exact enumeration infeasible; deterministic seeded subset with documented seed/count."
   },
   "effective_independent_sample": {
