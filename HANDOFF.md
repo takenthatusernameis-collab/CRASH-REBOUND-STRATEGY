@@ -1,6 +1,6 @@
 # CRASH-REBOUND-STRATEGY — SINGLE DURABLE HANDOFF
 
-## AUTHORITATIVE INITIAL TASK MESSAGE — inferred 2027-01-02T05:09Z (refreshed from live probe at 05:09:40Z)
+## AUTHORITATIVE INITIAL TASK MESSAGE — inferred 2027-01-02T05:10Z (refreshed from live probe at 05:10:36Z)
 Prioritized by the repository name `CRASH-REBOUND-STRATEGY`: the deliverable is a validated crash-rebound trading strategy, researched and backtested across venues/folds. The current hard checkpoint is C28-A — Portfolio-Level Cross-Venue Capital Allocation & Correlation Fidelity — gate `C28 ACCEPTANCE: PASS`. Then cascade serially, one arrow at a time, each only after predecessor PASS plus full re-verification: C29-A → C30-A → C31-A → C32-A → CASCADE_COMPLETE_REVERIFY.
 Primary work for this and every future session: drive C28-A to ACCEPTANCE: PASS, then cascade C29-A→C30-A→C31-A→C32-A→CASCADE_COMPLETE_REVERIFY. Docs-only work, pre-running, relabeling stale artifacts, skipping arrows, or forcing PASS is NOT progress; the compute runner is the only progress engine. A session that does not advance C28-A chunk/ckpt counts (or launch/observe the single runner) has made zero campaign progress.
 
