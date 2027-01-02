@@ -3,7 +3,7 @@
   "campaign": "C28",
   "direction": "c28-a",
   "arm": "alloc_base",
-  "generated_at_utc": "2027-01-02T03:01:29Z",
+  "generated_at_utc": "2027-01-02T10:11:06Z",
   "prereg": "research_state/c28_prereg_20261121T013400Z.json",
   "prereg_sha256": "a1ca4fbb7193c7ece7947ab091c26630c3686cf3295c0fa15e1a7338c7d12167",
   "real_market_data": true,
